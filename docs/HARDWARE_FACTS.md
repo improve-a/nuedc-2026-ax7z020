@@ -35,6 +35,19 @@
 | CONFIRMED | 高速 ADC 普通 DMA 例程包含两路 `ad9238_sample`、两路 AXI DMA、AXI VDMA 和 HDMI 视频链路，DMA `c_include_sg=0`。 | `course_s2_sdk/course_s2_sdk/13_ad9238_dma_hdmi/ad9238_dma_hdmi.srcs/sources_1/bd/design_1/design_1.bd` | 仅证明例程结构，外接模块和上板行为未确认。 |
 | CONFIRMED | 对应 SG ADC 例程的两个 DMA 均配置 `c_include_sg=1`；DAC SG 例程也配置 `c_include_sg=1` 并包含 `ad9767_send` 自定义 IP。 | `course_s2_sdk/course_s2_sdk/15_ad9238_sg_dma_hdmi/ad9238_dma_hdmi.srcs/sources_1/bd/design_1/design_1.bd`；`course_s2_sdk/course_s2_sdk/16_ad9767_sg_dma/dma_da.srcs/sources_1/bd/top/top.bd` | 尚未核查描述符布局、缓存一致性和实测吞吐。 |
 
+## 已选外接模块事实
+
+模块级状态和证据采用更细的 `CONFIRMED_MANUAL/SCHEMATIC/DATASHEET/SOURCE` 标记，完整内容见 `docs/MODULE_FACTS.md`。
+
+| 状态 | 事实 | 证据 | 边界说明 |
+|---|---|---|---|
+| CONFIRMED | 当前计划使用的高速 ADC 模块为 AN9238：1片 AD9238，双通道 12-bit，offset binary，FPGA提供两路采样时钟，额定最高 65 MSPS，模块模拟输入标称 -5 V～+5 V。 | `D:\FPGA\AN9238\CD\CD\AN9238用户手册REV1.0.pdf`，PDF 第 4-10 页；模块原理图 PDF 第 1-2 页；AD9238 datasheet PDF 第 6、16、19 页 | 是资料与选型事实；实物修订、电气和上板行为未验证。 |
+| CONFIRMED | 当前计划使用的高速 DAC 模块为 AN9767：1片 AD9767，双通道 14-bit，straight binary，Dual Port，额定最高 125 MSPS，模块模拟输出标称/可调至 -5 V～+5 V。 | `D:\FPGA\AN9767\AN9767_CD\AN9767_CD\CD\AN9767用户手册REV1.0.pdf`，PDF 第 3-9 页；模块原理图 PDF 第 1-2 页；AD9767 datasheet PDF 第 3-4、11-13 页 | 是资料与选型事实；实物修订、增益、负载和上板行为未验证。 |
+| CONFIRMED | AX7Z020 原厂 13 例程的 J21 DATA/CLK 与 AN9238 40针接口逐位相符；未接入两个 OTR。 | AX7Z020手册 PDF 第 47-48 页；`13_ad9238_dma_hdmi/.../ad9238.xdc`；AN9238手册 PDF 第 9-10 页 | 逻辑管脚对应已确认，不代表连接方向、Bank电压或时序已验证。 |
+| CONFIRMED | AX7Z020 原厂 16 例程的 J21 双路 DATA/CLK/WRT 与 AN9767 40针接口逐位相符。 | AX7Z020手册 PDF 第 47-48 页；`16_ad9767_sg_dma/.../ad9767.xdc`；AN9767手册 PDF 第 8-9 页 | 逻辑管脚对应已确认，不代表 output delay 或模拟输出已验证。 |
+| CONFIRMED | AN9238 模块数字输出和 AN9767 模块数字输入均为 3.3 V 逻辑；两套 AX7Z020 原厂 XDC 均使用 LVCMOS33。 | 两模块原理图；AD9238/AD9767 datasheet；原厂 13/16 XDC | 上板前仍必须实测相关 Bank VCCO/跳帽。 |
+| CONFIRMED | 原厂 13 例程约 66.667 MHz ADC 时钟高于 AD9238-65 的 65 MSPS datasheet 上限，不能作为 M3 冻结频率。 | `13_ad9238_dma_hdmi` BD；AD9238 datasheet PDF 第 6 页 | M3 必须重新选择不超过 65 MHz 的采样频率并做时序约束。 |
+
 ## 推断与待确认
 
 | 状态 | 事项 | 当前依据 | 需要的确认 |
@@ -43,7 +56,7 @@
 | INFERRED | `hardware/` 与 `01_hardware/hardware/` 很可能是同一硬件资料的两个入口。 | 两者浅层目录分类相同。 | 后续只读比较文件清单或哈希后选择单一索引入口。 |
 | UNVERIFIED | 当前实物 Zynq 的完整丝印、速度等级和温度等级。 | 手册记录 `XC7Z020-2CLG400I`，例程配置为 `xc7z020clg400-2`。 | 拍摄清晰芯片丝印照片，或读取当前真实工程器件配置后与实物交叉核对。 |
 | UNVERIFIED | 当前底板/核心板的 PCB 修订版本及是否与 REV1.0 手册和 2019 原理图完全一致。 | 尚未查看实物丝印和 PCB 版本。 | 拍摄正反面、版本号、跳帽和关键芯片。 |
-| UNVERIFIED | 实际购买的高速 ADC 模块型号、位宽、采样率、编码格式、时钟方式和模拟输入范围。 | 仅发现原厂参考例程，未获得实物模块证据。 | 模块照片、完整型号、原理图和手册。 |
-| UNVERIFIED | 实际购买的高速 DAC 模块型号、位宽、更新率、编码格式、时钟方式和模拟输出范围。 | 浅层仅确认存在 `AN9767.zip`，未解压且未确认实物。 | 模块照片、完整型号、原理图和手册。 |
+| UNVERIFIED | 手中 AN9238 实物的 PCB 修订、连接器方向、输入校准、通道偏差、OTR行为和最高可靠采样率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、直流点和时钟/数据实测。 |
+| UNVERIFIED | 手中 AN9767 实物的 PCB 修订、连接器方向、两个增益电位器设置、负载、重建滤波和最高可靠更新率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、三点码值和时钟/数据实测。 |
 | UNVERIFIED | 当前各 PL Bank 的真实供电电压及扩展口模块的 I/O 标准兼容性。 | 手册说明部分 VCCIO 可调，但未检查跳帽和模块。 | 上电前检查原理图、跳帽位置并用万用表测量。 |
-| UNVERIFIED | 当前本机 Vivado/Vitis 版本，以及是否存在待继续开发的用户工程。 | 本轮未运行工具链，根目录浅层未发现独立用户工程。 | 用户指定工程路径；只读检查 `.xpr` 后再决定迁移策略。 |
+| CONFIRMED | 本机工具链采用 Vivado/SDK/XSCT 2019.1，不使用 Vitis；原厂2017.4工程保持只读，后续只在独立工作副本迁移。 | `docs/TOOLCHAIN_STATUS.md` | 本轮仍未打开工程或运行工具链。 |
