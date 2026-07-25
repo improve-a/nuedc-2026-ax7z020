@@ -1,0 +1,80 @@
+# AX7Z020 项目资料地图
+
+## 范围与状态
+
+- 本索引仅面向当前 AX7Z020 开发板和电赛相关的 FPGA/DSP 工作。
+- 本轮为第一阶段浅层盘点，没有递归扫描 Vivado 生成目录，没有运行任何构建或工具链命令。
+- 原厂教程工程仅作为参考例程；未经过本轮仿真、综合、实现或上板验证。
+- 路径均相对于仓库根目录 `D:\FPGA\AX7Z020`。
+
+## 根目录资料入口
+
+| 路径 | 用途 | 本轮处理 |
+|---|---|---|
+| `AGENTS.md` | 工作规则、证据优先级、FPGA 工程约束 | 已读取 |
+| `CODEX_INIT_PROMPT.md` | 第一阶段知识库目标 | 已读取 |
+| `readme_学习从我开始.txt` | 原厂资料包目录说明；注明教程以 Vivado 2017.4 为基准 | 已读取（按 GBK 解码） |
+| `AX7Z020开发板用户手册.pdf` | 当前开发板功能、器件、接口和页码依据 | 已核对目录及关键页面 |
+| `cource_s1_ALINX_ZYNQ(AX7Z010_AX7Z020)开发平台基础教程V1.04.pdf` | Vivado、PL/PS、XDC、ILA、AXI、VDMA 等基础教程 | 仅核对封面、版本和目录页 |
+| `course_s2_ALINX_ZYNQ(AX7Z020_AX7Z010)开发平台SDK应用教程V1.05.pdf` | 裸机、DDR、BRAM、DMA、ADC、DAC、Ethernet 等教程 | 仅核对封面、版本和目录页 |
+
+## 目录地图
+
+| 路径 | 主要用途 | 重要内容或入口 |
+|---|---|---|
+| `01_hardware/hardware/` | 原厂硬件资料的包装目录 | 原理图、PCB、结构图、芯片手册；本轮未与 `hardware/` 逐项比对 |
+| `hardware/` | 直接可访问的硬件资料 | `01_原理图/`、`02_PCB/`、`03_结构尺寸图/`、`04_芯片手册/` |
+| `course_s1/course_s1/` | Vivado/Zynq 基础原厂例程 | LED、HDMI、PS、EMIO、AXI GPIO、Ethernet、自定义 PWM IP、VDMA HDMI |
+| `course_s2_sdk/course_s2_sdk/` | SDK 裸机与数据通路原厂例程 | XADC、DDR、BRAM、DMA、ADC、DAC、HDMI、Ethernet 等 |
+| `配套模块/` | 扩展模块压缩资料 | 浅层确认存在 `AN9767.zip`；本轮未解压，未把压缩包内容作为证据 |
+
+## 硬件资料位置
+
+| 类别 | 位置 | 说明 |
+|---|---|---|
+| 当前板原理图 | `hardware/01_原理图/ax7z010_ax7z020原理图.pdf` | 14 个 PDF 页；本轮仅视觉核对 PDF 第 1 页系统框图，后续需要按接口逐页核对 |
+| PCB | `hardware/02_PCB/AX7Z010_AX7Z020_PCB_Allegro.brd` | 原厂 Allegro PCB 文件；本轮未打开 |
+| 结构尺寸 | `hardware/03_结构尺寸图/AX7Z010_AX7Z020.pdf`、同目录 DXF | PDF 1 页；后续机械装配时使用 |
+| Zynq 资料 | `hardware/04_芯片手册/ZYNQ7000/` | 数据手册、TRM、封装管脚、SelectIO、时钟、BRAM、DSP48E1、XADC 等 |
+| DDR3 资料 | `hardware/04_芯片手册/DDR3/` | Micron/兼容 DDR3 数据手册 |
+| QSPI Flash | `hardware/04_芯片手册/FLASH/W25Q256FV.pdf` | 板载 QSPI 器件资料 |
+| 千兆 PHY | `hardware/04_芯片手册/GPHY/KSZ9031RNX.pdf` | Ethernet PHY 资料 |
+| 电源 | `hardware/04_芯片手册/POWER/` | 电源芯片资料 |
+| 板间连接器 | `hardware/04_芯片手册/Connector/` | 核心板与底板连接器资料 |
+
+## Vivado 与软件工程位置
+
+### 工程组织规律
+
+原厂例程通常采用以下布局：
+
+```text
+<example>/
+  <project>.xpr             Vivado 工程入口
+  <project>.srcs/           XDC、RTL、Block Design
+  <project>.sdk/            裸机应用、BSP、硬件导出
+  repo/ 或 ip_repo/         自定义 IP 源码
+  *.runs/、*.cache/ 等      生成目录，本轮未扫描
+```
+
+浅层检查到 `course_s1` 与 `course_s2_sdk` 共 42 个直接位于例程根部的 `.xpr`。这些 `.xpr` 的头部均记录 Vivado 2017.4，器件配置均为 `xc7z020clg400-2`。这只是原厂例程配置，不代表当前实物速度等级已经确认。
+
+### 重点源文件入口
+
+| 功能 | Vivado 工程 | XDC/RTL/BD | 裸机 C 源码或自定义 IP |
+|---|---|---|---|
+| AXI GPIO | `course_s1/course_s1/07_ps_axi_gpio/ps_axi_gpio.xpr` | `ps_axi_gpio.srcs/constrs_1/new/led.xdc`；`sources_1/bd/design_1/design_1.bd` | `ps_axi_gpio.sdk/axi_led/src/`、`ps_axi_gpio.sdk/key_test/src/` |
+| VDMA HDMI | `course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.xpr` | `vdma_hdmi_out.srcs/constrs_1/new/hdmi_out.xdc`；`sources_1/bd/design_1/design_1.bd` | `vdma_hdmi_out.sdk/vdma_hdmi/src/`；`repo/ip/` |
+| PL 读写 PS DDR | `course_s2_sdk/course_s2_sdk/06_pl_read_write_ps_ddr/pl_read_write_ps_ddr.xpr` | `sources_1/new/top.v`、`sources_1/rtl/aq_axi_master.v`、`mem_test.v`、`constrs_1/new/top.xdc` | `pl_read_write_ps_ddr.sdk/hello/src/` |
+| DMA 回环 | `course_s2_sdk/course_s2_sdk/10_dma_loopback/dma_test.xpr` | `dma_test.srcs/sources_1/bd/top/top.bd` | `dma_test.sdk/dma_intr/src/dma_intr.c` |
+| 高速 ADC + DMA + HDMI | `course_s2_sdk/course_s2_sdk/13_ad9238_dma_hdmi/ad9238_dma_hdmi.xpr` | `constrs_1/new/ad9238.xdc`、`hdmi_out.xdc`；`sources_1/bd/design_1/design_1.bd` | `ad9238_dma_hdmi.sdk/dma_ad/src/`；`repo/ad9238_sample_1.0/` |
+| 高速 DAC + SG DMA | `course_s2_sdk/course_s2_sdk/16_ad9767_sg_dma/dma_da.xpr` | `constrs_1/new/ad9767.xdc`、`system.xdc`；`sources_1/bd/top/top.bd` | `dma_da.sdk/dma_da/src/`；`ip_repo/ad9767_send_1.0/` |
+
+## 本轮明确未扫描的内容
+
+- `*.runs/`、`*.cache/`、`*.hw/`、`*.ip_user_files/`、`*.sim/` 等 Vivado 生成目录。
+- SDK BSP、编译输出和元数据目录的内部内容。
+- 任意 ZIP 压缩包内容。
+- 非当前阶段需要的 HLS、Linux 和网络协议栈资料。
+- 尚未识别出的用户自建工程；根目录浅层未发现独立于原厂例程的当前工作工程。
+
