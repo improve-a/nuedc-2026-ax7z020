@@ -22,6 +22,7 @@
 # ------------------------------------------------------------
 # Vivado 生成目录与输出文件
 # ------------------------------------------------------------
+.Xil/
 **/.Xil/
 *.cache/
 *.runs/
@@ -29,12 +30,14 @@
 *.gen/
 *.hw/
 *.ip_user_files/
+**/ip_user_files/
 
 *.jou
 *.log
 *.str
 *.wdb
 *.pb
+*.xpr
 *.bit
 *.bin
 *.xsa
@@ -46,8 +49,21 @@
 *.sdk/
 Debug/
 Release/
+**/.metadata/
+**/Debug/
+**/Release/
 *.elf
 *.map
+*.o
+*.a
+*.d
+
+# ------------------------------------------------------------
+# M0 生成输出（手写源码目录 work/00_m0_base/sim/ 不忽略）
+# ------------------------------------------------------------
+/work/00_m0_base/build/
+/work/00_m0_base/sdk_workspace/
+/work/00_m0_base/reports/logs/generated/
 
 # ------------------------------------------------------------
 # Python 缓存、测试缓存与虚拟环境
@@ -59,6 +75,12 @@ __pycache__/
 
 # 后续手写的 RTL、C、Python、Tcl、XDC 和测试文件不做通配忽略。
 
-/*.pdf
+# 本地课程、参考资料与压缩包不进入 Public 仓库
+/course_s1/
+/course_s2/
+/references/
+*.pdf
+*.rar
+*.zip
+*.7z
 /lwip_2017_4/
-/*.zip

@@ -1,5 +1,7 @@
 # AX7Z020 电赛 FPGA 基线架构与复用方案
 
+> 历史规划说明：本文主体形成于 M0 实现前。M0 控制面现已完成仿真、综合、实现和板测；当前事实以 `docs/CURRENT_STATUS.md` 和 `work/00_m0_base/reports/` 为准。后续 M1–M7 内容仍是规划，不代表已经实现。
+
 ## 1. 文档定位与证据边界
 
 本文件是后续工程的架构计划，不是已实现或已上板验证的工程说明。依据为：
@@ -8,9 +10,10 @@
 - `docs/EXAMPLE_INDEX.md`
 - `docs/DATA_PATH_ANALYSIS.md`
 - `docs/OPEN_QUESTIONS.md`
+- `docs/MODULE_FACTS.md`
 - 已定向分析的 `06_pl_read_write_ps_ddr`、`10_dma_loopback`、`13_ad9238_dma_hdmi`、`16_ad9767_sg_dma`
 
-已确认的工程背景：当前资料围绕 AX7Z020，原厂重点例程记录 Vivado 2017.4、目标器件 `xc7z020clg400-2`。尚未确认实际 ADC/DAC 模块、本机工具版本、外设电气和比赛最终采样指标，因此本计划不填写未知 XDC、IO 电平、采样率或模块专用时序。
+已确认的工程背景：当前资料围绕 AX7Z020，原厂重点例程记录 Vivado 2017.4、目标器件 `xc7z020clg400-2`；本机使用Vivado/SDK/XSCT 2019.1且不使用Vitis。目标模块已确认为AN9238与AN9767，但实物修订、Bank电压、板级时延和比赛最终采样指标尚未验证，因此本计划只冻结有手册/原理图/datasheet/源码证据的参数，不填写未知XDC时序数值。
 
 ## 2. 第一版基线的冻结原则
 
@@ -24,16 +27,17 @@
 - HDMI、Linux、HLS、SG DMA、Ethernet连续上传和DAC输出均不是第一版必需功能。
 - 所有时钟、位宽、编码、帧长和抽取率先参数化；确认实物和指标后再冻结数值。
 
-## 3. 未确认参数与占位符
+## 3. 已冻结参数与剩余占位符
 
 | 参数 | 含义 | 当前处理 |
 |---|---|---|
-| `ADC_MODEL` | ADC 精确型号与模块修订 | `UNVERIFIED`，不预填 |
+| `ADC_MODEL` | ADC 精确型号与模块修订 | 冻结为AN9238/AD9238；实物PCB修订仍为`UNVERIFIED_ON_HARDWARE` |
 | `ADC_CHANNELS` | 实际启用通道数 | 第一版建议 1；最终待需求确认 |
-| `ADC_BITS` | ADC 原始数据位宽 | 参数，不根据例程猜测 |
-| `ADC_ENCODING` | offset binary、二进制补码或其他编码 | 参数/生成时选项，待数据手册确认 |
-| `ADC_SAMPLE_RATE_HZ` | 实际采样率 | 参数，待比赛带宽和时钟方案确认 |
-| `ADC_CLK_DIRECTION` | ADC 提供时钟或 FPGA 提供时钟 | 参数，待模块确认 |
+| `ADC_BITS` | ADC 原始数据位宽 | 冻结为12 |
+| `ADC_ENCODING` | 原始输出编码 | 冻结为offset binary；`sample_format`执行`unsigned_code-12'h800` |
+| `ADC_SAMPLE_RATE_HZ` | 实际采样率 | 参数；必须`<=65_000_000`，具体值待带宽和时序方案确认 |
+| `ADC_CLK_DIRECTION` | ADC提供时钟或FPGA提供时钟 | 冻结为FPGA向AN9238提供CH1/CH2_CLK |
+| `ADC_HAS_OTR` | 两路过量程指示 | 冻结为有CH1/CH2_OTR；是否接入新工程及语义待定 |
 | `ADC_HAS_CAPTURE_GATE` | 是否允许门控采样/触发窗口 | 参数，默认不能依赖 |
 | `PROC_CLK_HZ` | PL DSP 处理时钟 | 待时序和吞吐预算确认 |
 | `AXI_CLK_HZ` | AXI-Lite、DMA和HP端口时钟 | 待工具和BD方案确认 |
@@ -44,6 +48,8 @@
 | `FFT_N`、`FFT_W` | FFT点数和输入宽度 | 由频率分辨率、延迟和资源确定 |
 | `PACKET_WORDS` | 一次DMA调试包的输出字数 | AXI-Lite可配置，提交时锁存 |
 | `DMA_TDATA_W` | DMA流数据宽度 | 参数化为字节整数倍；在吞吐预算后选定 |
+| `DAC_MODEL` | M7目标DAC模块 | 冻结为AN9767/AD9767，双通道14-bit、straight binary、Dual Port |
+| `DAC_SAMPLE_RATE_HZ` | M7更新率 | 参数；必须`<=125_000_000`，第一版不启用 |
 
 ## 4. 推荐第一版系统架构
 
@@ -76,9 +82,9 @@ DMA数据路径：
 
 ### 4.2 ADC采样时钟域
 
-- 时钟名称：`adc_clk`；频率和方向由实际 ADC 模块决定。
+- 时钟名称：`adc_clk`；由FPGA送往AN9238，频率参数化且不超过65 MHz。原厂13例程约66.667 MHz不得沿用。
 - 只放置与物理采样直接相关的逻辑：输入寄存/IDDR（若模块接口需要）、通道对齐、采样有效判定、原始样本计数、FIFO写端和溢出事件捕获。
-- 数据必须按模块的源同步关系采入；在确认数据手册前不决定上升沿/下降沿、相位偏移、IDELAY或输入时延约束。
+- AN9238在上升沿采样，DATA在上升沿后2...6 ns更新；首选候选为同一内部上升沿取前一字，因为名义setup窗口接近一整周期。最终仍必须由板级往返时延、generated clock、input delay、hold和实测冻结，不能只照抄商家`posedge`。
 - 物理 ADC 通常不能接受AXI式反压。除非数据手册明确允许，否则不门控 ADC 时钟、不假设可以暂停转换。
 - 复位采用本域“异步置位、同步释放”，不得直接使用其他时钟域未同步的复位释放信号。
 
@@ -170,9 +176,9 @@ PS不应承担：
 
 | 模块 | 功能 | 输入 / 输出 | 建议数据位宽 | 时钟域 | Backpressure | TLAST | 来源与处理 |
 |---|---|---|---|---|---|---|---|
-| `adc_interface` | 采集外部并行/源同步ADC数据，完成输入寄存、有效判定和通道对齐 | 输入：模块数据、时钟及可选valid；输出：`raw_data`、`raw_valid`、采样序号/错误 | 输入`ADC_BITS`；序号建议32或64 bit | `adc_clk` | **无**；物理ADC默认不可反压 | 不产生 | 参考`13`端口组织；模块相关部分**重新编写** |
+| `adc_interface` | 采集AN9238并行数据，完成输入寄存、可选OTR同步/计数和双通道对齐 | 输入：12-bit DATA、FPGA转发CLK、可选OTR；输出：`raw_data`、`raw_valid`、采样序号/错误 | 输入12 bit；序号建议32或64 bit | `adc_clk` | **无**；物理ADC不可AXIS反压 | 不产生 | 参考`13`端口组织和J21映射；采样/时序部分**重新编写** |
 | `adc_async_fifo` | ADC域到处理域CDC，记录水位、full和overflow | 输入：原始样本；输出：AXIS样本、状态 | 数据至少`ADC_BITS`，可附通道/连续性标志 | 写：`adc_clk`；读：`proc_clk` | 读侧支持；写侧不能向ADC反压 | 不产生，可透传内部标志 | 参考`13`的XPM FIFO思想；封装和控制**重新编写** |
-| `sample_format` | 按实际编码转为以零为中心的有符号样本，完成符号扩展、通道标签和可选固定偏置校正 | AXIS raw → AXIS signed sample | `ADC_BITS`→`SAMPLE_W` | `proc_clk` | 有；停顿时保持输出稳定 | 不产生，若已有则透传 | 原厂只做零扩展；本模块**重新编写** |
+| `sample_format` | 将AN9238 offset-binary转换为以零为中心的有符号样本，完成`code-0x800`、符号扩展、通道标签和可选校准 | AXIS raw → AXIS signed sample | 12 bit→`SAMPLE_W`（至少13 bit） | `proc_clk` | 有；停顿时保持输出稳定 | 不产生，若已有则透传 | 商家`volt_cal.v`仅参考中点思想；本模块**重新编写** |
 | `dc_block` | 一阶去直流/均值跟踪，可旁路 | AXIS signed sample → AXIS signed sample | 输入`SAMPLE_W`；内部状态增加保护位；输出参数化 | `proc_clk` | 有；设计为1样本/周期吞吐 | 透传 | 原厂无；**重新编写** |
 | `fir_filter` | 抗混叠、通带整形或匹配滤波，可旁路、系数可冻结或双缓冲提交 | AXIS sample → AXIS filtered sample | 乘积/累加按公式增长，输出显式舍入饱和到`FIR_OUT_W` | `proc_clk` | 有；持续输入时不得形成平均背压 | 透传并补偿流水延迟 | 原厂无；**重新编写或采用已确认配置的FIR IP** |
 | `ddc_nco` | NCO、正交混频，输出I/Q | AXIS real sample + phase increment → AXIS I/Q | NCO`NCO_W`；乘积`SAMPLE_W+NCO_W`；缩放到`DDC_W` | `proc_clk` | 有；流水满速 | 透传 | 原厂无；**重新编写/组合DDS与乘法IP** |
@@ -242,7 +248,7 @@ PS不应承担：
 | `13`的AXI-Lite IP包装 | 寄存器映射和驱动目录组织 | 改为影子寄存器+apply/ack；事件优先的粘滞状态；不能直接跨域多位寄存器 |
 | `13/ad9238_sample.v` | “物理采样、CDC FIFO、AXIS输出”三层划分 | 核心逻辑按下节要求重构，不复制问题实现 |
 | `16/ad9767_sender.v` | AXIS握手写FIFO、`almost_full`背压、异步FIFO预填充 | 仅M7考虑；补underflow、停止/重启、帧边界和模块专用时序 |
-| `16/wave.c` | 生成确定性输出测试波形 | 按真实DAC编码、幅度和安全范围重写参数 |
+| `16/wave.c` | 生成以0x2000为中点的straight-binary确定性波形 | 保留公式思想；按AN9767实测增益、安全范围和缓冲所有权重写参数 |
 
 ### 7.3 ADC原厂IP的强制修正
 
@@ -274,18 +280,18 @@ PS不应承担：
 - HDMI/VDMA显示链路。
 - Linux、Qt、OpenCV和HLS。
 - SG DMA、cyclic descriptor ring及连续原始数据上传。
-- DAC输出、DUC和波形发生；移到M7且必须先确认实物DAC。
+- DAC输出、DUC和波形发生；目标模块虽已确认为AN9767，仍移到M7并等待电气/时序/模拟校准。
 - Ethernet/LWIP原始数据传输。
 - 未确认需求的第二ADC通道。
 - 在DMA活动时动态原地改写缓冲区。
 
 ## 8. M0–M7分阶段实现顺序
 
-本节只规定未来执行顺序和验收，不代表本轮已经创建或运行任何工程。
+本节保留分阶段规划。M0 已完成；M1–M7 尚未实现，不能把规划内容当成当前工程状态。
 
 ### M0：新工程骨架和时钟复位
 
-- 输入：确认后的Vivado版本、`xc7z020clg400-2`器件配置、最小PS配置、时钟/复位需求占位符。
+- 输入：已确认Vivado/SDK 2019.1、`xc7z020clg400-2`工程器件配置、完整官方板级 PS/MIO preset，以及最小 PL 控制面时钟/复位需求。
 - 输出：新的工作工程骨架、独立`adc_clk/proc_clk/axi_clk`复位树、版本寄存器、心跳计数器和最小AXI-Lite读写。
 - PASS条件：所有域复位异步置位/同步释放；复位顺序可重复；PS能稳定读取版本/状态并写一清零测试位；无未定义跨域路径。
 - 推荐仿真：三域不同时钟周期和随机复位释放；检查复位后寄存器、握手和计数器状态。
@@ -312,7 +318,7 @@ PS不应承担：
 
 ### M3：接入真实ADC和原始数据旁路
 
-- 输入：已确认ADC模块、模块原理图/数据手册、Bank电压、管脚、采样时钟和安全模拟输入。
+- 输入：AN9238手册/原理图/AD9238 datasheet、已核对的J21候选管脚；还必须补齐实测Bank电压、最终采样时钟/约束和安全模拟输入。
 - 输出：`adc_interface`、异步FIFO、`sample_format`、有界raw抓取到DDR和溢出统计。
 - PASS条件：已知直流/低频/测试模式输入下编码、幅度和样本顺序正确；指定抓取长度准确；目标采样率下入口overflow为0；复位和重复启动稳定；若双通道则首样本对齐满足指标。
 - 推荐仿真：行为ADC源、可调时钟相位、编码边界码、随机数据、FIFO跨域、溢出和复位中断。
@@ -348,28 +354,29 @@ PS不应承担：
 
 ### M7：DAC或显示等扩展功能
 
-- 输入：已稳定的M0–M6基线、明确的输出/显示需求、实际DAC或HDMI硬件资料。
+- 输入：已稳定的M0–M6基线、AN9767资料、明确的输出/显示需求，以及实测电气/增益/负载条件。
 - 输出：可选DAC发送、DUC/插值、低速显示或网络调试扩展；不得改变主路径已冻结接口。
 - PASS条件：DAC无欠载、编码/时钟/幅度正确且缓冲只在所有权切换后更新；显示/网络扩展关闭时不影响实时链路，开启时资源和DDR带宽仍满足预算。
 - 推荐仿真：DAC FIFO欠载/背压、双缓冲切换、DUC定点向量；显示只做模块级帧测试。
 - 推荐ILA：DAC FIFO水位、underflow、MM2S AXIS、帧边界和缓冲所有权；显示侧观察VDMA错误但不占用主链观察资源。
-- 尚需硬件：确认的DAC模块及模拟链路，或确有需要的HDMI显示器；SG DMA只在Simple方案不足且需求证明必要后评估。
+- 尚需硬件：AN9767实物、正确Bank/接线、示波器及模拟负载/滤波；SG DMA只在Simple方案不足且需求证明必要后评估。
 
 ## 9. 架构冻结前必须确认的问题
 
 ### 9.1 硬件与电气
 
-- 实际ADC模块精确型号、修订版、通道数、位宽、编码、输入范围和测试模式。
-- 实际DAC模块精确型号、修订版、位宽、编码、输出范围和重建滤波；若第一版不需要DAC，可延后但不能猜测。
-- ADC/DAC IO电平标准和是否与FPGA Bank兼容。
+- AN9238/AN9767实物PCB修订、连接器方向及是否与当前手册/原理图完全一致。
+- AN9238已冻结为双12-bit offset binary、标称-5V～+5V、最高65 MSPS；仍需确认校准、源阻抗、通道同步和OTR用途。
+- AN9767已冻结为双14-bit straight binary、Dual Port、最高125 MSPS；仍需确认可调增益、负载、实际输出范围和重建滤波。
+- 两模块数字侧资料均为3.3V，仍需实测FPGA对应Bank VCCO/跳帽并确认兼容。
 - 相关Bank实际供电电压、跳帽位置和上电测量结果。
 - ADC/DAC数据、时钟、valid/overrange、WRT等信号的连接器和FPGA管脚。
-- ADC/DAC时钟方向、标称/最大频率、采样边沿、相位、抖动和建立保持要求。
+- AN9238由FPGA供钟；需冻结不超过65MHz的频率、相位/抖动、generated clock和input delay。AN9767需冻结不超过125MHz的CLK/WRT关系，并优先采用下降沿附近更新DATA的ODDR/IOB结构及output delay，避免同上升沿更新侵蚀hold。
 - 是否需要单通道还是双通道，以及双通道同步、相位和幅度误差指标。
 
 ### 9.2 工具和工程基线
 
-- 本机Vivado/Vitis确切版本、许可证和是否保留2017.4环境。
+- 工具版本已确认：Vivado/SDK/XSCT 2019.1，不使用Vitis；仍需确认许可证和首次复制工程的迁移记录。
 - 新工作工程从哪个最小骨架复制，器件速度等级如何与实物完整丝印交叉确认。
 - IP版本冻结、生成物管理、仿真器和版本迁移策略；确认前不升级原厂IP。
 

@@ -322,9 +322,9 @@ PS 在 DDR 全局数组中生成每路 4096 个 16-bit 无符号波形样本并�
 
 ### 9.1 推荐基线
 
-- 未来 ADC 采集基线：若实际 ADC 模块匹配，选择 `13_ad9238_dma_hdmi` 的“双路采集 IP → AXI-Stream → S2MM → DDR”骨架，在复制工程中先删除/旁路 HDMI并修复上述协议问题。
+- 未来 ADC 采集基线：目标模块已确认为 AN9238；选择 `13_ad9238_dma_hdmi` 的“双路采集 IP → AXI-Stream → S2MM → DDR”骨架，在独立新工程中删除/旁路 HDMI，并重写问题采集核心。原厂约66.667 MHz超过AD9238-65额定65 MSPS，不能沿用。
 - 学习 DMA：先用 `10_dma_loopback`，把 `TVALID/TREADY/TLAST`、缓存和中断彻底跑明白，再进入外接 ADC。
-- 当前不应直接使用：`16_ad9767_sg_dma`。原因是实际 DAC 尚未确认，并且现有 SG 中断重启、欠载和在线改缓冲策略不满足稳健实时输出。
+- 当前不应直接使用：`16_ad9767_sg_dma`。目标模块AN9767及管脚语义已确认匹配，但现有工程缺output delay/欠载观测，SG中断重启和在线改缓冲策略不满足稳健实时输出；仍只作为M7参考。
 - `06_pl_read_write_ps_ddr` 保留为 DDR/HP 基础知识和自检参考，不作为主数据流起点。
 
 ### 9.2 FIR、DDC、FFT 的插入位置
@@ -352,10 +352,10 @@ DDR/NCO 参数
 → DAC 发送接口  
 → 外部 DAC。
 
-### 9.3 必须等实物模块确认后决定的事项
+### 9.3 必须等实物与板级测量后决定的事项
 
-- ADC/DAC 精确型号、通道数、数据位宽和编码格式。
-- 实际采样/更新率、时钟由 FPGA 还是模块提供、时钟相位和抖动要求。
+- 实物AN9238/AN9767的PCB修订、插接方向、增益/零点及是否与所读原理图完全一致。
+- 实际采样/更新率、时钟相位、抖动和建立保持裕量；AN9238时钟由FPGA提供且不得超过65 MHz。
 - Bank 电压、连接器管脚、IOSTANDARD、输入输出时延和是否需要差分/源同步接口。
 - ADC 模拟输入范围、共模、偏置、输入阻抗；DAC 满量程、输出极性和重建滤波。
 - 是否需要双通道同步、允许的通道间偏斜，以及比赛算法需要的持续吞吐、帧长和最大允许丢样策略。
@@ -363,3 +363,45 @@ DDR/NCO 参数
 ## 10. 本轮结论
 
 四个工程构成清晰的学习阶梯：直接 AXI4 访问 DDR → Simple DMA 回环 → 外部 ADC 的 Simple S2MM 分帧采集 → 外部 DAC 的 SG MM2S 输出。最值得保留的是标准 AXI DMA/HP/中断骨架、CDC FIFO分层思想和缓存维护框架；最需要警惕的是 ADC IP 的协议与复位缺陷、ADC 软件启动顺序、无溢出/欠载观测、SG 中断重启造成的空隙、原地改写 DMA 缓冲，以及 ADC/DAC XDC 缺少完整接口时序约束。
+
+## 11. AN9238 / AN9767 模块级物理数据通路补充
+
+### 11.1 AN9238 到工程13
+
+模拟输入SMA（标称-5V～+5V）<br>
+→ AD8065按约1/5.02缩放<br>
+→ AD8138单端转差分（AD9238端约-1V～+1V差分）<br>
+→ AD9238在FPGA提供的CH1/CH2_CLK上升沿采样<br>
+→ 7周期流水、上升沿后2...6ns输出两路12-bit offset-binary DATA及OTR<br>
+→ 40针J21<br>
+→ AX7Z020原厂XDC逐位接入`adc_ch0/1_data`与`adc_ch0/1_clk`（OTR未接）<br>
+→ `ad9238_sample`零扩展到16 bit并写异步FIFO<br>
+→ 16-bit AXI-Stream<br>
+→ 两路Simple S2MM<br>
+→ PS DDR<br>
+→ CPU绘图/VDMA/HDMI，或未来非阻塞raw调试旁路。
+
+接口对应结论为`CONFIRMED_SOURCE`，上板行为仍为`UNVERIFIED_ON_HARDWARE`。原厂13的约66.667MHz高于AD9238-65额定上限；M3必须改为参数化且不超过65MHz。现有XDC只有PACKAGE_PIN/LVCMOS33/输入IOB，没有对“FPGA时钟输出→模块转换→数据返回”的环路建立generated clock和input delay。
+
+### 11.2 AN9767 从工程16输出
+
+PS生成0...16383 straight-binary波形并写DDR<br>
+→ 两路SG MM2S分别经HP0/HP1读出<br>
+→ 16-bit AXI-Stream<br>
+→ `ad9767_sender`异步FIFO<br>
+→ 取低14 bit到`dac_ch0/1_data`<br>
+→ PS FCLK1 125MHz同时作为两路`dac_ch*_clk`和发送IP时钟，IP令WRT=CLK<br>
+→ 40针J21逐位进入AN9767两路DATA/CLK/WRT<br>
+→ WRT上升沿装载输入锁存器、CLK上升沿装载DAC锁存器<br>
+→ AD9767 straight-binary电流输出<br>
+→ 第一级AD8065电流/电压转换约-1V～+1V<br>
+→ 第二级可调增益AD8065<br>
+→ BNC标称-5V～+5V。
+
+接口对应结论为`CONFIRMED_SOURCE`，上板行为仍为`UNVERIFIED_ON_HARDWARE`。原厂16的数据寄存器在同一125MHz上升沿改变，外部DAC同沿意图锁存此前已稳定的旧字；但新数据也在有效沿后变化，可能侵蚀datasheet要求的1.5ns hold。现有XDC没有相对CLK/WRT的output delay，也没有冻结ODDR/IOB和板级偏斜，M7应优先改为下降沿附近更新DATA。
+
+### 11.3 商家例程可复用边界
+
+- AN9238：可复用“FPGA供钟、并行数据寄存、offset-binary减中点、UART/片上逻辑分析”思想；不能复用Quartus/ISE PLL、QSF/UCF和板卡管脚。商家两个平台的六个公共子模块逐文件一致，但顶层因PLL和调试核不同。
+- AN9767：可复用“CLK与WRT同频同相、用0x2000为零点的ROM/递增码测试、将数据变化与有效上升沿分离”的思想；不能复用任何平台管脚、PLL/ROM IP和工程配置。AX7102同步ROM在上升沿更新注册输出，并非天然在下降沿改变DAC DATA；不同平台递增码顶层还存在时钟反相差异，必须重新设计并约束输出相位。
+- AX7Z020 13/16：可以保留J21信号命名和管脚映射作为候选起点，但只有在实测Bank VCCO、核对模块方向并补齐input/output delay后才能冻结为新工程XDC。

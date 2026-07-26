@@ -3,7 +3,9 @@
 ## 范围与状态
 
 - 本索引仅面向当前 AX7Z020 开发板和电赛相关的 FPGA/DSP 工作。
-- 本轮为第一阶段浅层盘点，没有递归扫描 Vivado 生成目录，没有运行任何构建或工具链命令。
+- Primary 项目为 `D:\FPGA\AX7Z020`，是唯一可写目录。
+- `D:\FPGA\AN9238` 与 `D:\FPGA\AN9767` 是外部商家 Source folders，均按只读资料处理；不复制、迁移或修改其中内容。
+- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。该资料索引形成于 M0 实现前；当前 M0 工程已完成工具链回归和板测，状态见 `docs/CURRENT_STATUS.md`。
 - 原厂教程工程仅作为参考例程；未经过本轮仿真、综合、实现或上板验证。
 - 路径均相对于仓库根目录 `D:\FPGA\AX7Z020`。
 
@@ -17,6 +19,15 @@
 | `AX7Z020开发板用户手册.pdf` | 当前开发板功能、器件、接口和页码依据 | 已核对目录及关键页面 |
 | `cource_s1_ALINX_ZYNQ(AX7Z010_AX7Z020)开发平台基础教程V1.04.pdf` | Vivado、PL/PS、XDC、ILA、AXI、VDMA 等基础教程 | 仅核对封面、版本和目录页 |
 | `course_s2_ALINX_ZYNQ(AX7Z020_AX7Z010)开发平台SDK应用教程V1.05.pdf` | 裸机、DDR、BRAM、DMA、ADC、DAC、Ethernet 等教程 | 仅核对封面、版本和目录页 |
+
+## 外部只读模块资料
+
+| 绝对路径 | 属性 | 资料组织 | 当前最高优先级入口 |
+|---|---|---|---|
+| `D:\FPGA\AN9238` | 只读 Source folder | 逻辑根 `CD\CD\`；手册、3页原理图、AD9238 datasheet、AX301B/AX309例程 | `AN9238用户手册REV1.0.pdf`、`原理图\an9238-2019-9-8.pdf`、`芯片手册\AD9238.pdf`、`test\*\srcs\` |
+| `D:\FPGA\AN9767` | 只读 Source folder | 逻辑根 `AN9767_CD\AN9767_CD\CD\`；手册、2页原理图、AD9767 datasheet、五个平台正弦/递增码例程 | `AN9767用户手册REV1.0.pdf`、`原理图\AN9767-2020-4-26.pdf`、`datasheet\AD9767.pdf`、`verilog\ad9767_*\` |
+
+模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。
 
 ## 目录地图
 
@@ -43,6 +54,8 @@
 | 板间连接器 | `hardware/04_芯片手册/Connector/` | 核心板与底板连接器资料 |
 
 ## Vivado 与软件工程位置
+
+当前可写 M0 工程位于 `work/00_m0_base/`；正式入口为 `work/00_m0_base/tcl/run_m0.ps1`。其 RTL、仿真、Tcl、裸机源码和里程碑报告受 Git 管理，生成目录保持忽略。
 
 ### 工程组织规律
 
@@ -76,5 +89,5 @@
 - SDK BSP、编译输出和元数据目录的内部内容。
 - 任意 ZIP 压缩包内容。
 - 非当前阶段需要的 HLS、Linux 和网络协议栈资料。
-- 尚未识别出的用户自建工程；根目录浅层未发现独立于原厂例程的当前工作工程。
-
+- M0 之后尚未建立 ADC、DAC、DMA 或 DSP 功能工程；`work/00_m0_base/` 是当前已验证控制面基线。
+- 外部商家工程的 `db/`、`output_files/`、`.Xil/`、`*.runs/`、`*.cache/`、`*.sim/` 和其他生成内容；索引只采用手写顶层、约束及少量工程元数据。
