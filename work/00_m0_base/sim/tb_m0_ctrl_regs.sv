@@ -81,6 +81,21 @@ module tb_m0_ctrl_regs;
         expect_write(16'h0008,32'hDD00_0000,4'b1000,0,1,3,OKAY); model_control=32'hDDCC_BBAA;
         expect_read(16'h0008,model_control,OKAY,3);
 
+        // A pending B response must block a second AW/W transaction.
+        bfm.verify_b_blocks_second_write(
+            16'h0008,32'hA5A5_5A5A,4'hF,16'h0008,32'hDEAD_BEEF,4'hF,3,resp);
+        if(resp!==OKAY) $fatal(1,"B backpressure first response mismatch");
+        model_control=32'hA5A5_5A5A;
+        if(control_o!==model_control) $fatal(1,"first write did not commit before B backpressure test");
+        expect_read(16'h0008,model_control,OKAY,0);
+        $display("B_RESPONSE_BACKPRESSURE_REJECT_PASS");
+
+        // A pending R response must block a second AR transaction.
+        bfm.verify_r_blocks_second_read(16'h0008,16'h0000,3,data,resp);
+        if(data!==model_control || resp!==OKAY) $fatal(1,"first read response mismatch before R backpressure test");
+        expect_read(16'h0000,32'h4D30_0001,OKAY,0);
+        $display("R_RESPONSE_BACKPRESSURE_REJECT_PASS");
+
         bfm.axi_read(16'h000C,4,rd,resp);
         if(resp!==OKAY) $fatal(1,"heartbeat response");
         data=rd; repeat(8) @(posedge clk);
@@ -163,7 +178,8 @@ module tb_m0_ctrl_regs;
         end
         $display("RANDOM_AXI_TEST_PASS transactions=250");
 
-        resetn=0; #1;
+        @(negedge clk); resetn=0;
+        @(posedge clk); @(negedge clk);
         if(control_o!==0) $fatal(1,"CONTROL reset value");
         resetn=1; repeat(3) @(posedge clk);
         expect_read(16'h0010,32'h0,OKAY,0);

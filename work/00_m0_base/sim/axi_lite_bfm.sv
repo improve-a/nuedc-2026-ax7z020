@@ -119,4 +119,84 @@ module axi_lite_bfm (
             @(posedge aclk);
         end
     endtask
+
+    task automatic verify_b_blocks_second_write(
+        input logic [15:0] first_addr,
+        input logic [31:0] first_data,
+        input logic [3:0] first_strb,
+        input logic [15:0] blocked_addr,
+        input logic [31:0] blocked_data,
+        input logic [3:0] blocked_strb,
+        input integer hold_cycles,
+        output logic [1:0] resp
+    );
+        integer cycles;
+        begin
+            @(negedge aclk);
+            awaddr <= first_addr; awvalid <= 1'b1;
+            wdata <= first_data; wstrb <= first_strb; wvalid <= 1'b1;
+            bready <= 1'b0;
+            cycles=0;
+            do begin
+                @(posedge aclk); cycles=cycles+1;
+                if(cycles>WATCHDOG_CYCLES) $fatal(1,"B-BLOCK first write watchdog");
+            end while(!(awready && wready));
+            @(negedge aclk); awvalid <= 1'b0; wvalid <= 1'b0;
+            cycles=0;
+            while(!bvalid) begin
+                @(posedge aclk); cycles=cycles+1;
+                if(cycles>WATCHDOG_CYCLES) $fatal(1,"B-BLOCK response watchdog");
+            end
+            resp=bresp;
+            @(negedge aclk);
+            awaddr <= blocked_addr; awvalid <= 1'b1;
+            wdata <= blocked_data; wstrb <= blocked_strb; wvalid <= 1'b1;
+            repeat(hold_cycles) begin
+                @(posedge aclk); #1;
+                if(awready || wready) $fatal(1,"second AW/W accepted while BVALID held");
+                if(!bvalid || bresp!==resp) $fatal(1,"B response not held during second AW/W attempt");
+            end
+            @(negedge aclk); awvalid <= 1'b0; wvalid <= 1'b0; bready <= 1'b1;
+            @(posedge aclk); @(negedge aclk); bready <= 1'b0;
+            if(bvalid) $fatal(1,"BVALID did not clear after handshake");
+        end
+    endtask
+
+    task automatic verify_r_blocks_second_read(
+        input logic [15:0] first_addr,
+        input logic [15:0] blocked_addr,
+        input integer hold_cycles,
+        output logic [31:0] data,
+        output logic [1:0] resp
+    );
+        integer cycles;
+        logic [31:0] held_data;
+        logic [1:0] held_resp;
+        begin
+            @(negedge aclk); araddr <= first_addr; arvalid <= 1'b1; rready <= 1'b0;
+            cycles=0;
+            do begin
+                @(posedge aclk); cycles=cycles+1;
+                if(cycles>WATCHDOG_CYCLES) $fatal(1,"R-BLOCK first address watchdog");
+            end while(!arready);
+            @(negedge aclk); arvalid <= 1'b0;
+            cycles=0;
+            while(!rvalid) begin
+                @(posedge aclk); cycles=cycles+1;
+                if(cycles>WATCHDOG_CYCLES) $fatal(1,"R-BLOCK response watchdog");
+            end
+            held_data=rdata; held_resp=rresp;
+            @(negedge aclk); araddr <= blocked_addr; arvalid <= 1'b1;
+            repeat(hold_cycles) begin
+                @(posedge aclk); #1;
+                if(arready) $fatal(1,"second AR accepted while RVALID held");
+                if(!rvalid || rdata!==held_data || rresp!==held_resp)
+                    $fatal(1,"R response not held during second AR attempt");
+            end
+            data=held_data; resp=held_resp;
+            @(negedge aclk); arvalid <= 1'b0; rready <= 1'b1;
+            @(posedge aclk); @(negedge aclk); rready <= 1'b0;
+            if(rvalid) $fatal(1,"RVALID did not clear after handshake");
+        end
+    endtask
 endmodule

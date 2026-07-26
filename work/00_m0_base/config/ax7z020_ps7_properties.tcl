@@ -1,5 +1,7 @@
 # Generated only from 07_ps_axi_gpio/design_1_bd.tcl by run_m0.ps1.
 # Do not merge properties from any other project.
+# M0_SOURCE_PART=xc7z020clg400-2
+# M0_SOURCE_VLNV=xilinx.com:ip:processing_system7:5.5
 set m0_ps7_properties [list \
     CONFIG.PCW_ACT_APU_PERIPHERAL_FREQMHZ {666.666687} \
     CONFIG.PCW_ACT_CAN0_PERIPHERAL_FREQMHZ {23.8095} \

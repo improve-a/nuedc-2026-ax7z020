@@ -2,6 +2,8 @@
 
 M0 验证 `PS裸机 → M_AXI_GP0 → AXI Interconnect → m0_ctrl_regs → AXI返回` 的最小控制面，不包含任何采样数据通路。
 
+配置定位是“最小 PL 控制面，完整保留官方板级 PS/MIO preset”，不是“最少 PS 外设”。M0 软件实际使用 UART1、FCLK0、FCLK_RESET0_N、M_AXI_GP0 和 OCM；preset 中其他已启用 PS 外设不由 M0 软件使用。
+
 ```text
 processing_system7_0/M_AXI_GP0
   -> axi_interconnect_0/S00_AXI
@@ -23,4 +25,4 @@ processing_system7_0/M_AXI_GP0
 
 ## AXI 边界
 
-AW 与 W 分别使用深度 1 保持缓存，只有两者都有效且无未完成 B 响应时提交。提交的地址、数据与 WSTRB 全部来自缓存。读地址握手时锁存完整 16 位本地地址对应的数据与响应，RVALID 等待期间保持快照。M0 与 M1 的边界是 `control_o` 和可替换的 proc/adc 时钟接口；M0 不含 ADC、DMA、FIFO 或 DSP。
+AW 与 W 分别使用深度 1 保持缓存，只有两者都有效且无未完成 B 响应时提交。提交的地址、数据与 WSTRB 全部来自缓存。读地址握手时锁存完整 16 位本地地址对应的数据与响应，RVALID 等待期间保持快照。M0 地址窗口固定为 64 KiB，`C_S_AXI_ADDR_WIDTH` 必须等于 16。M0 与 M1 的边界是 `control_o` 和可替换的 proc/adc 时钟接口；M0 不含 ADC、DMA、FIFO 或 DSP。

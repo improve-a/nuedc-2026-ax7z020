@@ -1,5 +1,7 @@
 # M0 Build Status
 
+> 冻结里程碑摘要：记录 2026-07-25 已验收 M0。后续 `run_m0.ps1` 不覆盖本文件；每次运行状态写入对应 RUN_ID 的 generated 日志目录。
+
 - Git branch: `feat/m0-base`
 - Initial git status: `?? work/`（用户已有未跟踪目录，增量修改，未覆盖/回退）
 - M0_RUN_ID: `m0_20260725_225621`

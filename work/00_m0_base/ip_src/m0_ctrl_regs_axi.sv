@@ -62,7 +62,7 @@ module m0_ctrl_regs_axi #(
 
     initial begin
         if (C_S_AXI_DATA_WIDTH != 32) $error("M0 supports 32-bit AXI data only");
-        if (C_S_AXI_ADDR_WIDTH < 16) $error("M0 requires at least 16 address bits");
+        if (C_S_AXI_ADDR_WIDTH != 16) $error("M0 requires exactly 16 AXI address bits");
     end
 
     assign S_AXI_AWREADY = !awaddr_valid && !bvalid_reg;

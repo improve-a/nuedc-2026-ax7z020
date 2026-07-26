@@ -12,16 +12,46 @@ $ReferenceBd = Join-Path $ReferenceRoot 'ps_axi_gpio.srcs\sources_1\bd\design_1\
 $ReferenceBdTcl = Join-Path $ReferenceRoot 'ps_axi_gpio.srcs\sources_1\bd\design_1\hw_handoff\design_1_bd.tcl'
 
 Set-Location $RepoRoot
+$GitTopLevel = (git rev-parse --show-toplevel).Trim()
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($GitTopLevel)) { throw 'Current directory is not inside a Git repository' }
+$GitTopLevel = [System.IO.Path]::GetFullPath($GitTopLevel)
+if (-not $GitTopLevel.Equals($RepoRoot,[System.StringComparison]::OrdinalIgnoreCase)) {
+    throw "Wrong Git repository root '$GitTopLevel'; expected '$RepoRoot'"
+}
 $Branch = (git branch --show-current).Trim()
-if ($Branch -ne 'feat/m0-base') { throw "Wrong branch '$Branch'; expected feat/m0-base. No files were modified." }
+if ([string]::IsNullOrWhiteSpace($Branch)) { $Branch = '(detached)' }
+$CommitSha = (git rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $CommitSha -notmatch '^[0-9a-f]{40}$') { throw 'Unable to record current Git commit SHA' }
 foreach ($Tool in @($Vivado,$XSDK,$XSCT)) { if (-not (Test-Path -LiteralPath $Tool -PathType Leaf)) { throw "Tool missing: $Tool" } }
 foreach ($Source in @($ReferenceXpr,$ReferenceBd,$ReferenceBdTcl)) { if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) { throw "Reference source missing: $Source" } }
+$RequiredM0Files = @(
+    'config\ax7z020_ps7_properties.tcl','ip_src\m0_ctrl_regs_axi.sv','ip_src\m0_ctrl_regs_v1_0.sv',
+    'sim\run_sim.tcl','sim\tb_m0_ctrl_regs.sv','tcl\package_ip.tcl','tcl\create_project.tcl',
+    'tcl\create_bd.tcl','tcl\build_all.tcl','tcl\export_hardware.tcl',
+    'tcl\compare_ps7_properties.ps1','sw\create_workspace.tcl','sw\src\main.c','xdc\m0_timing.xdc'
+)
+foreach ($RelativePath in $RequiredM0Files) {
+    $RequiredPath = Join-Path $M0Root $RelativePath
+    if (-not (Test-Path -LiteralPath $RequiredPath -PathType Leaf)) { throw "M0 required source missing: $RequiredPath" }
+}
 
 $RunId = 'm0_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
 $RunRoot = Join-Path $M0Root "build\runs\$RunId"
-if (Test-Path -LiteralPath $RunRoot) { throw "Generated RUN_ID collision before initialization: $RunRoot" }
 $SdkRoot = Join-Path $M0Root "sdk_workspace\runs\$RunId"
 $LogRoot = Join-Path $M0Root "reports\logs\generated\$RunId"
+function Assert-SafeGeneratedPath([string]$Path,[string]$Label) {
+    $FullPath = [System.IO.Path]::GetFullPath($Path)
+    $SafePrefix = $M0Root.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+    if (-not $FullPath.StartsWith($SafePrefix,[System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Unsafe $Label path outside M0 root: $FullPath"
+    }
+}
+Assert-SafeGeneratedPath $RunRoot 'build run'
+Assert-SafeGeneratedPath $SdkRoot 'SDK run'
+Assert-SafeGeneratedPath $LogRoot 'log run'
+foreach ($Dir in @($RunRoot,$SdkRoot,$LogRoot)) {
+    if (Test-Path -LiteralPath $Dir) { throw "Generated RUN_ID collision before initialization: $Dir" }
+}
 foreach ($Dir in @($RunRoot,$SdkRoot,$LogRoot)) {
     New-Item -ItemType Directory -Path $Dir | Out-Null
     New-Item -ItemType File -Path (Join-Path $Dir '.m0_generated_directory') | Out-Null
@@ -36,17 +66,21 @@ set M0_LOG_ROOT {[string map {\\ /} $LogRoot]}
 "@
 [System.IO.File]::WriteAllText((Join-Path $RunRoot 'run_context.tcl'),$Context,[System.Text.UTF8Encoding]::new($false))
 
-$StatusPath = Join-Path $M0Root 'reports\M0_BUILD_STATUS.md'
+$StatusPath = Join-Path $LogRoot 'M0_BUILD_STATUS.generated.md'
+$MilestoneStatusPath = Join-Path $M0Root 'reports\M0_BUILD_STATUS.md'
 $GitStatus = (git status --short | Out-String).TrimEnd()
 $InitialStatus = @"
 # M0 Build Status
 
 - Git branch: $Branch
+- Git commit: $CommitSha
 - Initial git status: $($GitStatus -replace "`r?`n", '; ')
 - M0_RUN_ID: $RunId
 - Build directory: $RunRoot
 - SDK workspace: $SdkRoot
 - Log directory: $LogRoot
+- Generated status: $StatusPath
+- Frozen milestone summary: $MilestoneStatusPath
 - Vivado: $Vivado
 - SDK: $XSDK
 - XSCT: $XSCT
@@ -60,7 +94,10 @@ $InitialStatus = @"
 | Phase | Command | Status |
 |---|---|---|
 "@
-[System.IO.File]::WriteAllText($StatusPath,$InitialStatus,[System.Text.UTF8Encoding]::new($false))
+[System.IO.File]::WriteAllText(
+    $StatusPath,
+    $InitialStatus + [Environment]::NewLine,
+    [System.Text.UTF8Encoding]::new($false))
 
 function Add-PhaseStatus([string]$Phase,[string]$Command,[string]$Status) {
     Add-Content -LiteralPath $StatusPath -Value "| $Phase | ``$Command`` | $Status |" -Encoding utf8
@@ -92,6 +129,8 @@ function Export-PsConfiguration {
     $Lines = [System.Collections.Generic.List[string]]::new()
     $Lines.Add('# Generated only from 07_ps_axi_gpio/design_1_bd.tcl by run_m0.ps1.')
     $Lines.Add('# Do not merge properties from any other project.')
+    $Lines.Add('# M0_SOURCE_PART=xc7z020clg400-2')
+    $Lines.Add('# M0_SOURCE_VLNV=xilinx.com:ip:processing_system7:5.5')
     $Lines.Add('set m0_ps7_properties [list \')
     for($i=0;$i -lt $Properties.Count;$i++) {
         $Suffix = if($i -lt $Properties.Count-1){' \'}else{''}
@@ -103,7 +142,7 @@ function Export-PsConfiguration {
     $SourceReport = @"
 # AX7Z020 PS Configuration Source
 
-Conclusion: PASS. M0 uses explicit PS7 configuration only from course_s1/course_s1/07_ps_axi_gpio. No student project or second vendor example was used.
+Conclusion: PS7_SOURCE_FIDELITY_PASS. M0 uses explicit PS7 configuration only from course_s1/course_s1/07_ps_axi_gpio. No student project or second vendor example was used.
 
 - Project: $ReferenceXpr
 - Block Design: $ReferenceBd
@@ -119,6 +158,8 @@ Conclusion: PASS. M0 uses explicit PS7 configuration only from course_s1/course_
 - FCLK0: enable=$($Map.PCW_FPGA_FCLK0_ENABLE), port=$($Map.PCW_EN_CLK0_PORT), $($Map.PCW_FPGA0_PERIPHERAL_FREQMHZ) MHz
 - FCLK_RESET0_N: port=$($Map.PCW_EN_RST0_PORT)
 - M_AXI_GP0: enable=$($Map.PCW_USE_M_AXI_GP0); the Zynq-7000 PS GP0 interface is 32-bit and is checked again on the new BD interface.
+
+M0 is a minimal PL control plane that preserves the complete official board-level PS/MIO preset. The M0 software uses UART1, FCLK0, FCLK_RESET0_N, M_AXI_GP0, and OCM; other enabled PS peripherals in the preset are not used by M0 software.
 
 Evidence boundary: only the three specified files in the same official project were inspected. The vendor directory was not opened, saved, upgraded, or written by Vivado.
 "@
@@ -146,9 +187,10 @@ if($PhaseAOk -and $PhaseBOk) {
     try {
         Invoke-Logged $Vivado @('-mode','batch','-nojournal','-nolog','-source',(Join-Path $M0Root 'tcl\package_ip.tcl')) 'phase_c_package_ip.log'
         Invoke-Logged $Vivado @('-mode','batch','-nojournal','-nolog','-source',(Join-Path $M0Root 'tcl\create_project.tcl')) 'phase_c_create_project.log'
-        Add-PhaseStatus 'C' 'package_ip.tcl; create_project.tcl/create_bd.tcl' 'PASS'
+        Invoke-Logged 'powershell.exe' @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $M0Root 'tcl\compare_ps7_properties.ps1')) 'phase_c_ps7_compare.log'
+        Add-PhaseStatus 'C' 'package_ip.tcl; create_project.tcl/create_bd.tcl; compare_ps7_properties.ps1' 'PASS'
         $PhaseCOk=$true
-    } catch { Add-PhaseStatus 'C' 'package_ip.tcl; create_project.tcl/create_bd.tcl' "FAIL: $($_.Exception.Message)" }
+    } catch { Add-PhaseStatus 'C' 'package_ip.tcl; create_project.tcl/create_bd.tcl; compare_ps7_properties.ps1' "FAIL: $($_.Exception.Message)" }
 } else { Add-PhaseStatus 'C' 'dependency gate' 'NOT_RUN' }
 
 if($PhaseCOk) {

@@ -35,6 +35,14 @@
 | CONFIRMED | 高速 ADC 普通 DMA 例程包含两路 `ad9238_sample`、两路 AXI DMA、AXI VDMA 和 HDMI 视频链路，DMA `c_include_sg=0`。 | `course_s2_sdk/course_s2_sdk/13_ad9238_dma_hdmi/ad9238_dma_hdmi.srcs/sources_1/bd/design_1/design_1.bd` | 仅证明例程结构，外接模块和上板行为未确认。 |
 | CONFIRMED | 对应 SG ADC 例程的两个 DMA 均配置 `c_include_sg=1`；DAC SG 例程也配置 `c_include_sg=1` 并包含 `ad9767_send` 自定义 IP。 | `course_s2_sdk/course_s2_sdk/15_ad9238_sg_dma_hdmi/ad9238_dma_hdmi.srcs/sources_1/bd/design_1/design_1.bd`；`course_s2_sdk/course_s2_sdk/16_ad9767_sg_dma/dma_da.srcs/sources_1/bd/top/top.bd` | 尚未核查描述符布局、缓存一致性和实测吞吐。 |
 
+## 当前 M0 工程证据
+
+| 状态 | 事实 | 证据 | 边界说明 |
+|---|---|---|---|
+| CONFIRMED | M0 最小 PL 控制面已在 `xc7z020` 上通过，包含 PS GP0、AXI-Lite 寄存器、复位/ready/CDC、OCM 裸机程序和 UART1 板测。 | `work/00_m0_base/reports/M0_BUILD_STATUS.md`；`work/00_m0_base/reports/evidence/M0_BOARD_PASS.txt` | 仅验证控制面；不覆盖 ADC、DAC、DMA、DDR 数据读写或 DSP。 |
+| CONFIRMED | 指定官方 `07_ps_axi_gpio` preset 的 DDR 器件字段为 `MT41J256M16 RE-125`，而板卡手册记录板级 DDR 为 `MT41K256M16TW-107`。 | `work/00_m0_base/config/ax7z020_ps7_properties.tcl`；`AX7Z020开发板用户手册.pdf`，PDF 第 8、11-12 页 | M0 保持官方 preset，不擅自替换型号；二者差异必须在独立 DDR 验证中处理。 |
+| CONFIRMED | M0 上板脚本执行 `ps7_init`、`ps7_post_config`，应用程序及堆栈链接到 OCM。 | `work/00_m0_base/tcl/program_and_run.tcl`；`work/00_m0_base/sw/lscript.ld` | `PS7_DDR_INIT_SEQUENCE_EXECUTED` 不等于 DDR 数据读写通过；`DDR_READ_WRITE_INTEGRITY_NOT_VERIFIED`、`DDR_SUSTAINED_ACCESS_NOT_VERIFIED`。 |
+
 ## 已选外接模块事实
 
 模块级状态和证据采用更细的 `CONFIRMED_MANUAL/SCHEMATIC/DATASHEET/SOURCE` 标记，完整内容见 `docs/MODULE_FACTS.md`。
@@ -59,4 +67,4 @@
 | UNVERIFIED | 手中 AN9238 实物的 PCB 修订、连接器方向、输入校准、通道偏差、OTR行为和最高可靠采样率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、直流点和时钟/数据实测。 |
 | UNVERIFIED | 手中 AN9767 实物的 PCB 修订、连接器方向、两个增益电位器设置、负载、重建滤波和最高可靠更新率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、三点码值和时钟/数据实测。 |
 | UNVERIFIED | 当前各 PL Bank 的真实供电电压及扩展口模块的 I/O 标准兼容性。 | 手册说明部分 VCCIO 可调，但未检查跳帽和模块。 | 上电前检查原理图、跳帽位置并用万用表测量。 |
-| CONFIRMED | 本机工具链采用 Vivado/SDK/XSCT 2019.1，不使用 Vitis；原厂2017.4工程保持只读，后续只在独立工作副本迁移。 | `docs/TOOLCHAIN_STATUS.md` | 本轮仍未打开工程或运行工具链。 |
+| CONFIRMED | 本机工具链采用 Vivado/SDK/XSCT 2019.1，不使用 Vitis；原厂2017.4工程保持只读，M0 新工程已完成仿真、综合、实现和板测。 | `docs/TOOLCHAIN_STATUS.md`；`work/00_m0_base/reports/M0_BUILD_STATUS.md` | 不代表原厂例程已重新构建，也不扩展为 ADC/DAC/DMA/DDR 数据路径验证。 |
