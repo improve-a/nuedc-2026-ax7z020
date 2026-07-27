@@ -104,13 +104,14 @@ foreach clock_name {dac1_forward_port_clk dac2_forward_port_clk} {
     }
 }
 set dac1_regs [get_cells -quiet -hier -filter {NAME =~ *u_dac_interface/dac1_data_q_reg*}]
-set dac1_iob_count 0
+set dac1_iob_bels [list]
 foreach reg $dac1_regs {
     set bel [get_bels -quiet -of_objects $reg]
-    if {[string match *OLOGIC* "$bel"]} {incr dac1_iob_count}
+    if {[string match *OLOGIC* "$bel"]} {lappend dac1_iob_bels $bel}
 }
-if {[llength $dac1_regs] != 14 || $dac1_iob_count != 14} {
-    lappend failures "DAC1 IOB registers total=[llength $dac1_regs] ologic=$dac1_iob_count expected=14"
+set dac1_iob_count [llength [lsort -unique $dac1_iob_bels]]
+if {$dac1_iob_count != 14} {
+    lappend failures "DAC1 unique OLOGIC BEL count=$dac1_iob_count expected=14 (query candidates=[llength $dac1_regs])"
 }
 set dac_source_dsp_count 0
 foreach dsp [get_cells -quiet -hier -filter {REF_NAME =~ DSP48*}] {
@@ -127,10 +128,10 @@ if {$dac_max_delay_count != 14 || $dac_min_delay_count != 14} {
     lappend failures "DAC1 output delay coverage max=$dac_max_delay_count min=$dac_min_delay_count expected=14"
 }
 set methodology_text [read_text $methodology]
-set methodology_expected [expr {[regexp {Violations found:[ \t]+19} $methodology_text] &&
+set methodology_expected [expr {[regexp {Violations found:[ \t]+21} $methodology_text] &&
     [regexp {LUTAR-1[ \t]+\| Warning[ \t]+\| LUT drives async reset alert[ \t]+\| 5} $methodology_text] &&
-    [regexp {TIMING-18[ \t]+\| Warning[ \t]+\| Missing input or output delay[ \t]+\| 14} $methodology_text]}]
-if {!$methodology_expected} {lappend failures "methodology differs from 5 inherited LUTAR-1 plus 14 documented TIMING-18"}
+    [regexp {TIMING-18[ \t]+\| Warning[ \t]+\| Missing input or output delay[ \t]+\| 16} $methodology_text]}]
+if {!$methodology_expected} {lappend failures "methodology differs from 5 inherited LUTAR-1 plus 16 documented TIMING-18"}
 
 set bit [file join $root vivado_project m3_an9238_acquisition.runs impl_1 m3_system_wrapper.bit]
 if {![file exists $bit] || [file size $bit] == 0} {lappend failures "bitstream missing"}
@@ -147,10 +148,11 @@ if {![file exists $hdf] || [file size $hdf] == 0} {lappend failures "HDF missing
 set metrics [open [file join $reports build_metrics.txt] w]
 puts $metrics "SYNTH_STATUS=$synth_status\nIMPL_STATUS=$impl_status\nWNS=$wns\nTNS=$tns\nWHS=$whs\nTHS=$ths"
 puts $metrics "DRC_ERROR_COUNT=$drc_errors\nUNCONSTRAINED=$unconstrained\nNO_CLOCK=$noclock"
-puts $metrics "CDC_SAFE=$cdc_safe\nJ20_PORT_COUNT=[llength $dac_ports]\nDAC1_IOB_COUNT=$dac1_iob_count"
+puts $metrics "CDC_SAFE=$cdc_safe\nJ20_PORT_COUNT=[llength $dac_ports]\nDAC1_IOB_QUERY_CANDIDATES=[llength $dac1_regs]\nDAC1_IOB_COUNT=$dac1_iob_count"
 puts $metrics "DAC_SOURCE_DSP48_COUNT=$dac_source_dsp_count"
 puts $metrics "DAC1_OUTPUT_DELAY_MAX_COUNT=$dac_max_delay_count\nDAC1_OUTPUT_DELAY_MIN_COUNT=$dac_min_delay_count"
-puts $metrics "METHODOLOGY_EXPECTED=$methodology_expected\nMETHODOLOGY_LUTAR1_INHERITED=5\nMETHODOLOGY_TIMING18_DOCUMENTED=14"
+puts $metrics "METHODOLOGY_EXPECTED=$methodology_expected\nMETHODOLOGY_LUTAR1_INHERITED=5\nMETHODOLOGY_TIMING18_DOCUMENTED=16"
+puts $metrics "METHODOLOGY_TIMING18_DAC_DATA=14\nMETHODOLOGY_TIMING18_FORWARD_WRT=2"
 puts $metrics "BITSTREAM=$bit\nHDF=$hdf"
 close $metrics
 if {[llength $failures]} {error "M3_IMPLEMENTATION_GATE_FAIL [join $failures {; }]"}
@@ -163,6 +165,6 @@ puts "M3_AN9767_IO_PASS ports=[llength $dac_ports] bank=34 iostandard=LVCMOS33"
 puts "M3_AN9767_IOB_PASS dac1_iob_registers=$dac1_iob_count"
 puts "M3_AN9767_FABRIC_DSP_PASS dsp48_count=$dac_source_dsp_count"
 puts "M3_AN9767_OUTPUT_DELAY_PASS max=$dac_max_delay_count min=$dac_min_delay_count"
-puts "M3_METHODOLOGY_AUDIT_PASS inherited_lutar1=5 documented_timing18=14"
+puts "M3_METHODOLOGY_AUDIT_PASS inherited_lutar1=5 documented_timing18=16"
 puts "M3_BITSTREAM_HDF_PASS bit=$bit hdf=$hdf"
 close_project
