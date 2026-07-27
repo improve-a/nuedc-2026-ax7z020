@@ -1,34 +1,38 @@
 # AX7Z020 项目当前状态
 
-## 当前基线
+## 当前结论
 
-- M0 已于 2026-07-25 完成 RTL 仿真、IP 打包、BD 创建、综合、实现、bitstream、HDF、OCM ELF 和 xc7z020 板测。
-- M0 控制面 `PS → M_AXI_GP0 → AXI-Lite 寄存器` 已通过，板上串口结果为 `M0 RESULT : PASS`。
-- 当前正在进行合并前自动验收与可复现性加固；不改变已板测通过的 M0 功能语义。
+- M0 控制面和 M1 AXI-Stream 测试源保持已提交基线，均未被 M2 修改。
+- M2 已于 2026-07-27 在独立 FINAL RUN
+  `m2_final_20260727_013956_248_0d3b7800` 完成 M2-A～M2-H，并取得
+  `M2_OFFLINE_ALL_PASS`、`M2_BOARD_PASS`、`M2_ALL_PASS`。
+- 结果绑定同一冻结源码快照
+  `966F686E204A089FC413A6BA11E788734DE225E0B55A916BC944C95970854930`，
+  FINAL 开始/结束 manifest 一致；M2 源码仍未提交。
 
-## 已完成
+## 已验证范围
 
-- Vivado、Xilinx SDK、XSCT 2019.1 工具链确认及可重复 M0 入口。
-- reset/ready/CDC 定向仿真、AXI-Lite 定向测试、地址镜像测试和 250 笔随机 AXI 测试。
-- `xc7z020clg400-2` 工程的综合、实现、DRC、时序收敛和 bitstream 生成。
-- 裸机程序链接到 OCM，通过 XSCT 下载运行；COM4 原始输出已保存为小型板测证据。
-- 原厂资料、AN9238 与 AN9767 模块资料的只读索引和关键接口分析。
+- Vivado 2019.1：AXI DMA 7.1 Simple S2MM、SG/MM2S 关闭、32-bit、DRE
+  关闭、BTT width 23；GP0 下 M2/DMA 两个并联控制 slave，HP0 写 DDR，
+  单一 50 MHz FCLK0 及 DMA IRQ 到 GIC。
+- RTL：AXI-Lite 定向与随机回归、AXI-Stream 四模式/12 长度/背压矩阵和
+  OOC 综合通过。
+- 实现：WNS 12.250 ns、TNS 0.0 ns、DRC error 0；bit/HDF、独立 BSP、
+  OCM ELF/map 与 DDR 区间审计通过。
+- 板上：DDR 三个完整 slot 五模式 CPU 预检；polling 48/48、36068 words；
+  IOC IRQ 16/16、17484 words；PRBS ping-pong 100/100、25700 words；最大包
+  16/16、65536 words；cache、guard、stop/restart、timeout/reset recovery
+  全部通过，mismatch/guard corruption 为 0。
+- 真实 DMA ERR IRQ 已在合法 sacrificial DDR slot 的短 BTT 测试中观察：
+  IRQ status `0x00005000`、DMASR `0x00000011`，GIC/ISR/ack、DMA reset、
+  source soft reset、slot/ownership 清理及后续正常逐字传输均通过。
 
-## 尚未完成
+## 边界与下一目标
 
-- 未接入 AN9238 ADC、AN9767 DAC、AXI DMA 或任何 DSP 数据链路。
-- 未执行 DDR 数据完整性、全地址范围、持续访问压力或 DMA 吞吐验证。
-- 未确认外接模块实物修订、相关 Bank VCCO、最终板级 I/O 时序和模拟校准。
+M2 只证明可背压的 M1 测试源可通过 Simple S2MM 重复搬运完整包。尚未
+验证真实 ADC、ADC 异步 CDC、不可背压输入、无间隙 DMA、SG、MM2S 或 DSP
+算法。下一阶段应在不改变 M2 基线语义的前提下，依据实际 AN9238 模块和
+板级时钟/管脚证据建立 ADC 接口、CDC FIFO 与可观测丢样/溢出门禁。
 
-## DDR 边界
-
-- `PS7_SOURCE_FIDELITY_PASS`：M0 完整保留指定官方板级 PS/MIO preset。
-- `PS7_DDR_INIT_SEQUENCE_EXECUTED`：M0 上板流程执行了 `ps7_init` 和 `ps7_post_config`。
-- `DDR_READ_WRITE_INTEGRITY_NOT_VERIFIED`。
-- `DDR_SUSTAINED_ACCESS_NOT_VERIFIED`。
-
-该边界不阻塞 M0 控制面合并；接入 DMA/DDR 数据路径前必须建立独立 DDR 读写测试门禁。
-
-## 下一目标
-
-M0 合并稳定 `main` 后，从 `main` 创建下一功能分支，先完成内部 AXI-Stream 测试源与协议自检，再推进 DMA/DDR 数据路径。
+M2 sources are uncommitted.
+Validated source snapshot SHA-256: `966F686E204A089FC413A6BA11E788734DE225E0B55A916BC944C95970854930`.

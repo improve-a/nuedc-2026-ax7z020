@@ -72,6 +72,13 @@ Release/
 /work/01_m1_axis_source/reports/logs/generated/
 
 # ------------------------------------------------------------
+# M2 generated outputs (handwritten sources and small evidence stay visible)
+# ------------------------------------------------------------
+/work/02_m2_dma_ddr/build/runs/
+/work/02_m2_dma_ddr/sdk_workspace/runs/
+/work/02_m2_dma_ddr/reports/logs/generated/
+
+# ------------------------------------------------------------
 # Python 缓存、测试缓存与虚拟环境
 # ------------------------------------------------------------
 __pycache__/
