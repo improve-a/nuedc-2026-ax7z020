@@ -8,6 +8,9 @@ set rtl [list \
     [file join $m3 rtl cdc_toggle_sync.sv] \
     [file join $m3 rtl cdc_snapshot.sv] \
     [file join $m3 rtl adc_clocking.sv] \
+    [file join $m3 rtl an9767_ctrl_cdc.sv] \
+    [file join $m3 rtl an9767_test_source.sv] \
+    [file join $m3 rtl an9767_dac1_interface.sv] \
     [file join $m3 rtl adc_test_source.sv] \
     [file join $m3 rtl adc_input_capture.sv] \
     [file join $m3 rtl adc_async_fifo.sv] \
@@ -17,7 +20,7 @@ set rtl [list \
     [file join $m3 rtl m3_capture_controller.sv] \
     [file join $m3 rtl m3_ctrl_regs.sv] \
     [file join $m3 rtl m3_top.sv]]
-set tops {adc_input_capture adc_async_fifo sample_format adc_debug_packetizer m3_dma_source_mux m3_ctrl_regs m3_top}
+set tops {an9767_ctrl_cdc an9767_test_source an9767_dac1_interface adc_input_capture adc_async_fifo sample_format adc_debug_packetizer m3_dma_source_mux m3_ctrl_regs m3_top}
 
 foreach top $tops {
     set project_dir [file join $out $top]

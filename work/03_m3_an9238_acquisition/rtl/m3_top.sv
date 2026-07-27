@@ -26,6 +26,12 @@ module m3_top #(
     input logic m1_busy_i,input logic dma_active_i,
     input logic [11:0] adc_ad1_data_i,
     output logic adc_ad1_clk_o,
+    output logic [13:0] dac1_data_o,
+    output logic dac1_clk_o,
+    output logic dac1_wrt_o,
+    output logic [13:0] dac2_data_o,
+    output logic dac2_clk_o,
+    output logic dac2_wrt_o,
     output logic m3_irq_o,
     output logic dbg_mmcm_locked_o,
     output logic dbg_busy_o
@@ -38,6 +44,10 @@ module m3_top #(
     logic shadow_format,shadow_dma;logic [1:0] shadow_source;logic [13:0] shadow_count,shadow_discard;
     logic [11:0] shadow_fixed;logic [30:0] shadow_prbs;
     logic cmd_commit,cmd_start,cmd_abort,cmd_soft_reset,cmd_snapshot;
+    logic [2:0] shadow_dac_mode;logic [13:0] shadow_dac_fixed,shadow_dac_low,shadow_dac_high;
+    logic [31:0] shadow_dac_half;logic [13:0] shadow_dac_ramp_min,shadow_dac_ramp_max,shadow_dac_ramp_step;
+    logic [31:0] shadow_dac_ramp_div;logic [13:0] shadow_dac_sine_amp;logic [31:0] shadow_dac_phase_step;
+    logic cmd_dac_commit,cmd_dac_start,cmd_dac_stop,cmd_dac_force_mid;
     logic [31:0] fatal_status,error_count;logic [7:0] last_error_code;
     logic snapshot_valid,snapshot_busy;logic [511:0] snapshot_data;
     logic [511:0] adc_snapshot_data;
@@ -65,6 +75,16 @@ module m3_top #(
     logic capture_fatal_prev_q,packetizer_fatal_prev_q,mux_reject_prev_q;
     logic [31:0] status_word;
 
+    logic dac_commit_adc,dac_start_adc,dac_stop_adc,dac_force_mid_adc,dac_cdc_busy_axi,dac_cdc_busy_reject_axi;
+    logic [2:0] dac_cfg_mode_adc;logic [13:0] dac_cfg_fixed_adc,dac_cfg_low_adc,dac_cfg_high_adc;
+    logic [31:0] dac_cfg_half_adc;logic [13:0] dac_cfg_ramp_min_adc,dac_cfg_ramp_max_adc,dac_cfg_ramp_step_adc;
+    logic [31:0] dac_cfg_ramp_div_adc;logic [13:0] dac_cfg_sine_amp_adc;logic [31:0] dac_cfg_phase_step_adc;
+    logic [13:0] dac_source_code,dac_active_code,dac_active_fixed,dac_active_low,dac_active_high;
+    logic [2:0] dac_active_mode;logic dac_running,dac_dynamic_active,dac_init_done,dac_safe_mid;
+    logic [31:0] dac_config_version,dac_update_counter,dac_error_status;
+    logic dac_config_accept,dac_config_reject,dac_error_adc,dac_error_axi;
+    logic [7:0] dac_error_code_adc,dac_error_code_axi;
+
     adc_clocking u_clocking(.ref_clk_i(S_AXI_ACLK),.reset_i(!S_AXI_ARESETN),
         .adc_capture_clk_o(adc_clk),.adc_forward_clk_o(adc_ad1_clk_o),.locked_o(mmcm_locked));
     assign soft_reset_active=(soft_reset_count_q!=0);
@@ -80,6 +100,48 @@ module m3_top #(
     xpm_cdc_single #(.DEST_SYNC_FF(2),.INIT_SYNC_FF(1),.SIM_ASSERT_CHK(0),.SRC_INPUT_REG(1)) u_soft_reset_cdc(
         .src_clk(S_AXI_ACLK),.src_in(soft_reset_active),.dest_clk(adc_clk),.dest_out(soft_reset_adc));
     assign adc_rst=adc_lock_rst||soft_reset_adc;
+
+    an9767_ctrl_cdc u_dac_ctrl_cdc(
+        .axi_clk_i(S_AXI_ACLK),.axi_rst_i(!S_AXI_ARESETN),.dac_clk_i(adc_clk),.dac_rst_i(adc_rst),
+        .command_commit_i(cmd_dac_commit),.command_start_i(cmd_dac_start),.command_stop_i(cmd_dac_stop),
+        .command_force_mid_i(cmd_dac_force_mid),.shadow_mode_i(shadow_dac_mode),.shadow_fixed_code_i(shadow_dac_fixed),
+        .shadow_low_code_i(shadow_dac_low),.shadow_high_code_i(shadow_dac_high),.shadow_half_period_i(shadow_dac_half),
+        .shadow_ramp_min_i(shadow_dac_ramp_min),.shadow_ramp_max_i(shadow_dac_ramp_max),
+        .shadow_ramp_step_i(shadow_dac_ramp_step),.shadow_ramp_divider_i(shadow_dac_ramp_div),
+        .shadow_sine_amplitude_i(shadow_dac_sine_amp),.shadow_phase_step_i(shadow_dac_phase_step),
+        .dac_config_commit_o(dac_commit_adc),.dac_start_o(dac_start_adc),.dac_stop_o(dac_stop_adc),
+        .dac_force_mid_o(dac_force_mid_adc),.dac_mode_o(dac_cfg_mode_adc),.dac_fixed_code_o(dac_cfg_fixed_adc),
+        .dac_low_code_o(dac_cfg_low_adc),.dac_high_code_o(dac_cfg_high_adc),.dac_half_period_o(dac_cfg_half_adc),
+        .dac_ramp_min_o(dac_cfg_ramp_min_adc),.dac_ramp_max_o(dac_cfg_ramp_max_adc),
+        .dac_ramp_step_o(dac_cfg_ramp_step_adc),.dac_ramp_divider_o(dac_cfg_ramp_div_adc),
+        .dac_sine_amplitude_o(dac_cfg_sine_amp_adc),.dac_phase_step_o(dac_cfg_phase_step_adc),
+        .axi_commit_busy_o(dac_cdc_busy_axi),.axi_commit_busy_reject_o(dac_cdc_busy_reject_axi));
+
+    an9767_test_source u_dac_source(
+        .clk_i(adc_clk),.rst_i(adc_rst),.init_done_i(dac_init_done),.config_commit_i(dac_commit_adc),
+        .config_mode_i(dac_cfg_mode_adc),.config_fixed_code_i(dac_cfg_fixed_adc),.config_low_code_i(dac_cfg_low_adc),
+        .config_high_code_i(dac_cfg_high_adc),.config_half_period_i(dac_cfg_half_adc),
+        .config_ramp_min_i(dac_cfg_ramp_min_adc),.config_ramp_max_i(dac_cfg_ramp_max_adc),
+        .config_ramp_step_i(dac_cfg_ramp_step_adc),.config_ramp_divider_i(dac_cfg_ramp_div_adc),
+        .config_sine_amplitude_i(dac_cfg_sine_amp_adc),.config_phase_step_i(dac_cfg_phase_step_adc),
+        .start_i(dac_start_adc),.stop_i(dac_stop_adc),.force_mid_i(dac_force_mid_adc),
+        .sample_code_o(dac_source_code),.running_o(dac_running),.dynamic_active_o(dac_dynamic_active),
+        .active_mode_o(dac_active_mode),.active_fixed_code_o(dac_active_fixed),.active_low_code_o(dac_active_low),
+        .active_high_code_o(dac_active_high),.config_version_o(dac_config_version),.update_counter_o(dac_update_counter),
+        .error_status_o(dac_error_status),.config_accept_o(dac_config_accept),.config_reject_o(dac_config_reject),
+        .error_event_o(dac_error_adc),.error_code_o(dac_error_code_adc));
+
+    an9767_dac1_interface u_dac_interface(
+        .dac_clk_i(adc_clk),.dac_rst_i(adc_rst),.source_code_i(dac_source_code),.dynamic_active_i(dac_dynamic_active),
+        .dac1_data_o(dac1_data_o),.dac1_clk_o(dac1_clk_o),.dac1_wrt_o(dac1_wrt_o),
+        .dac2_data_o(dac2_data_o),.dac2_clk_o(dac2_clk_o),.dac2_wrt_o(dac2_wrt_o),
+        .init_done_o(dac_init_done),.safe_mid_active_o(dac_safe_mid),.active_code_o(dac_active_code));
+
+    xpm_cdc_array_single #(.DEST_SYNC_FF(2),.INIT_SYNC_FF(1),.SIM_ASSERT_CHK(0),.SRC_INPUT_REG(1),.WIDTH(8)) u_dac_error_code_cdc(
+        .src_clk(adc_clk),.src_in(dac_error_code_adc),.dest_clk(S_AXI_ACLK),.dest_out(dac_error_code_axi));
+    xpm_cdc_pulse #(.DEST_SYNC_FF(3),.INIT_SYNC_FF(1),.REG_OUTPUT(1),.RST_USED(1),.SIM_ASSERT_CHK(0)) u_dac_error_event_cdc(
+        .src_clk(adc_clk),.src_pulse(dac_error_adc),.dest_clk(S_AXI_ACLK),.src_rst(adc_rst),
+        .dest_rst(!S_AXI_ARESETN),.dest_pulse(dac_error_axi));
 
     m3_capture_controller u_controller(
         .axi_clk(S_AXI_ACLK),.axi_rst(!S_AXI_ARESETN),.adc_clk(adc_clk),.adc_rst(adc_rst),
@@ -145,7 +207,8 @@ module m3_top #(
         end
     end
 
-    assign adc_snapshot_data={122'd0,samples_seen_adc,samples_enqueued_adc,samples_dropped_adc,
+    assign adc_snapshot_data={dac_update_counter,dac_config_version,dac_error_status,dac_active_code,dac_active_mode,
+        dac_dynamic_active,dac_running,dac_safe_mid,dac_init_done,5'd0,samples_seen_adc,samples_enqueued_adc,samples_dropped_adc,
         fifo_wr_count,fifo_hwm_adc,fifo_overflow_count_adc,otr_count_adc,first_error_adc,
         sample_counter_adc,capture_start_adc,capture_end_adc};
     cdc_snapshot #(.WIDTH(512)) u_snapshot(.src_clk(adc_clk),.src_rst(adc_rst),.src_data_i(adc_snapshot_data),
@@ -161,7 +224,11 @@ module m3_top #(
         error_events[3]=capture_fatal_axi&&!capture_fatal_prev_q;
         error_events[4]=packetizer_fatal&&!packetizer_fatal_prev_q;
         error_events[5]=mux_reject&&!mux_reject_prev_q;
+        error_events[6]=dac_error_axi;
+        error_events[7]=dac_cdc_busy_reject_axi;
         if(controller_errors!=0)error_code=controller_error_code;
+        else if(dac_error_axi)error_code=dac_error_code_axi;
+        else if(dac_cdc_busy_reject_axi)error_code=m3_pkg::ERR_DAC_CDC_BUSY;
         else if(packetizer_fatal&&!packetizer_fatal_prev_q)error_code=packetizer_error;
         else if(capture_fatal_axi&&!capture_fatal_prev_q)error_code=m3_pkg::ERR_EXTERNAL_FATAL;
         else if(mux_reject&&!mux_reject_prev_q)error_code=m3_pkg::ERR_COMMIT_ACTIVE;
@@ -175,7 +242,13 @@ module m3_top #(
         .shadow_source_mode_o(shadow_source),.shadow_capture_format_o(shadow_format),.shadow_sample_count_o(shadow_count),
         .shadow_discard_count_o(shadow_discard),.shadow_fixed_code_o(shadow_fixed),.shadow_prbs_seed_o(shadow_prbs),.shadow_dma_source_o(shadow_dma),
         .command_commit_o(cmd_commit),.command_start_o(cmd_start),.command_stop_abort_o(cmd_abort),.command_soft_reset_o(cmd_soft_reset),
-        .command_snapshot_o(cmd_snapshot),.snapshot_capture_i(snapshot_valid),.error_events_i(error_events),.error_code_i(error_code),
+        .command_snapshot_o(cmd_snapshot),.shadow_dac_mode_o(shadow_dac_mode),.shadow_dac_fixed_code_o(shadow_dac_fixed),
+        .shadow_dac_low_code_o(shadow_dac_low),.shadow_dac_high_code_o(shadow_dac_high),.shadow_dac_half_period_o(shadow_dac_half),
+        .shadow_dac_ramp_min_o(shadow_dac_ramp_min),.shadow_dac_ramp_max_o(shadow_dac_ramp_max),
+        .shadow_dac_ramp_step_o(shadow_dac_ramp_step),.shadow_dac_ramp_divider_o(shadow_dac_ramp_div),
+        .shadow_dac_sine_amplitude_o(shadow_dac_sine_amp),.shadow_dac_phase_step_o(shadow_dac_phase_step),
+        .command_dac_commit_o(cmd_dac_commit),.command_dac_start_o(cmd_dac_start),.command_dac_stop_o(cmd_dac_stop),
+        .command_dac_force_mid_o(cmd_dac_force_mid),.snapshot_capture_i(snapshot_valid),.error_events_i(error_events),.error_code_i(error_code),
         .fatal_status_o(fatal_status),.error_count_o(error_count),.last_error_code_o(last_error_code),.status_i(status_word),
         .active_config_version_i(active_version),.active_source_mode_i(active_source_axi),.active_capture_format_i(active_format_axi),
         .active_sample_count_i(active_count_axi),.active_dma_source_i(active_dma_axi),.packet_sequence_i(packet_sequence_q),
@@ -186,13 +259,17 @@ module m3_top #(
         .fifo_overflow_count_i(snapshot_data[319:288]),.otr_count_i(snapshot_data[287:256]),
         .first_error_sample_i(snapshot_data[255:192]),.sample_counter_i(snapshot_data[191:128]),
         .capture_start_counter_i(snapshot_data[127:64]),.capture_end_counter_i(snapshot_data[63:0]),
+        .dac_status_i({dac_cdc_busy_axi,snapshot_data[398],snapshot_data[397],snapshot_data[396],snapshot_data[395]}),
+        .dac_active_mode_i(snapshot_data[401:399]),.dac_active_code_i(snapshot_data[415:402]),
+        .dac_config_version_i(snapshot_data[479:448]),.dac_update_counter_i(snapshot_data[511:480]),
+        .dac_error_status_i(snapshot_data[447:416]),
         .S_AXI_ACLK(S_AXI_ACLK),.S_AXI_ARESETN(S_AXI_ARESETN),.S_AXI_AWADDR(S_AXI_AWADDR),.S_AXI_AWPROT(S_AXI_AWPROT),
         .S_AXI_AWVALID(S_AXI_AWVALID),.S_AXI_AWREADY(S_AXI_AWREADY),.S_AXI_WDATA(S_AXI_WDATA),.S_AXI_WSTRB(S_AXI_WSTRB),
         .S_AXI_WVALID(S_AXI_WVALID),.S_AXI_WREADY(S_AXI_WREADY),.S_AXI_BRESP(S_AXI_BRESP),.S_AXI_BVALID(S_AXI_BVALID),.S_AXI_BREADY(S_AXI_BREADY),
         .S_AXI_ARADDR(S_AXI_ARADDR),.S_AXI_ARPROT(S_AXI_ARPROT),.S_AXI_ARVALID(S_AXI_ARVALID),.S_AXI_ARREADY(S_AXI_ARREADY),
         .S_AXI_RDATA(S_AXI_RDATA),.S_AXI_RRESP(S_AXI_RRESP),.S_AXI_RVALID(S_AXI_RVALID),.S_AXI_RREADY(S_AXI_RREADY));
 
-    assign m3_irq_o=packetizer_done||(|fatal_status);
+    assign m3_irq_o=packetizer_done||dac_error_axi||dac_cdc_busy_reject_axi||(|fatal_status);
     assign dbg_mmcm_locked_o=mmcm_locked;
-    assign dbg_busy_o=packetizer_busy||producer_active_axi||commit_pending||snapshot_busy;
+    assign dbg_busy_o=packetizer_busy||producer_active_axi||commit_pending||snapshot_busy||dac_cdc_busy_axi||dac_running;
 endmodule

@@ -1,52 +1,51 @@
 # M3 Architecture Contract
 
-## Scope
-
-M3 implements one AN9238 channel (`AD1`) and preserves a parameter boundary
-for future channels. M0, M1 and M2 are read-only dependencies. No AN9767 logic
-is part of M3.
-
-## Data paths
+## Canonical topology
 
 ```text
-AN9238 AD1 data / adc_test_source
--> adc_input_capture (ADC clock domain, no ready)
--> 16-bit raw container
--> adc_async_fifo
--> sample_format (RAW or SIGNED)
--> adc_debug_packetizer (two samples per 32-bit beat)
--> m3_dma_source_mux input 1
-                                      +-> AXI DMA Simple S2MM -> HP0 -> DDR
-M1 complete AXIS packets ------------+   (mux input 0, reset default)
+AN9767 DAC1 test source -> J20 -> coax -> AN9238 AD1 -> J21
+-> adc_input_capture -> adc_async_fifo -> sample_format
+-> adc_debug_packetizer -> m3_dma_source_mux
+-> frozen M2 AXI DMA Simple S2MM -> HP0 -> DDR
 ```
 
-The internal ADC-domain test source supports `EXTERNAL`, `COUNTER12`,
-`FIXED12`, and `PRBS31_TO_12`. It never bypasses capture control, FIFO,
-formatting, packetization or the DMA source mux.
+`STIMULUS_SOURCE=AN9767_DAC1`, `ACTIVE_ADC_INPUT=AN9238_AD1`,
+`DAC_CONNECTOR=J20`, and `ADC_CONNECTOR=J21`. Installation, coax, power,
+JTAG, and UART availability are `USER_CONFIRMED`; no board or analog result is
+claimed by this contract.
+
+## Independent data paths
+
+The AN9767 path is an independent PL peripheral output. It never enters the
+ADC test-source selector, `m3_dma_source_mux`, M1, or M2 S2MM input directly.
+M3 implements only `FIXED_MID`, `TWO_LEVEL`, `RAMP`, and `SINE_LUT`; it does
+not implement MM2S, SG, DDR waveform playback, a DAC FIFO, DUC, or a complete
+M7 DAC subsystem.
+
+The AN9238 path and frozen M1/M2 compatibility remain unchanged. Reset selects
+M1 at the packet-safe mux. The stream stays 32-bit with `TKEEP=4'b1111`, and
+one Simple S2MM arm accepts one packet and one TLAST.
 
 ## Module boundaries
 
 | Module | Domain | Responsibility |
 |---|---|---|
-| `m3_ctrl_regs` | AXI/FCLK0 | independent AXI-Lite slave, shadow/command/status/snapshot semantics |
-| `cdc_toggle_sync` | source/destination | request/ack event crossing with bounded busy state |
-| `cdc_snapshot` | source/destination | atomic held-bus snapshot crossing |
-| `adc_clocking` | FCLK0/ADC | 50 MHz MMCM outputs, lock, forwarded clock ODDR |
-| `adc_reset_sync` | ADC | INIT-asserted, MMCM-lock-qualified synchronous assertion and three-stage release |
-| `adc_test_source` | ADC | four source modes and deterministic state |
-| `adc_input_capture` | ADC | capture window, discard, raw container, seen/enqueued/dropped counters |
-| `adc_async_fifo` | ADC/AXI | XPM asynchronous FIFO, status, reset-busy and watermark observability |
-| `sample_format` | AXI | RAW passthrough or offset-binary-to-signed conversion |
-| `adc_debug_packetizer` | AXI | holding register, two-sample assembly, stable AXIS output and TLAST |
+| `m3_ctrl_regs` | AXI/FCLK0 | one AXI-Lite slave for ADC and DAC shadow/command/status/snapshot semantics |
+| `an9767_ctrl_cdc` | AXI/DAC | atomic 197-bit configuration handshake and command-pulse CDC |
+| `an9767_test_source` | DAC | safe-window validation and four deterministic waveform modes |
+| `an9767_dac1_interface` | DAC/I/O | falling-edge DATA IOB registers, ODDR CLK/WRT, deterministic midpoint load, static-safe DAC2 |
+| `adc_clocking` | FCLK0/ADC/DAC | 50 MHz MMCM outputs and AN9238 forwarded clock |
+| `adc_input_capture` / `adc_async_fifo` | ADC/AXI | bounded capture and asynchronous data crossing |
+| `sample_format` / `adc_debug_packetizer` | AXI | sample conversion, packing, backpressure, TLAST |
 | `m3_dma_source_mux` | AXI | whole-packet M1/ADC arbitration, reset default M1 |
-| `m3_top` | ADC/AXI | integration, fatal aggregation, counters and status |
+| `m3_top` | ADC/DAC/AXI | integration, error aggregation, coherent snapshots and IRQ |
 
-## Frozen compatibility
+## Frozen addresses
 
-- The DMA stream remains 32-bit with `TKEEP=4'b1111`.
-- The M2 control base remains `0x43C00000`; DMA remains `0x40400000`.
-- M3 control is planned at `0x43C10000 / 64 KiB` and must be read back by Tcl.
-- Reset selects M1 at the DMA mux, so unmodified M2 software remains usable.
-- One Simple S2MM arm accepts exactly one packet and exactly one TLAST.
-- Software observes `SNAPSHOT_GENERATION` change before consuming a coherent
-  status group; it never substitutes a fixed CDC delay.
+- M2 control: `0x43C00000 / 64 KiB`.
+- M3 control: `0x43C10000 / 64 KiB`.
+- AXI DMA control: `0x40400000 / 64 KiB`.
+- DMA remains Simple S2MM, 32-bit, DRE off, SG off, MM2S off, HP0.
+
+`M3_LAB_PENDING`, `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`, and
+`PHYSICAL_IO_MARGIN_UNVERIFIED` remain asserted.

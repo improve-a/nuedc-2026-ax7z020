@@ -1,35 +1,28 @@
 # M3 Hardware Topology Contract
 
-## Planned path
+## Canonical physical route
 
 ```text
-AD9361_TX1 analog output
--> coax cable / required adapter or attenuator
--> AN9238 AD1 analog input
--> AN9238 AD1 parallel DATA and FPGA-provided CLK on J21
--> XC7Z020 PL
+XC7Z020 Bank 34 -> J20 -> AN9767 DAC1 -> coax -> AN9238 AD1 -> J21
+-> XC7Z020 Bank 35 -> M3 acquisition -> M2 Simple S2MM -> DDR
 ```
 
-The physical output port, coax/adapter, attenuation and safe first stimulus are
-`UNAVAILABLE` until the user supplies them. Codex has not enabled or adjusted
-AD9361_TX1.
+The user confirms module installation, DAC1/AD1 channel selection, coax,
+module power, JTAG and UART availability. These facts are `USER_CONFIRMED`,
+not measured or tool-verified evidence.
 
-## J21 candidate mapping
+Board manual pages 45-46 and schematic pages 2/13 establish J20 as the Bank 34
+IO1 connector. R68 (0 ohm) connects VCC3V3 to VCCIO_34. J20 Pin 1 is GND,
+Pin 2 is +5 V, Pins 37/38 are GND, and Pins 39/40 are +3.3 V on the carrier.
+AN9767 manual pages 8-9 assign module Pins 3-18 to DAC1 and Pins 19-34 to
+DAC2. The exact signal/package map is frozen in
+`reports/M3_J20_AN9767_PIN_AUDIT.md`.
 
-The AX7Z020 vendor example 13 maps its first logical ADC channel (`adc_ch0`) to
-J21 candidate pins. The M3 implementation names that physical input AN9238
-AD1 and records the mapping in `reports/M3_HARDWARE_REVIEW.md`; the XDC remains
-candidate-only until schematic/connector direction and user PREPOWER checks
-are complete.
+Both J20 and J21 interfaces use `LVCMOS33`; J20 and J21 are separate Bank 34
+and Bank 35 routes and have no identified PS, JTAG, UART, or mutual pin
+conflict. DAC2 inputs are physically routed, so M3 drives its data at `0x2000`
+and supplies continuous aligned CLK/WRT without dynamic waveform generation.
 
-The example connects 12 data pins and one FPGA output clock using LVCMOS33 and
-places data input registers in IOBs. It does not connect OTR. Bank identity,
-actual VCCO, module 5 V, pin-1 orientation, one-row offset and physical timing
-remain hardware gates.
-
-## Safety boundary
-
-Before the first forwarded ADC clock or real external capture, the user must
-confirm installation, connector alignment, measured Bank VCCO, measured module
-5 V, no output-output conflict, correct coax path, and AD9361_TX1 OFF or at
-maximum attenuation. Fixed connector 3.3 V is not Bank VCCO evidence.
+No programming or J20 clock drive is authorized before the explicit hardware
+gate. `PHYSICAL_IO_MARGIN_UNVERIFIED` and
+`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` remain mandatory.

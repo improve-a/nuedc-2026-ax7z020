@@ -2,9 +2,21 @@
 
 Status: **M3_LAB_PENDING**.
 
-`AD9361_TX1_STATE = UNTOUCHED_BY_CODEX`. Physical port, frequency,
-attenuation, mode and waveform/source are `UNAVAILABLE`. No external-stimulus
-capture conclusion or analog-performance conclusion exists.
+```text
+STIMULUS_SOURCE=AN9767_DAC1
+DAC_CONNECTOR=J20
+ACTIVE_ADC_INPUT=AN9238_AD1
+ADC_CONNECTOR=J21
+```
 
-The canonical stimulus remains `AD9361_TX1`; AN9767/J20 is deferred and is not
-part of the current M3 topology.
+Installation, DAC1/AD1 selection, coax, module power, JTAG, and UART are
+`USER_CONFIRMED`. They are not `MEASURED`, `TOOL_VERIFIED`, or
+`LAB_VERIFIED`.
+
+No corrected bitstream or ELF has been downloaded, J20 has not been driven by
+this task, and no real capture has run. The next allowed hardware action is
+fixed midpoint only after the exact authorization phrase. Dynamic preset 1,
+larger presets, sine, and ramp remain later staged actions.
+
+`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` and
+`PHYSICAL_IO_MARGIN_UNVERIFIED` remain asserted.

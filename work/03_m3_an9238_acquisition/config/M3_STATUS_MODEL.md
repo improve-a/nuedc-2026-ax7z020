@@ -1,63 +1,37 @@
 # M3 Implementation Status Model
 
-## Baseline
+The canonical baseline is `docs/M3_ROUTE_FREEZE_V1.2.md`:
+`AN9767_DAC1@J20 -> coax -> AN9238_AD1@J21`, with M0-M2 frozen.
 
-`M3_BASELINE_DOCUMENTS_READY` means the route is AD9361_TX1 through analog
-coax into AN9238 AD1, AN9767 is deferred to M7, M0-M2 are frozen, and external
-capture does not prove absolute analog performance.
-
-## Hardware
+## Corrected offline evidence
 
 ```text
-M3_HARDWARE_READY_PASS
-= M3_PREPOWER_CHECK_PASS
-+ M3_POWERON_CHECK_PASS
-```
-
-Neither component may be inferred from simulation or implementation.
-
-## Digital evidence
-
-```text
-M3_OFFLINE_DIGITAL_PASS
-= unit simulation
-+ integration simulation
+M3_CORRECTED_OFFLINE_DIGITAL_PASS
+= corrected 25-test simulation
 + OOC synthesis
-+ full implementation
-+ nonnegative timing
-+ zero DRC errors
-+ reviewed CDC and constraints
++ clean full implementation and nonnegative setup/hold timing
++ zero DRC errors and zero unconstrained endpoints
++ reviewed CDC, I/O, IOB, generated-clock and output-delay reports
++ corrected SDK/ELF and OCM audit
 
-M3_DIGITAL_PASS
-= M3_OFFLINE_DIGITAL_PASS
-+ M3_BOARD_DIGITAL_PATH_PASS
+M3_AN9767_DIGITAL_IF_PASS
+= safe RTL/control semantics
++ DATA/CLK/WRT simulation model
++ J20 constraint closure under the declared board-skew assumption
++ software safe-control build
 ```
 
-`M3_BOARD_DIGITAL_PATH_PASS` requires the real board path from the ADC clock
-domain internal source through FIFO, packetizer, mux, Simple S2MM and DDR with
-PS word-by-word checking. Offline evidence alone never grants it.
+These gates may also assert `M3_TOPOLOGY_CORRECTION_PASS` and
+`M3_AUTOMATABLE_WORK_COMPLETE`. They do not prove analog output, physical
+setup/hold margin, or external capture.
 
-## M4 aggregate
+## Hardware gates
 
-```text
-M3_ENTER_M4_PASS
-= M3_HARDWARE_READY_PASS
-+ M3_OFFLINE_DIGITAL_PASS
-+ M3_BOARD_DIGITAL_PATH_PASS
-+ M3_DIGITAL_PASS
-+ M3_RAW_CAPTURE_PASS
-+ M3_EXTERNAL_STIMULUS_CAPTURE_PASS
-+ M3_STABILITY_PASS
-+ M3_M0_M2_REGRESSION_PASS
-```
+No offline run may create `M3_AN9767_STIMULUS_CAPTURE_PASS`,
+`M3_RAW_CAPTURE_PASS`, `M3_BOARD_DIGITAL_PATH_PASS`, `M3_DIGITAL_PASS`,
+`M3_STABILITY_PASS`, or `M3_ENTER_M4_PASS`. The first hardware action remains
+authorization-gated. After authorization, the required progression is
+fixed-mid, preset 1, presets 2/3, then safe sine/ramp.
 
-The following remain present and do not block M4:
-
-```text
-M3_LAB_PENDING
-ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED
-PHYSICAL_IO_MARGIN_UNVERIFIED
-```
-
-No sentinel is created until its real evidence exists in a single accepted
-RUN_ID.
+`M3_LAB_PENDING`, `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`, and
+`PHYSICAL_IO_MARGIN_UNVERIFIED` remain asserted throughout offline work.

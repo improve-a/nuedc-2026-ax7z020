@@ -1,62 +1,36 @@
 # M3 CDC and FIFO Contract
 
-## XPM FIFO selection
+## ADC data and control
+
+The existing ADC path retains the audited `xpm_fifo_async` configuration:
+16-bit, depth 8192, block RAM, FWFT, `FIFO_READ_LATENCY=0`,
+`RELATED_CLOCKS=0`, two synchronizer stages, and `USE_ADV_FEATURES=170F`.
+A sample is consumed only on `rd_en && data_valid`; AXIS data remains stable
+through backpressure. ADC configuration uses held-bus request/ack and ADC
+status uses the coherent snapshot handshake.
+
+## AN9767 configuration
+
+The complete 197-bit DAC shadow record crosses as one `xpm_cdc_handshake`:
 
 ```text
-DATA_WIDTH = 16
-FIFO_WRITE_DEPTH = 8192
-FIFO_MEMORY_TYPE = block
-READ_MODE = fwft
-FIFO_READ_LATENCY = 0
-RELATED_CLOCKS = 0
-CDC_SYNC_STAGES = 2
-USE_ADV_FEATURES = 170F
+AXI shadow -> source-held bus + request -> DAC atomic record + one commit pulse
+           <- acknowledge/busy ---------
 ```
 
-Vivado 2019.1 simulation and synthesis must confirm this configuration. The
-implementation does not treat the parameter names as evidence.
+The source bus is not changed while the handshake is busy. A second commit
+while busy is rejected and reported as `ERR_DAC_CDC_BUSY`; individual
+configuration bits are never synchronized independently.
 
-Vivado 2019.1 `170F` explicitly enables overflow, programmable full, write
-count, almost-full, underflow, programmable empty, read count, and bit-12
-`data_valid`. The `0707` default does not expose `data_valid` or almost-full
-and is therefore not used. In FWFT mode `data_valid` is a level describing the
-current output; a consumed sample is `rd_en && data_valid`.
+Start, stop, and force-mid use separate `xpm_cdc_pulse` instances with reset
+enabled. If commands coincide, DAC-domain priority is force-mid, stop, commit,
+then start. Configuration validity and the running-state rule are evaluated in
+the DAC domain.
 
-Connected observability includes `full`, `empty`, `almost_full`, `overflow`,
-`underflow`, `wr_rst_busy`, `rd_rst_busy`, `wr_data_count`, `rd_data_count`,
-and a maintained high watermark.
+## DAC status
 
-## Read semantics
-
-In FWFT mode, FIFO output is consumed only when `fifo_data_valid && rd_en`.
-The packetizer pipeline is explicitly:
-
-```text
-FIFO read outlet
--> 16-bit sample holding register
--> two-sample assembly register
--> 32-bit AXIS output register
-```
-
-The following are distinct events:
-
-1. FIFO read request/accept.
-2. FIFO sample is truly valid and captured in the holding register.
-3. AXIS output word handshake completes.
-
-Only event 2 advances half-word assembly. Only event 3 advances
-`samples_sent`, releases the output register and completes TLAST. While
-`TVALID && !TREADY`, `TDATA`, `TKEEP` and `TLAST` remain stable.
-
-Temporary FIFO empty while `producer_active=1` is normal. It preserves all
-partial state and does not raise fatal. A starvation fatal is possible only
-after producer completion or another condition proves that completion cannot
-occur.
-
-## Control and snapshots
-
-- AXI shadow configuration is held stable until ADC-domain commit ack.
-- Toggle synchronizers transport commit/start/abort/reset/snapshot events.
-- Multi-bit changing status crosses through an atomic snapshot, never through
-  independent bit synchronizers.
-- Every request has a bounded timeout and one matching acknowledgment.
+`update_counter`, `config_version`, `error_status`, active code/mode, dynamic,
+running, safe-mid, and init-done are packed into the existing 512-bit atomic
+snapshot. DAC error code is held stable and crosses with an array
+synchronizer; its event uses a pulse synchronizer. `report_cdc` must classify
+all introduced paths as safely timed, with no unsafe or unknown path.

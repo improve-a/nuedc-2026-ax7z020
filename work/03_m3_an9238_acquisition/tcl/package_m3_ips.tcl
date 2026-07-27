@@ -53,7 +53,9 @@ set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
 set rtl [list \
     [file join $m3 rtl m3_pkg.sv] [file join $m3 rtl adc_reset_sync.sv] \
     [file join $m3 rtl cdc_toggle_sync.sv] [file join $m3 rtl cdc_snapshot.sv] \
-    [file join $m3 rtl adc_clocking.sv] [file join $m3 rtl adc_test_source.sv] \
+    [file join $m3 rtl adc_clocking.sv] [file join $m3 rtl an9767_ctrl_cdc.sv] \
+    [file join $m3 rtl an9767_test_source.sv] [file join $m3 rtl an9767_dac1_interface.sv] \
+    [file join $m3 rtl adc_test_source.sv] \
     [file join $m3 rtl adc_input_capture.sv] [file join $m3 rtl adc_async_fifo.sv] \
     [file join $m3 rtl sample_format.sv] [file join $m3 rtl adc_debug_packetizer.sv] \
     [file join $m3 rtl m3_dma_source_mux.sv] [file join $m3 rtl m3_capture_controller.sv] \
@@ -64,8 +66,8 @@ update_compile_order -fileset sources_1
 ipx::package_project -root_dir $m3_ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current true -force
 set core [ipx::current_core]
 set_property name m3_top $core
-set_property display_name {M3 AN9238 Acquisition Subsystem} $core
-set_property description {AN9238 AD1 capture, async FIFO, packetizer and whole-packet M1/ADC DMA mux} $core
+set_property display_name {M3 AN9238 Acquisition and AN9767 Safe Stimulus Subsystem} $core
+set_property description {AN9238 AD1 capture plus independent AN9767 DAC1 J20 safe test stimulus and static-safe DAC2} $core
 set_property version 1.0 $core
 ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
 ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core

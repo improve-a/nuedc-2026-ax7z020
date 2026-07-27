@@ -1,51 +1,48 @@
 # M3 AXI-Lite Register Map
 
-Planned base is `0x43C10000 / 64 KiB`; Tcl must assign/read back this address
-and prove no overlap with M2 `0x43C00000` or DMA `0x40400000`.
+Base `0x43C10000 / 64 KiB`. M2 remains `0x43C00000`; AXI DMA remains
+`0x40400000`. Version is `0x00030002`.
+
+## ADC acquisition registers
 
 | Offset | Name | Access | Reset / notes |
 |---:|---|---|---|
-| 0x0000 | VERSION | RO | implementation version |
+| 0x0000 | VERSION | RO | `0x00030002` |
 | 0x0004 | CAPABILITY | RO | modes, format, FIFO, snapshot, IRQ |
 | 0x0010 | SHADOW_SOURCE_MODE | RW | EXTERNAL/COUNTER/FIXED/PRBS |
 | 0x0014 | SHADOW_CAPTURE_FORMAT | RW | RAW/SIGNED |
-| 0x0018 | SHADOW_SAMPLE_COUNT | RW | even, 2..M3_MAX_SAMPLES |
-| 0x001C | SHADOW_DISCARD_COUNT | RW | ADC startup discard |
+| 0x0018 | SHADOW_SAMPLE_COUNT | RW | even, 2..8192 |
+| 0x001C | SHADOW_DISCARD_COUNT | RW | startup discard |
 | 0x0020 | SHADOW_FIXED_CODE | RW | low 12 bits |
 | 0x0024 | SHADOW_PRBS_SEED | RW | nonzero low 31 bits |
 | 0x0028 | SHADOW_DMA_SOURCE | RW | 0=M1, 1=ADC |
-| 0x0030 | COMMAND | W1P | commit/start/stop-abort/soft-reset/snapshot |
-| 0x0034 | ERROR_W1C | W1C | sticky errors; concurrent hardware event wins |
-| 0x0040 | STATUS | RO | idle/busy/producer/FIFO/reset/commit/mux |
-| 0x0044 | FATAL_STATUS | RO | sticky fatal bitmap |
-| 0x0048 | ACTIVE_CONFIG_VERSION | RO | increments on acknowledged commit |
-| 0x004C | ACTIVE_SOURCE_MODE | RO | atomic active field |
-| 0x0050 | ACTIVE_CAPTURE_FORMAT | RO | atomic active field |
-| 0x0054 | ACTIVE_SAMPLE_COUNT | RO | atomic active field |
-| 0x0058 | ACTIVE_DMA_SOURCE | RO | packet-safe mux selection |
-| 0x005C | PACKET_SEQUENCE | RO | completed ADC packets |
-| 0x0060 | SAMPLES_SEEN | RO | snapshot |
-| 0x0064 | SAMPLES_ENQUEUED | RO | snapshot |
-| 0x0068 | SAMPLES_SENT | RO | snapshot |
-| 0x006C | SAMPLES_DROPPED | RO | snapshot |
-| 0x0070 | FIFO_LEVEL | RO | snapshot |
-| 0x0074 | FIFO_HIGH_WATERMARK | RO | snapshot |
-| 0x0078 | FIFO_WRITE_COUNT | RO | snapshot |
-| 0x007C | FIFO_READ_COUNT | RO | snapshot |
-| 0x0080 | FIFO_OVERFLOW_COUNT | RO | snapshot |
-| 0x0084 | OTR_COUNT | RO | zero with OTR unavailable |
-| 0x0088 | ERROR_COUNT | RO | sticky-event count |
-| 0x008C | LAST_ERROR_CODE | RO | first/last classified error |
-| 0x0090 | FIRST_ERROR_SAMPLE_LO | RO | snapshot low |
-| 0x0094 | FIRST_ERROR_SAMPLE_HI | RO | snapshot high |
-| 0x0098 | SAMPLE_COUNTER_LO | RO | snapshot low |
-| 0x009C | SAMPLE_COUNTER_HI | RO | snapshot high |
-| 0x00A0 | CAPTURE_START_COUNTER_LO | RO | snapshot low |
-| 0x00A4 | CAPTURE_START_COUNTER_HI | RO | snapshot high |
-| 0x00A8 | CAPTURE_END_COUNTER_LO | RO | snapshot low |
-| 0x00AC | CAPTURE_END_COUNTER_HI | RO | snapshot high |
-| 0x00B0 | SNAPSHOT_GENERATION | RO | increments after a coherent snapshot reaches AXI; software polls it after `COMMAND.snapshot` |
+| 0x0030 | COMMAND | W1P | bits 0 commit, 1 start, 2 abort, 3 soft reset, 4 snapshot; bits 8 DAC commit, 9 DAC start, 10 DAC stop, 11 DAC force-mid |
+| 0x0034 | ERROR_W1C | W1C | sticky aggregate errors; concurrent event wins |
+| 0x0040..0x00B0 | ADC STATUS/SNAPSHOT | RO | unchanged acquisition status, counters, 64-bit timestamps and generation |
 
-AXI-Lite supports independent AW/W arrival, WSTRB, stable B/R responses under
-backpressure, SLVERR for unmapped or unaligned access, shadow/commit, W1P,
-W1C, event-priority clear, and atomic snapshots.
+## AN9767 shadow and status registers
+
+| Offset | Name | Access | Reset / semantics |
+|---:|---|---|---|
+| 0x0100 | SHADOW_DAC_MODE | RW | 0 fixed-mid, 1 two-level, 2 ramp, 3 sine-LUT |
+| 0x0104 | SHADOW_DAC_FIXED_CODE | RW | `0x2000`; fixed mode accepts midpoint only |
+| 0x0108 | SHADOW_DAC_LOW_CODE | RW | `0x1FF0` |
+| 0x010C | SHADOW_DAC_HIGH_CODE | RW | `0x2010` |
+| 0x0110 | SHADOW_DAC_HALF_PERIOD | RW | 5000 update clocks; 5 kHz square wave |
+| 0x0114 | SHADOW_DAC_RAMP_MIN | RW | `0x1F00` |
+| 0x0118 | SHADOW_DAC_RAMP_MAX | RW | `0x2100` |
+| 0x011C | SHADOW_DAC_RAMP_STEP | RW | 1 code |
+| 0x0120 | SHADOW_DAC_RAMP_DIVIDER | RW | 5000 update clocks |
+| 0x0124 | SHADOW_DAC_SINE_AMPLITUDE | RW | `0x0010`, maximum `0x0100` |
+| 0x0128 | SHADOW_DAC_PHASE_STEP | RW | 85899, approximately 1 kHz |
+| 0x0140 | DAC_STATUS | RO snapshot | bit0 init_done, bit1 safe_mid, bit2 running, bit3 dynamic, bit4 commit_busy |
+| 0x0144 | DAC_ACTIVE_MODE | RO snapshot | atomically committed mode |
+| 0x0148 | DAC_ACTIVE_CODE | RO snapshot | current 14-bit DAC1 code |
+| 0x014C | DAC_CONFIG_VERSION | RO snapshot | increments on accepted DAC-domain commit |
+| 0x0150 | DAC_UPDATE_COUNTER | RO snapshot | updates since last start/stop/force |
+| 0x0154 | DAC_ERROR_STATUS | RO snapshot | bits 0 bad config, 1 commit active, 2 start active, 3 start not ready |
+
+All multi-byte writes honor `WSTRB`. Unmapped/unaligned access returns
+`SLVERR`. Configuration is shadowed and atomically committed only while DAC
+generation is stopped. Snapshot software must wait for
+`SNAPSHOT_GENERATION` to change before consuming either ADC or DAC status.

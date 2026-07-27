@@ -34,6 +34,10 @@ make_bd_pins_external [get_bd_pins $m3ip/adc_ad1_data_i]
 set_property name adc_ad1_data_i [get_bd_ports adc_ad1_data_i_0]
 make_bd_pins_external [get_bd_pins $m3ip/adc_ad1_clk_o]
 set_property name adc_ad1_clk_o [get_bd_ports adc_ad1_clk_o_0]
+foreach port {dac1_data_o dac1_clk_o dac1_wrt_o dac2_data_o dac2_clk_o dac2_wrt_o} {
+    make_bd_pins_external [get_bd_pins $m3ip/$port]
+    set_property name $port [get_bd_ports ${port}_0]
+}
 
 connect_bd_intf_net [get_bd_intf_pins $ps/M_AXI_GP0] [get_bd_intf_pins $gp/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins $gp/M00_AXI] [get_bd_intf_pins $m2ip/S_AXI]
@@ -78,7 +82,11 @@ foreach {name offset} {m2_stream_subsystem_0 0x43C00000 m3_top_0 0x43C10000 axi_
     set seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] -filter "NAME =~ *$name*"]
     if {[llength $seg] != 1 || [get_property OFFSET $seg] ne $offset} {error "address readback failed $name $seg"}
 }
+foreach port {adc_ad1_data_i adc_ad1_clk_o dac1_data_o dac1_clk_o dac1_wrt_o dac2_data_o dac2_clk_o dac2_wrt_o} {
+    if {[llength [get_bd_ports $port]] != 1} {error "M3 external port missing: $port"}
+}
 save_bd_design
 puts "M3_BD_VALIDATE_PASS"
 puts "M3_ADDRESS_MAP_PASS"
 puts "M3_DMA_FROZEN_CONFIG_PASS"
+puts "M3_AN9767_PORT_READBACK_PASS"

@@ -1,42 +1,61 @@
-# M3 Design
+# M3 Corrected Design
 
-Status: **OFFLINE IMPLEMENTATION COMPLETE**.
+Status: **AN9767-inclusive implementation complete; final evidence rerun pending**.
 
-M3 adds an AN9238 AD1 acquisition source beside the frozen M1 stream source and
-reuses the frozen M2 Simple S2MM DMA/DDR path. The stream mux changes source
-only while idle and locks the selected source for the complete packet.
+## Topology and isolation
 
-## Data path
+The corrected design adds an independent AN9767 DAC1 safe stimulus peripheral
+to the existing AN9238 AD1 acquisition subsystem:
 
-1. A 50 MHz FCLK0-driven MMCM and ODDR generate the candidate AN9238 sampling
-   clock on the reviewed AD1 pin.
-2. Twelve ADC data inputs are captured in IOB registers. The candidate mapping
-   follows the matching AX7Z020 AN9238 example and remains PREPOWER-gated.
-3. RAW format preserves offset-binary bits `[11:0]`; container bit 12 is the
-   OTR field and is tied low because the module route does not expose OTR.
-4. SIGNED format computes `raw - 0x800` and sign-extends to 16 bits.
-5. An 8192-entry XPM asynchronous FIFO crosses into the 50 MHz AXI domain.
-6. Two 16-bit samples form one 32-bit AXI beat, earlier sample in `[15:0]`,
-   later sample in `[31:16]`, with `TKEEP=4'hF` and exact final-beat `TLAST`.
+```text
+AN9767 generator -> DAC1 DATA/CLK/WRT@J20 -> external coax
+AN9238 AD1@J21 -> FIFO/packetizer -> packet-safe mux -> frozen M2 S2MM -> DDR
+```
 
-Only even capture lengths from 2 through 8192 samples are accepted. FIFO
-overflow, fatal underflow, invalid configuration and active-transfer conflicts
-are sticky, observable and recoverable through the defined software sequence.
+The DAC never enters the stream mux or DMA directly. M1 reset-default routing,
+the AN9238 internal test sources, AXI-stream width, packet semantics, addresses,
+and M2 DMA parameters remain unchanged.
 
-## Clock, reset and CDC contracts
+## AN9767 datapath
 
-The ADC and AXI domains are treated as asynchronous even when both are
-nominally 50 MHz. Configuration uses `xpm_cdc_handshake`; start and abort use
-toggle synchronizers; status counters use an atomic request/acknowledge
-snapshot. The snapshot generation register lets software prove that a new
-coherent image was returned. Software reset crosses through `xpm_cdc_single`.
-ADC reset release is synchronous after three locked ADC clock edges.
+`an9767_test_source` supports fixed midpoint, three software presets through a
+general two-level mode, bounded ramp, and a 16-entry sine LUT. Configuration
+outside `0x1F00..0x2100`, illegal modes, zero periods/dividers/phase step,
+commit while running, repeated start, or start before initialization is
+rejected and reported. Force-mid has highest priority.
 
-## Control and software
+DAC1 DATA is registered on the falling 50 MHz edge into output IOBs. DAC1
+CLK/WRT are continuous same-phase ODDR outputs; the following rising edge is
+the active load edge. DAC2 DATA is static `0x2000` and its aligned CLK/WRT run
+continuously so physically connected inputs are neither floating nor unknown.
+Four midpoint load edges precede `DAC_INIT_DONE`.
 
-M3 AXI-Lite control is mapped at `0x43C10000`; the frozen M2 controller remains
-at `0x43C00000` and AXI DMA at `0x40400000`. The standalone OCM application
-arms S2MM before asserting M3 start, maintains two DDR capture slots, handles
-cache coherency, interrupt/timeout/error recovery, and exposes self-test, RAW,
-external-stimulus, stress, recovery, dump and status commands over UART. It
-does not program or alter `AD9361_TX1`.
+## Sine fixed-point contract
+
+- LUT coefficient: signed Q1.8-style integer range `-256..+256` in 10 bits.
+- Amplitude: unsigned 14-bit code delta, accepted range `0..0x0100`.
+- Product: signed 25 bits; arithmetic right shift by 8 restores code units.
+- Offset: signed 25-bit `8192`; output uses the safe 14-bit result.
+- Quantization: LUT coefficients are fixed integer approximations of 256*sin;
+  no run-time coefficient quantization or saturation is performed because
+  commit validation proves the result stays within the safe window.
+- Pipeline latency: combinational scale into the next source register update;
+  output interface adds the falling-edge IOB launch boundary.
+- Resource policy: `use_dsp=no` requests LUT fabric for this 50 MHz control-rate
+  multiply; the final hierarchical utilization report is authoritative.
+
+## Control, CDC, and software
+
+The existing AXI-Lite slave gains DAC shadow registers at `0x0100..0x0128`
+and snapshot status at `0x0140..0x0154`. A 197-bit XPM handshake transports
+one atomic record; start/stop/force use reset-aware pulse CDC. DAC status joins
+the existing 512-bit coherent snapshot.
+
+Bare-metal boot prints embedded RUN_ID/Git/source-manifest identity, validates
+M2/M3 hardware IDs, initializes DMA/IRQ, forces midpoint, proves init/safe
+status, and only then enters the command loop. No dynamic waveform starts
+automatically. Every loopback/failure exit returns the DAC to midpoint and
+uses the existing capture/DMA recovery path.
+
+No offline result proves analog output, external capture, or physical timing
+margin.

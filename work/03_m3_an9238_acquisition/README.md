@@ -1,27 +1,22 @@
-# M3 AN9238 Acquisition
+# M3 AN9767-to-AN9238 Acquisition
 
-This directory contains the reproducible M3 implementation for the single-channel
-AN9238 AD1 acquisition path. The canonical external stimulus identifier is
-`AD9361_TX1`; it is an analog source and is never a digital mux input.
-
-The implementation data path is:
+This directory contains the reproducible M3 implementation for the canonical
+loopback route:
 
 ```text
-AN9238 AD1 / ADC-domain test source
--> adc_input_capture
--> adc_async_fifo
--> sample_format
--> adc_debug_packetizer
--> m3_dma_source_mux
--> M2 AXI DMA Simple S2MM
--> HP0
--> DDR
+AN9767 DAC1@J20 -> coax -> AN9238 AD1@J21
+-> capture/FIFO/packetizer/mux -> frozen M2 Simple S2MM -> DDR
 ```
 
-M0, M1 and M2 are read-only frozen dependencies. Generated Vivado, SDK and log
-trees are isolated below ignored directories. The current execution state and
-resume point are authoritative in `reports/evidence/M3_EXECUTION_STATE.md`.
+The AN9767 block is a minimal independent safe stimulus source. It does not
+add MM2S, SG, DDR waveform playback, a DAC FIFO, or the full M7 DAC path.
+Reset and software boot hold both DAC channels at `0x2000`; dynamic output is
+commanded only. M0, M1, and M2 remain frozen dependencies.
 
-No hardware PASS is implied by tracked RTL, simulation, synthesis or
-implementation artifacts. `M3_DIGITAL_PASS` requires both offline and real
-board digital-path evidence.
+Generated Vivado/SDK artifacts stay under ignored directories. Tracked
+evidence distinguishes the historical AN9238-only baseline from the corrected
+AN9767-inclusive build. No offline artifact implies a board or analog PASS.
+
+Current safety boundaries remain `M3_LAB_PENDING`,
+`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`, and
+`PHYSICAL_IO_MARGIN_UNVERIFIED`.

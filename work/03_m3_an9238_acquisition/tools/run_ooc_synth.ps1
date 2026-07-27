@@ -25,10 +25,14 @@ $output|Select-String 'M3_OOC_TOP_PASS|M3_OOC_SYNTH_PASS|ERROR:'|Write-Output
 if($code-ne 0){throw "Vivado OOC failed exit=$code log=$log"}
 $text=$output-join"`n"
 if($text-notmatch 'M3_OOC_SYNTH_PASS'){throw 'M3 OOC PASS sentinel missing'}
-foreach($top in 'adc_input_capture','adc_async_fifo','sample_format','adc_debug_packetizer','m3_dma_source_mux','m3_ctrl_regs','m3_top'){
+foreach($top in 'an9767_ctrl_cdc','an9767_test_source','an9767_dac1_interface','adc_input_capture','adc_async_fifo','sample_format','adc_debug_packetizer','m3_dma_source_mux','m3_ctrl_regs','m3_top'){
     if($text-notmatch [regex]::Escape("M3_OOC_TOP_PASS top=$top")){throw "OOC top sentinel missing: $top"}
 }
+$gitHead=(& git -C $RepoRoot rev-parse HEAD).Trim()
+if($LASTEXITCODE-ne 0-or$gitHead-notmatch'^[0-9a-f]{40}$'){throw 'Unable to resolve Git HEAD'}
+$sourcePaths=@(& git -C $RepoRoot ls-files -- 'work/03_m3_an9238_acquisition/rtl' 'work/03_m3_an9238_acquisition/tcl/run_ooc_synth.tcl' 'work/03_m3_an9238_acquisition/tools/run_ooc_synth.ps1')|Sort-Object
+$sourceRows=@($sourcePaths|ForEach-Object{"$_=$((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $RepoRoot $_)).Hash)"})
 $evidence=Join-Path $m3 "reports\evidence\M3_${RunId}_OOC_PASS.txt"
-@("RUN_ID=$RunId","TOOL=Vivado 2019.1","PART=xc7z020clg400-2",'M3_OOC_SYNTH_PASS')|Set-Content -LiteralPath $evidence -Encoding UTF8
+@("RUN_ID=$RunId","GIT_HEAD=$gitHead","TOOL=Vivado 2019.1","PART=xc7z020clg400-2",'SOURCE_SHA256_BEGIN',$sourceRows,'SOURCE_SHA256_END','M3_OOC_SYNTH_PASS')|Set-Content -LiteralPath $evidence -Encoding UTF8
 Write-Output 'M3_OOC_SYNTH_PASS'
 Write-Output "EVIDENCE=$evidence"
