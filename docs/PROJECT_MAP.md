@@ -5,7 +5,7 @@
 - 本索引仅面向当前 AX7Z020 开发板和电赛相关的 FPGA/DSP 工作。
 - Primary 项目为 `D:\FPGA\AX7Z020`，是唯一可写目录。
 - `D:\FPGA\AN9238` 与 `D:\FPGA\AN9767` 是外部商家 Source folders，均按只读资料处理；不复制、迁移或修改其中内容。
-- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。M0、M1、M2 已完成并冻结，当前状态见 `docs/CURRENT_STATUS.md`。
+- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。M0、M1、M2 已完成并冻结；正式 M3 开发分支为 `feat/m3-an9238-acquisition`，M3 尚未实施，当前状态见 `docs/CURRENT_STATUS.md`。
 - 原厂教程工程仅作为参考例程；未经过本轮仿真、综合、实现或上板验证。
 - 路径均相对于仓库根目录 `D:\FPGA\AX7Z020`。
 
@@ -27,15 +27,30 @@
 | `D:\FPGA\AN9238` | 只读 Source folder | 逻辑根 `CD\CD\`；手册、3页原理图、AD9238 datasheet、AX301B/AX309例程 | `AN9238用户手册REV1.0.pdf`、`原理图\an9238-2019-9-8.pdf`、`芯片手册\AD9238.pdf`、`test\*\srcs\` |
 | `D:\FPGA\AN9767` | 只读 Source folder | 逻辑根 `AN9767_CD\AN9767_CD\CD\`；手册、2页原理图、AD9767 datasheet、五个平台正弦/递增码例程 | `AN9767用户手册REV1.0.pdf`、`原理图\AN9767-2020-4-26.pdf`、`datasheet\AD9767.pdf`、`verilog\ad9767_*\` |
 
-模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。
+模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。AN9767 的完整输出路径状态为 `OPTIONAL / DEFERRED_TO_M7`。
 
 ## 项目路线与冻结档案
 
 | 文档 | 定位 |
 |---|---|
 | `docs/M0_M2_FINAL_ARCHITECTURE.md` | 进入 M3 前的 M0–M2 总架构冻结档案 |
-| `docs/M3_ROUTE_FREEZE_V1.0.md` | M3 上位路线、M3-0～M3-5 顺序、四级门禁和证据边界的主依据；不是实施报告 |
+| `docs/M3_ROUTE_FREEZE_V1.0.md` | Revision V1.1：M3 上位路线、M3-0～M3-4 顺序、AD9361 外部激励安全规则、门禁和证据边界的主依据；不是实施报告 |
 | `docs/CONTEST_BASELINE_PLAN.md` | M0–M7 总体架构与阶段规划；M3 细节引用上位路线冻结文档 |
+
+当前 M3 路线摘要：
+
+```text
+PROPOSED / UNVERIFIED_AS_ANALOG_REFERENCE
+
+AD9361 TX / DAC1
+-> 模拟同轴线
+-> AN9238 AD1
+-> adc_interface / adc_async_fifo / sample_format
+-> 非阻塞 debug FIFO / packetizer
+-> M2 Simple S2MM / HP0 / DDR
+```
+
+AD9361 只作为受控模拟激励源，不进入数字 `source_mux`；raw 观察出口通过前不得开启 TX。AN9767 J20 集成与正式输出路径推迟至 M7。
 
 ## 目录地图
 

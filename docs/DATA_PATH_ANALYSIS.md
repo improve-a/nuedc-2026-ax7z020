@@ -406,26 +406,32 @@ PS生成0...16383 straight-binary波形并写DDR<br>
 - AN9767：可复用“CLK与WRT同频同相、用0x2000为零点的ROM/递增码测试、将数据变化与有效上升沿分离”的思想；不能复用任何平台管脚、PLL/ROM IP和工程配置。AX7102同步ROM在上升沿更新注册输出，并非天然在下降沿改变DAC DATA；不同平台递增码顶层还存在时钟反相差异，必须重新设计并约束输出相位。
 - AX7Z020 13/16：可以保留J21信号命名和管脚映射作为候选起点，但只有在实测Bank VCCO、核对模块方向并补齐input/output delay后才能冻结为新工程XDC。
 
-## 12. M3 V1.0 计划环回链路
+## 12. M3 V1.1 外部激励采集链路
 
-状态：`PROPOSED / UNVERIFIED_ON_HARDWARE`。本节记录计划架构，不表示路径已实现或验证；详细门禁以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为准。
+状态：`PROPOSED / UNVERIFIED_AS_ANALOG_REFERENCE`。本节记录计划架构，不表示路径已实现或验证；详细门禁以 `docs/M3_ROUTE_FREEZE_V1.0.md` Revision V1.1 为准。
 
 ```text
-FPGA dac_test_source
--> AN9767@J20
+AD9361 TX / DAC1
 -> 模拟同轴线
--> AN9238@J21
+-> AN9238 AD1
 -> adc_interface
 -> adc_async_fifo
 -> sample_format
--> 非阻塞 debug FIFO / packetizer
+-> 非阻塞 debug FIFO
+-> packetizer
 -> M2 Simple S2MM
+-> HP0
 -> DDR
 -> PS/PC 分析
 ```
 
-- 原厂 AN9767 XDC 是 J21 参考；AN9767@J20 必须依据 AX7Z020 原理图和 J20 完整管脚表重新建立 XDC，不得复制或平移旧管脚。
-- M3 必须先建立 ADC raw 观察出口。悬空或未知模拟输入只能证明 `M3_RAW_PATH_SMOKE_PASS`，不能授予 `M3_RAW_CAPTURE_PASS`。
+- AD9361 仅作为受控模拟激励源，不进入数字 `source_mux`；M3 不重新开发或重构 AD9361 发射链路。
+- M3 必须先建立 AN9238 数字接口和 ADC raw 观察出口。悬空或未知模拟输入只能证明 `M3_RAW_PATH_SMOKE_PASS`，不能授予 `M3_RAW_CAPTURE_PASS`。
+- 开启顺序固定为：AN9238 数字接口通过 → raw 观察出口通过 → DMA 已武装 → FIFO/错误状态已清除 → 配置最低风险激励 → 最后开启 AD9361 TX。初始保持 TX 关闭或最大可用衰减。
 - 真实 ADC 不接受 AXI 式反压。debug FIFO/packetizer 是非阻塞调试支路，DMA `TREADY` 不得通过该支路反压 ADC 或实时处理主路径。
-- 环回用于检查声明工况下的联合功能、重复性和相对变化，不能证明 DAC 绝对电压、ADC 绝对增益、频响、THD、SNR、SFDR 或物理时序裕量。
-- 所有通过结论必须绑定 ADC/DAC 频率、通道、包长、包数、捕获模式、ADC 相位和源模式，不能写成任意工况下连续无丢样。
+- AD9361 TX 频率可能高于 `ADC_FS_HZ/2`；每次分析必须同时记录发射频率和采样率，先计算预期别名频率，再判断抓取结果，不能把符合预期的混叠直接判为接口错误。
+- `M3_EXTERNAL_STIMULUS_CAPTURE_PASS` 只证明声明工况下激励变化在 AN9238 数据中形成可重复响应，且 FIFO overflow、DMA 长度、packet sequence 和 guard 正确。
+- 该门禁不能证明 AD9361 实际输出功率、AN9238 绝对增益、模拟频响、THD、SNR、SFDR、器件非线性或物理时序裕量；必须保留 `M3_LAB_PENDING` 和 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。
+- 任何“连续无丢样”结论必须绑定采样率、通道数、包长、包数、捕获模式、FIFO overflow、DMA 长度、packet sequence、guard、timeout 和 error 状态，不能外推到任意工况。
+
+AN9767 的 J20 集成、正式输出路径和闭环状态为 `OPTIONAL / DEFERRED_TO_M7`；其已确认的模块事实和 M7 风险仍见第 11 节与 `docs/MODULE_FACTS.md`。

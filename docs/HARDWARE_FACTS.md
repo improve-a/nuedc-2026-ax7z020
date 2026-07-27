@@ -56,13 +56,15 @@
 | CONFIRMED | AN9238 模块数字输出和 AN9767 模块数字输入均为 3.3 V 逻辑；两套 AX7Z020 原厂 XDC 均使用 LVCMOS33。 | 两模块原理图；AD9238/AD9767 datasheet；原厂 13/16 XDC | 上板前仍必须实测相关 Bank VCCO/跳帽。 |
 | CONFIRMED | 原厂 13 例程约 66.667 MHz ADC 时钟高于 AD9238-65 的 65 MSPS datasheet 上限，不能作为 M3 冻结频率。 | `13_ad9238_dma_hdmi` BD；AD9238 datasheet PDF 第 6 页 | M3 必须重新选择不超过 65 MHz 的采样频率并做时序约束。 |
 
-## M3 计划安装拓扑
+## M3 计划安装与激励拓扑
 
 | 状态 | 计划 | 当前证据 | 未验证边界 |
 |---|---|---|---|
-| `PROPOSED / UNVERIFIED_ON_HARDWARE` | AN9238 计划安装于 J21；AN9767 计划安装于 J20，并以同轴线将 AN9767 模拟输出接到 AN9238 模拟输入，形成单板功能环回。 | 原厂 13/16 均提供过 J21 参考映射；模块接口和编码事实见 `docs/MODULE_FACTS.md`；路线见 `docs/M3_ROUTE_FREEZE_V1.0.md`。 | J20 AN9767 XDC 尚未建立；机械兼容、Pin 1 方向、J20/J21 信号审计、实际 Bank、Bank VCCO、模块 5 V 供电和双模块同时上电均未验证。 |
+| `PROPOSED / UNVERIFIED_ON_HARDWARE` | AN9238 计划安装于 J21，作为 M3 高速 ADC；其数字输出进入 FPGA 采集链。 | 原厂 13 的 J21 DATA/CLK 与模块 40 针逻辑定义对应；模块接口和编码事实见 `docs/MODULE_FACTS.md`。 | 机械方向、Pin 1、实际 Bank、Bank VCCO、模块 5 V 供电、时钟/数据时序和上板行为均未验证。 |
+| `PROPOSED / UNVERIFIED_ON_HARDWARE` | `AD9361 TX / DAC1 -> 模拟同轴线 -> AN9238 AD1`，AD9361 只作为 M3 受控模拟激励源。 | 当前正式 M3 路线见 `docs/M3_ROUTE_FREEZE_V1.0.md` Revision V1.1。 | 作为模拟参考仍是 `UNVERIFIED_AS_ANALOG_REFERENCE`；AD9361 物理输出口、频率、衰减、波形/源、同轴接头、连接损耗、AN9238 安全输入范围及双方绝对模拟性能均未确认。 |
+| `OPTIONAL / DEFERRED_TO_M7` | AN9767 是项目目标 DAC 模块；J20 方案、正式数字接口和闭环统一推迟至 M7。 | AN9767 模块与原厂 J21 参考接口事实见 `docs/MODULE_FACTS.md`。 | J20 DATA/CLK/WRT、实际 Bank、Bank VCCO、完整 XDC、output delay、机械兼容、供电和模拟输出均未验证。 |
 
-该拓扑是工程计划，不是模块手册直接确认或已经上板确认的事实。J20 管脚必须依据 AX7Z020 原理图重新建立；扩展口固定 3.3 V 电源脚不能作为 FPGA Bank VCCO 的测量证据。
+上述 M3 拓扑是工程计划，不是 AD9361 或 AN9238 的独立模拟性能确认。扩展口固定 3.3 V 电源脚不能作为 FPGA Bank VCCO 的测量证据；raw 观察出口通过前不得开启 AD9361 TX。
 
 ## 推断与待确认
 

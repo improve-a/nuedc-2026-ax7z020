@@ -202,16 +202,16 @@ HP0 -> DDR
 进入 M3 后的目标链路为：
 
 ```text
-最小 dac_test_source -> AN9767@J20 -> 模拟同轴线 -> AN9238@J21
-                                                     |
-                                                     v
+AD9361 TX / DAC1 -> 模拟同轴线 -> AN9238 AD1
+                                      |
+                                      v
 AN9238 ADC
     |
     v
 adc_interface
     |
     v
-CDC / 异步 FIFO
+adc_async_fifo
     |
     v
 sample_format
@@ -228,7 +228,7 @@ M1 **不会删除**。后续应在 ADC 与 M1 之间设置明确的数据源选�
 - 切换只在停止状态或明确包边界原子进行，不允许中途混流。
 - M1 的 AXI 协议契约继续作为所有新 AXIS master 的最低合规标准。
 
-上述 AN9767@J20 环回入口为 `PROPOSED / UNVERIFIED_ON_HARDWARE`；它只增加 M3 最小 DAC 测试源，不表示正式 DAC 数据路径提前从 M7 完成。
+AD9361 只作为外部模拟激励源，不进入数字 `source_mux`；M3 不重新开发或重构其发射链路。AN9767 正式数据路径及 J20 集成状态为 `OPTIONAL / DEFERRED_TO_M7`。
 
 ## 7. 时钟架构
 
@@ -272,46 +272,49 @@ M1 **不会删除**。后续应在 ADC 与 M1 之间设置明确的数据源选�
 
 ## 9. M3–M7 入口约束
 
-### 9.1 M3 V1.0 计划拓扑与证据边界
+### 9.1 M3 V1.1 计划拓扑与证据边界
 
-状态：`PROPOSED / UNVERIFIED_ON_HARDWARE`。
+状态：`PROPOSED / UNVERIFIED_AS_ANALOG_REFERENCE`。
 
 ```text
-FPGA dac_test_source
--> AN9767@J20
+AD9361 TX / DAC1
 -> 模拟同轴线
--> AN9238@J21
--> adc_interface / CDC / sample_format
--> 非阻塞 raw 调试支路
+-> AN9238 AD1
+-> adc_interface
+-> adc_async_fifo
+-> sample_format
+-> 非阻塞 debug FIFO / packetizer
 -> M2 Simple S2MM
+-> HP0
 -> DDR
 ```
 
-- 原厂 AN9238 和 AN9767 例程均只提供过 J21 参考映射；AN9767 改接 J20 必须依据开发板原理图和 J20 管脚表重新建立 XDC。
-- 机械方向、实际 Bank、Bank VCCO、模块 5 V 供电、双模块上电、input/output delay 和模拟行为仍未验证。
-- 该环回只用于声明工况下的联合功能验证，不是 ADC/DAC 各自绝对模拟性能认证。
-- M3 上位路线、状态定义和 M3-0～M3-5 顺序以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为主依据。
+- AD9361 仅作为受控模拟激励源，不进入数字 `source_mux`；raw 出口通过、DMA 已武装且状态清理完成前不得开启 TX。
+- AN9238@J21 的机械方向、实际 Bank、Bank VCCO、模块 5 V 供电、input delay 和模拟行为仍未验证。
+- 外部激励采集只用于声明工况下的响应验证，不是 AD9361 或 AN9238 的绝对模拟性能认证。
+- AN9767 的 J20 方案、完整数字接口和闭环统一为 `OPTIONAL / DEFERRED_TO_M7`。
+- M3 上位路线、状态定义和 M3-0～M3-4 顺序以 `docs/M3_ROUTE_FREEZE_V1.0.md` Revision V1.1 为主依据。
 
 ### 9.2 四级门禁
 
 | 门禁 | 入口意义 |
 |---|---|
-| `HARDWARE_READY_PASS` | 模块机械、电气、供电、管脚和基本上电安全通过 |
-| `DIGITAL_PASS` | 黄金模型、RTL/协议、CDC、约束、实现和 M0–M2 回归形成独立数字证据 |
-| `LOOPBACK_PASS` | DAC→ADC→DMA→DDR 在完整声明工况下稳定可重复 |
+| `HARDWARE_READY_PASS` | AN9238、同轴连接、相关供电/Bank 和基本上电安全通过 |
+| `DIGITAL_PASS` | AN9238 黄金模型、RTL/协议、CDC、约束、实现和 M0–M2 回归形成独立数字证据 |
+| `EXTERNAL_STIMULUS_CAPTURE_PASS` | AD9361 激励变化在 AN9238 数据中形成声明工况下稳定可重复的响应 |
 | `LAB_PASS` | 独立仪器完成绝对幅度、频响、失真和物理时序裕量认证 |
 
-数字验证与硬件准备是并行轨道。只有 `M3_DIGITAL_PASS` 与 `M3_HARDWARE_READY_PASS` 都满足后，才能进行正式板上 raw 抓取和模拟环回。`M3_LAB_PENDING` 不阻止进入 M4，但在独立仪器验收前必须同时保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。
+数字验证与硬件准备是并行轨道。只有 `M3_DIGITAL_PASS` 与 `M3_HARDWARE_READY_PASS` 都满足后，才能进行正式板上 raw 抓取；raw 出口通过后才允许开启 AD9361 TX。进入 M4 还必须取得 `M3_RAW_CAPTURE_PASS`、`M3_EXTERNAL_STIMULUS_CAPTURE_PASS` 和 `M3_STABILITY_PASS`。`M3_LAB_PENDING` 不阻止进入 M4，但在独立仪器验收前必须同时保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。
 
 ### 9.3 阶段入口
 
 | 阶段 | 目标 | 进入时必须保持的基线 |
 |---|---|---|
-| M3 | 按 M3-0～M3-5 完成双模块准备、最小 AN9767 数字源、AN9238 数字采样、raw 出口、单板小幅环回与稳定性回归 | M0 控制语义、M1 source 回归入口、M2 先武装 S2MM/再启动源的顺序；J20 拓扑保持未验证直至门禁满足 |
+| M3 | 按 M3-0～M3-4 完成 AN9238 硬件准备、数字采样、raw 出口、AD9361 外部激励采集与稳定性回归 | M0 控制语义、M1 source 回归入口、M2 先武装 S2MM/再启动采集的顺序；AD9361 TX 初始关闭或最大衰减，raw 出口通过后才开启 |
 | M4 | 以数字黄金模型优先加入 vector replay、完整 DDS、DC Block 与 FIR | 真实/内部源可切换；主路径满吞吐；调试分支不反压主路径；固定延迟/舍入/饱和明确 |
-| M5 | 以数字直注为第一证据加入 DDC、NCO、I/Q、CIC 和降采样 | 固定点格式、速率变化、抽取相位、I/Q 顺序和输出 valid 可追踪；环回只是集成证据 |
-| M6 | 以 Python 定点黄金向量为第一证据加入窗、FFT、峰值、能量和门限 | 帧长与 `TLAST` 一致；覆盖 bin 边界/双音/噪声/初相；环回扫频是第二证据 |
-| M7 | 建立正式 AN9767 数据路径和闭环 | 不改变 M0–M6 主链接口；完成 straight-binary 转换、FIFO、underflow、双缓冲、停止/重启和恢复；LAB 仍可 pending |
+| M5 | 以数字直注为第一证据加入 DDC、NCO、I/Q、CIC 和降采样 | 固定点格式、速率变化、抽取相位、I/Q 顺序和输出 valid 可追踪；外部激励采集只是集成证据 |
+| M6 | 以 Python 定点黄金向量为第一证据加入窗、FFT、峰值、能量和门限 | 帧长与 `TLAST` 一致；覆盖 bin 边界/双音/噪声/初相；外部激励扫频是第二证据 |
+| M7 | `OPTIONAL / DEFERRED_TO_M7`：建立正式 AN9767 数据路径和闭环 | 不改变 M0–M6 主链接口；完成 straight-binary 转换、FIFO、underflow、双缓冲、停止/重启、恢复、J20/Bank/XDC 和 output delay；LAB 仍可 pending |
 
 ### 9.4 不得破坏的三条冻结基线
 
@@ -321,7 +324,7 @@ FPGA dac_test_source
 
 若后续修改上述任一契约，必须将其视为基线变更并进行对应层级回归；不能以 M3–M7 新功能通过替代原有门禁。
 
-M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支路接入，禁止把 M3 特例侵入 M1/M2 核心模块或改写其验收规则。
+M3 应通过新增适配层、source mux、AN9238 接口和非阻塞调试支路接入，禁止把 M3 特例侵入 M1/M2 核心模块或改写其验收规则。AD9361 不接入数字 `source_mux`。
 
 ## 10. 风险列表
 
@@ -338,8 +341,10 @@ M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支�
 | 调试通路反压 | `UNVERIFIED` | raw/DSP 调试支路必须与实时主路径解耦；调试拥塞时中止并记录调试包，不得回压 ADC 或实时判决链。 |
 | 双通道同步 | `UNVERIFIED` | 是否启用双通道、首样本对齐、通道偏斜和吞吐预算必须在 M3 需求与实测后冻结。 |
 | DAC 连续输出 | `UNVERIFIED` | M7 前需解决 FIFO underflow、双缓冲、帧边界、更新相位、模拟增益/负载和恢复；原厂 SG 演示不能直接作为闭环基线。 |
-| AN9767@J20 集成 | `PROPOSED / UNVERIFIED_ON_HARDWARE` | J20 DATA/CLK/WRT、Bank 和 XDC 必须依据板级原理图重新冻结；原厂 J21 XDC 不得平移，固定 3.3 V 供电脚不得替代 Bank VCCO 证据。 |
-| 单板模拟环回的证据混淆 | `UNVERIFIED` | `M3_LOOPBACK_PASS` 只证明联合功能；不能清除 `M3_LAB_PENDING`，也不能证明绝对幅度、频响、失真或各模块独立非线性。 |
+| AD9361 外部激励安全 | `PROPOSED / UNVERIFIED_AS_ANALOG_REFERENCE` | TX 初始关闭或最大衰减；raw 出口通过、DMA 武装和状态清理后才最后开启；每次记录频率、衰减、模式、波形/源和连接。 |
+| 欠采样与混叠误判 | `UNVERIFIED` | AD9361 频率可能高于 `ADC_FS_HZ/2`；必须记录发射频率与采样率并先计算预期别名频率，不能把别名直接判为接口错误。 |
+| AN9767 J20 集成 | `OPTIONAL / DEFERRED_TO_M7` | J20 DATA/CLK/WRT、Bank、XDC 和 output delay 在 M7 依据板级原理图重新冻结；原厂 J21 XDC 不得平移，固定 3.3 V 供电脚不得替代 Bank VCCO 证据。 |
+| 外部激励证据混淆 | `UNVERIFIED` | `M3_EXTERNAL_STIMULUS_CAPTURE_PASS` 只证明声明工况下的可重复响应；不能清除 `M3_LAB_PENDING`，也不能证明绝对幅度、频响、失真或器件独立非线性。 |
 | 元数据污染 DSP 样本 | `UNVERIFIED` | 配置版本、包/样本序号和源编号只能进入包头、TUSER、状态寄存器或调试 sideband，不得作为普通样本送入 FIR/DDC/CIC/FFT。 |
 
 ## 冻结结论
@@ -350,4 +355,4 @@ M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支�
 2. M1：遵循完整握手与包边界契约的 32-bit AXI-Stream 内部测试源。
 3. M2：M1→Simple S2MM→HP0→DDR 的有界、可背压、具备 cache/IRQ/所有权/恢复机制的数据抓取链路。
 
-M3 的正确入口不是重新建立 DMA，而是保留 M1 作为内部源，新增最小 AN9767@J20 测试源用于受限单板环回，并在并列位置接入 AN9238@J21 的真实采样接口和异步 FIFO，再把 raw 调试包送入已经验收的 M2 DMA 链路。任何真实 ADC 连续性、DSP 算法、DAC 输出或绝对模拟性能结论，都必须由 M3–M7 及独立仪器门禁分别验证，不能从 M0–M2 的通过结果推导。
+M3 的正确入口不是重新建立 DMA，而是保留 M1 作为内部确定性源，在并列位置接入 AN9238@J21 的真实采样接口和异步 FIFO，再把 raw 调试包送入已经验收的 M2 DMA 链路。raw 出口通过后，才使用 AD9361 TX/DAC1 经模拟同轴线提供受控外部激励；AD9361 不进入数字 source mux。AN9767 正式输出路径推迟到 M7。任何真实 ADC 连续性、DSP 算法、DAC 输出或绝对模拟性能结论，都必须由 M3–M7 及独立仪器门禁分别验证，不能从 M0–M2 的通过结果推导。
