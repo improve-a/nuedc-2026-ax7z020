@@ -161,8 +161,20 @@
 5. 校准 `0x0000/0x2000/0x3FFF` 的实际输出、两级放大器零点/增益、负载和安全幅度；确认外接重建滤波。
 6. 新发送链路必须增加 FIFO underflow、停止/重启、帧边界、缓冲所有权和错误恢复；原厂 SG DMA 演示结构不能原样使用。
 
+### 3.6 M3 的 J20 新集成方案
+
+- `PROPOSED / UNVERIFIED_ON_HARDWARE`：M3 计划让 AN9238 使用 J21、AN9767 改接 J20，并以 AN9767 模拟输出到 AN9238 模拟输入形成单板功能环回。
+- AN9767 模块手册只定义模块自身 40 针 DATA/CLK/WRT 接口，并未直接确认 AX7Z020 J20 映射。
+- 现有 AX7Z020 原厂 16 例程只提供 J21 参考 XDC；J20 的 DATA、CLK、WRT、信号方向和管脚必须依据开发板原理图及 J20 管脚表重新冻结，不能把 J21 XDC 平移使用。
+- 机械兼容、Pin 1 方向、实际 FPGA Bank、Bank VCCO、模块 5 V 供电及双模块同时上电能力均为 `UNVERIFIED_ON_HARDWARE`。
+- DAC→ADC 环回只能提供两个模块和数字链路的联合功能证据。它不能拆分证明 AN9767 绝对输出电压、AN9238 绝对增益/极性、频响、失真或两个模块各自的非线性。
+- M3 只建立最小 `dac_test_source` 和数字接口；正式 DAC FIFO、双缓冲、underflow、恢复及 DSP 输出路径仍属于 M7。
+
+M3 路线和门禁的主依据为 `docs/M3_ROUTE_FREEZE_V1.0.md`。
+
 ## 4. 当前冻结结论
 
 - `CONFIRMED_*`：M3 的目标采集模块为 AN9238/AD9238，双通道 12-bit、offset binary、FPGA 提供采样时钟、额定最高 65 MSPS。
 - `CONFIRMED_*`：M7 的目标输出模块为 AN9767/AD9767，双通道 14-bit、straight binary、Dual Port、额定最高 125 MSPS。
 - `UNVERIFIED_ON_HARDWARE`：以上均是资料与源码事实，不是手中实物或 AX7Z020 上板验证结果；M3/M7 仍分别受本文件 2.5/3.5 节门禁约束。
+- `PROPOSED / UNVERIFIED_ON_HARDWARE`：AN9238@J21、AN9767@J20 是 M3 V1.0 计划拓扑，不改变上述编码、额定速率和接口时序事实，也不构成上板确认。
