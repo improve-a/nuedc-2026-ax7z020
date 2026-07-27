@@ -5,7 +5,7 @@
 - 本索引仅面向当前 AX7Z020 开发板和电赛相关的 FPGA/DSP 工作。
 - Primary 项目为 `D:\FPGA\AX7Z020`，是唯一可写目录。
 - `D:\FPGA\AN9238` 与 `D:\FPGA\AN9767` 是外部商家 Source folders，均按只读资料处理；不复制、迁移或修改其中内容。
-- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。该资料索引形成于 M0 实现前；当前 M0 工程已完成工具链回归和板测，状态见 `docs/CURRENT_STATUS.md`。
+- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。M0、M1、M2 已完成并冻结，当前状态见 `docs/CURRENT_STATUS.md`。
 - 原厂教程工程仅作为参考例程；未经过本轮仿真、综合、实现或上板验证。
 - 路径均相对于仓库根目录 `D:\FPGA\AX7Z020`。
 
@@ -28,6 +28,14 @@
 | `D:\FPGA\AN9767` | 只读 Source folder | 逻辑根 `AN9767_CD\AN9767_CD\CD\`；手册、2页原理图、AD9767 datasheet、五个平台正弦/递增码例程 | `AN9767用户手册REV1.0.pdf`、`原理图\AN9767-2020-4-26.pdf`、`datasheet\AD9767.pdf`、`verilog\ad9767_*\` |
 
 模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。
+
+## 项目路线与冻结档案
+
+| 文档 | 定位 |
+|---|---|
+| `docs/M0_M2_FINAL_ARCHITECTURE.md` | 进入 M3 前的 M0–M2 总架构冻结档案 |
+| `docs/M3_ROUTE_FREEZE_V1.0.md` | M3 上位路线、M3-0～M3-5 顺序、四级门禁和证据边界的主依据；不是实施报告 |
+| `docs/CONTEST_BASELINE_PLAN.md` | M0–M7 总体架构与阶段规划；M3 细节引用上位路线冻结文档 |
 
 ## 目录地图
 
@@ -55,7 +63,7 @@
 
 ## Vivado 与软件工程位置
 
-当前可写 M0 工程位于 `work/00_m0_base/`；正式入口为 `work/00_m0_base/tcl/run_m0.ps1`。其 RTL、仿真、Tcl、裸机源码和里程碑报告受 Git 管理，生成目录保持忽略。
+当前已完成阶段分别位于 `work/00_m0_base/`、`work/01_m1_axis_source/` 和 `work/02_m2_dma_ddr/`。M0–M2 的手写源码、配置、测试和里程碑报告受 Git 管理，生成目录保持忽略；当前状态以 `docs/CURRENT_STATUS.md` 为准。
 
 ### 工程组织规律
 
@@ -89,5 +97,5 @@
 - SDK BSP、编译输出和元数据目录的内部内容。
 - 任意 ZIP 压缩包内容。
 - 非当前阶段需要的 HLS、Linux 和网络协议栈资料。
-- M0 之后尚未建立 ADC、DAC、DMA 或 DSP 功能工程；`work/00_m0_base/` 是当前已验证控制面基线。
+- M0–M2 已建立并验收控制面、内部 AXI-Stream 测试源和 Simple S2MM/DDR 抓取基线；真实 ADC、DSP 和正式 DAC 数据路径尚未实施。
 - 外部商家工程的 `db/`、`output_files/`、`.Xil/`、`*.runs/`、`*.cache/`、`*.sim/` 和其他生成内容；索引只采用手写顶层、约束及少量工程元数据。

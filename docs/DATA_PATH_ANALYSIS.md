@@ -405,3 +405,27 @@ PS生成0...16383 straight-binary波形并写DDR<br>
 - AN9238：可复用“FPGA供钟、并行数据寄存、offset-binary减中点、UART/片上逻辑分析”思想；不能复用Quartus/ISE PLL、QSF/UCF和板卡管脚。商家两个平台的六个公共子模块逐文件一致，但顶层因PLL和调试核不同。
 - AN9767：可复用“CLK与WRT同频同相、用0x2000为零点的ROM/递增码测试、将数据变化与有效上升沿分离”的思想；不能复用任何平台管脚、PLL/ROM IP和工程配置。AX7102同步ROM在上升沿更新注册输出，并非天然在下降沿改变DAC DATA；不同平台递增码顶层还存在时钟反相差异，必须重新设计并约束输出相位。
 - AX7Z020 13/16：可以保留J21信号命名和管脚映射作为候选起点，但只有在实测Bank VCCO、核对模块方向并补齐input/output delay后才能冻结为新工程XDC。
+
+## 12. M3 V1.0 计划环回链路
+
+状态：`PROPOSED / UNVERIFIED_ON_HARDWARE`。本节记录计划架构，不表示路径已实现或验证；详细门禁以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为准。
+
+```text
+FPGA dac_test_source
+-> AN9767@J20
+-> 模拟同轴线
+-> AN9238@J21
+-> adc_interface
+-> adc_async_fifo
+-> sample_format
+-> 非阻塞 debug FIFO / packetizer
+-> M2 Simple S2MM
+-> DDR
+-> PS/PC 分析
+```
+
+- 原厂 AN9767 XDC 是 J21 参考；AN9767@J20 必须依据 AX7Z020 原理图和 J20 完整管脚表重新建立 XDC，不得复制或平移旧管脚。
+- M3 必须先建立 ADC raw 观察出口。悬空或未知模拟输入只能证明 `M3_RAW_PATH_SMOKE_PASS`，不能授予 `M3_RAW_CAPTURE_PASS`。
+- 真实 ADC 不接受 AXI 式反压。debug FIFO/packetizer 是非阻塞调试支路，DMA `TREADY` 不得通过该支路反压 ADC 或实时处理主路径。
+- 环回用于检查声明工况下的联合功能、重复性和相对变化，不能证明 DAC 绝对电压、ADC 绝对增益、频响、THD、SNR、SFDR 或物理时序裕量。
+- 所有通过结论必须绑定 ADC/DAC 频率、通道、包长、包数、捕获模式、ADC 相位和源模式，不能写成任意工况下连续无丢样。

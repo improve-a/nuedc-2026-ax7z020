@@ -56,6 +56,14 @@
 | CONFIRMED | AN9238 模块数字输出和 AN9767 模块数字输入均为 3.3 V 逻辑；两套 AX7Z020 原厂 XDC 均使用 LVCMOS33。 | 两模块原理图；AD9238/AD9767 datasheet；原厂 13/16 XDC | 上板前仍必须实测相关 Bank VCCO/跳帽。 |
 | CONFIRMED | 原厂 13 例程约 66.667 MHz ADC 时钟高于 AD9238-65 的 65 MSPS datasheet 上限，不能作为 M3 冻结频率。 | `13_ad9238_dma_hdmi` BD；AD9238 datasheet PDF 第 6 页 | M3 必须重新选择不超过 65 MHz 的采样频率并做时序约束。 |
 
+## M3 计划安装拓扑
+
+| 状态 | 计划 | 当前证据 | 未验证边界 |
+|---|---|---|---|
+| `PROPOSED / UNVERIFIED_ON_HARDWARE` | AN9238 计划安装于 J21；AN9767 计划安装于 J20，并以同轴线将 AN9767 模拟输出接到 AN9238 模拟输入，形成单板功能环回。 | 原厂 13/16 均提供过 J21 参考映射；模块接口和编码事实见 `docs/MODULE_FACTS.md`；路线见 `docs/M3_ROUTE_FREEZE_V1.0.md`。 | J20 AN9767 XDC 尚未建立；机械兼容、Pin 1 方向、J20/J21 信号审计、实际 Bank、Bank VCCO、模块 5 V 供电和双模块同时上电均未验证。 |
+
+该拓扑是工程计划，不是模块手册直接确认或已经上板确认的事实。J20 管脚必须依据 AX7Z020 原理图重新建立；扩展口固定 3.3 V 电源脚不能作为 FPGA Bank VCCO 的测量证据。
+
 ## 推断与待确认
 
 | 状态 | 事项 | 当前依据 | 需要的确认 |
