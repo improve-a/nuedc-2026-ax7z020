@@ -3,6 +3,7 @@
 ## 状态定义
 
 - `CONFIRMED`：有当前板手册、原理图或工程文件直接支持。
+- `USER_CONFIRMED`：用户明确确认当前实物安装或连接状态，但尚无工具、测量或实验室证据。
 - `INFERRED`：由文件组织或多个证据推断，但尚缺直接核验。
 - `UNVERIFIED`：需要实物照片、完整丝印、当前工程、模块原理图或上板测量确认。
 
@@ -24,6 +25,8 @@
 | CONFIRMED | 手册记录 HDMI 为 PL 侧输出接口，最高描述为 1080P@60Hz。 | `AX7Z020开发板用户手册.pdf`，PDF 第 35 页 | 实际分辨率取决于工程时序、像素时钟和显示器。 |
 | CONFIRMED | 手册记录底板有两个 40 针扩展口；每个扩展口包含电源、地和用户 IO，并明确警告 5V 设备不能直接连接 FPGA IO。 | `AX7Z020开发板用户手册.pdf`，PDF 第 45-48 页 | 具体模块接线必须再次核对扩展口表格和模块原理图。 |
 | CONFIRMED | 手册记录开发板输入电源为 DC 5V，VCCIO35 可经跳帽选择 3.3V、2.5V 或 1.8V。 | `AX7Z020开发板用户手册.pdf`，PDF 第 48 页 | 上板前必须实测跳帽和 Bank 电压，不能仅依赖默认值。 |
+| CONFIRMED | J20 的 `IO1_*` 信号全部位于 PL Bank 34；原理图以 R68（0 Ω）将 `VCC3V3` 接到 `VCCIO_34`。 | `hardware/01_原理图/ax7z010_ax7z020原理图.pdf`，PDF 第 2 页；J20 网络见 PDF 第 13 页 | 这是原理图连接证据；当前实物电压尚未测量，仍保留 `PHYSICAL_IO_MARGIN_UNVERIFIED`。 |
+| CONFIRMED | J20 Pin 1=GND、Pin 2=+5 V、Pin 37/38=GND、Pin 39/40=+3.3 V；J20 数字引脚为 Pin 3–36。 | `AX7Z020开发板用户手册.pdf`，PDF 第 45–47 页；开发板原理图 PDF 第 13 页 | Pin 35/36 在 AN9767 模块端为 NC。 |
 
 ## 工程证据（不等同实物事实）
 
@@ -56,15 +59,16 @@
 | CONFIRMED | AN9238 模块数字输出和 AN9767 模块数字输入均为 3.3 V 逻辑；两套 AX7Z020 原厂 XDC 均使用 LVCMOS33。 | 两模块原理图；AD9238/AD9767 datasheet；原厂 13/16 XDC | 上板前仍必须实测相关 Bank VCCO/跳帽。 |
 | CONFIRMED | 原厂 13 例程约 66.667 MHz ADC 时钟高于 AD9238-65 的 65 MSPS datasheet 上限，不能作为 M3 冻结频率。 | `13_ad9238_dma_hdmi` BD；AD9238 datasheet PDF 第 6 页 | M3 必须重新选择不超过 65 MHz 的采样频率并做时序约束。 |
 
-## M3 计划安装与激励拓扑
+## M3 正式安装与激励拓扑
 
-| 状态 | 计划 | 当前证据 | 未验证边界 |
+| 状态 | 事实/路线 | 当前证据 | 未验证边界 |
 |---|---|---|---|
-| `PROPOSED / UNVERIFIED_ON_HARDWARE` | AN9238 计划安装于 J21，作为 M3 高速 ADC；其数字输出进入 FPGA 采集链。 | 原厂 13 的 J21 DATA/CLK 与模块 40 针逻辑定义对应；模块接口和编码事实见 `docs/MODULE_FACTS.md`。 | 机械方向、Pin 1、实际 Bank、Bank VCCO、模块 5 V 供电、时钟/数据时序和上板行为均未验证。 |
-| `PROPOSED / UNVERIFIED_ON_HARDWARE` | `AD9361 TX / DAC1 -> 模拟同轴线 -> AN9238 AD1`，AD9361 只作为 M3 受控模拟激励源。 | 当前正式 M3 路线见 `docs/M3_ROUTE_FREEZE_V1.0.md` Revision V1.1。 | 作为模拟参考仍是 `UNVERIFIED_AS_ANALOG_REFERENCE`；AD9361 物理输出口、频率、衰减、波形/源、同轴接头、连接损耗、AN9238 安全输入范围及双方绝对模拟性能均未确认。 |
-| `OPTIONAL / DEFERRED_TO_M7` | AN9767 是项目目标 DAC 模块；J20 方案、正式数字接口和闭环统一推迟至 M7。 | AN9767 模块与原厂 J21 参考接口事实见 `docs/MODULE_FACTS.md`。 | J20 DATA/CLK/WRT、实际 Bank、Bank VCCO、完整 XDC、output delay、机械兼容、供电和模拟输出均未验证。 |
+| `USER_CONFIRMED` | AN9238 已安装于 J21，当前使用 AD1；其数字输出进入 FPGA 采集链。 | 用户确认；原厂 13 的 J21 DATA/CLK 与模块 40 针逻辑定义对应。 | 实物 PCB 修订、连接器方向、真实 VCCO、时钟/数据物理裕量和模拟性能未测量。 |
+| `USER_CONFIRMED` | AN9767 已安装于 J20，当前使用 DAC1；DAC1 已通过模拟同轴线连接 AN9238 AD1。 | 用户确认；正式路线见 `docs/M3_ROUTE_FREEZE_V1.2.md`。 | 增益电位器、负载、连接损耗、绝对输出/输入幅度和模拟性能未测量。 |
+| `USER_CONFIRMED` | AN9767、AN9238 当前供电正常，JTAG 和 UART 可用。 | 用户确认。 | 不升级为 `MEASURED`、`TOOL_VERIFIED` 或 `LAB_VERIFIED`；AN9767 是否亮灯不是门禁。 |
+| `CONFIRMED` | AN9767 DAC1 的 Pin 3–18 逐项对应 J20 Bank 34；DAC2 的 Pin 19–34 也连接 FPGA，因此 M3 必须把未使用 DAC2 驱动为安全中点静态状态。 | 开发板手册 PDF 第 45–47 页、开发板原理图 PDF 第 2/13 页、AN9767 手册 PDF 第 8–9 页、模块原理图 PDF 第 1 页。 | 完整 PACKAGE_PIN、方向和状态表见 M3 J20 审计；不从原厂 J21 XDC 反推。 |
 
-上述 M3 拓扑是工程计划，不是 AD9361 或 AN9238 的独立模拟性能确认。扩展口固定 3.3 V 电源脚不能作为 FPGA Bank VCCO 的测量证据；raw 观察出口通过前不得开启 AD9361 TX。
+当前系统不存在也不使用 AD9361。上述 M3 拓扑是工程实现路线与用户确认的连接状态，不是 AN9767 或 AN9238 的独立模拟性能确认；实测前持续保留 `M3_LAB_PENDING`、`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` 和 `PHYSICAL_IO_MARGIN_UNVERIFIED`。
 
 ## 推断与待确认
 
@@ -76,5 +80,5 @@
 | UNVERIFIED | 当前底板/核心板的 PCB 修订版本及是否与 REV1.0 手册和 2019 原理图完全一致。 | 尚未查看实物丝印和 PCB 版本。 | 拍摄正反面、版本号、跳帽和关键芯片。 |
 | UNVERIFIED | 手中 AN9238 实物的 PCB 修订、连接器方向、输入校准、通道偏差、OTR行为和最高可靠采样率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、直流点和时钟/数据实测。 |
 | UNVERIFIED | 手中 AN9767 实物的 PCB 修订、连接器方向、两个增益电位器设置、负载、重建滤波和最高可靠更新率。 | 型号与资料已确认，但本轮未查看实物或测量。 | 模块正反面照片、上电前连通/电压检查、三点码值和时钟/数据实测。 |
-| UNVERIFIED | 当前各 PL Bank 的真实供电电压及扩展口模块的 I/O 标准兼容性。 | 手册说明部分 VCCIO 可调，但未检查跳帽和模块。 | 上电前检查原理图、跳帽位置并用万用表测量。 |
+| UNVERIFIED | 当前各 PL Bank 的真实供电电压及扩展口模块的 I/O 标准兼容性。 | 原理图确认 J20/Bank 34 的设计值为 3.3 V；J21/Bank 35 可调，但本轮没有实测。 | 首次下载前检查实物配置并用万用表测量；原理图连接不能替代实物读数。 |
 | CONFIRMED | 本机工具链采用 Vivado/SDK/XSCT 2019.1，不使用 Vitis；原厂2017.4工程保持只读，M0 新工程已完成仿真、综合、实现和板测。 | `docs/TOOLCHAIN_STATUS.md`；`work/00_m0_base/reports/M0_BUILD_STATUS.md` | 不代表原厂例程已重新构建，也不扩展为 ADC/DAC/DMA/DDR 数据路径验证。 |

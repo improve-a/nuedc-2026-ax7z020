@@ -1,6 +1,6 @@
 # AX7Z020 电赛 FPGA 基线架构与复用方案
 
-> 历史规划说明：本文主体形成于 M0 实现前。M0、M1、M2 现已完成并冻结；当前事实以 `docs/CURRENT_STATUS.md`、`docs/M0_M2_FINAL_ARCHITECTURE.md` 和各阶段报告为准。M3 尚未实施，M3 上位路线以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为主依据。
+> 历史规划说明：本文主体形成于 M0 实现前。M0、M1、M2 现已完成并冻结，M3 AN9238 数字子系统已实现；当前事实以 `docs/CURRENT_STATUS.md`、`docs/M0_M2_FINAL_ARCHITECTURE.md` 和各阶段报告为准。M3 上位路线以 `docs/M3_ROUTE_FREEZE_V1.2.md` 为唯一依据，旧 V1.1 路线只保留作历史审计。
 
 ## 1. 文档定位与证据边界
 
@@ -24,23 +24,23 @@
 - DMA 第一版只使用 Simple S2MM，主要用于有界原始数据或中间结果抓取。
 - PS 使用裸机软件，承担配置、DMA缓冲、缓存维护、中断和低速结果交互。
 - 原始数据调试旁路不得反压实时 DSP 主路径。
-- HDMI、Linux、HLS、SG DMA 和 Ethernet 连续上传不是第一版必需功能。M3 使用现有 AD9361 TX/DAC1 作为外部模拟激励，不开发或重构其发射链路；AN9767 正式数据路径、FIFO、双缓冲和闭环状态为 `OPTIONAL / DEFERRED_TO_M7`。
+- HDMI、Linux、HLS、SG DMA 和 Ethernet 连续上传不是第一版必需功能。M3 使用 AN9767 DAC1@J20 的最小安全测试源作为外部模拟激励；完整 DAC FIFO、MM2S/SG、DDR 回放、双缓冲、DUC 和双通道动态输出状态为 `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`。
 - 所有时钟、位宽、编码、帧长和抽取率先参数化；确认实物和指标后再冻结数值。
 
-### 2.1 M3 V1.1 路线覆盖
+### 2.1 M3 V1.2 路线覆盖
 
-当前 M3 计划拓扑为 `PROPOSED / UNVERIFIED_AS_ANALOG_REFERENCE`：`AD9361 TX / DAC1 -> 模拟同轴线 -> AN9238 AD1 -> adc_interface -> adc_async_fifo -> sample_format -> 非阻塞 debug FIFO -> packetizer -> M2 Simple S2MM -> HP0 -> DDR`。AD9361 只作为受控模拟激励，不进入数字 `source_mux`；AN9767 状态为 `OPTIONAL / DEFERRED_TO_M7`。
+当前 M3 正式拓扑为：`AX7Z020 FPGA -> J20 -> AN9767 DAC1 -> 模拟同轴线 -> AN9238 AD1 -> J21 -> adc_input_capture -> adc_async_fifo -> sample_format -> adc_debug_packetizer -> m3_dma_source_mux -> M2 Simple S2MM -> HP0 -> DDR`。AN9767 是独立外部模拟激励，不进入数字 `source_mux`；当前系统不存在也不使用 AD9361。
 
 M3 正式采用四级门禁：
 
 | 门禁 | 含义 |
 |---|---|
-| `HARDWARE_READY_PASS` | AN9238、同轴连接、相关供电/Bank 和基本上电安全 |
-| `DIGITAL_PASS` | AN9238 黄金模型、RTL/协议、CDC、约束、实现和冻结基线回归 |
-| `EXTERNAL_STIMULUS_CAPTURE_PASS` | 声明工况下 AD9361 激励变化在 AN9238 数据中稳定、可重复 |
+| `HARDWARE_READY_PASS` | AN9767@J20、AN9238@J21、同轴连接、相关供电/Bank 和基本上电安全 |
+| `DIGITAL_PASS` | AN9238 与 AN9767 最小接口的 RTL/协议、CDC、约束、实现和冻结基线回归 |
+| `AN9767_STIMULUS_CAPTURE_PASS` | 声明的安全工况下 AN9767 DAC1 码值变化在 AN9238 AD1 数据中稳定、可重复 |
 | `LAB_PASS` | 独立仪器验证绝对幅度、频响、失真和物理时序裕量 |
 
-数字验证与硬件准备并行推进；只有 `M3_DIGITAL_PASS` 和 `M3_HARDWARE_READY_PASS` 均满足后才能正式做 raw 抓取。raw 出口通过、DMA 已武装且状态清理完成后才能开启 AD9361 TX。`M3_LAB_PENDING` 不阻止进入 M4，但必须持续保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。
+数字验证与硬件准备并行推进；只有 `M3_DIGITAL_PASS` 和 `M3_HARDWARE_READY_PASS` 均满足后才能正式做 raw 抓取。首次板级动作先确定性加载并保持 `0x2000`；固定中点捕获通过后才从 PRESET_1 开始动态测试。`M3_LAB_PENDING` 不阻止进入 M4，但必须持续保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` 和 `PHYSICAL_IO_MARGIN_UNVERIFIED`。
 
 ## 3. 已冻结参数与剩余占位符
 
@@ -63,8 +63,8 @@ M3 正式采用四级门禁：
 | `FFT_N`、`FFT_W` | FFT点数和输入宽度 | 由频率分辨率、延迟和资源确定 |
 | `PACKET_WORDS` | 一次DMA调试包的输出字数 | AXI-Lite可配置，提交时锁存 |
 | `DMA_TDATA_W` | DMA流数据宽度 | 参数化为字节整数倍；在吞吐预算后选定 |
-| `DAC_MODEL` | M7目标DAC模块 | 冻结为AN9767/AD9767，双通道14-bit、straight binary、Dual Port |
-| `DAC_SAMPLE_RATE_HZ` | AN9767 更新率 | 参数；必须`<=125_000_000`，仅在 `OPTIONAL / DEFERRED_TO_M7` 的正式 AN9767 路径中冻结 |
+| `DAC_MODEL` | M3最小激励与M7正式DAC模块 | 冻结为AN9767/AD9767，双通道14-bit、straight binary、Dual Port；M3只动态使用DAC1 |
+| `DAC_UPDATE_HZ` | M3 AN9767 更新率 | 参数；必须`<=125_000_000`，由M3时钟结构、时序约束和安全低频测试模式冻结 |
 
 ## 4. 推荐第一版系统架构
 
@@ -295,14 +295,14 @@ PS不应承担：
 - HDMI/VDMA显示链路。
 - Linux、Qt、OpenCV和HLS。
 - SG DMA、cyclic descriptor ring及连续原始数据上传。
-- 正式 AN9767 输出、DUC、通用波形回放和闭环；全部为 `OPTIONAL / DEFERRED_TO_M7`。M3 只使用现有 AD9361 TX/DAC1 作为外部模拟激励。
+- 正式连续 AN9767 输出、DUC、通用波形回放、DAC FIFO、双缓冲和双通道动态输出；全部为 `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`。M3 只实现 AN9767 DAC1 的最小安全测试源，并把未使用 DAC2 固定为安全中点状态。
 - Ethernet/LWIP原始数据传输。
 - 未确认需求的第二ADC通道。
 - 在DMA活动时动态原地改写缓冲区。
 
 ## 8. M0–M7分阶段实现顺序
 
-本节保留分阶段规划。M0、M1、M2 已完成并冻结；M3–M7 尚未实施，不能把规划内容当成当前工程状态。
+本节保留分阶段规划。M0、M1、M2 已完成并冻结；M3 AN9238 数字子系统已实现，AN9767 拓扑纠偏正在进行；M4–M7 尚未实施，不能把规划内容当成当前工程状态。
 
 ### M0：新工程骨架和时钟复位
 
@@ -331,17 +331,17 @@ PS不应承担：
 - 推荐ILA：DMA入口AXIS四信号、packet计数、S2MM IRQ/error、调试FIFO水位。
 - 尚需硬件：AX7Z020和DDR；不需要ADC/DAC。
 
-### M3：AN9238 采集、raw 观察与 AD9361 外部激励
+### M3：AN9238 采集、raw 观察与 AN9767 最小安全激励
 
-M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为准。高层顺序冻结为：
+M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.2.md` 为准。高层顺序冻结为：
 
-1. **M3-0 硬件和上电检查**：审计 AN9238@J21 安装、实际 Bank、Bank VCCO、模块 5 V 供电、AD9361 TX/DAC1 到 AN9238 AD1 的同轴连接、FPGA/UART/M0 控制面；TX 初始关闭或最大可用衰减。
+1. **M3-0 硬件和上电检查**：审计 AN9767@J20/DAC1、AN9238@J21/AD1、Bank/VCCO/IOSTANDARD、模块供电、同轴连接、FPGA/UART/M0/M2 控制面；所有动态源默认停止并保持 `0x2000`。
 2. **M3-1 AN9238 数字采样接口**：建立 ADC 时钟/输入寄存、generated clock、input delay、相位候选、offset-binary 转换、异步 FIFO、overflow/watermark 和可选 OTR 统计；不得沿用原厂约 66.667 MHz。
 3. **M3-2 ADC raw→DMA→DDR**：完成 `adc_interface -> adc_async_fifo -> sample_format -> 非阻塞 debug FIFO -> packetizer -> M2 S2MM -> HP0 -> DDR`；悬空或未知输入只能得到 `M3_RAW_PATH_SMOKE_PASS`，受控输入和明确工况下才能取得 `M3_RAW_CAPTURE_PASS`。
-4. **M3-3 AD9361 受控激励动态采集**：raw 出口通过、DMA 武装和状态清理完成后，最后开启最低风险 TX；记录频率、衰减、模式、波形/源、采样率、相位、通道、包长和包数，取得 `M3_EXTERNAL_STIMULUS_CAPTURE_PASS`。
-5. **M3-4 稳定性与基线回归**：验证多次启停、软复位、FIFO 清理、无旧包、DMA timeout/error recovery、多包/包长、多档 ADC 相位、多档 AD9361 激励及 M0/M1/M2 全量回归；使用新 RUN_ID 和单一冻结源码快照，禁止拼接旧 PASS。
+4. **M3-3 AN9767 最小安全激励**：实现确定性中点初始化、FIXED_MID、三档 TWO_LEVEL、安全 RAMP/SINE_LUT、控制 CDC、J20 XDC 和数字时序观测；不实现 MM2S/SG/DDR 波形回放。
+5. **M3-4 板级环回、稳定性与基线回归**：经用户明确允许后先完成固定中点短包捕获，再从 PRESET_1 逐级测试；覆盖多次启停、软复位、FIFO 清理、DMA recovery、多包/包长、多档 ADC 相位及 M0/M1/M2 全量回归；使用新 RUN_ID 和单一冻结源码快照，禁止拼接旧 PASS。
 
-正式进入 M4 必须同时具备 `M3_HARDWARE_READY_PASS`、`M3_DIGITAL_PASS`、`M3_RAW_CAPTURE_PASS`、`M3_EXTERNAL_STIMULUS_CAPTURE_PASS` 和 `M3_STABILITY_PASS`，并公开保留 `M3_LAB_PENDING` 与 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。所有抓取结论绑定完整声明工况，不声称任意工况下连续无丢样。
+正式进入 M4 必须同时具备 `M3_HARDWARE_READY_PASS`、`M3_DIGITAL_PASS`、`M3_RAW_CAPTURE_PASS`、`M3_AN9767_STIMULUS_CAPTURE_PASS` 和 `M3_STABILITY_PASS`，并公开保留 `M3_LAB_PENDING`、`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` 与 `PHYSICAL_IO_MARGIN_UNVERIFIED`。所有抓取结论绑定完整声明工况，不声称任意工况下连续无丢样。
 
 ### M4：去直流和FIR
 
@@ -356,7 +356,7 @@ M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.0.m
 
 - 输入：滤波后实数样本、NCO频率字、抽取率和位宽/缩放方案。
 - 输出：I/Q基带流、低速抽取流和频率/相位配置快照。
-- PASS条件：数字直注与黄金模型为第一证据；测试单音被搬移到期望基带，I/Q符号、抽取相位和输出valid速率正确，CIC增长不溢出，混叠抑制满足题目预算。AD9361 外部激励采集只作为系统集成证据。
+- PASS条件：数字直注与黄金模型为第一证据；测试单音被搬移到期望基带，I/Q符号、抽取相位和输出valid速率正确，CIC增长不溢出，混叠抑制满足题目预算。AN9767→AN9238 外部环回只作为系统集成证据。
 - 推荐仿真：正负频偏单音、多音、带外干扰、相位连续的配置切换、不同抽取率和满量程输入。
 - 推荐ILA：NCO相位高位、I/Q混频结果、CIC integrator/comb溢出摘要、抽取脉冲和输出valid。
 - 尚需硬件：比赛采样率、目标带宽和频率分辨率必须明确；ADC可用内部源替代到最后联调。
@@ -365,14 +365,14 @@ M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.0.m
 
 - 输入：原始/基带/抽取后流，`FFT_N`或检测窗口长度，门限和平均策略。
 - 输出：FFT频谱或峰值、能量、bin、门限判决、事件时间戳和AXI-Lite结果快照。
-- PASS条件：Python 定点黄金向量为第一证据；整bin、非整bin、bin边界、双音、噪声和多个初始相位与参考一致；窗口和`TLAST`无错位；事件不因PS读取慢而丢失。AD9361 外部激励扫频为第二证据，不替代黄金模型。
+- PASS条件：Python 定点黄金向量为第一证据；整bin、非整bin、bin边界、双音、噪声和多个初始相位与参考一致；窗口和`TLAST`无错位；事件不因PS读取慢而丢失。AN9767→AN9238 安全小幅扫频为第二证据，不替代黄金模型。
 - 推荐仿真：bit-accurate定点向量、窗口函数、饱和/缩放模式、峰值并列、门限抖动和连续帧。
 - 推荐ILA：FFT帧开始/结束、输入/输出valid、bin索引、幅度/能量、峰值更新、判决和事件FIFO状态。
 - 尚需硬件：题目判决指标、FFT必要性、允许延迟和动态范围；硬件ADC并非算法单元仿真的前置条件。
 
 ### M7：DAC或显示等扩展功能
 
-- 状态：`OPTIONAL / DEFERRED_TO_M7`。
+- 状态：`FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`；M3 最小安全测试源保留为已建立的诊断入口。
 - 输入：已稳定的M0–M6基线、AN9767资料、明确的输出/显示需求，以及实测电气/增益/负载条件。
 - 输出：正式 DAC 数据路径、straight-binary 格式转换、DAC FIFO、underflow、双缓冲、停止/重启/恢复，以及 DDS、回放和 DSP 输出源；可选 DUC/插值、低速显示或网络调试扩展不得改变主路径已冻结接口。
 - PASS条件：DAC无欠载、编码/时钟正确且缓冲只在所有权切换后更新；正式闭环可重复；显示/网络扩展关闭时不影响实时链路。独立仪器完成前仍保留 `M3_LAB_PENDING` 和绝对模拟性能未验证状态。
@@ -384,13 +384,13 @@ M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.0.m
 
 ### 9.1 硬件与电气
 
-- AN9238 实物 PCB 修订、连接器方向及是否与当前手册/原理图完全一致；AN9767 对应问题推迟至 M7。
+- AN9238/AN9767 实物 PCB 修订、连接器方向及是否与当前手册/原理图完全一致。
 - AN9238已冻结为双12-bit offset binary、标称-5V～+5V、最高65 MSPS；仍需确认校准、源阻抗、通道同步和OTR用途。
 - AN9767已冻结为双14-bit straight binary、Dual Port、最高125 MSPS；仍需确认可调增益、负载、实际输出范围和重建滤波。
-- AN9238 数字侧资料为 3.3 V，仍需实测 FPGA 对应 Bank VCCO/跳帽并确认兼容；AN9767 对应 Bank 问题属于 M7。
+- AN9238 与 AN9767 数字侧资料均为 3.3 V；J20/Bank 34 原理图为 3.3 V，J21/Bank 35 可调，仍需实测对应 VCCO/跳帽并确认兼容。
 - 相关Bank实际供电电压、跳帽位置和上电测量结果。
-- AN9238 数据、时钟、overrange 等信号的连接器和 FPGA 管脚；AD9361 TX 物理输出口、同轴接头、连接方向及安全输入范围。
-- AN9238由FPGA供钟；需冻结不超过65MHz的频率、相位/抖动、generated clock和input delay。AN9767 的不超过125MHz CLK/WRT关系、ODDR/IOB和output delay推迟到M7冻结。
+- AN9238 数据、时钟、overrange 等信号的连接器和 FPGA 管脚；AN9767 DAC1 物理输出口、同轴接头、连接方向、增益设置及安全输入范围。
+- AN9238由FPGA供钟；需冻结不超过65MHz的频率、相位/抖动、generated clock和input delay。AN9767 M3 接口必须冻结不超过125MHz的 CLK/WRT关系、ODDR/IOB和output delay，物理裕量仍待测量。
 - 是否需要单通道还是双通道，以及双通道同步、相位和幅度误差指标。
 
 ### 9.2 工具和工程基线
@@ -419,7 +419,7 @@ M3 的详细状态、工况字段和 PASS 边界以 `docs/M3_ROUTE_FREEZE_V1.0.m
 
 M3 的最小基建链路是：
 
-AD9361 TX/DAC1 → 模拟同轴线 → AN9238 AD1 → 安全 CDC → 规范化样本 → 非阻塞调试支路 → M2 Simple S2MM → HP0 → DDR；同时保留独立数字源和 M1 回归入口。AD9361 不进入数字 `source_mux`，raw 观察出口通过前不得开启 TX。
+AX7Z020 FPGA → J20 → AN9767 DAC1 → 模拟同轴线 → AN9238 AD1 → J21 → 安全 CDC → 规范化样本 → 非阻塞调试支路 → M2 Simple S2MM → HP0 → DDR；同时保留 ADC 内部测试源和 M1 回归入口。AN9767 不进入数字 `source_mux`，复位默认固定并实际装载 `0x2000`。
 
 M4 开始的最小处理闭环是：
 

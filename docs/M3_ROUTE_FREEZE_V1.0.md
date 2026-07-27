@@ -1,5 +1,11 @@
 # AX7Z020 M3 路线冻结 V1.1
 
+> **SUPERSEDED_BY_M3_ROUTE_FREEZE_V1.2**
+>
+> **DO_NOT_USE_FOR_CURRENT_IMPLEMENTATION**
+>
+> 本文件保留 Revision V1.0/V1.1 的历史内容和错误路线，作为审计记录；当前实施唯一依据是 `docs/M3_ROUTE_FREEZE_V1.2.md`。不得从本文件恢复 AD9361 激励路线。
+
 Revision：`V1.1`
 
 正式开发分支：`feat/m3-an9238-acquisition`
