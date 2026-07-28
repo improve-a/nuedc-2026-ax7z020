@@ -6,37 +6,24 @@ STIMULUS_SOURCE = AN9767_DAC1
 ACTIVE_ADC_INPUT = AN9238_AD1
 DAC_CONNECTOR = J20
 ADC_CONNECTOR = J21
+FINAL_RUN_ID = m3_final_20260728_1138_87df871
+FINAL_GIT_HEAD = 87df871fc972f174f4e4065060ecc0bb4677c124
+FINAL_SOURCE_MANIFEST_SHA256 = D0F1B087B2FAFFFAB9F69816200FEB971034E8E0322D54D2142DDB8EC17C3FB3
+M3_ENTER_M4_PASS
 M3_LAB_PENDING
 ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED
 PHYSICAL_IO_MARGIN_UNVERIFIED
 ```
 
-Starting implementation baseline: `83aa8c8699c063ac78196f9de8ecb8a96164f11d`.
-The historical wrong-route documentation commit remains in history and is
-superseded by the V1.2 correction commit. The AN9238/M2 implementation is
-preserved.
+The final run includes 26 simulations, ten OOC synthesis tops, full
+implementation, timing/DRC/CDC/IO/methodology audits, bit/HDF, SDK/ELF,
+artifact hashes, ordered safe board stimulus/capture, stability and recovery
+tests, and fresh M0-M2 regressions.
 
-Final corrected offline run:
+The prior recovery failure was traced to asymmetric destination-only reset of
+a toggle CDC and is resolved by commit
+`87df871fc972f174f4e4065060ecc0bb4677c124`. Directed simulation and the full
+board recovery sequence pass after the fix.
 
-```text
-RUN_ID = topology_v2_20260727_235800_final_r2
-SOURCE_GIT_HEAD = 5a82c625e26720a94804cb7fe8ecd401ac121b14
-SOURCE_MANIFEST_SHA256 = 6CD4344D2B18E41ED6ACB4D2CA5BCC5A3BA2B0D0CB73E6D84136CA25745CFF18
-SIMULATION = 25/25 PASS
-OOC = 10/10 PASS
-IMPLEMENTATION = PASS
-SOFTWARE_BUILD = PASS
-OCM_LINK_AUDIT = PASS
-M3_TOPOLOGY_CORRECTION_PASS
-M3_AN9767_DIGITAL_IF_PASS
-M3_CORRECTED_OFFLINE_DIGITAL_PASS
-M3_AUTOMATABLE_WORK_COMPLETE
-```
-
-The run includes the J20 audit, AN9767 source/interface/control CDC, AXI
-register/status expansion, four new tests, full original M3 regression,
-corrected XDC, complete implementation audit gates, bit/HDF, SDK/ELF, source
-and artifact SHA-256 records, and safe bare-metal commands.
-
-No corrected image has been programmed, no ELF has run, no J20 clock has been
-driven, and no board capture has been performed.
+Final board state: DAC1 stopped at `0x2000`, fatal `0`, DAC error `0`, OTR `0`,
+drops `0`, overflow `0`, no DMA error and guards intact.
