@@ -234,9 +234,9 @@ module m3_top #(
         else if(mux_reject&&!mux_reject_prev_q)error_code=m3_pkg::ERR_COMMIT_ACTIVE;
         else error_code=m3_pkg::ERR_NONE;
     end
-    assign status_word={20'd0,capture_fatal_axi,packetizer_fatal,mux_select,commit_pending,config_valid,
-        fifo_rd_busy,fifo_wr_busy,mmcm_locked,producer_done_axi,producer_active_axi,packetizer_busy,
-        (!packetizer_busy&&!producer_active_axi)};
+    assign status_word={19'd0,soft_reset_active,capture_fatal_axi,packetizer_fatal,mux_select,commit_pending,config_valid,
+                        fifo_rd_busy,fifo_wr_busy,mmcm_locked,producer_done_axi,producer_active_axi,packetizer_busy,
+                        (!packetizer_busy&&!producer_active_axi)};
 
     m3_ctrl_regs u_regs(
         .shadow_source_mode_o(shadow_source),.shadow_capture_format_o(shadow_format),.shadow_sample_count_o(shadow_count),

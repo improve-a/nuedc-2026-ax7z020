@@ -91,6 +91,7 @@ $sources = @(
     (Join-Path $m3 'sim\tb\tb_adc_async_fifo.sv'),
     (Join-Path $m3 'sim\tb\tb_m3_ctrl_regs.sv'),
     (Join-Path $m3 'sim\tb\tb_capture_controller_negative.sv'),
+    (Join-Path $m3 'sim\tb\tb_cdc_toggle_sync.sv'),
     (Join-Path $m3 'sim\tb\tb_cdc_snapshot.sv'),
     (Join-Path $m3 'sim\tb\tb_an9767_test_source.sv'),
     (Join-Path $m3 'sim\tb\tb_an9767_dac1_interface.sv'),
@@ -115,6 +116,7 @@ try {
         tb_adc_input_capture = 'M3_ADC_INPUT_CAPTURE_PASS'
         tb_m3_ctrl_regs = 'M3_CTRL_REGS_AXI_PASS'
         tb_capture_controller_negative = 'M3_CAPTURE_CONTROLLER_NEGATIVE_PASS'
+        tb_cdc_toggle_sync = 'M3_CDC_TOGGLE_ASYMMETRIC_RESET_PASS'
         tb_cdc_snapshot = 'M3_CDC_SNAPSHOT_PASS'
         tb_an9767_test_source = 'M3_AN9767_TEST_SOURCE_PASS'
         tb_an9767_dac1_interface = 'M3_AN9767_DAC1_INTERFACE_PASS'

@@ -116,6 +116,7 @@
 #define ST_CONFIG_VALID 0x080U
 #define ST_COMMIT_BUSY  0x100U
 #define ST_MUX_ADC      0x200U
+#define ST_SOFT_RESET   0x1000U
 
 #define SRC_EXTERNAL    0U
 #define SRC_COUNTER     1U
@@ -272,8 +273,8 @@ static int wait_idle(void)
     u32 i,sr;snapshot_t s;
     for(i=0;i<1000U;++i){
         sr=XAxiDma_ReadReg(Dma.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET);
-        if(take_snapshot(&s)==XST_SUCCESS&&(s.status&ST_IDLE)&&(s.status&ST_MMCM_LOCKED)&&
-            !(s.status&(ST_PACKET_BUSY|ST_PRODUCER|ST_FIFO_WR_BUSY|ST_FIFO_RD_BUSY|ST_COMMIT_BUSY))&&
+        if(take_snapshot(&s)==XST_SUCCESS&&s.fatal==0U&&(s.status&ST_IDLE)&&(s.status&ST_MMCM_LOCKED)&&
+            !(s.status&(ST_PACKET_BUSY|ST_PRODUCER|ST_FIFO_WR_BUSY|ST_FIFO_RD_BUSY|ST_COMMIT_BUSY|ST_SOFT_RESET))&&
             !(m2r(0x002cU)&1U)&&!(sr&XAXIDMA_ERR_ALL_MASK)&&
             (sr&(XAXIDMA_IDLE_MASK|XAXIDMA_HALTED_MASK)))return XST_SUCCESS;
     }
@@ -354,9 +355,12 @@ static int recover_path(void)
     u32 i;XAxiDma_IntrDisable(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);mw(R_COMMAND,CMD_DAC_FORCE_MID|CMD_ABORT);XAxiDma_Reset(&Dma);
     for(i=0;i<WAIT_LIMIT&&!XAxiDma_ResetIsDone(&Dma);++i){}if(i==WAIT_LIMIT)return XST_FAILURE;
     mw(R_ERROR_W1C,0xffffffffU);mw(R_COMMAND,CMD_SOFT_RESET);
-    for(i=0;i<1000U;++i)if(wait_idle()==XST_SUCCESS){
+    for(i=0;i<1000U;++i){
+        if(wait_idle()==XST_SUCCESS){
+            mw(R_ERROR_W1C,0xffffffffU);
+            if(wait_idle()==XST_SUCCESS)return dac_force_mid();
+        }
         mw(R_ERROR_W1C,0xffffffffU);
-        return dac_force_mid();
     }
     return XST_FAILURE;
 }
@@ -413,7 +417,7 @@ static int capture_once(u32 source,u32 format,u32 samples,u32 discard,u32 fixed,
         (unsigned long)after.fifo_hwm,(unsigned long)after.otr,(unsigned long)sr);
     rc=XST_SUCCESS;
 fail:
-    if(rc!=XST_SUCCESS){slot->state=SLOT_FAILED;xil_printf("M3_CAPTURE_FAIL slot=%c source=%lu samples=%lu stage=%lu fatal=%08lx dmasr=%08lx irq_last=%08lx irq_err=%lu\r\n",slot->name,(unsigned long)source,(unsigned long)samples,(unsigned long)stage,(unsigned long)mr(R_FATAL),(unsigned long)XAxiDma_ReadReg(Dma.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)IrqLast,(unsigned long)IrqErr);recover_path();}
+    if(rc!=XST_SUCCESS){slot->state=SLOT_FAILED;xil_printf("M3_CAPTURE_FAIL slot=%c source=%lu samples=%lu stage=%lu fatal=%08lx last_error=%08lx status=%08lx dmasr=%08lx irq_last=%08lx irq_err=%lu\r\n",slot->name,(unsigned long)source,(unsigned long)samples,(unsigned long)stage,(unsigned long)mr(R_FATAL),(unsigned long)mr(R_LAST_ERROR),(unsigned long)mr(R_STATUS),(unsigned long)XAxiDma_ReadReg(Dma.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)IrqLast,(unsigned long)IrqErr);recover_path();}
     else {slot->state=SLOT_FREE;if(commit_config(source,format,samples,discard,fixed,seed,0U)!=XST_SUCCESS)rc=XST_FAILURE;}
     return rc;
 }
@@ -467,7 +471,7 @@ static int recovery_tests(void)
     if(negative_active_command(CMD_ABORT,0U)!=XST_SUCCESS)return XST_FAILURE;
     if(negative_short_btt()!=XST_SUCCESS)return XST_FAILURE;
     if(capture_once(SRC_COUNTER,FORMAT_RAW,258U,0,0,1U,0,0,1)!=XST_SUCCESS)return XST_FAILURE;
-    mw(R_COMMAND,CMD_SOFT_RESET);if(recover_path()!=XST_SUCCESS)return XST_FAILURE;
+    if(recover_path()!=XST_SUCCESS)return XST_FAILURE;
     if(capture_once(SRC_FIXED,FORMAT_RAW,258U,0,0x5a5U,1U,1,1,1)!=XST_SUCCESS)return XST_FAILURE;
     xil_printf("M3_RECOVERY_PASS odd_reject=1 start_busy=1 commit_active=1 abort=1 short_btt=1 soft_reset=1 post_fatal=1\r\n");return XST_SUCCESS;
 }
