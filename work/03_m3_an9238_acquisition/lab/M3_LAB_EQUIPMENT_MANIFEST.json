@@ -1,0 +1,17 @@
+{
+  "run_id": "m3_lab_20260728_220126_616c74f",
+  "status": "PENDING_RUNTIME_DISCOVERY",
+  "required_models": [
+    "DG4162",
+    "DS1102E"
+  ],
+  "uart": {
+    "resource": "ASRL4::INSTR",
+    "port": "COM4",
+    "baud": 115200,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "flow_control": "none"
+  }
+}
