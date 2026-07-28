@@ -1,0 +1,61 @@
+{
+  "dg4162": {
+    "numeric_control": "PASS",
+    "output_forced_off": true,
+    "settings": {
+      "amplitude_vpp": 5.0,
+      "frequency_hz": 1000.0,
+      "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+      "load": "INFINITY",
+      "offset_v": 0.0,
+      "output": "OFF",
+      "phase_deg": 0.0,
+      "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+      "scpi_errors": [
+        "",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "-410,\"Query INTERRUPTED\"",
+        "0,\"No error\""
+      ],
+      "timestamp": "2026-07-28T22:44:00.606+08:00",
+      "waveform": "SIN"
+    }
+  },
+  "ds1102e": {
+    "numeric_measurements": "PROBE_AFTER_M3_LOAD",
+    "raw_waveform": "PROBE_AFTER_M3_LOAD",
+    "screenshot": "OPTIONAL_NOT_REQUIRED",
+    "settings": {
+      "acquisition_type": "NORMAL",
+      "average_count": "16",
+      "ch1_bandwidth_limit": "ON",
+      "ch1_coupling": "DC",
+      "ch1_display": "1",
+      "ch1_offset_v": "0.000e+00",
+      "ch1_probe": "1.000e+00",
+      "ch1_scale_v_per_div": "1.000e-02",
+      "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+      "memory_depth": "16384",
+      "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+      "sample_rate_hz": "25000.000000",
+      "scpi_errors": [
+        "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+      ],
+      "time_scale_s_per_div": "1.000e-02",
+      "timestamp": "2026-07-28T22:44:00.606+08:00",
+      "trigger_mode": "EDGE",
+      "trigger_source": "CH1",
+      "trigger_sweep": "AUTO",
+      "waveform_points_mode": "NORMAL"
+    }
+  },
+  "run_id": "m3_lab_20260728_224500_616c74f"
+}

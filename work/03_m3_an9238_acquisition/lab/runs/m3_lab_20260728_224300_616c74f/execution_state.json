@@ -1,0 +1,18 @@
+{
+  "artifact_source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+  "error": "RAMP: scope frequency gate failed measured=2305.0326546292945 expected=19.0 tolerance=0.19",
+  "formal_m3_evidence_commit": "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+  "git_head": "1ef2e908a9d746fc79b7b7fb797585f6195281ec",
+  "lab_only_worktree_entries_at_run_start": [
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_EQUIPMENT_MANIFEST.json",
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_SCPI_CAPABILITIES.json",
+    " M work/03_m3_an9238_acquisition/lab/scripts/m3_lab_common.py",
+    " M work/03_m3_an9238_acquisition/lab/scripts/run_m3_lab.py",
+    "?? work/03_m3_an9238_acquisition/lab/runs/"
+  ],
+  "result": "M3_LAB_HARD_BLOCKED",
+  "run_id": "m3_lab_20260728_224300_616c74f",
+  "stage": "BLOCKED",
+  "started": "2026-07-28T22:40:22.681+08:00",
+  "updated": "2026-07-28T22:41:05.675+08:00"
+}

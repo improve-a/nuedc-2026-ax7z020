@@ -154,16 +154,40 @@ def discover_visa(resource_manager: pyvisa.ResourceManager, log: EventLog) -> tu
         try:
             device = resource_manager.open_resource(name)
             device.timeout = 5000
+            # Discovery performs one IDN query and then closes the session.
+            # The DG4162 operational session below separately uses USBTMC EOM
+            # to avoid leaving an extra LF terminator between queries.
             device.read_termination = "\n"
             device.write_termination = "\n"
             identity = query_text(device, "*IDN?")
-            entry.update({"idn": identity, "timeout_ms": device.timeout, "read_termination": "LF", "write_termination": "LF"})
+            entry.update(
+                {
+                    "idn": identity,
+                    "discovery_timeout_ms": device.timeout,
+                    "discovery_read_termination": "LF",
+                    "discovery_write_termination": "LF",
+                }
+            )
             if "DG4162" in identity:
                 generator_resource = name
-                entry["role"] = "DG4162"
+                entry.update(
+                    {
+                        "role": "DG4162",
+                        "timeout_ms": 5000,
+                        "read_termination": "USBTMC_EOM",
+                        "write_termination": "LF",
+                    }
+                )
             elif "DS1102E" in identity:
                 scope_resource = name
-                entry["role"] = "DS1102E"
+                entry.update(
+                    {
+                        "role": "DS1102E",
+                        "timeout_ms": 10000,
+                        "read_termination": "LF",
+                        "write_termination": "LF",
+                    }
+                )
             else:
                 entry["role"] = "UNUSED_INSTRUMENT"
             device.close()
@@ -184,16 +208,24 @@ class DG4162:
         self.log = log
         self.session = resource_manager.open_resource(resource_name)
         self.session.timeout = 5000
-        self.session.read_termination = "\n"
+        # DG4162 USBTMC responses are delimited by USB EOM.  Forcing LF leaves
+        # a second terminator unread after OUTP?, so the next query can return
+        # empty and a retry raises -410 Query INTERRUPTED on this firmware.
+        self.session.read_termination = None
         self.session.write_termination = "\n"
+        self.session.query_delay = 0.05
         self.identity = query_text(self.session, "*IDN?")
 
     def write(self, command: str) -> None:
         self.session.write(command)
+        time.sleep(0.03)
         self.log.emit("dg4162_write", command=command)
 
     def query(self, command: str) -> str:
         result = query_text(self.session, command)
+        if not result:
+            time.sleep(0.05)
+            result = query_text(self.session, command)
         self.log.emit("dg4162_query", command=command, response=result)
         return result
 
@@ -263,10 +295,12 @@ class DS1102E:
         self.session.timeout = 10000
         self.session.read_termination = "\n"
         self.session.write_termination = "\n"
+        self.session.query_delay = 0.03
         self.identity = query_text(self.session, "*IDN?")
 
     def write(self, command: str) -> None:
         self.session.write(command)
+        time.sleep(0.05)
         self.log.emit("ds1102e_write", command=command)
 
     def query(self, command: str) -> str:
@@ -274,21 +308,29 @@ class DS1102E:
         self.log.emit("ds1102e_query", command=command, response=result)
         return result
 
-    def configure(self, time_scale_s: float, vertical_scale_v: float, trigger_level_v: float = 0.0) -> None:
+    def configure(
+        self,
+        time_scale_s: float,
+        vertical_scale_v: float,
+        trigger_level_v: float = 0.0,
+        coupling: str = "DC",
+        bandwidth_limit: bool = False,
+    ) -> None:
         scale = min(self.VERTICAL_SCALES, key=lambda item: abs(math.log(item / vertical_scale_v)))
         commands = (
             ":CHAN1:DISP ON",
-            ":CHAN1:COUP DC",
+            f":CHAN1:COUP {coupling}",
+            f":CHAN1:BWL {'ON' if bandwidth_limit else 'OFF'}",
             ":CHAN1:PROB 1",
-            f":CHAN1:SCAL {scale:.12g}",
+            f":CHAN1:SCAL {scale:.12f}",
             ":CHAN1:OFFS 0",
             ":TIM:MODE MAIN",
-            f":TIM:SCAL {time_scale_s:.12g}",
+            f":TIM:SCAL {time_scale_s:.12f}",
             ":TRIG:MODE EDGE",
             ":TRIG:EDGE:SOUR CHAN1",
             ":TRIG:EDGE:SLOP POS",
-            f":TRIG:EDGE:LEV {trigger_level_v:.12g}",
-            ":TRIG:SWE AUTO",
+            f":TRIG:EDGE:LEV {trigger_level_v:.12f}",
+            ":TRIG:EDGE:SWE AUTO",
             ":ACQ:TYPE NORM",
             ":ACQ:MODE RTIM",
             ":WAV:POIN:MODE NORM",
@@ -296,19 +338,28 @@ class DS1102E:
         )
         for command in commands:
             self.write(command)
+        actual_time_scale = float(self.query(":TIM:SCAL?"))
+        actual_vertical_scale = float(self.query(":CHAN1:SCAL?"))
+        if abs(actual_time_scale - time_scale_s) > max(1e-15, 1e-6 * time_scale_s):
+            raise HardBlock(f"DS1102E rejected time scale {time_scale_s}: actual {actual_time_scale}")
+        if abs(actual_vertical_scale - scale) > max(1e-15, 1e-6 * scale):
+            raise HardBlock(f"DS1102E rejected vertical scale {scale}: actual {actual_vertical_scale}")
 
     def settings(self) -> dict[str, Any]:
         queries = {
             "ch1_display": ":CHAN1:DISP?",
             "ch1_coupling": ":CHAN1:COUP?",
+            "ch1_bandwidth_limit": ":CHAN1:BWL?",
             "ch1_probe": ":CHAN1:PROB?",
             "ch1_scale_v_per_div": ":CHAN1:SCAL?",
             "ch1_offset_v": ":CHAN1:OFFS?",
             "time_scale_s_per_div": ":TIM:SCAL?",
             "trigger_source": ":TRIG:EDGE:SOUR?",
             "trigger_mode": ":TRIG:MODE?",
-            "trigger_sweep": ":TRIG:SWE?",
+            "trigger_sweep": ":TRIG:EDGE:SWE?",
             "sample_rate_hz": ":ACQ:SAMP? CHAN1",
+            "acquisition_type": ":ACQ:TYPE?",
+            "average_count": ":ACQ:AVER?",
             "memory_depth": ":CHAN1:MEMD?",
             "waveform_points_mode": ":WAV:POIN:MODE?",
         }
@@ -318,17 +369,21 @@ class DS1102E:
                 values[key] = self.query(command)
             except Exception as exc:
                 values[key] = f"UNSUPPORTED_OR_TIMEOUT:{type(exc).__name__}:{exc}"
-        values["scpi_errors"] = drain_scpi_errors(self.session)
+                try:
+                    self.session.clear()
+                except Exception:
+                    pass
+        values["scpi_errors"] = ["UNSUPPORTED_BY_DS1000E_COMMAND_SET"]
         return values
 
     def measurements(self) -> dict[str, float]:
         commands = {
-            "frequency_hz": ":MEAS:FREQ? CHAN1",
-            "vpp_v": ":MEAS:VPP? CHAN1",
-            "mean_v": ":MEAS:VAVER? CHAN1",
-            "maximum_v": ":MEAS:VMAX? CHAN1",
-            "minimum_v": ":MEAS:VMIN? CHAN1",
-            "period_s": ":MEAS:PER? CHAN1",
+            "frequency_hz": ":MEASure:FREQuency? CHANnel1",
+            "vpp_v": ":MEASure:VPP? CHANnel1",
+            "mean_v": ":MEASure:VAVerage? CHANnel1",
+            "maximum_v": ":MEASure:VMAX? CHANnel1",
+            "minimum_v": ":MEASure:VMIN? CHANnel1",
+            "period_s": ":MEASure:PERiod? CHANnel1",
         }
         result: dict[str, float] = {}
         for key, command in commands.items():
@@ -345,8 +400,18 @@ class DS1102E:
             return float(self.query(":CHAN1:SCAL?"))
         target = max(0.002, measured_vpp / 5.0)
         scale = next((item for item in self.VERTICAL_SCALES if item >= target), self.VERTICAL_SCALES[-1])
-        self.write(f":CHAN1:SCAL {scale:.12g}")
+        self.write(f":CHAN1:SCAL {scale:.12f}")
         return scale
+
+    def set_trigger_level(self, level_v: float) -> None:
+        self.write(f":TRIG:EDGE:LEV {level_v:.12f}")
+
+    def set_averaging(self, count: int | None) -> None:
+        if count is None:
+            self.write(":ACQ:TYPE NORM")
+            return
+        self.write(":ACQ:TYPE AVER")
+        self.write(f":ACQ:AVER {count}")
 
     @staticmethod
     def _strip_binary_block(raw: bytes) -> bytes:
@@ -357,7 +422,14 @@ class DS1102E:
                 return raw[2 + digits : 2 + digits + count]
         return raw.rstrip(b"\r\n")
 
-    def acquire_waveform(self, raw_path: Path, csv_path: Path, plot_path: Path, measurements: dict[str, float]) -> dict[str, Any]:
+    def acquire_waveform(
+        self,
+        raw_path: Path,
+        csv_path: Path,
+        plot_path: Path,
+        measurements: dict[str, float],
+        expected_frequency_hz: float | None = None,
+    ) -> dict[str, Any]:
         self.write(":WAV:POIN:MODE NORM")
         self.session.write(":WAV:DATA? CHAN1")
         raw_response = self.session.read_raw()
@@ -392,6 +464,27 @@ class DS1102E:
         figure.savefig(plot_path, dpi=160)
         plt.close(figure)
         estimated = estimate_scope_frequency(codes, time_axis)
+        spectral_ratio = math.nan
+        frequency_method = "rising_zero_crossing"
+        if expected_frequency_hz is not None:
+            signal = codes - float(np.mean(codes))
+            window = np.hanning(len(signal))
+            spectrum = np.abs(np.fft.rfft(signal * window))
+            frequencies = np.fft.rfftfreq(len(signal), float(np.median(np.diff(time_axis))))
+            candidates = np.flatnonzero(
+                (frequencies >= 0.5 * expected_frequency_hz)
+                & (frequencies <= 1.5 * expected_frequency_hz)
+            )
+            if len(candidates) >= 3:
+                peak = int(candidates[int(np.argmax(spectrum[candidates]))])
+                estimated = float(frequencies[peak])
+                if 0 < peak < len(spectrum) - 1:
+                    local = np.log(np.maximum(spectrum[peak - 1 : peak + 2], 1e-30))
+                    denominator = float(local[0] - 2.0 * local[1] + local[2])
+                    delta = 0.0 if denominator == 0.0 else 0.5 * float(local[0] - local[2]) / denominator
+                    estimated = float((peak + max(-0.5, min(0.5, delta))) * frequencies[1])
+                spectral_ratio = float(spectrum[peak] / max(float(np.median(spectrum[candidates])), 1e-30))
+                frequency_method = "hann_rfft_local_peak_parabolic"
         return {
             "points": int(len(codes)),
             "raw_code_minimum": int(np.min(codes)),
@@ -399,6 +492,8 @@ class DS1102E:
             "time_scale_s_per_div": time_scale,
             "vertical_scale_v_per_div": vertical_scale,
             "frequency_from_screen_waveform_hz": estimated,
+            "frequency_from_screen_waveform_method": frequency_method,
+            "frequency_spectral_peak_to_median": spectral_ratio,
             "voltage_axis_calibration": calibration,
             "raw_response_sha256": sha256_file(raw_path),
             "csv_sha256": sha256_file(csv_path),

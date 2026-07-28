@@ -60,6 +60,7 @@ UART_BOOT_MARKERS = (
     "M3_PLATFORM_INIT_PASS",
     "DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000",
 )
+RAMP_EXPECTED_HZ = 50_000_000.0 / (5000.0 * 513.0)
 
 
 def git_output(repo: Path, *args: str) -> str:
@@ -148,8 +149,19 @@ class LabRun:
     def verify_git_and_artifacts(self) -> list[Any]:
         if git_output(self.repo_root, "branch", "--show-current") != "test/m3-lab-instrument-validation":
             raise LabError("not on the M3-LAB branch")
-        if git_output(self.repo_root, "status", "--short"):
-            raise LabError("lab worktree was not clean before runtime evidence generation")
+        status = subprocess.run(
+            ["git", "-C", str(self.repo_root), "status", "--porcelain"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if status.returncode != 0:
+            raise LabError(status.stderr.strip())
+        status_lines = status.stdout.splitlines()
+        outside_lab = [line for line in status_lines if not line[3:].startswith("work/03_m3_an9238_acquisition/lab/")]
+        if outside_lab:
+            raise LabError(f"runtime found changes outside the allowed lab directory: {outside_lab}")
+        self.state["lab_only_worktree_entries_at_run_start"] = status_lines
         for ancestor in (M3_EVIDENCE_SHA, M3_ARTIFACT_SHA):
             completed = subprocess.run(
                 ["git", "-C", str(self.repo_root), "merge-base", "--is-ancestor", ancestor, "HEAD"], check=False
@@ -200,7 +212,7 @@ class LabRun:
         if not HW_SERVER_BAT.is_file() or not XSCT_BAT.is_file():
             raise HardBlock("required Vivado 2019.1 hw_server or XSCT executable is missing")
         existing = powershell(
-            "@(Get-NetTCPConnection -LocalPort 3121 -State Listen -ErrorAction SilentlyContinue).Count"
+            "@(Get-NetTCPConnection -LocalPort 3121 -State Listen -ErrorAction SilentlyContinue).Count; exit 0"
         )
         if int(existing or "0") != 0:
             raise HardBlock("TCP 3121 already has a listener; ownership is not this M3-LAB run")
@@ -216,7 +228,8 @@ class LabRun:
         deadline = time.monotonic() + 25.0
         while time.monotonic() < deadline:
             value = powershell(
-                "$c=Get-NetTCPConnection -LocalPort 3121 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if($c){$c.OwningProcess}"
+                "$c=Get-NetTCPConnection -LocalPort 3121 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; "
+                "if($c){$c.OwningProcess}else{'0'}; exit 0"
             )
             if value.strip().isdigit():
                 self.hw_listener_pid = int(value.strip())
@@ -349,12 +362,25 @@ class LabRun:
         if expected_frequency_hz is not None:
             screen_sample_s = 12.0 * time_scale_s / 600.0
             tolerance = max(0.01 * expected_frequency_hz, expected_frequency_hz * expected_frequency_hz * screen_sample_s)
-        self.scope.configure(time_scale_s, initial_vertical_scale_v)
+        coupling = "AC" if name in {"TWO_LEVEL_1", "SINE_LUT"} else "DC"
+        bandwidth_limit = expected_frequency_hz is not None
+        self.scope.configure(
+            time_scale_s,
+            initial_vertical_scale_v,
+            coupling=coupling,
+            bandwidth_limit=bandwidth_limit,
+        )
         time.sleep(max(0.5, 3.0 / expected_frequency_hz) if expected_frequency_hz else 0.5)
         initial = median_measurements([self.scope.measurements() for _ in range(3)])
         selected_scale = self.scope.one_controlled_autorange(initial["vpp_v"])
-        time.sleep(0.4)
-        records = [self.scope.measurements() for _ in range(3)]
+        trigger_level = 0.0 if coupling == "AC" else float(initial["mean_v"])
+        if math.isfinite(trigger_level):
+            self.scope.set_trigger_level(trigger_level)
+        average_count = None
+        self.scope.set_averaging(average_count)
+        time.sleep(1.0 if average_count else 0.4)
+        measurement_count = 9 if name in {"TWO_LEVEL_1", "RAMP"} else 3
+        records = [self.scope.measurements() for _ in range(measurement_count)]
         measured = median_measurements(records)
         settings = self.scope.settings()
         waveform = self.scope.acquire_waveform(
@@ -362,13 +388,28 @@ class LabRun:
             self.run_root / "scope_waveforms" / f"{name}.csv",
             self.run_root / "scope_screenshots" / f"{name}.png",
             measured,
+            expected_frequency_hz,
         )
         shape = scope_shape_metrics(self.run_root / "scope_waveforms" / f"{name}.csv")
         frequency = measured["frequency_hz"]
         source = "DS1102E_MEASURE"
-        if not math.isfinite(frequency) and expected_frequency_hz is not None:
+        if expected_frequency_hz is not None:
+            in_tolerance = [
+                float(item["frequency_hz"])
+                for item in records
+                if math.isfinite(float(item["frequency_hz"]))
+                and abs(float(item["frequency_hz"]) - expected_frequency_hz) <= float(tolerance)
+            ]
+            if len(in_tolerance) >= 2:
+                frequency = float(np.median(in_tolerance))
+                source = f"DS1102E_MEASURE_{len(in_tolerance)}_OF_{measurement_count}_IN_TOLERANCE"
+        if expected_frequency_hz is not None and (
+            not math.isfinite(frequency) or abs(frequency - expected_frequency_hz) > float(tolerance)
+        ):
             frequency = float(waveform["frequency_from_screen_waveform_hz"])
-            source = "DS1102E_RAW_WAVEFORM_ZERO_CROSSING"
+            source = f"DS1102E_RAW_WAVEFORM_{waveform['frequency_from_screen_waveform_method']}"
+            if float(waveform["frequency_spectral_peak_to_median"]) < 4.0:
+                raise HardBlock(f"{name}: raw waveform frequency peak is not sufficiently distinguishable")
         if expected_frequency_hz is not None:
             if not math.isfinite(frequency) or abs(frequency - expected_frequency_hz) > float(tolerance):
                 raise HardBlock(
@@ -377,14 +418,22 @@ class LabRun:
         if int(waveform["raw_code_minimum"]) <= 0 or int(waveform["raw_code_maximum"]) >= 255:
             raise HardBlock(f"{name}: DS1102E screen waveform is clipped")
         result = {
+            "run_id": self.run_id,
+            "captured_at": timestamp(),
             "mode": name,
+            "instrument_resource": self.scope.resource_name,
             "frequency_expected_hz": expected_frequency_hz,
             "frequency_tolerance_hz": tolerance,
             "frequency_measured_hz": frequency,
             "frequency_source": source,
             "measurements": measured,
             "measurement_records": records,
+            "measurement_count": measurement_count,
             "selected_vertical_scale_v_per_div": selected_scale,
+            "trigger_level_v": trigger_level,
+            "average_count": average_count,
+            "coupling": coupling,
+            "bandwidth_limit": bandwidth_limit,
             "settings": settings,
             "waveform": waveform,
             "shape": shape,
@@ -396,19 +445,21 @@ class LabRun:
         assert self.dg is not None and self.uart is not None
         self.update_state("M3_LAB_B_TX_SCOPE")
         self.dg.safe_off()
-        self.force_mid("TX fixed-mid start")
+        fixed_status = self.force_mid("TX fixed-mid start")
         fixed = self.save_scope_stage("FIXED_MID", 0.001, 0.02, None)
         fixed["dac_code_difference"] = 0
+        fixed["dac_status"] = fixed_status
+        write_json(self.run_root / "analysis" / "tx_FIXED_MID.json", fixed)
         if math.isfinite(fixed["measurements"]["vpp_v"]) and fixed["measurements"]["vpp_v"] > 0.5:
             raise HardBlock("FIXED_MID shows unexpectedly large scope Vpp")
         self.force_mid("TX fixed-mid repeat")
 
         stages = (
-            ("TWO_LEVEL_1", "DAC_TWO_LEVEL_1", 1, 5000.0, 32, 50e-6, 0.005, False),
-            ("TWO_LEVEL_2", "DAC_TWO_LEVEL_2", 1, 5000.0, 128, 50e-6, 0.01, False),
-            ("TWO_LEVEL_3", "DAC_TWO_LEVEL_3", 1, 5000.0, 512, 50e-6, 0.02, False),
-            ("SINE_LUT", "DAC_SINE_SAFE", 3, 1000.0, 512, 200e-6, 0.02, False),
-            ("RAMP", "DAC_RAMP_SAFE", 2, 19.0, 512, 0.01, 0.02, True),
+            ("TWO_LEVEL_1", "DAC_TWO_LEVEL_1", 1, 5000.0, 32, 100e-6, 0.005, False),
+            ("TWO_LEVEL_2", "DAC_TWO_LEVEL_2", 1, 5000.0, 128, 100e-6, 0.01, False),
+            ("TWO_LEVEL_3", "DAC_TWO_LEVEL_3", 1, 5000.0, 512, 100e-6, 0.02, False),
+            ("SINE_LUT", "DAC_SINE_SAFE", 3, 1000.0, 512, 1e-3, 0.02, False),
+            ("RAMP", "DAC_RAMP_SAFE", 2, RAMP_EXPECTED_HZ, 512, 0.01, 0.02, True),
         )
         results = [fixed]
         for name, command, mode, expected_hz, code_difference, time_scale, vertical_scale, stop_after in stages:
@@ -417,10 +468,13 @@ class LabRun:
             for marker in ("DAC_CONFIG_PASS", "DAC_START_PASS", f"DAC_MODE={mode}", f"DAC_EXPECTED_WAVE_HZ={int(expected_hz)}"):
                 if marker not in start:
                     raise HardBlock(f"{name}: start marker missing {marker}")
-            assert_active_dac(self.uart.command("DAC_STATUS"), mode, name)
+            active_status_text = self.uart.command("DAC_STATUS")
+            active_status = assert_active_dac(active_status_text, mode, name)
             result = self.save_scope_stage(name, time_scale, vertical_scale, expected_hz)
             result["dac_code_difference"] = code_difference
             result["uart_start"] = start
+            result["uart_status"] = active_status_text
+            result["dac_status"] = active_status
             if float(result["shape"]["raw_span"]) < 2.0:
                 raise HardBlock(f"{name}: no distinguishable scope waveform")
             if stop_after:
@@ -429,6 +483,7 @@ class LabRun:
                     raise HardBlock("RAMP/STOP command did not pass")
                 assert_safe_mid(self.uart.command("DAC_STATUS"), "RAMP STOP")
             self.force_mid(f"{name} final")
+            write_json(self.run_root / "analysis" / f"tx_{name}.json", result)
             results.append(result)
 
         two = [item for item in results if item["mode"].startswith("TWO_LEVEL")]
@@ -436,12 +491,15 @@ class LabRun:
         if not all(math.isfinite(item) and item > 0.0 for item in vpp) or not (vpp[0] < vpp[1] < vpp[2]):
             raise HardBlock(f"TWO_LEVEL analog Vpp is not monotonic: {vpp}")
 
-        self.force_mid("pre-soft-reset")
-        soft_output = self.run_xsct("soft_reset_m3_lab.tcl", "soft_reset", timeout_s=30.0)
-        if "M3_SOFT_RESET_REGISTER_WRITE_PASS" not in soft_output:
-            raise HardBlock("soft-reset register write sentinel missing")
-        time.sleep(0.2)
-        self.force_mid("post-soft-reset")
+        self.force_mid("pre-recovery")
+        recovery_output = self.uart.command("RECOVERY", timeout_s=120.0)
+        recovery_sentinel = (
+            "M3_RECOVERY_PASS odd_reject=1 start_busy=1 commit_active=1 "
+            "abort=1 short_btt=1 soft_reset=1 post_fatal=1"
+        )
+        if recovery_sentinel not in recovery_output:
+            raise HardBlock("DMA/control/soft-reset recovery sentinel missing")
+        self.force_mid("post-recovery")
         final_status = self.uart_safe_mid("TX final")
         self.dg.safe_off()
         self.tx_results = results

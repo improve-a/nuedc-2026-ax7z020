@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_224500_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=soft-reset register write sentinel missing

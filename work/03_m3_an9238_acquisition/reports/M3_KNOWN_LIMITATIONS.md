@@ -1,17 +1,24 @@
 # M3 Known Limitations
 
-- `M3_LAB_PENDING`.
-- `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`.
+- `M3_LAB_PENDING` is closed by `M3_LAB_PENDING_CLOSED` from automated
+  instrument RUN_ID `m3_lab_20260728_230258_616c74f`.
+- Contest-band TX/RX physical functionality is established by
+  `M3_CONTEST_BAND_ANALOG_FUNCTIONAL_PASS` and
+  `M3_PHYSICAL_IO_FUNCTIONAL_PASS`.
+- `FULL_DEVICE_ANALOG_PERFORMANCE_UNVERIFIED`.
 - `PHYSICAL_IO_MARGIN_UNVERIFIED`.
-- Module installation, channel selection, coax, power, JTAG and UART are
-  user-confirmed but not measured by this task.
+- Module installation, channel selection, coax and power remain physical
+  preconditions; JTAG, UART, DG4162 and DS1102E connectivity were
+  tool-verified during the accepted lab RUN_ID.
 - AN9238 OTR is not routed by the reviewed interface and remains recorded as
   zero in the 16-bit sample container.
 - M3 has no MM2S/SG, DDR waveform playback, DAC FIFO, arbitrary continuous
   waveform player, DUC, or dynamic DAC2; those remain M7 scope.
 - The fixed-point sine LUT is a safe test stimulus, not a spectral-purity
-  source. It does not establish THD, SNR, SFDR, absolute amplitude, gain,
-  frequency response, noise, or module linearity.
+  source. The instrument supplement establishes bounded functional response,
+  not datasheet-grade THD, SNR, SFDR, ENOB, calibrated absolute amplitude,
+  gain/phase accuracy, full-device frequency response, noise or module
+  linearity.
 - Five `LUTAR-1` methodology warnings remain in frozen M2/vendor AXI
   infrastructure. The 16 Vivado 2019.1 `TIMING-18` findings consist of 14
   DAC1 DATA reporting inconsistencies plus the two forwarded WRT strobes.

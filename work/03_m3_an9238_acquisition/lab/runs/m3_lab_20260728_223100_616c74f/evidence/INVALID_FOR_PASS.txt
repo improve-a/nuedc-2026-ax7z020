@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_223100_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=TWO_LEVEL_1: scope frequency gate failed measured=5700.0 expected=5000.0 tolerance=50.0

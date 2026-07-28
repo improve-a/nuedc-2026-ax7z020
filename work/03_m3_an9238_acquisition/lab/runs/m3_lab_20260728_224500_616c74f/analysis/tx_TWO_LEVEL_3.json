@@ -1,0 +1,107 @@
+{
+  "average_count": null,
+  "bandwidth_limit": true,
+  "captured_at": "2026-07-28T22:44:33.156+08:00",
+  "coupling": "DC",
+  "dac_code_difference": 512,
+  "dac_status": {
+    "active_code": 7936,
+    "dac_error": 0,
+    "dac_status": 13,
+    "fatal": 0,
+    "mode": 1
+  },
+  "frequency_expected_hz": 5000.0,
+  "frequency_measured_hz": 5000.0,
+  "frequency_source": "DS1102E_MEASURE_3_OF_3_IN_TOLERANCE",
+  "frequency_tolerance_hz": 50.00000000000001,
+  "instrument_resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+  "measurement_count": 3,
+  "measurement_records": [
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.02,
+      "mean_v": 0.00216,
+      "minimum_v": -0.016,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:32.017+08:00",
+      "vpp_v": 0.0372
+    },
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.0204,
+      "mean_v": 0.00216,
+      "minimum_v": -0.0156,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:32.209+08:00",
+      "vpp_v": 0.0372
+    },
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.02,
+      "mean_v": 0.00222,
+      "minimum_v": -0.016,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:32.405+08:00",
+      "vpp_v": 0.036
+    }
+  ],
+  "measurements": {
+    "frequency_hz": 5000.0,
+    "maximum_v": 0.02,
+    "mean_v": 0.00216,
+    "minimum_v": -0.016,
+    "period_s": 0.0002,
+    "vpp_v": 0.0372
+  },
+  "mode": "TWO_LEVEL_3",
+  "run_id": "m3_lab_20260728_224500_616c74f",
+  "selected_vertical_scale_v_per_div": 0.01,
+  "settings": {
+    "acquisition_type": "NORMAL",
+    "average_count": "16",
+    "ch1_bandwidth_limit": "ON",
+    "ch1_coupling": "DC",
+    "ch1_display": "1",
+    "ch1_offset_v": "0.000e+00",
+    "ch1_probe": "1.000e+00",
+    "ch1_scale_v_per_div": "1.000e-02",
+    "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+    "memory_depth": "16384",
+    "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "sample_rate_hz": "2500000.000000",
+    "scpi_errors": [
+      "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+    ],
+    "time_scale_s_per_div": "1.000e-04",
+    "timestamp": "2026-07-28T22:44:32.407+08:00",
+    "trigger_mode": "EDGE",
+    "trigger_source": "CH1",
+    "trigger_sweep": "AUTO",
+    "waveform_points_mode": "NORMAL"
+  },
+  "shape": {
+    "large_step_count": 12,
+    "median_abs_step": 1.0,
+    "negative_step_fraction": 0.39398998330550916,
+    "positive_step_fraction": 0.41569282136894825,
+    "raw_span": 94.0
+  },
+  "trigger_level_v": 0.00265,
+  "uart_start": "DAC_TWO_LEVEL_3\r\nDAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000\r\nDAC_CONFIG_PASS DAC_MODE=1 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899\r\nDAC_START_PASS DAC_MODE=1 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=5000\r\nM3_COMMAND_PASS command=DAC_TWO_LEVEL_3\r\nM3> ",
+  "uart_status": "DAC_STATUS\r\nM3_STATUS gen=29 status=00000011 fatal=00000000 ver=0 src=0 fmt=0 count=2 dma=0 seq=0\r\nM3_COUNTS seen=0 enqueued=0 sent=0 dropped=0 level=0 hwm=0 wr=0 rd=0 ovf=0 otr=0 errors=0 last=0\r\nDAC_STATUS=0000000D DAC_MODE=1 DAC_ACTIVE_CODE=1F00 DAC_CONFIG_VERSION=3 DAC_UPDATE_COUNTER=1603512 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000\r\nM3> ",
+  "waveform": {
+    "csv_sha256": "896BB527C5D0AC366A8983E86148A04ED646135D6DFC59BE275136AC2ED6E7D9",
+    "frequency_from_screen_waveform_hz": 4999.167239194426,
+    "frequency_from_screen_waveform_method": "hann_rfft_local_peak_parabolic",
+    "frequency_spectral_peak_to_median": 3.9313818170124017,
+    "plot_sha256": "CC0981A1F46178CA2E7DB77C8451E0ED9F64844DA5FBDDCF30487EBCFC7BEFDE",
+    "points": 600,
+    "raw_code_maximum": 166,
+    "raw_code_minimum": 72,
+    "raw_response_sha256": "A9AD6A8C155CA5A10630275EE52C099F5A8173E2EEB6A3676A87480CBB86CA9D",
+    "time_scale_s_per_div": 0.0001,
+    "vertical_scale_v_per_div": 0.01,
+    "voltage_axis_calibration": "scope_measurement_affine_projection"
+  }
+}

@@ -24,23 +24,45 @@ def parabolic_peak(magnitude: np.ndarray, peak_bin: int) -> float:
     return float(peak_bin + np.clip(delta, -0.5, 0.5))
 
 
-def rising_zero_cross_frequency(signal: np.ndarray, sample_rate_hz: float) -> float:
-    centered = signal.astype(np.float64) - float(np.mean(signal))
-    crossings: list[float] = []
-    for index in np.flatnonzero((centered[:-1] <= 0.0) & (centered[1:] > 0.0)):
-        left = float(centered[index])
-        right = float(centered[index + 1])
-        denominator = right - left
-        fraction = 0.0 if denominator == 0.0 else -left / denominator
-        crossings.append(float(index) + fraction)
-    if len(crossings) < 3:
+def sine_least_squares_frequency(
+    signal: np.ndarray,
+    sample_rate_hz: float,
+    initial_frequency_hz: float,
+    fft_bin_hz: float,
+) -> float:
+    """Refine frequency by minimizing a sinusoidal least-squares residual.
+
+    The FFT result only selects the local main lobe.  Frequency is then fitted
+    independently in the time domain using sine, cosine and DC basis vectors.
+    This remains reliable for low-amplitude captures where raw zero crossings
+    are dominated by quantization and broadband noise.
+    """
+
+    values = signal.astype(np.float64)
+    sample_index = np.arange(len(values), dtype=np.float64)
+    nyquist_hz = sample_rate_hz / 2.0
+    lower_hz = max(1.0, initial_frequency_hz - 1.5 * fft_bin_hz)
+    upper_hz = min(nyquist_hz - 1.0, initial_frequency_hz + 1.5 * fft_bin_hz)
+    if not lower_hz < upper_hz:
         return math.nan
-    intervals = np.diff(np.asarray(crossings, dtype=np.float64))
-    median_interval = float(np.median(intervals))
-    good = intervals[(intervals > 0.5 * median_interval) & (intervals < 1.5 * median_interval)]
-    if len(good) < 2:
-        return math.nan
-    return float(sample_rate_hz / np.mean(good))
+
+    def residual(frequency_hz: float) -> float:
+        phase = 2.0 * np.pi * frequency_hz * sample_index / sample_rate_hz
+        design = np.column_stack((np.sin(phase), np.cos(phase), np.ones(len(values))))
+        coefficients = np.linalg.lstsq(design, values, rcond=None)[0]
+        error = values - design @ coefficients
+        return float(error @ error)
+
+    best_hz = initial_frequency_hz
+    for point_count in (33, 17, 17):
+        candidates = np.linspace(lower_hz, upper_hz, point_count)
+        scores = np.asarray([residual(float(item)) for item in candidates])
+        best_index = int(np.argmin(scores))
+        best_hz = float(candidates[best_index])
+        step_hz = float(candidates[1] - candidates[0])
+        lower_hz = max(1.0, best_hz - step_hz)
+        upper_hz = min(nyquist_hz - 1.0, best_hz + step_hz)
+    return best_hz
 
 
 def local_magnitude(magnitude: np.ndarray, frequency_hz: float, bin_hz: float) -> float:
@@ -69,7 +91,7 @@ def analyze_samples(samples: np.ndarray, sample_rate_hz: float, set_frequency_hz
     peak_position = parabolic_peak(magnitude, peak_bin)
     bin_hz = float(sample_rate_hz / count)
     fft_frequency_hz = float(peak_position * bin_hz)
-    time_frequency_hz = rising_zero_cross_frequency(values, sample_rate_hz)
+    time_frequency_hz = sine_least_squares_frequency(values, sample_rate_hz, fft_frequency_hz, bin_hz)
     expected_hz = fold_frequency(set_frequency_hz, sample_rate_hz)
     fundamental = max(float(magnitude[peak_bin]), 1e-300)
     h2_hz = fold_frequency(2.0 * set_frequency_hz, sample_rate_hz)
@@ -100,6 +122,7 @@ def analyze_samples(samples: np.ndarray, sample_rate_hz: float, set_frequency_hz
         "fft_error_hz": fft_error_hz,
         "fft_relative_error": fft_error_hz / expected_hz,
         "time_frequency_hz": time_frequency_hz,
+        "time_frequency_method": "SINE_LEAST_SQUARES",
         "time_error_hz": time_error_hz,
         "time_relative_error": time_error_hz / expected_hz,
         "second_harmonic_relative_db": 20.0 * math.log10(max(h2, 1e-300) / fundamental),
