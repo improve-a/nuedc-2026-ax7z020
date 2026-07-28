@@ -35,10 +35,12 @@ def sha256(path: Path) -> str:
 
 
 def git(repo: Path, *args: str) -> str:
-    result = subprocess.run(["git", *args], cwd=repo, text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+    result = subprocess.run(["git", *args], cwd=repo, text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
     if result.returncode:
-        raise RuntimeError(f"git {' '.join(args)} failed: {result.stdout}")
-    return result.stdout.strip()
+        raise RuntimeError(f"git {' '.join(args)} failed: {result.stdout}{result.stderr}")
+    # Keep leading whitespace: porcelain status uses it as the index/worktree
+    # status column.  Stripping the first line would shift its path by one.
+    return result.stdout.rstrip()
 
 
 def process_rows() -> list[dict[str, object]]:
