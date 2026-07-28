@@ -1,0 +1,856 @@
+{
+  "fields": {
+    "ADC_CODE_FORMAT": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "OFFSET_BINARY_AT_ADC__SIGNED_TWOS_COMPLEMENT_AT_CANONICAL",
+      "semantic_definition": "AN9238 raw code is offset binary; sample_format subtracts 0x800 and sign-extends.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "enum"
+    },
+    "ADC_EFFECTIVE_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 12,
+      "semantic_definition": "Number of meaningful AN9238 conversion bits.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "ADC_SAMPLE_CLK_HZ": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 50000000,
+      "semantic_definition": "Forwarded AN9238 clock and capture clock frequency.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "Hz"
+    },
+    "ADC_VALID_LSB": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 0,
+      "semantic_definition": "Least-significant meaningful raw ADC bit.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit index"
+    },
+    "ADC_VALID_MSB": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 11,
+      "semantic_definition": "Most-significant meaningful raw ADC bit.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit index"
+    },
+    "ADC_ZERO_CODE_SEMANTICS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": {
+        "canonical_zero": 0,
+        "raw_offset_binary_zero": "0x800"
+      },
+      "semantic_definition": "Ideal analog zero is raw 0x800 and canonical signed zero.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "ADC code"
+    },
+    "AGGREGATE_SAMPLE_RATE_HZ": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 50000000,
+      "semantic_definition": "Aggregate rate of the one enabled channel while capture is active.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "sample/s"
+    },
+    "AVAILABLE_DEBUG_PATHS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_debug_packetizer.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_dma_source_mux.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        "M3_BOUNDED_ADC_PACKETIZER_TO_SIMPLE_S2MM",
+        "M1_DIRECT_PACKET_TO_SIMPLE_S2MM"
+      ],
+      "semantic_definition": "Existing bounded debug/capture routes; M4 debug replication must not backpressure its main path.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "list"
+    },
+    "AVAILABLE_DMA_PATHS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        {
+          "channel": "AXI_DMA_0_S2MM",
+          "concurrent_producers": false,
+          "data_width": 32,
+          "mode": "SIMPLE"
+        }
+      ],
+      "semantic_definition": "Only one exclusive Simple S2MM channel is implemented.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "list"
+    },
+    "AVAILABLE_INTERRUPTS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": {
+        "available_concat_inputs": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "current_concat_inputs": 2,
+        "dma_input": 0,
+        "m3_input": 1,
+        "ps_irq_width": 16
+      },
+      "semantic_definition": "IRQ_F2P is fed by a two-input concat that can be expanded for M4.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit indices"
+    },
+    "CANONICAL_DATA_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 16,
+      "semantic_definition": "Signed canonical sample container width after sample_format.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "CANONICAL_EFFECTIVE_SAMPLE_RATE_HZ": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 50000000,
+      "semantic_definition": "One accepted canonical sample per ADC clock while capture is active.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "sample/s"
+    },
+    "CANONICAL_PORTS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "M3 does not expose a bundled external canonical interface. Exact source signals and binding rule are resolved; the bridge is an M4 integration deliverable and must not alter M0-M3 internal module semantics.",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": {
+        "clock": "S_AXI_ACLK",
+        "data": "formatted_sample[15:0]",
+        "m3_config_version": "active_version[31:0]",
+        "ready": "fifo_rd_en",
+        "sample_index": "sample_counter_adc[63:0] aligned at FIFO write",
+        "source_id": "active_source_adc/active_source_axi[1:0]",
+        "valid": "!fifo_empty && fifo_data_valid"
+      },
+      "semantic_definition": "Current internal handoff signals. M4-F must add an integration-only bridge that binds metadata per FIFO sample before M4 consumes it.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "logical signals"
+    },
+    "CHANNEL_COUNT": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 1,
+      "semantic_definition": "M4 V1 consumes one AN9238 AD1 channel.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "channel"
+    },
+    "CHANNEL_INTERLEAVING": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "NONE",
+      "semantic_definition": "No channel interleaving is present.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "enum"
+    },
+    "CHANNEL_ORDER": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        "AN9238_AD1"
+      ],
+      "semantic_definition": "Only AD1 is enabled.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "ordered list"
+    },
+    "CHANNEL_SELECT_POLICY": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "FIXED_SINGLE_CHANNEL_AD1__SOURCE_MODE_SELECTED_UPSTREAM",
+      "semantic_definition": "Channel is fixed; EXTERNAL/COUNTER/FIXED/PRBS selects the producer, not a second ADC channel.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "enum"
+    },
+    "CLOCK_DOMAIN_AND_CDC_BOUNDARIES": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CDC_CONTRACT.md",
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_async_fifo.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": {
+        "adc_domain_hz": 50000000,
+        "adc_to_proc": "xpm_fifo_async, RELATED_CLOCKS=0, FWFT",
+        "proc_axi_domain_hz": 50000000,
+        "relationship": "TREATED_AS_ASYNCHRONOUS"
+      },
+      "semantic_definition": "ADC/DAC and AXI/FCLK0 are treated as asynchronous despite equal nominal frequency.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "mapping"
+    },
+    "DIGITAL_INJECTION_AVAILABLE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": true,
+      "semantic_definition": "M3 COUNTER12, FIXED12 and PRBS31 bypass the analog ADC input and enter the same capture FIFO.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "boolean"
+    },
+    "FORCE_MID_SEMANTICS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/an9767_test_source.sv"
+      ],
+      "notes": "M4 software must preserve the M3 DAC safety action during faults and test shutdown.",
+      "requirement_class": "NOT_APPLICABLE",
+      "resolution_status": "NOT_APPLICABLE",
+      "resolved_value": null,
+      "semantic_definition": "DAC force-mid is a safety action and does not modify canonical input samples or M4 algorithm state.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "not applicable"
+    },
+    "INPUT_FRAC_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 0,
+      "semantic_definition": "Canonical samples are integer ADC codes.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "M3_CONFIG_VERSION_UPDATE_RULE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_REGISTER_MAP.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "RESET_TO_0__INCREMENT_MODULO_2_POW_32_ON_ACCEPTED_CAPTURE_COMMIT",
+      "semantic_definition": "Version changes only after the ADC-domain configuration handshake is acknowledged.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "M3_CONFIG_VERSION_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_REGISTER_MAP.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 32,
+      "semantic_definition": "Width of active capture configuration version.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "M3_EXISTING_ADDRESS_MAP": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md",
+        "work/03_m3_an9238_acquisition/config/M3_REGISTER_MAP.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        {
+          "base": "0x40400000",
+          "name": "AXI_DMA_CONTROL",
+          "range_bytes": 65536
+        },
+        {
+          "base": "0x43C00000",
+          "name": "M2_CONTROL",
+          "range_bytes": 65536
+        },
+        {
+          "base": "0x43C10000",
+          "name": "M3_CONTROL",
+          "range_bytes": 65536
+        }
+      ],
+      "semantic_definition": "Observed GP0 control segments in the M3 block design.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "address map"
+    },
+    "M3_RESERVED_ADDRESS_RANGES": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md",
+        "work/03_m3_an9238_acquisition/config/M3_REGISTER_MAP.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        {
+          "base": "0x40400000",
+          "range_bytes": 65536
+        },
+        {
+          "base": "0x43C00000",
+          "range_bytes": 131072
+        }
+      ],
+      "semantic_definition": "M2, M3 and DMA address windows that M4 may not overlap.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "address ranges"
+    },
+    "M4_AVAILABLE_ADDRESS_WINDOWS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": [
+        {
+          "base": "0x43C20000",
+          "range_bytes": 65536
+        },
+        {
+          "base": "0x43C30000",
+          "range_bytes": 65536
+        }
+      ],
+      "semantic_definition": "Unassigned candidate GP0 windows verified against the current M3 block design; allocation is frozen in M4-A4.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "candidate address windows"
+    },
+    "PER_CHANNEL_SAMPLE_RATE_HZ": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 50000000,
+      "semantic_definition": "AD1 rate while bounded capture is active.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "sample/s/channel"
+    },
+    "PROC_CLK_HZ": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv",
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 50000000,
+      "semantic_definition": "M4 processing clock uses S_AXI_ACLK/FCLK0.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "Hz"
+    },
+    "READY_PRESENT": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CDC_CONTRACT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_async_fifo.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": true,
+      "semantic_definition": "The FWFT FIFO read boundary has an explicit consumption enable equivalent to ready.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "boolean"
+    },
+    "RESET_POLARITY": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "ACTIVE_HIGH_INTERNAL",
+      "semantic_definition": "M4 internal proc_reset is asserted high from the synchronized active-low peripheral reset or M3 soft-reset level.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "enum"
+    },
+    "RESET_RELEASE_RULE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv",
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "PROC_SYS_RESET_SYNCHRONOUS_RELEASE_ON_FCLK0__SOFT_RESET_DRAINS_AFTER_32_FCLK0_CYCLES",
+      "semantic_definition": "Peripheral reset release is synchronized; M3 software reset is a synchronous 32-cycle level.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "RESET_SYNCHRONOUS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv",
+        "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": true,
+      "semantic_definition": "M4 internal reset assertion/deassertion is observed synchronously in the FCLK0 processing domain.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "boolean"
+    },
+    "SAMPLES_PER_CLOCK": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_DATA_FORMAT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 1,
+      "semantic_definition": "One canonical sample is transferred per fire.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "sample/clock"
+    },
+    "SAMPLE_INDEX_INCREMENT_RULE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CAPTURE_PROTOCOL.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "GLOBAL_ADC_CLOCK_COUNTER__BOUND_VALUE_CAPTURED_WITH_EACH_ENQUEUED_SAMPLE",
+      "semantic_definition": "The 64-bit ADC sample counter advances every unlocked ADC clock; the handoff bridge binds the pre-enqueue sample identity to each FIFO word.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "SAMPLE_INDEX_RESET_RULE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "RESET_TO_0_ON_ADC_RESET__INCLUDING_M3_SOFT_RESET_OR_MMCM_UNLOCK",
+      "semantic_definition": "ADC-domain reset clears the global sample counter.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "SAMPLE_INDEX_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CAPTURE_PROTOCOL.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 64,
+      "semantic_definition": "Width of M3 global ADC sample counter used as sample identity.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "SAMPLE_INDEX_WRAP_RULE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CAPTURE_PROTOCOL.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "MODULO_2_POW_64",
+      "semantic_definition": "Natural unsigned wrap; M4 passes the bound value unchanged.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "SAMPLE_RATE_DERIVATION": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "PS_FCLK0_50MHZ_TO_MMCM_50MHZ_ADC_CAPTURE__ONE_SAMPLE_PER_ACTIVE_CAPTURE_CLOCK",
+      "semantic_definition": "MMCM derives a 50 MHz capture clock and adc_input_capture enqueues one sample per active clock after discard.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "SOFT_RESET_SEMANTICS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CLOCK_RESET.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "ASSERT_M3_DATA_PATH_RESET_FOR_32_FCLK0_CYCLES__ABORT_PACKETIZER_AND_ADC_CAPTURE__PRESERVE_SHADOW_CONTROL_REGISTERS",
+      "semantic_definition": "Soft reset clears FIFO, packetizer, capture state and sample counter without resetting the AXI register bank.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "SOURCE_ID_ENCODING": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": {
+        "0": "EXTERNAL_AD1",
+        "1": "COUNTER12",
+        "2": "FIXED12",
+        "3": "PRBS31"
+      },
+      "semantic_definition": "M3 source-mode encoding.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "mapping"
+    },
+    "SOURCE_ID_W": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_ARCHITECTURE.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": 2,
+      "semantic_definition": "Width of M3 source-mode identity.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "bit"
+    },
+    "START_SEMANTICS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CAPTURE_PROTOCOL.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "ACCEPT_ONLY_WITH_VALID_COMMITTED_ADC_CONFIG_AND_IDLE_PRODUCER_PACKETIZER__START_PACKETIZER_THEN_CDC_CAPTURE_PULSE",
+      "semantic_definition": "Bounded acquisition start; invalid or busy start is rejected.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "STOP_SEMANTICS": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CAPTURE_PROTOCOL.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_debug_packetizer.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "ABORT_PACKETIZER_AND_CAPTURE__NO_FABRICATED_TLAST",
+      "semantic_definition": "Abort stops the producer and packetizer; recovery resets DMA/FIFO as needed.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "rule"
+    },
+    "UPSTREAM_PAUSABLE": {
+      "document_evidence": [
+        "docs/CONTEST_BASELINE_PLAN.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+        "work/03_m3_an9238_acquisition/rtl/adc_async_fifo.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": false,
+      "semantic_definition": "The physical ADC clock cannot be backpressured; only the finite async FIFO read boundary can pause.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "boolean"
+    },
+    "VALID_READY_STYLE": {
+      "document_evidence": [
+        "work/03_m3_an9238_acquisition/config/M3_CDC_CONTRACT.md"
+      ],
+      "extraction_tool_version": "1.0.0",
+      "implementation_evidence": [
+        "work/03_m3_an9238_acquisition/rtl/adc_async_fifo.sv",
+        "work/03_m3_an9238_acquisition/rtl/m3_top.sv"
+      ],
+      "notes": "",
+      "requirement_class": "REQUIRED",
+      "resolution_status": "RESOLVED",
+      "resolved_value": "FWFT_FIFO_VALID_PLUS_EXPLICIT_READ_ENABLE__FIRE_EQUALS_VALID_AND_READY",
+      "semantic_definition": "Canonical data is valid when FIFO is non-empty and data_valid is asserted; read enable consumes exactly one sample.",
+      "source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "unit": "enum"
+    }
+  },
+  "profile_name": "m4_platform_profile_v1",
+  "profile_version": 1,
+  "schema_version": 1,
+  "source_commits": {
+    "m3_final_evidence_commit": "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+    "m3_product_source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124"
+  },
+  "target_part": "xc7z020clg400-2"
+}

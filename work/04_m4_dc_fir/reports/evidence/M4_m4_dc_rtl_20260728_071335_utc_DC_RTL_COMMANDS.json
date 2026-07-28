@@ -1,0 +1,13 @@
+{
+  "observed": "",
+  "run_id": "m4_dc_rtl_20260728_071335_utc",
+  "status": "M4_DC_RTL_FAIL",
+  "vector_generation": {
+    "exit_code": 0,
+    "output": "M4_DC_VECTOR_PASS cycles=1200 accepted=804\n"
+  },
+  "vivado": {
+    "exit_code": 1,
+    "output": "\n****** Vivado v2019.1 (64-bit)\n  **** SW Build 2552052 on Fri May 24 14:49:42 MDT 2019\n  **** IP Build 2548770 on Fri May 24 18:01:18 MDT 2019\n    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.\n\nCRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.\nsource {D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tcl\\run_dc_rtl_sim.tcl} -notrace\ncreate_project: Time (s): cpu = 00:00:03 ; elapsed = 00:00:10 . Memory (MB): peak = 356.254 ; gain = 55.953\nERROR: [Common 17-170] Unknown option '-testplusarg VECTOR_PATH=D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\vectors\\dc_rtl_vectors.txt -testplusarg REPORT_PATH=D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\reports\\dc_rtl_observed.txt', please type 'set_property -help' for usage info.\nINFO: [Common 17-206] Exiting Vivado at Tue Jul 28 15:13:35 2026...\n"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actual_quantized_gain": 1.0,
+  "coefficient_manifest_sha256": "2781F70B66C093B0D9DC78EE775482C7805EB3A2512DC30AA63D7E661B28F01F",
+  "frequency_normalization": "F_OVER_FS",
+  "pass": true,
+  "passband_edge_hz": 5000000.0,
+  "passband_edge_norm_fs": 0.1,
+  "passband_ripple_db": 0.0007754075940428944,
+  "passband_ripple_limit_db": 0.05,
+  "sample_rate_hz": 50000000,
+  "stopband_attenuation_db": 80.38316120971356,
+  "stopband_attenuation_min_db": 60.0,
+  "stopband_edge_hz": 10000000.0,
+  "stopband_edge_norm_fs": 0.2,
+  "type_i_symmetry_pass": true
+}

@@ -1,0 +1,33 @@
+{
+  "acc_abs_bound": 14204010496,
+  "acc_frac_w": 17,
+  "acc_w": 35,
+  "acc_w_min": 35,
+  "canonical_data_w": 16,
+  "coef_frac_w": 17,
+  "coef_l1_norm_int": 216736,
+  "coef_sum_int": 131072,
+  "coef_w": 18,
+  "dc_cutoff_reference_hz": 121.42558524467113,
+  "dc_delta_w": 35,
+  "dc_error_w": 35,
+  "dc_frac_w": 16,
+  "dc_out_w": 17,
+  "dc_residual_bound_adc_codes": 0.5,
+  "dc_state_w": 34,
+  "dc_update_w": 36,
+  "dc_warmup_samples": 452704,
+  "fir_acc_guard_w": 0,
+  "fir_in_w": 17,
+  "fir_output_shift": 0,
+  "m4_out_w": 18,
+  "rounding": "ROUND_TO_NEAREST_TIES_AWAY_FROM_ZERO",
+  "saturation": "SIGNED_TWOS_COMPLEMENT_SATURATION",
+  "source_hashes": {
+    "coefficients": "2781F70B66C093B0D9DC78EE775482C7805EB3A2512DC30AA63D7E661B28F01F",
+    "dc_profile": "7DA7A09471EED41B177019F9F41237612F079A9EA92C51A50885D37756E3A867",
+    "fir_profile": "B21082B2EE7C9821C965CB6559D86FBECE333A2A3326F3A8482FC3B0948E5A22",
+    "platform_profile": "24576ACC8354B963F5CB3A435644E02EAE99167A21B9A303A3C110C01A544DAE"
+  },
+  "x_max_abs": 65536
+}

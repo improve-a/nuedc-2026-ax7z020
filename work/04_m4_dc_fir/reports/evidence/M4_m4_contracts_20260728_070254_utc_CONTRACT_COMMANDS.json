@@ -1,0 +1,205 @@
+[
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\extract_m3_handoff.py"
+    ],
+    "exit_code": 0,
+    "name": "extract_m3_handoff",
+    "output": "M4_M3_HANDOFF_PASS"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\validate_platform_profile.py",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_platform_profile_v1.json"
+    ],
+    "exit_code": 0,
+    "name": "validate_platform_profile",
+    "output": "M4_PLATFORM_PROFILE_PASS fields=45"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_coeffs.py"
+    ],
+    "exit_code": 0,
+    "name": "generate_coefficients",
+    "output": "M4_COEFFICIENT_GENERATION_PASS taps=63 sha256=799BD32BB8C74E21D34B410ACF06214862FB3911E2DF23FAC9BC943141F994EB"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\check_response.py"
+    ],
+    "exit_code": 0,
+    "name": "check_quantized_response",
+    "output": "M4_FIR_RESPONSE_PASS ripple_db=0.000775408 stop_atten_db=80.383161210"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\calc_fixed_widths.py"
+    ],
+    "exit_code": 0,
+    "name": "calculate_fixed_widths",
+    "output": "M4_FIXED_WIDTHS_PASS M4_OUT_W=18 ACC_W=35"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_fir_ip_tcl.py"
+    ],
+    "exit_code": 0,
+    "name": "generate_fir_ip_tcl",
+    "output": "M4_FIR_IP_TCL_GENERATION_PASS output=work/04_m4_dc_fir/generated/fir_ip_config.tcl"
+  },
+  {
+    "command": [
+      "E:/vivado/Vivado/2019.1/bin/vivado.bat",
+      "-mode",
+      "batch",
+      "-nojournal",
+      "-nolog",
+      "-notrace",
+      "-source",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tcl\\characterize_fir_ip.tcl"
+    ],
+    "exit_code": 0,
+    "name": "vivado_fir_characterization",
+    "output": "****** Vivado v2019.1 (64-bit)\n  **** SW Build 2552052 on Fri May 24 14:49:42 MDT 2019\n  **** IP Build 2548770 on Fri May 24 18:01:18 MDT 2019\n    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.\n\nCRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.\nsource {D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tcl\\characterize_fir_ip.tcl} -notrace\nScanning sources...\nFinished scanning sources\nINFO: [IP_Flow 19-234] Refreshing IP repositories\nINFO: [IP_Flow 19-1704] No user IP repositories specified\nINFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2019.1/data/ip'.\nopen_project: Time (s): cpu = 00:00:03 ; elapsed = 00:00:11 . Memory (MB): peak = 386.125 ; gain = 95.512\nupdate_compile_order: Time (s): cpu = 00:00:00 ; elapsed = 00:01:21 . Memory (MB): peak = 386.125 ; gain = 0.000\nINFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...\nINFO: [Vivado 12-5682] Launching behavioral simulation in 'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim'\nINFO: [Vivado 12-4795] Using compiled simulation libraries for IPs\nINFO: [SIM-utils-51] Simulation object is 'sim_1'\nINFO: [USF-XSim-7] Finding pre-compiled libraries...\nINFO: [USF-XSim-11] File 'E:/vivado/Vivado/2019.1/data/xsim/xsim.ini' copied to run dir:'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim'\nINFO: [SIM-utils-54] Inspecting design source files for 'fir_ip_characterization_tb' in fileset 'sim_1'...\nINFO: [SIM-utils-43] Exported 'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim/m4_fir_char.mif'\nINFO: [USF-XSim-97] Finding global include files...\nINFO: [USF-XSim-98] Fetching design files from 'sim_1'...\nINFO: [USF-XSim-2] XSim::Compile design\nINFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim'\n\"xvlog --incr --relax -prj fir_ip_characterization_tb_vlog.prj\"\n\n\"xvhdl --incr --relax -prj fir_ip_characterization_tb_vhdl.prj\"\n\nINFO: [USF-XSim-69] 'compile' step finished in '4' seconds\nINFO: [USF-XSim-3] XSim::Elaborate design\nINFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim'\n\"xelab -wto 31b11250957748a9aa0219916d758618 --incr --debug typical --relax --mt 2 -L xbip_utils_v3_0_10 -L axi_utils_v2_0_6 -L fir_compiler_v7_2_12 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot fir_ip_characterization_tb_behav xil_defaultlib.fir_ip_characterization_tb xil_defaultlib.glbl -log elaborate.log\"\n\nVivado Simulator 2019.1\n\nCopyright 1986-1999, 2001-2019 Xilinx, Inc. All Rights Reserved.\n\nRunning: E:/vivado/Vivado/2019.1/bin/unwrapped/win64.o/xelab.exe -wto 31b11250957748a9aa0219916d758618 --incr --debug typical --relax --mt 2 -L xbip_utils_v3_0_10 -L axi_utils_v2_0_6 -L fir_compiler_v7_2_12 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot fir_ip_characterization_tb_behav xil_defaultlib.fir_ip_characterization_tb xil_defaultlib.glbl -log elaborate.log \n\nUsing 2 slave threads.\n\nStarting static elaboration\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2056]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2058]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2059]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2060]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2046]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2047]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2049]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2050]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2056]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2058]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2059]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2060]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2046]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2047]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2049]\n\nWARNING: [VRFC 10-516] comparison between unequal length arrays always returns FALSE [/wrk/2019.1/continuous/2019_05_24_2552052/packages/customer/vivado/data/ip/xilinx/xbip_utils_v3_0/hdl/xbip_utils_v3_0_vh_rfs.vhd:2050]\n\nCompleted static elaboration\n\nINFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel\n\nrun_program: Time (s): cpu = 00:00:00 ; elapsed = 00:01:20 . Memory (MB): peak = 400.633 ; gain = 0.000\nINFO: [USF-XSim-69] 'elaborate' step finished in '80' seconds\nINFO: [USF-XSim-4] XSim::Simulate design\nINFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/fir_characterization3/project/m4_fir_characterization.sim/sim_1/behav/xsim'\nINFO: [USF-XSim-98] *** Running xsim\n   with args \"fir_ip_characterization_tb_behav -key {Behavioral:sim_1:Functional:fir_ip_characterization_tb} -tclbatch {fir_ip_characterization_tb.tcl} -log {simulate.log} -testplusarg REPORT_PATH=D:/FPGA/AX7Z020/work/04_m4_dc_fir/reports/fir_characterization_observed.txt\"\nINFO: [USF-XSim-8] Loading simulator feature\nVivado Simulator 2019.1\nTime resolution is 1 ps\nsource fir_ip_characterization_tb.tcl\nWARNING: Simulation object /fir_ip_characterization_tb/report_path was not traceable in the design for the following reason:\nVivado Simulator does not support tracing of System Verilog Dynamic Type object.\nFIR_IP_CHARACTERIZATION_PASS latency=41 capacity=70\n$finish called at time : 10230 ns : File \"D:/FPGA/AX7Z020/work/04_m4_dc_fir/tb/fir_ip_characterization_tb.sv\" Line 248\nINFO: [USF-XSim-96] XSim completed. Design snapshot 'fir_ip_characterization_tb_behav' loaded.\nINFO: [USF-XSim-97] XSim simulation ran for all\nlaunch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:01:27 . Memory (MB): peak = 400.875 ; gain = 14.750\nINFO: [Simtcl 6-16] Simulation closed\nFIR_IP_FLOW_CONTROL_CHARACTERIZED\nM4_FIR_CHARACTERIZATION_PASS\nINFO: [Common 17-206] Exiting Vivado at Tue Jul 28 15:06:21 2026..."
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\parse_fir_characterization.py"
+    ],
+    "exit_code": 0,
+    "name": "parse_fir_characterization",
+    "output": "FIR_IP_FLOW_CONTROL_CHARACTERIZED latency=41 capacity=70"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\validate_address_map.py",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_platform_profile_v1.json",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_stream_plan_v1.json"
+    ],
+    "exit_code": 0,
+    "name": "validate_address_map",
+    "output": "M4_ADDRESS_MAP_PASS"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_build_profile.py"
+    ],
+    "exit_code": 0,
+    "name": "generate_build_profile",
+    "output": "M4_BUILD_PROFILE_PASS M4_OUT_W=18 nominal_latency=44"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\validate_file_scope.py"
+    ],
+    "exit_code": 0,
+    "name": "validate_file_scope",
+    "output": "warning: unable to access 'C:\\Users\\52760/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\52760/.config/git/ignore': Permission denied\nM4_FILE_SCOPE_PASS changed_paths=133"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\extract_m3_handoff.py",
+      "--output-dir",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config"
+    ],
+    "exit_code": 0,
+    "name": "regen_handoff",
+    "output": "M4_M3_HANDOFF_PASS"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_coeffs.py",
+      "--output-dir",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\coeffs"
+    ],
+    "exit_code": 0,
+    "name": "regen_coeffs",
+    "output": "M4_COEFFICIENT_GENERATION_PASS taps=63 sha256=799BD32BB8C74E21D34B410ACF06214862FB3911E2DF23FAC9BC943141F994EB"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\check_response.py",
+      "--coeff-manifest",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\coeffs\\fir_coefficients_manifest.json",
+      "--output",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\reports\\M4_FIR_RESPONSE.json"
+    ],
+    "exit_code": 0,
+    "name": "regen_response",
+    "output": "M4_FIR_RESPONSE_PASS ripple_db=0.000775408 stop_atten_db=80.383161210"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\calc_fixed_widths.py",
+      "--coeff",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\coeffs\\fir_coefficients_manifest.json",
+      "--output",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_fixed_point_v1.json",
+      "--report",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\reports\\M4_FIXED_POINT_REPORT.md"
+    ],
+    "exit_code": 0,
+    "name": "regen_widths",
+    "output": "M4_FIXED_WIDTHS_PASS M4_OUT_W=18 ACC_W=35"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_fir_ip_tcl.py",
+      "--coeff",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\coeffs\\fir_coefficients_manifest.json",
+      "--fixed",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_fixed_point_v1.json",
+      "--output",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\generated\\fir_ip_config.tcl"
+    ],
+    "exit_code": 0,
+    "name": "regen_fir_tcl",
+    "output": "M4_FIR_IP_TCL_GENERATION_PASS output=C:/Users/52760/AppData/Local/Temp/m4_contracts_mvebakch/generated/fir_ip_config.tcl"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\parse_fir_characterization.py",
+      "--output",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_fir_characterization_v1.json"
+    ],
+    "exit_code": 0,
+    "name": "regen_characterization_manifest",
+    "output": "FIR_IP_FLOW_CONTROL_CHARACTERIZED latency=41 capacity=70"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\gen_build_profile.py",
+      "--platform",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_platform_profile_v1.json",
+      "--coeff",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\coeffs\\fir_coefficients_manifest.json",
+      "--fixed",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_fixed_point_v1.json",
+      "--characterization",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_fir_characterization_v1.json",
+      "--output",
+      "C:\\Users\\52760\\AppData\\Local\\Temp\\m4_contracts_mvebakch\\config\\m4_build_profile_v1.json"
+    ],
+    "exit_code": 0,
+    "name": "regen_build_profile",
+    "output": "M4_BUILD_PROFILE_PASS M4_OUT_W=18 nominal_latency=44"
+  }
+]

@@ -1,0 +1,18 @@
+# M4-A0 Status
+
+- Status: **M4_M3_HANDOFF_PASS**
+- RUN_ID: `m4_a0_20260728_055009_utc`
+- Input HEAD: `616c74f45f9bd567b5eeafe58e76c29b956eaba1`
+- M3 product: `87df871fc972f174f4e4065060ecc0bb4677c124`
+- M3 evidence: `036f896e0ddc9231d8d84299cae80edc4e972e6a`
+- Product/evidence diff: `EVIDENCE_ONLY`
+- REQUIRED gaps: `0`
+- Platform profile SHA-256: `24576ACC8354B963F5CB3A435644E02EAE99167A21B9A303A3C110C01A544DAE`
+- Toolchain manifest SHA-256: `4FD10B8C8EE6994914594FEC0D89F407844F21EE49F78CE41273D71FD662D2C7`
+- Command log: `work/04_m4_dc_fir/reports/evidence/M4_m4_a0_20260728_055009_utc_A0_COMMANDS.json`
+
+## Failures
+
+- none
+
+`M4 RTL IMPLEMENTATION READY` is not asserted by A0.

@@ -1,0 +1,4 @@
+generated/*
+!generated/fir_ip_config.tcl
+**/__pycache__/
+*.pyc

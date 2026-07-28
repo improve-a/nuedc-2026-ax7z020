@@ -1,0 +1,11 @@
+{
+  "algorithm": "LEAKY_MEAN_ESTIMATOR_OLD_MEAN_OUTPUT",
+  "dc_frac_w": 16,
+  "dc_guard_w": 2,
+  "dc_shift_k": 16,
+  "dc_warmup_residual_ppm": 1000,
+  "is_final_contest_profile": false,
+  "profile_name": "REFERENCE_DC_V1",
+  "profile_version": 1,
+  "rounding": "ROUND_TO_NEAREST_TIES_AWAY_FROM_ZERO"
+}

@@ -1,0 +1,350 @@
+
+M3_SW_BOOT RUN_ID=m4_integration_20260728_092115_utc Git_HEAD=616c74f45f9bd567b5eeafe58e76c29b956eaba1 source_manifest_hash=47F440F2DDACA4EBF8DF0D386F81A09A3584C85A6482DF9CDCD5C522E719BC58
+STIMULUS_SOURCE=AN9767_DAC1 DAC_CONNECTOR=J20 ACTIVE_ADC_INPUT=AN9238_AD1
+M3_DDR_SLOTS A=3FEE7E80 B=3FEEFF00 SACRIFICIAL=3FEF7F80 BYTES=32896
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M4_MODE_COMMIT_PASS mode=RAW config_version=0
+M3_PLATFORM_INIT_PASS capability=00007F0F max_samples=8192 header_words=0 adc_fs_hz=50000000
+COMMANDS: STATUS M4_MODE_RAW M4_MODE_DC_ONLY M4_MODE_FIR_ONLY M4_MODE_DC_FIR M4_CAPTURE_RAW [samples] M4_CAPTURE_DC_ONLY [samples] M4_CAPTURE_FIR_ONLY [samples] M4_CAPTURE_DC_FIR [samples] M4_BOARD_DIGITAL DAC_STATUS DAC_MID DAC_TWO_LEVEL_1 DAC_TWO_LEVEL_2 DAC_TWO_LEVEL_3 DAC_RAMP_SAFE DAC_SINE_SAFE DAC_STOP DAC_FORCE_MID LOOPBACK_CAPTURE [samples] SELFTEST_COUNTER SELFTEST_FIXED SELFTEST_PRBS RAW_SMOKE [samples] RAW_CAPTURE [samples] STRESS RECOVERY DUMP [samples]
+M3> STATUS
+M3_STATUS gen=2 status=00000011 fatal=00000000 ver=0 src=0 fmt=0 count=2 dma=0 seq=0
+M3_COUNTS seen=0 enqueued=0 sent=0 dropped=0 level=0 hwm=0 wr=0 rd=0 ovf=0 otr=0 errors=0 last=0
+DAC_STATUS=00000003 DAC_MODE=0 DAC_ACTIVE_CODE=2000 DAC_CONFIG_VERSION=0 DAC_UPDATE_COUNTER=0 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000
+M4_STATUS version=00040100 capability=00013F3F mode=RAW status=00000010 config_version=0 errors=00000000 in=0 out=0 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 debug_drop=0
+M3> M4_BOARD_DIGITAL
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M4_MODE_COMMIT_PASS mode=RAW config_version=0
+M3_DATA_STATS slot=A samples=4096 min=-2048 max=2047 mean_x1000=-500 RMS_code=1182 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=1 samples=4096 mode=IRQ seq=1 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M4_CAPTURE_PASS mode=RAW source=1 samples=4096 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 errors=00000000
+M4_MODE_COMMIT_PASS mode=DC_ONLY config_version=1
+M3_DATA_STATS slot=B samples=4096 min=1924 max=2048 mean_x1000=1985328 RMS_code=1985 peak_to_peak=124 FFT_peak=HOST_ANALYZER_REQUIRED exact=0 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=2 format=0 samples=4096 mode=IRQ seq=2 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M4_CAPTURE_PASS mode=DC_ONLY source=2 samples=4096 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 errors=00000000
+M4_MODE_COMMIT_PASS mode=FIR_ONLY config_version=2
+M3_DATA_STATS slot=A samples=4096 min=-2224 max=2016 mean_x1000=-15879 RMS_code=1168 peak_to_peak=4240 FFT_peak=HOST_ANALYZER_REQUIRED exact=0 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=1 samples=4096 mode=IRQ seq=3 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M4_CAPTURE_PASS mode=FIR_ONLY source=1 samples=4096 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 errors=00000000
+M4_MODE_COMMIT_PASS mode=DC_FIR config_version=3
+M3_DATA_STATS slot=B samples=4096 min=-2539 max=2357 mean_x1000=27936 RMS_code=923 peak_to_peak=4896 FFT_peak=HOST_ANALYZER_REQUIRED exact=0 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=3 format=1 samples=4096 mode=IRQ seq=4 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M4_CAPTURE_PASS mode=DC_FIR source=3 samples=4096 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 errors=00000000
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M4_BOARD_DIGITAL_PASS modes=4 DAC_SAFE_MID=1
+M3_COMMAND_PASS command=M4_BOARD_DIGITAL
+M3> SELFTEST_COUNTER
+M4_MODE_COMMIT_PASS mode=RAW config_version=4
+M3_DATA_STATS slot=A samples=258 min=0 max=257 mean_x1000=128500 RMS_code=148 peak_to_peak=257 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=258 mode=POLLING seq=5 hwm=12 samples_seen=258 samples_enqueued=258 samples_sent=258 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00001002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=-2048 max=2047 mean_x1000=-500 RMS_code=1182 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=1 samples=4096 mode=IRQ seq=6 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_SELFTEST_COUNTER_PASS
+M3_COMMAND_PASS command=SELFTEST_COUNTER
+M3> SELFTEST_FIXED
+M4_MODE_COMMIT_PASS mode=RAW config_version=4
+M3_DATA_STATS slot=A samples=258 min=1445 max=1445 mean_x1000=1445000 RMS_code=1445 peak_to_peak=0 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=2 format=0 samples=258 mode=POLLING seq=7 hwm=12 samples_seen=258 samples_enqueued=258 samples_sent=258 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00001002 guard_result=PASS
+M3_DATA_STATS slot=B samples=258 min=-1963 max=-1963 mean_x1000=-1963000 RMS_code=1963 peak_to_peak=0 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=2 format=1 samples=258 mode=IRQ seq=8 hwm=12 samples_seen=258 samples_enqueued=258 samples_sent=258 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_SELFTEST_FIXED_PASS
+M3_COMMAND_PASS command=SELFTEST_FIXED
+M3> SELFTEST_PRBS
+M4_MODE_COMMIT_PASS mode=RAW config_version=4
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2073867 RMS_code=2392 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=3 format=0 samples=4096 mode=IRQ seq=9 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_SELFTEST_PRBS_PASS
+M3_COMMAND_PASS command=SELFTEST_PRBS
+M3> RECOVERY
+M4_MODE_COMMIT_PASS mode=RAW config_version=4
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M3_DATA_STATS slot=A samples=258 min=0 max=257 mean_x1000=128500 RMS_code=148 peak_to_peak=257 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=258 mode=POLLING seq=1 hwm=12 samples_seen=258 samples_enqueued=258 samples_sent=258 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00001002 guard_result=PASS
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M3_DATA_STATS slot=B samples=258 min=1445 max=1445 mean_x1000=1445000 RMS_code=1445 peak_to_peak=0 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=2 format=0 samples=258 mode=IRQ seq=1 hwm=12 samples_seen=258 samples_enqueued=258 samples_sent=258 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_RECOVERY_PASS odd_reject=1 start_busy=1 commit_active=1 abort=1 short_btt=1 soft_reset=1 post_fatal=1
+M3_COMMAND_PASS command=RECOVERY
+M3> STRESS
+M4_MODE_COMMIT_PASS mode=RAW config_version=0
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=2 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=3 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=4 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=5 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=6 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=7 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=8 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=9 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=10 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=11 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=12 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=13 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=14 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=15 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=16 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=17 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=18 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=19 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=20 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=21 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=22 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=23 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=24 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=25 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=26 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=27 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=28 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=29 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=30 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=31 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=32 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=33 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=34 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=35 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=36 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=37 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=38 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=39 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=40 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=41 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=42 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=43 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=44 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=45 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=46 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=47 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=48 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=49 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=50 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=51 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=52 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=53 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=54 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=55 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=56 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=57 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=58 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=59 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=60 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=61 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=62 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=63 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=64 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=65 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=66 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=67 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=68 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=69 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=70 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=71 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=72 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=73 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=74 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=75 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=76 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=77 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=78 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=79 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=80 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=81 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=82 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=83 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=84 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=85 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=86 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=87 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=88 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=89 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=90 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=91 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=92 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=93 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=94 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=95 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=96 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=97 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=98 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=99 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=4096 mode=IRQ seq=100 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=4096 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=4096 mode=IRQ seq=101 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=102 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=103 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=104 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=105 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=106 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=107 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=108 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=109 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=110 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=111 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=112 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=113 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=114 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=115 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=A samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=1 format=0 samples=8192 mode=IRQ seq=116 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_DATA_STATS slot=B samples=8192 min=0 max=4095 mean_x1000=2047500 RMS_code=2364 peak_to_peak=4095 FFT_peak=HOST_ANALYZER_REQUIRED exact=1 guard_result=PASS
+M3_CAPTURE_PASS slot=B source=1 format=0 samples=8192 mode=IRQ seq=117 hwm=12 samples_seen=8192 samples_enqueued=8192 samples_sent=8192 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+M3_INTERNAL_STRESS_PASS captures=116
+M3_COMMAND_PASS command=STRESS
+M3> DAC_TWO_LEVEL_1
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_CONFIG_PASS DAC_MODE=1 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899
+DAC_START_PASS DAC_MODE=1 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=5000
+M3_COMMAND_PASS command=DAC_TWO_LEVEL_1
+M3> DAC_STOP
+M3_COMMAND_PASS command=DAC_STOP
+M3> DAC_SINE_SAFE
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_CONFIG_PASS DAC_MODE=3 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899
+DAC_START_PASS DAC_MODE=3 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=1000
+M3_COMMAND_PASS command=DAC_SINE_SAFE
+M3> DAC_STOP
+M3_COMMAND_PASS command=DAC_STOP
+M3> DAC_RAMP_SAFE
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_CONFIG_PASS DAC_MODE=2 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899
+DAC_START_PASS DAC_MODE=2 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1F00 DAC_HIGH_CODE=2100 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=19
+M3_COMMAND_PASS command=DAC_RAMP_SAFE
+M3> DAC_STOP
+M3_COMMAND_PASS command=DAC_STOP
+M3> LOOPBACK_CAPTURE 4096
+STIMULUS_SOURCE=AN9767_DAC1 DAC_CONNECTOR=J20 ACTIVE_ADC_INPUT=AN9238_AD1 ADC_FS_HZ=50000000 ADC_CAPTURE_PHASE=0 SAMPLES_PER_PKT=4096 PACKET_COUNT=1
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+DAC_CONFIG_PASS DAC_MODE=1 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899
+DAC_START_PASS DAC_MODE=1 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=5000
+M3_DATA_STATS slot=A samples=4096 min=2057 max=2061 mean_x1000=2059065 RMS_code=2059 peak_to_peak=4 FFT_peak=HOST_ANALYZER_REQUIRED exact=0 guard_result=PASS
+M3_CAPTURE_PASS slot=A source=0 format=0 samples=4096 mode=IRQ seq=118 hwm=12 samples_seen=4096 samples_enqueued=4096 samples_sent=4096 samples_dropped=0 FIFO_high_water=12 OTR_count=0 DMA_status=00000002 guard_result=PASS
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M3_COMMAND_PASS command=LOOPBACK_CAPTURE
+M3> STATUS
+M3_STATUS gen=955 status=00000099 fatal=00000000 ver=261 src=0 fmt=0 count=4096 dma=0 seq=118
+M3_COUNTS seen=4096 enqueued=4096 sent=4096 dropped=0 level=0 hwm=12 wr=0 rd=545026 ovf=0 otr=0 errors=4 last=8
+DAC_STATUS=00000003 DAC_MODE=1 DAC_ACTIVE_CODE=2000 DAC_CONFIG_VERSION=4 DAC_UPDATE_COUNTER=0 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000
+M4_STATUS version=00040100 capability=00013F3F mode=RAW status=00000010 config_version=0 errors=00000000 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 debug_drop=0
+M3> DAC_FORCE_MID
+DAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000
+M3_COMMAND_PASS command=DAC_FORCE_MID
+M3> STATUS
+M3_STATUS gen=957 status=00000099 fatal=00000000 ver=261 src=0 fmt=0 count=4096 dma=0 seq=118
+M3_COUNTS seen=4096 enqueued=4096 sent=4096 dropped=0 level=0 hwm=12 wr=0 rd=545026 ovf=0 otr=0 errors=4 last=8
+DAC_STATUS=00000003 DAC_MODE=1 DAC_ACTIVE_CODE=2000 DAC_CONFIG_VERSION=4 DAC_UPDATE_COUNTER=0 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000
+M4_STATUS version=00040100 capability=00013F3F mode=RAW status=00000010 config_version=0 errors=00000000 in=4096 out=4096 stalls=0 max_stall=0 sat_pos=0 sat_neg=0 debug_drop=0
+M3> 

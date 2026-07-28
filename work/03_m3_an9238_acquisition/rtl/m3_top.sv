@@ -4,7 +4,8 @@ module m3_top #(
     parameter integer C_S_AXI_DATA_WIDTH=32,
     parameter integer C_S_AXI_ADDR_WIDTH=16,
     parameter integer MAX_SAMPLES=8192,
-    parameter integer FIFO_DEPTH=8192
+    parameter integer FIFO_DEPTH=8192,
+    parameter integer M4_EXTERNAL_ENABLE=0
 ) (
     (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 S_AXI_ACLK CLK",
        X_INTERFACE_PARAMETER="ASSOCIATED_BUSIF S_AXI:S_AXIS_M1:M_AXIS, ASSOCIATED_RESET S_AXI_ARESETN, FREQ_HZ 50000000" *)
@@ -22,6 +23,17 @@ module m3_top #(
     output logic S_AXIS_M1_TREADY,input logic S_AXIS_M1_TLAST,
     output logic [31:0] M_AXIS_TDATA,output logic [3:0] M_AXIS_TKEEP,output logic M_AXIS_TVALID,
     input logic M_AXIS_TREADY,output logic M_AXIS_TLAST,
+
+    output logic [15:0] M_AXIS_M4_TDATA,output logic M_AXIS_M4_TVALID,input logic M_AXIS_M4_TREADY,
+    output logic [63:0] M_AXIS_M4_SAMPLE_INDEX,output logic [1:0] M_AXIS_M4_SOURCE_ID,
+    output logic [31:0] M_AXIS_M4_M3_CONFIG_VERSION,
+    input logic [31:0] S_AXIS_M4_PACKET_TDATA,input logic [3:0] S_AXIS_M4_PACKET_TKEEP,
+    input logic S_AXIS_M4_PACKET_TVALID,output logic S_AXIS_M4_PACKET_TREADY,input logic S_AXIS_M4_PACKET_TLAST,
+    input logic m4_packetizer_busy_i,input logic m4_packetizer_done_i,input logic m4_packetizer_fatal_i,
+    input logic [7:0] m4_packetizer_error_i,input logic [$clog2(MAX_SAMPLES+1)-1:0] m4_samples_sent_i,
+    output logic m4_capture_start_o,output logic m4_capture_abort_o,output logic m4_soft_reset_o,
+    output logic [$clog2(MAX_SAMPLES+1)-1:0] m4_requested_samples_o,output logic m4_producer_active_o,
+    output logic m4_producer_done_o,output logic m4_producer_fatal_o,
 
     input logic m1_busy_i,input logic dma_active_i,
     input logic [11:0] adc_ad1_data_i,
@@ -63,11 +75,18 @@ module m3_top #(
     logic [15:0] fifo_wr_data,fifo_rd_data,formatted_sample;
     logic [FIFO_COUNT_W-1:0] fifo_wr_count,fifo_rd_count;
     logic fifo_rd_en,fifo_empty,fifo_data_valid,fifo_underflow,fifo_rd_busy;
+    logic [65:0] meta_wr_data,meta_rd_data;
+    logic meta_full,meta_almost_full,meta_overflow,meta_wr_busy,meta_empty,meta_data_valid,meta_underflow,meta_rd_busy;
+    logic [FIFO_COUNT_W-1:0] meta_wr_count,meta_rd_count;
     logic [COUNT_W-1:0] samples_seen_adc,samples_enqueued_adc,samples_dropped_adc;
     logic [31:0] otr_count_adc;logic [63:0] first_error_adc,sample_counter_adc,capture_start_adc,capture_end_adc;
     logic [FIFO_COUNT_W-1:0] fifo_hwm_adc;logic [31:0] fifo_overflow_count_adc;
 
     logic [31:0] adc_axis_tdata;logic [3:0] adc_axis_tkeep;logic adc_axis_tvalid,adc_axis_tready,adc_axis_tlast;
+    logic [31:0] legacy_axis_tdata;logic [3:0] legacy_axis_tkeep;logic legacy_axis_tvalid,legacy_axis_tready,legacy_axis_tlast;
+    logic legacy_packetizer_busy,legacy_packetizer_done,legacy_packetizer_fatal;logic [7:0] legacy_packetizer_error;
+    logic [COUNT_W-1:0] legacy_samples_sent;
+    logic legacy_fifo_ready;
     logic packetizer_busy,packetizer_done,packetizer_fatal;logic [7:0] packetizer_error;
     logic [COUNT_W-1:0] samples_sent_axi;logic mux_select,mux_packet_active,mux_reject;
     logic [31:0] packet_sequence_q,fifo_read_count_q;
@@ -163,7 +182,7 @@ module m3_top #(
         .adc_clk(adc_clk),.adc_rst(adc_rst),.start_i(cap_start_adc),.abort_i(cap_abort_adc),
         .source_mode_i(active_source_adc),.requested_samples_i(active_count_adc[COUNT_W-1:0]),
         .discard_count_i(active_discard_adc[COUNT_W-1:0]),.fixed_code_i(active_fixed_adc),.prbs_seed_i(active_prbs_adc),
-        .external_data_i(adc_ad1_data_i),.external_otr_i(1'b0),.fifo_full_i(fifo_full),.fifo_overflow_i(fifo_overflow),.fifo_wr_rst_busy_i(fifo_wr_busy),
+        .external_data_i(adc_ad1_data_i),.external_otr_i(1'b0),.fifo_full_i(fifo_full||meta_full),.fifo_overflow_i(fifo_overflow||meta_overflow),.fifo_wr_rst_busy_i(fifo_wr_busy||meta_wr_busy),
         .fifo_wr_en_o(fifo_wr_en),.fifo_wr_data_o(fifo_wr_data),.producer_active_o(producer_active_adc),.producer_done_o(producer_done_adc),
         .fatal_o(capture_fatal_adc),.error_code_o(),.samples_seen_o(samples_seen_adc),.samples_enqueued_o(samples_enqueued_adc),
         .samples_dropped_o(samples_dropped_adc),.otr_count_o(otr_count_adc),.first_error_sample_o(first_error_adc),
@@ -175,14 +194,47 @@ module m3_top #(
         .rd_clk(S_AXI_ACLK),.rd_en_i(fifo_rd_en),.rd_data_o(fifo_rd_data),.empty_o(fifo_empty),.rd_data_valid_o(fifo_data_valid),
         .underflow_o(fifo_underflow),.rd_rst_busy_o(fifo_rd_busy),.rd_data_count_o(fifo_rd_count));
 
+    assign meta_wr_data={sample_counter_adc-64'd1,active_source_adc};
+    adc_async_fifo #(.DATA_WIDTH(66),.DEPTH(FIFO_DEPTH)) u_meta_fifo(
+        .rst_i(!S_AXI_ARESETN||soft_reset_active||!mmcm_locked),.wr_clk(adc_clk),.wr_en_i(fifo_wr_en),.wr_data_i(meta_wr_data),
+        .full_o(meta_full),.almost_full_o(meta_almost_full),.overflow_o(meta_overflow),.wr_rst_busy_o(meta_wr_busy),.wr_data_count_o(meta_wr_count),
+        .rd_clk(S_AXI_ACLK),.rd_en_i(fifo_rd_en),.rd_data_o(meta_rd_data),.empty_o(meta_empty),.rd_data_valid_o(meta_data_valid),
+        .underflow_o(meta_underflow),.rd_rst_busy_o(meta_rd_busy),.rd_data_count_o(meta_rd_count));
+
     sample_format u_format(.sample_i(fifo_rd_data),.format_signed_i(active_format_axi),.sample_o(formatted_sample));
-    adc_debug_packetizer #(.MAX_SAMPLES(MAX_SAMPLES)) u_packetizer(
+    adc_debug_packetizer #(.MAX_SAMPLES(MAX_SAMPLES)) u_legacy_packetizer(
         .clk(S_AXI_ACLK),.rst(!S_AXI_ARESETN||soft_reset_active),.start_i(pkt_start_axi),.abort_i(pkt_abort_axi),
         .requested_samples_i(active_count_axi[COUNT_W-1:0]),.producer_active_i(producer_active_axi),.producer_done_i(producer_done_axi),
         .fatal_in_i(capture_fatal_axi),.fifo_sample_valid_i(!fifo_empty&&fifo_data_valid),.fifo_sample_data_i(formatted_sample),
-        .fifo_sample_ready_o(fifo_rd_en),.m_axis_tdata(adc_axis_tdata),.m_axis_tkeep(adc_axis_tkeep),.m_axis_tvalid(adc_axis_tvalid),
-        .m_axis_tready(adc_axis_tready),.m_axis_tlast(adc_axis_tlast),.busy_o(packetizer_busy),.done_o(packetizer_done),
-        .fatal_o(packetizer_fatal),.error_code_o(packetizer_error),.samples_sent_o(samples_sent_axi));
+        .fifo_sample_ready_o(legacy_fifo_ready),.m_axis_tdata(legacy_axis_tdata),.m_axis_tkeep(legacy_axis_tkeep),.m_axis_tvalid(legacy_axis_tvalid),
+        .m_axis_tready(legacy_axis_tready),.m_axis_tlast(legacy_axis_tlast),.busy_o(legacy_packetizer_busy),.done_o(legacy_packetizer_done),
+        .fatal_o(legacy_packetizer_fatal),.error_code_o(legacy_packetizer_error),.samples_sent_o(legacy_samples_sent));
+
+    assign M_AXIS_M4_TDATA=formatted_sample;
+    assign M_AXIS_M4_TVALID=!fifo_empty&&fifo_data_valid&&!meta_empty&&meta_data_valid;
+    assign M_AXIS_M4_SAMPLE_INDEX=meta_rd_data[65:2];
+    assign M_AXIS_M4_SOURCE_ID=meta_rd_data[1:0];
+    assign M_AXIS_M4_M3_CONFIG_VERSION=active_version;
+    assign fifo_rd_en=M4_EXTERNAL_ENABLE ? (M_AXIS_M4_TVALID&&M_AXIS_M4_TREADY) : legacy_fifo_ready;
+    assign packetizer_busy=M4_EXTERNAL_ENABLE ? m4_packetizer_busy_i : legacy_packetizer_busy;
+    assign packetizer_done=M4_EXTERNAL_ENABLE ? m4_packetizer_done_i : legacy_packetizer_done;
+    assign packetizer_fatal=M4_EXTERNAL_ENABLE ? m4_packetizer_fatal_i : legacy_packetizer_fatal;
+    assign packetizer_error=M4_EXTERNAL_ENABLE ? m4_packetizer_error_i : legacy_packetizer_error;
+    assign samples_sent_axi=M4_EXTERNAL_ENABLE ? m4_samples_sent_i : legacy_samples_sent;
+    assign adc_axis_tdata=M4_EXTERNAL_ENABLE ? S_AXIS_M4_PACKET_TDATA : legacy_axis_tdata;
+    assign adc_axis_tkeep=M4_EXTERNAL_ENABLE ? S_AXIS_M4_PACKET_TKEEP : legacy_axis_tkeep;
+    assign adc_axis_tvalid=M4_EXTERNAL_ENABLE ? S_AXIS_M4_PACKET_TVALID : legacy_axis_tvalid;
+    assign adc_axis_tlast=M4_EXTERNAL_ENABLE ? S_AXIS_M4_PACKET_TLAST : legacy_axis_tlast;
+    assign S_AXIS_M4_PACKET_TREADY=M4_EXTERNAL_ENABLE ? adc_axis_tready : 1'b0;
+    assign legacy_axis_tready=M4_EXTERNAL_ENABLE ? 1'b0 : adc_axis_tready;
+
+    assign m4_capture_start_o=pkt_start_axi;
+    assign m4_capture_abort_o=pkt_abort_axi;
+    assign m4_soft_reset_o=soft_reset_active;
+    assign m4_requested_samples_o=active_count_axi[COUNT_W-1:0];
+    assign m4_producer_active_o=producer_active_axi;
+    assign m4_producer_done_o=producer_done_axi;
+    assign m4_producer_fatal_o=capture_fatal_axi;
 
     m3_dma_source_mux u_mux(
         .clk(S_AXI_ACLK),.rst(!S_AXI_ARESETN),.select_req_i(active_dma_axi),.m1_idle_i(!m1_busy_i),
