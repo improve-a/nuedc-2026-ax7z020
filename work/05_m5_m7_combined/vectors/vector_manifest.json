@@ -1,0 +1,18 @@
+{
+  "decimator": {
+    "coefficient_frac": 17,
+    "coefficient_sum": 131072,
+    "profile_id": 1,
+    "ratio": 4,
+    "taps": 31
+  },
+  "hann": {
+    "coefficient_frac": 15,
+    "coefficient_width": 16,
+    "length": 1024
+  },
+  "nco_lut_sha_input": "Q1.15 round-nearest ties-away; 256 uniform phase entries",
+  "phase_increment": 268435456,
+  "sample_rate_hz": 50000000,
+  "seed": 358999
+}
