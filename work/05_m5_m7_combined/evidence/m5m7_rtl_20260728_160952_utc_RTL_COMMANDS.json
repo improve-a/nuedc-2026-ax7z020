@@ -1,0 +1,27 @@
+{
+  "part": "xc7z020clg400-2",
+  "passed": 0,
+  "results": [
+    {
+      "command": [
+        "E:/vivado/Vivado/2019.1/bin/vivado.bat",
+        "-mode",
+        "batch",
+        "-nojournal",
+        "-nolog",
+        "-notrace",
+        "-source",
+        "D:\\FPGA\\AX7Z020_m5_m7_combined\\work\\05_m5_m7_combined\\tcl\\run_rtl_suite.tcl"
+      ],
+      "console": "\n****** Vivado v2019.1 (64-bit)\n  **** SW Build 2552052 on Fri May 24 14:49:42 MDT 2019\n  **** IP Build 2548770 on Fri May 24 18:01:18 MDT 2019\n    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.\n\nsource {D:\\FPGA\\AX7Z020_m5_m7_combined\\work\\05_m5_m7_combined\\tcl\\run_rtl_suite.tcl} -notrace\ncreate_project: Time (s): cpu = 00:00:03 ; elapsed = 00:00:08 . Memory (MB): peak = 356.852 ; gain = 72.320\nINFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim'\nINFO: [SIM-utils-51] Simulation object is 'sim_1'\nINFO: [SIM-utils-54] Inspecting design source files for 'tb_m5m7_core' in fileset 'sim_1'...\nINFO: [USF-XSim-97] Finding global include files...\nINFO: [USF-XSim-98] Fetching design files from 'sim_1'...\nINFO: [USF-XSim-2] XSim::Compile design\nINFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim'\n\"xvlog --incr --relax -prj tb_m5m7_core_vlog.prj\"\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5_decimator_wrapper.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module m5_decimator_wrapper\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5_iq_mixer.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module m5_iq_mixer\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5_stream_bypass.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module m5_stream_bypass\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5m7_nco.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module m5m7_nco\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5m7_round_sat.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module m5m7_round_sat\n\nINFO: [VRFC 10-2263] Analyzing SystemVerilog file \"D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/tb/tb_m5m7_core.sv\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module tb_m5m7_core\n\nINFO: [VRFC 10-2263] Analyzing Verilog file \"C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim/glbl.v\" into library xil_defaultlib\n\nINFO: [VRFC 10-311] analyzing module glbl\n\nINFO: [USF-XSim-69] 'compile' step finished in '2' seconds\nINFO: [USF-XSim-3] XSim::Elaborate design\nINFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim'\n\"xelab -wto 000928c1160546188662ff28f3ffbc1a --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_m5m7_core_behav xil_defaultlib.tb_m5m7_core xil_defaultlib.glbl -log elaborate.log\"\n\nVivado Simulator 2019.1\n\nCopyright 1986-1999, 2001-2019 Xilinx, Inc. All Rights Reserved.\n\nRunning: E:/vivado/Vivado/2019.1/bin/unwrapped/win64.o/xelab.exe -wto 000928c1160546188662ff28f3ffbc1a --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_m5m7_core_behav xil_defaultlib.tb_m5m7_core xil_defaultlib.glbl -log elaborate.log \n\nUsing 2 slave threads.\n\nStarting static elaboration\n\nERROR: [VRFC 10-3818] variable 'tap' is driven by invalid combination of procedural drivers [D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5_decimator_wrapper.sv:36]\n\nWARNING: [VRFC 10-2921] 'tap' driven by this always_comb block should not be driven by any other process [D:/FPGA/AX7Z020_m5_m7_combined/work/05_m5_m7_combined/rtl/m5_decimator_wrapper.sv:47]\n\nERROR: [XSIM 43-3322] Static elaboration of top level Verilog design unit(s) in library work failed.\n\nINFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds\nINFO: [USF-XSim-99] Step results log file:'C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim/elaborate.log'\nERROR: [USF-XSim-62] 'elaborate' step failed with error(s). Please check the Tcl console output or 'C:/tmp/m5m7_rtl_20260728_160952_utc_core_si68qecb/project/m5m7_core_sim.sim/sim_1/behav/xsim/elaborate.log' file for more information.\nERROR: [Vivado 12-4473] Detected error while running simulation. Please correct the issue and retry this operation.\nERROR: [Common 17-39] 'launch_simulation' failed due to earlier errors.\n\n    while executing\n\"launch_simulation\"\n    (file \"D:\\FPGA\\AX7Z020_m5_m7_combined\\work\\05_m5_m7_combined\\tcl\\run_rtl_suite.tcl\" line 59)\nINFO: [Common 17-206] Exiting Vivado at Wed Jul 29 00:10:22 2026...\n",
+      "exit_code": 1,
+      "pass": false,
+      "sentinel": "M5M7_CORE_RTL_PASS",
+      "suite": "core"
+    }
+  ],
+  "run_id": "m5m7_rtl_20260728_160952_utc",
+  "status": "M5_M7_RTL_FAIL",
+  "total": 1,
+  "vivado": "E:/vivado/Vivado/2019.1/bin/vivado.bat"
+}

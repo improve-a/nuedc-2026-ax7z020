@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "m4_evidence_commit": "59859e90393feb19e5545e910379adf47e76a070",
+    "m4_final_id": "m4_final_20260728_105201_utc_c754477_744af6a8",
+    "m4_product_commit": "c7544770051f6262123e689548f7a7dcf5d17dd3",
+    "m4_product_tree": "5143247b3afad79e5ee110fce66419d4b12395dc",
+    "product_evidence_changed_paths": 54,
+    "product_evidence_outside_reports": 0
+  },
+  "final_result": "M5_M7_COMBINED_PASS",
+  "key_compat_result": "M5_M7_KEY_COMPAT_PASS",
+  "known_limits": [
+    "M3_LAB_PENDING",
+    "ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED",
+    "PHYSICAL_IO_MARGIN_UNVERIFIED",
+    "P1_NOT_IMPLEMENTED",
+    "P2_MODEL_ONLY",
+    "HARDWARE_OFFLOAD_NOT_IMPLEMENTED"
+  ],
+  "next_gate": "READY_FOR_SELECTED_P1",
+  "prep_result": "M5_M7_PREP_PASS",
+  "protected_path_result": "PROTECTED_PATH_DIFF_PASS",
+  "runs": {
+    "fft_actual": "m5m7_fft_actual_20260728_171255_utc",
+    "fft_ip": "m5m7_fft_ip_20260728_170850_utc",
+    "model": "m5m7_model_20260728_170637_utc",
+    "ooc": "m5m7_ooc_20260728_172132_utc",
+    "rtl": "m5m7_rtl_20260728_170651_utc"
+  },
+  "source_commit": "5e701cd2ef2e4be7d9383324dd8257b4bcab48d0",
+  "source_tree": "b1cb75ac6e4e2b1a80f1cd4eeef6983735b9180d",
+  "tests": {
+    "fft_actual_latency_cycles": 2177,
+    "fft_actual_suites": "1/1",
+    "fft_input_span_cycles": 1024,
+    "fixed_model": "46/46",
+    "float_model": "28/28",
+    "ooc_p0_tops": "12/12",
+    "rtl_suites": "5/5"
+  }
+}
+
