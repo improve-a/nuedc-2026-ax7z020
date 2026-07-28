@@ -5,7 +5,7 @@
 - 本索引仅面向当前 AX7Z020 开发板和电赛相关的 FPGA/DSP 工作。
 - Primary 项目为 `D:\FPGA\AX7Z020`，是唯一可写目录。
 - `D:\FPGA\AN9238` 与 `D:\FPGA\AN9767` 是外部商家 Source folders，均按只读资料处理；不复制、迁移或修改其中内容。
-- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。M0、M1、M2 已完成并冻结，当前状态见 `docs/CURRENT_STATUS.md`。
+- 当前索引包含初始浅层盘点、四个 AX7Z020 例程深读及 AN9238/AN9767 定向深读。M0、M1、M2 已完成并冻结；正式 M3 开发分支为 `feat/m3-an9238-acquisition`，AN9238 数字子系统已完成，AN9767@J20 拓扑纠偏正在该分支实施，当前状态见 `docs/CURRENT_STATUS.md`。
 - 原厂教程工程仅作为参考例程；未经过本轮仿真、综合、实现或上板验证。
 - 路径均相对于仓库根目录 `D:\FPGA\AX7Z020`。
 
@@ -27,15 +27,33 @@
 | `D:\FPGA\AN9238` | 只读 Source folder | 逻辑根 `CD\CD\`；手册、3页原理图、AD9238 datasheet、AX301B/AX309例程 | `AN9238用户手册REV1.0.pdf`、`原理图\an9238-2019-9-8.pdf`、`芯片手册\AD9238.pdf`、`test\*\srcs\` |
 | `D:\FPGA\AN9767` | 只读 Source folder | 逻辑根 `AN9767_CD\AN9767_CD\CD\`；手册、2页原理图、AD9767 datasheet、五个平台正弦/递增码例程 | `AN9767用户手册REV1.0.pdf`、`原理图\AN9767-2020-4-26.pdf`、`datasheet\AD9767.pdf`、`verilog\ad9767_*\` |
 
-模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。
+模块集中事实、40针定义、编码、时序、冲突和 M3/M7 门禁见 `docs/MODULE_FACTS.md`。M3 使用 AN9767@J20 的最小安全激励；完整连续 DAC 子系统状态为 `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`。
 
 ## 项目路线与冻结档案
 
 | 文档 | 定位 |
 |---|---|
 | `docs/M0_M2_FINAL_ARCHITECTURE.md` | 进入 M3 前的 M0–M2 总架构冻结档案 |
-| `docs/M3_ROUTE_FREEZE_V1.0.md` | M3 上位路线、M3-0～M3-5 顺序、四级门禁和证据边界的主依据；不是实施报告 |
+| `docs/M3_ROUTE_FREEZE_V1.2.md` | `CANONICAL`：当前 M3 AN9767 DAC1@J20→AN9238 AD1@J21 路线、M3/M7 边界、门禁和证据边界的唯一依据 |
+| `docs/M3_ROUTE_FREEZE_V1.0.md` | `SUPERSEDED`：保留 Revision V1.1 错误路线的历史审计记录，不得用于当前实施 |
 | `docs/CONTEST_BASELINE_PLAN.md` | M0–M7 总体架构与阶段规划；M3 细节引用上位路线冻结文档 |
+
+当前 M3 路线摘要：
+
+```text
+STIMULUS_SOURCE = AN9767_DAC1
+DAC_CONNECTOR = J20
+ACTIVE_ADC_INPUT = AN9238_AD1
+ADC_CONNECTOR = J21
+
+AX7Z020 FPGA -> J20 -> AN9767 DAC1
+-> 模拟同轴线 -> AN9238 AD1 -> J21
+-> adc_interface / adc_async_fifo / sample_format
+-> 非阻塞 debug FIFO / packetizer
+-> M2 Simple S2MM / HP0 / DDR
+```
+
+AN9767 是独立外部模拟激励，不进入数字 `source_mux`。M3 只实现中点和受限测试波形；MM2S/SG/DDR 回放、DAC FIFO、双缓冲、DUC 和双通道动态输出继续后移至 M7。当前系统不存在也不使用 AD9361。
 
 ## 目录地图
 
@@ -51,7 +69,7 @@
 
 | 类别 | 位置 | 说明 |
 |---|---|---|
-| 当前板原理图 | `hardware/01_原理图/ax7z010_ax7z020原理图.pdf` | 14 个 PDF 页；本轮仅视觉核对 PDF 第 1 页系统框图，后续需要按接口逐页核对 |
+| 当前板原理图 | `hardware/01_原理图/ax7z010_ax7z020原理图.pdf` | 14 个 PDF 页；已视觉核对 PDF 第 2 页 Bank/VCCO、PDF 第 13 页 J20/J21、PDF 第 14 页供电，并用于 M3 J20 审计 |
 | PCB | `hardware/02_PCB/AX7Z010_AX7Z020_PCB_Allegro.brd` | 原厂 Allegro PCB 文件；本轮未打开 |
 | 结构尺寸 | `hardware/03_结构尺寸图/AX7Z010_AX7Z020.pdf`、同目录 DXF | PDF 1 页；后续机械装配时使用 |
 | Zynq 资料 | `hardware/04_芯片手册/ZYNQ7000/` | 数据手册、TRM、封装管脚、SelectIO、时钟、BRAM、DSP48E1、XADC 等 |
@@ -63,7 +81,7 @@
 
 ## Vivado 与软件工程位置
 
-当前已完成阶段分别位于 `work/00_m0_base/`、`work/01_m1_axis_source/` 和 `work/02_m2_dma_ddr/`。M0–M2 的手写源码、配置、测试和里程碑报告受 Git 管理，生成目录保持忽略；当前状态以 `docs/CURRENT_STATUS.md` 为准。
+当前已完成阶段分别位于 `work/00_m0_base/`、`work/01_m1_axis_source/` 和 `work/02_m2_dma_ddr/`；M3 位于 `work/03_m3_an9238_acquisition/`。各阶段手写源码、配置、测试和里程碑报告受 Git 管理，生成目录保持忽略；当前状态以 `docs/CURRENT_STATUS.md` 为准。
 
 ### 工程组织规律
 
@@ -97,5 +115,5 @@
 - SDK BSP、编译输出和元数据目录的内部内容。
 - 任意 ZIP 压缩包内容。
 - 非当前阶段需要的 HLS、Linux 和网络协议栈资料。
-- M0–M2 已建立并验收控制面、内部 AXI-Stream 测试源和 Simple S2MM/DDR 抓取基线；真实 ADC、DSP 和正式 DAC 数据路径尚未实施。
+- M0–M2 已建立并验收控制面、内部 AXI-Stream 测试源和 Simple S2MM/DDR 抓取基线；M3 AN9238 数字采集子系统已实现，AN9767@J20 最小安全激励正在纠偏实施；DSP 和 M7 正式 DAC 数据路径尚未实施。
 - 外部商家工程的 `db/`、`output_files/`、`.Xil/`、`*.runs/`、`*.cache/`、`*.sim/` 和其他生成内容；索引只采用手写顶层、约束及少量工程元数据。

@@ -202,16 +202,16 @@ HP0 -> DDR
 进入 M3 后的目标链路为：
 
 ```text
-最小 dac_test_source -> AN9767@J20 -> 模拟同轴线 -> AN9238@J21
-                                                     |
-                                                     v
+AX7Z020 FPGA -> J20 -> AN9767 DAC1 -> 模拟同轴线 -> AN9238 AD1 -> J21
+                                                                  |
+                                                                  v
 AN9238 ADC
     |
     v
 adc_interface
     |
     v
-CDC / 异步 FIFO
+adc_async_fifo
     |
     v
 sample_format
@@ -228,7 +228,7 @@ M1 **不会删除**。后续应在 ADC 与 M1 之间设置明确的数据源选�
 - 切换只在停止状态或明确包边界原子进行，不允许中途混流。
 - M1 的 AXI 协议契约继续作为所有新 AXIS master 的最低合规标准。
 
-上述 AN9767@J20 环回入口为 `PROPOSED / UNVERIFIED_ON_HARDWARE`；它只增加 M3 最小 DAC 测试源，不表示正式 DAC 数据路径提前从 M7 完成。
+AN9767 DAC1 是独立外部模拟激励，不进入数字 `source_mux`；M3 只实现安全中点和受限测试波形。完整 DAC FIFO、MM2S/SG、DDR 波形回放、双缓冲、DUC 和双通道动态输出继续后移到 M7。
 
 ## 7. 时钟架构
 
@@ -272,46 +272,50 @@ M1 **不会删除**。后续应在 ADC 与 M1 之间设置明确的数据源选�
 
 ## 9. M3–M7 入口约束
 
-### 9.1 M3 V1.0 计划拓扑与证据边界
+### 9.1 M3 V1.2 正式拓扑与证据边界
 
-状态：`PROPOSED / UNVERIFIED_ON_HARDWARE`。
+状态：`CANONICAL`。用户确认的物理安装和连接标记为 `USER_CONFIRMED`，不等于测量或实验室证据。
 
 ```text
-FPGA dac_test_source
--> AN9767@J20
+AX7Z020 FPGA
+-> J20 -> AN9767 DAC1
 -> 模拟同轴线
--> AN9238@J21
--> adc_interface / CDC / sample_format
--> 非阻塞 raw 调试支路
+-> AN9238 AD1 -> J21
+-> adc_interface
+-> adc_async_fifo
+-> sample_format
+-> 非阻塞 debug FIFO / packetizer
 -> M2 Simple S2MM
+-> HP0
 -> DDR
 ```
 
-- 原厂 AN9238 和 AN9767 例程均只提供过 J21 参考映射；AN9767 改接 J20 必须依据开发板原理图和 J20 管脚表重新建立 XDC。
-- 机械方向、实际 Bank、Bank VCCO、模块 5 V 供电、双模块上电、input/output delay 和模拟行为仍未验证。
-- 该环回只用于声明工况下的联合功能验证，不是 ADC/DAC 各自绝对模拟性能认证。
-- M3 上位路线、状态定义和 M3-0～M3-5 顺序以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为主依据。
+- AN9767 仅作为独立受控模拟激励，不进入数字 `source_mux`；复位默认固定并实际装载 `0x2000`，固定中点捕获通过后才从 PRESET_1 开始动态测试。
+- 用户已确认 AN9767@J20/DAC1、AN9238@J21/AD1、同轴连接、供电、JTAG 和 UART；真实 VCCO、物理 I/O 裕量和模拟行为仍未测量。
+- 外部环回只用于声明工况下的联合响应验证，不是 AN9767 或 AN9238 的绝对模拟性能认证。
+- M3 实现最小 J20 安全激励；完整 DAC 连续输出子系统统一为 `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`。
+- M3 上位路线、状态定义和 M3-0～M3-4 顺序以 `docs/M3_ROUTE_FREEZE_V1.2.md` 为唯一依据。
 
 ### 9.2 四级门禁
 
 | 门禁 | 入口意义 |
 |---|---|
-| `HARDWARE_READY_PASS` | 模块机械、电气、供电、管脚和基本上电安全通过 |
-| `DIGITAL_PASS` | 黄金模型、RTL/协议、CDC、约束、实现和 M0–M2 回归形成独立数字证据 |
-| `LOOPBACK_PASS` | DAC→ADC→DMA→DDR 在完整声明工况下稳定可重复 |
+| `HARDWARE_READY_PASS` | AN9767@J20、AN9238@J21、同轴连接、相关供电/Bank 和基本上电安全通过 |
+| `DIGITAL_PASS` | AN9238 与 AN9767 最小接口的 RTL/协议、CDC、约束、实现和 M0–M2 回归形成独立数字证据 |
+| `AN9767_STIMULUS_CAPTURE_PASS` | AN9767 安全码变化在 AN9238 数据中形成声明工况下稳定可重复的响应 |
 | `LAB_PASS` | 独立仪器完成绝对幅度、频响、失真和物理时序裕量认证 |
 
-数字验证与硬件准备是并行轨道。只有 `M3_DIGITAL_PASS` 与 `M3_HARDWARE_READY_PASS` 都满足后，才能进行正式板上 raw 抓取和模拟环回。`M3_LAB_PENDING` 不阻止进入 M4，但在独立仪器验收前必须同时保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED`。
+数字验证与硬件准备是并行轨道。只有 `M3_DIGITAL_PASS` 与 `M3_HARDWARE_READY_PASS` 都满足后，才能进行正式板上 raw 抓取；首次只允许确定性中点初始化。进入 M4 还必须取得 `M3_RAW_CAPTURE_PASS`、`M3_AN9767_STIMULUS_CAPTURE_PASS` 和 `M3_STABILITY_PASS`。`M3_LAB_PENDING` 不阻止进入 M4，但在独立仪器验收前必须同时保留 `ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` 和 `PHYSICAL_IO_MARGIN_UNVERIFIED`。
 
 ### 9.3 阶段入口
 
 | 阶段 | 目标 | 进入时必须保持的基线 |
 |---|---|---|
-| M3 | 按 M3-0～M3-5 完成双模块准备、最小 AN9767 数字源、AN9238 数字采样、raw 出口、单板小幅环回与稳定性回归 | M0 控制语义、M1 source 回归入口、M2 先武装 S2MM/再启动源的顺序；J20 拓扑保持未验证直至门禁满足 |
+| M3 | 按 M3-0～M3-4 完成 AN9238 采集、raw 出口、AN9767 最小安全激励与稳定性回归 | M0 控制语义、M1 source 回归入口、M2 先武装 S2MM/再启动采集；AN9767 复位固定中点，动态测试从 PRESET_1 逐级允许 |
 | M4 | 以数字黄金模型优先加入 vector replay、完整 DDS、DC Block 与 FIR | 真实/内部源可切换；主路径满吞吐；调试分支不反压主路径；固定延迟/舍入/饱和明确 |
-| M5 | 以数字直注为第一证据加入 DDC、NCO、I/Q、CIC 和降采样 | 固定点格式、速率变化、抽取相位、I/Q 顺序和输出 valid 可追踪；环回只是集成证据 |
-| M6 | 以 Python 定点黄金向量为第一证据加入窗、FFT、峰值、能量和门限 | 帧长与 `TLAST` 一致；覆盖 bin 边界/双音/噪声/初相；环回扫频是第二证据 |
-| M7 | 建立正式 AN9767 数据路径和闭环 | 不改变 M0–M6 主链接口；完成 straight-binary 转换、FIFO、underflow、双缓冲、停止/重启和恢复；LAB 仍可 pending |
+| M5 | 以数字直注为第一证据加入 DDC、NCO、I/Q、CIC 和降采样 | 固定点格式、速率变化、抽取相位、I/Q 顺序和输出 valid 可追踪；外部激励采集只是集成证据 |
+| M6 | 以 Python 定点黄金向量为第一证据加入窗、FFT、峰值、能量和门限 | 帧长与 `TLAST` 一致；覆盖 bin 边界/双音/噪声/初相；外部激励扫频是第二证据 |
+| M7 | `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`：建立正式连续 AN9767 数据路径 | 不改变 M0–M6 主链接口；完成 FIFO、underflow、双缓冲、停止/重启、恢复、MM2S/DDR 回放、DSP 输出源和按需双通道；LAB 仍可 pending |
 
 ### 9.4 不得破坏的三条冻结基线
 
@@ -321,7 +325,7 @@ FPGA dac_test_source
 
 若后续修改上述任一契约，必须将其视为基线变更并进行对应层级回归；不能以 M3–M7 新功能通过替代原有门禁。
 
-M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支路接入，禁止把 M3 特例侵入 M1/M2 核心模块或改写其验收规则。
+M3 应通过新增适配层、source mux、AN9238 接口和非阻塞调试支路接入，禁止把 M3 特例侵入 M1/M2 核心模块或改写其验收规则。AN9767 是独立外设输出，不接入数字 `source_mux`。
 
 ## 10. 风险列表
 
@@ -331,15 +335,17 @@ M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支�
 | ADC IO 时序 | `UNVERIFIED` | 必须结合 AD9238 `tPD`、FPGA 转发时钟和板级往返延迟决定采样沿/相位；商家或原厂 `posedge` 不能代替静态时序与实测。 |
 | Bank 电压和 I/O 电平 | `UNVERIFIED_ON_HARDWARE` | 资料显示 AN9238/AN9767 数字侧为 3.3 V，但接入前仍须核对连接器方向、Bank、跳帽并实测 VCCO；不得凭 XDC 猜测。 |
 | ADC `input delay` | `UNVERIFIED` | M3 必须建立 generated clock 和 `set_input_delay -min/-max`，并核查 setup/hold、偏斜和 IOB 策略。 |
-| DAC `output delay` | `UNVERIFIED` | M7 必须按 AD9767 CLK/WRT/DATA 时序建立 `set_output_delay -min/-max`，优先让 DATA 在有效上升沿之外更新并验证 hold。 |
+| DAC `output delay` | `UNVERIFIED_ON_HARDWARE` | M3 最小接口和 M7 正式路径都必须按 AD9767 CLK/WRT/DATA 时序建立 `set_output_delay -min/-max`，优先让 DATA 在有效上升沿之外更新；物理 hold 裕量须实测。 |
 | ADC 编码和量程 | 资料为 `CONFIRMED`，实物为 `UNVERIFIED` | AN9238 按 12-bit offset binary，`0x800` 为理想零点；实际零偏、增益、通道差和饱和点必须在 M3 校准。 |
 | DSP 定点设计 | `UNVERIFIED` | 每级必须冻结 signedness、Q 格式、系数、位宽增长、舍入、饱和/截断、流水延迟和 bit-accurate 参考向量。 |
 | DMA 实时性 | 有界可背压链路已 `VERIFIED_ON_BOARD`；连续 ADC 为 `UNVERIFIED` | Simple DMA 软件重装存在间隙；FIFO 只能吸收有限抖动。若平均输入率超过消费率，必须在 PL 抽取/降速、增加明确缓存策略或记录丢包，不能靠加深 FIFO 掩盖。 |
 | 调试通路反压 | `UNVERIFIED` | raw/DSP 调试支路必须与实时主路径解耦；调试拥塞时中止并记录调试包，不得回压 ADC 或实时判决链。 |
 | 双通道同步 | `UNVERIFIED` | 是否启用双通道、首样本对齐、通道偏斜和吞吐预算必须在 M3 需求与实测后冻结。 |
 | DAC 连续输出 | `UNVERIFIED` | M7 前需解决 FIFO underflow、双缓冲、帧边界、更新相位、模拟增益/负载和恢复；原厂 SG 演示不能直接作为闭环基线。 |
-| AN9767@J20 集成 | `PROPOSED / UNVERIFIED_ON_HARDWARE` | J20 DATA/CLK/WRT、Bank 和 XDC 必须依据板级原理图重新冻结；原厂 J21 XDC 不得平移，固定 3.3 V 供电脚不得替代 Bank VCCO 证据。 |
-| 单板模拟环回的证据混淆 | `UNVERIFIED` | `M3_LOOPBACK_PASS` 只证明联合功能；不能清除 `M3_LAB_PENDING`，也不能证明绝对幅度、频响、失真或各模块独立非线性。 |
+| AN9767 最小激励安全 | `CANONICAL / UNVERIFIED_ON_HARDWARE` | 复位和异常固定 `0x2000`；动态码只允许 `0x1F00..0x2100`，首次从 PRESET_1 开始；任何非法配置拒绝并 force-mid。 |
+| 波形频率与采样解释 | `UNVERIFIED_ON_HARDWARE` | 必须记录 `DAC_UPDATE_HZ`、模式参数、期望波形频率和 `ADC_FS_HZ`；不得把配置错误、混叠或模拟带宽限制误判为数字接口故障。 |
+| AN9767 J20 集成 | `CONFIRMED_SCHEMATIC / PHYSICAL_IO_MARGIN_UNVERIFIED` | J20 DATA/CLK/WRT、Bank 34、VCCIO_34=3.3 V 原理图和 LVCMOS33 已冻结；原厂 J21 XDC 不得平移，实物 VCCO 和物理时序仍须测量。 |
+| 外部激励证据混淆 | `UNVERIFIED` | `M3_AN9767_STIMULUS_CAPTURE_PASS` 只证明声明工况下的可重复联合响应；不能清除 `M3_LAB_PENDING`，也不能证明绝对幅度、频响、失真或器件独立非线性。 |
 | 元数据污染 DSP 样本 | `UNVERIFIED` | 配置版本、包/样本序号和源编号只能进入包头、TUSER、状态寄存器或调试 sideband，不得作为普通样本送入 FIR/DDC/CIC/FFT。 |
 
 ## 冻结结论
@@ -350,4 +356,4 @@ M3 应通过新增适配层、source mux、ADC/DAC 接口和非阻塞调试支�
 2. M1：遵循完整握手与包边界契约的 32-bit AXI-Stream 内部测试源。
 3. M2：M1→Simple S2MM→HP0→DDR 的有界、可背压、具备 cache/IRQ/所有权/恢复机制的数据抓取链路。
 
-M3 的正确入口不是重新建立 DMA，而是保留 M1 作为内部源，新增最小 AN9767@J20 测试源用于受限单板环回，并在并列位置接入 AN9238@J21 的真实采样接口和异步 FIFO，再把 raw 调试包送入已经验收的 M2 DMA 链路。任何真实 ADC 连续性、DSP 算法、DAC 输出或绝对模拟性能结论，都必须由 M3–M7 及独立仪器门禁分别验证，不能从 M0–M2 的通过结果推导。
+M3 的正确入口不是重新建立 DMA，而是保留 M1 作为内部确定性源，在并列位置接入 AN9238@J21 的真实采样接口和异步 FIFO，再把 raw 调试包送入已经验收的 M2 DMA 链路；AN9767 DAC1@J20 作为独立最小安全模拟激励，不进入数字 source mux。完整连续 AN9767 数据路径推迟到 M7。任何真实 ADC 连续性、DSP 算法、DAC 输出或绝对模拟性能结论，都必须由 M3–M7 及独立仪器门禁分别验证，不能从 M0–M2 的通过结果推导。

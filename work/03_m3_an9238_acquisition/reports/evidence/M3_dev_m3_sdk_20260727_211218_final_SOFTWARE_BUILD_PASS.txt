@@ -1,0 +1,5 @@
+RUN_ID=dev_m3_sdk_20260727_211218_final
+M3_SOFTWARE_BUILD_PASS
+M3_OCM_LINK_AUDIT_PASS
+ELF=D:\FPGA\AX7Z020\work\03_m3_an9238_acquisition\generated\sdk\dev_m3_sdk_20260727_211218_final\m3_app\Debug\m3_app.elf
+HDF=D:\FPGA\AX7Z020\work\03_m3_an9238_acquisition\generated\full\hardware\m3_system.hdf

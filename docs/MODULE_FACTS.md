@@ -6,6 +6,7 @@
 - `CONFIRMED_SCHEMATIC`：模块原理图直接支持。
 - `CONFIRMED_DATASHEET`：AD9238/AD9767 datasheet 直接支持。
 - `CONFIRMED_SOURCE`：商家例程或 AX7Z020 原厂例程源码/XDC 直接支持。
+- `USER_CONFIRMED`：用户明确确认当前实物安装、连接或供电状态，但没有工具或测量证据。
 - `INFERRED`：由多项直接证据组合推导，但资料没有逐字写出该结论。
 - `CONFLICT`：资料之间存在矛盾或易误读表述；本文件保留冲突及处理依据。
 - `UNVERIFIED_ON_HARDWARE`：尚未对手中实物、跳帽、电压、波形或上板行为验证。
@@ -152,29 +153,33 @@
 - `CONFIRMED_SOURCE`：原厂16例程的数据寄存器在`dac_clk`上升沿变化，外部CLK/WRT同沿意图锁存此前稳定的前一数据字；但新数据也在该有效沿后变化，可能侵蚀1.5ns hold。XDC未给output delay，也未使用明确的ODDR/IOB源同步输出结构，不能原样复用。
 - `UNVERIFIED_ON_HARDWARE`：虽然管脚与协议语义匹配，但未验证 Bank VCCO、板级偏斜、setup/hold、满速波形质量和模拟幅度。
 
-### 3.5 M7 前必须补齐
+### 3.5 M3 最小 J20 集成
 
-1. 确认实物模块/PCB 修订、连接器方向、AX7Z020 对应 Bank 及实测 VCCO=3.3 V。
-2. 冻结 `DAC_FS_HZ <= 125_000_000`、两通道需求、CLK/WRT 相位关系和允许的时钟抖动。
-3. 优先让DATA在CLK/WRT下降沿附近更新，或采用等效相移的ODDR/IOB结构；依据`tS=2.0 ns`、`tH=1.5 ns`和板级偏斜建立generated clock与`set_output_delay -min/-max`，避免原厂16同上升沿更新带来的hold风险。
-4. 用示波器/逻辑分析仪验证 DATA 在 WRT/CLK 上升沿前后稳定，并验证两个通道相位；不能只依赖“CLK=WRT”源码。
-5. 校准 `0x0000/0x2000/0x3FFF` 的实际输出、两级放大器零点/增益、负载和安全幅度；确认外接重建滤波。
-6. 新发送链路必须增加 FIFO underflow、停止/重启、帧边界、缓冲所有权和错误恢复；原厂 SG DMA 演示结构不能原样使用。
+状态：`CURRENT_M3_MINIMAL_STIMULUS`。
 
-### 3.6 M3 的 J20 新集成方案
+- `USER_CONFIRMED`：AN9767 已安装于 J20、使用 DAC1；AN9238 已安装于 J21、使用 AD1；DAC1 已通过模拟同轴线连接 AD1；两模块供电正常，JTAG/UART 可用。
+- `CONFIRMED_MANUAL` `CONFIRMED_SCHEMATIC`：J20 Pin 1=GND、Pin 2=+5 V；DAC1 的模块 Pin 3–18 逐项连接 J20 Pin 3–18；DAC2 的 Pin 19–34 也连接 FPGA；Pin 35/36 在模块端 NC。
+- `CONFIRMED_SCHEMATIC`：J20 网络 `IO1_*` 位于 Zynq Bank 34，`VCCIO_34` 通过 R68（0 Ω）接 `VCC3V3`；J20 数字输出使用 `LVCMOS33`。
+- `CONFIRMED_CROSS_REFERENCE`：J20 的 DATA/CLK/WRT PACKAGE_PIN 必须由开发板手册/原理图和 AN9767 Pin 表逐项连接；原厂 16 的 J21 XDC 只用于信号语义交叉参考，不能平移管脚。
+- M3 只实现 DAC1 的 `FIXED_MID`、三档安全 TWO_LEVEL、小范围 RAMP 和小幅 SINE_LUT；DAC2 不动态输出，但其 DATA/CLK/WRT 必须由 FPGA 驱动为确定性安全中点状态。
+- M3 必须让 DATA 在有效上升沿相反边沿更新并进入 IOB，CLK/WRT 使用明确的 IOB 转发结构；依据 `tS=2.0 ns`、`tH=1.5 ns`和声明的板级偏斜建立 generated clock 与 `set_output_delay -min/-max`。
+- 真实 VCCO、板级偏斜、setup/hold 裕量、实际零点/增益、负载和模拟输出仍是 `UNVERIFIED_ON_HARDWARE`。
 
-- `PROPOSED / UNVERIFIED_ON_HARDWARE`：M3 计划让 AN9238 使用 J21、AN9767 改接 J20，并以 AN9767 模拟输出到 AN9238 模拟输入形成单板功能环回。
-- AN9767 模块手册只定义模块自身 40 针 DATA/CLK/WRT 接口，并未直接确认 AX7Z020 J20 映射。
-- 现有 AX7Z020 原厂 16 例程只提供 J21 参考 XDC；J20 的 DATA、CLK、WRT、信号方向和管脚必须依据开发板原理图及 J20 管脚表重新冻结，不能把 J21 XDC 平移使用。
-- 机械兼容、Pin 1 方向、实际 FPGA Bank、Bank VCCO、模块 5 V 供电及双模块同时上电能力均为 `UNVERIFIED_ON_HARDWARE`。
-- DAC→ADC 环回只能提供两个模块和数字链路的联合功能证据。它不能拆分证明 AN9767 绝对输出电压、AN9238 绝对增益/极性、频响、失真或两个模块各自的非线性。
-- M3 只建立最小 `dac_test_source` 和数字接口；正式 DAC FIFO、双缓冲、underflow、恢复及 DSP 输出路径仍属于 M7。
+### 3.6 M7 正式 DAC 子系统
 
-M3 路线和门禁的主依据为 `docs/M3_ROUTE_FREEZE_V1.0.md`。
+状态：`FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`。
+
+- M7 才实现通用连续 DAC 数据路径、DAC FIFO、双缓冲、underflow、停止/重启、恢复、DSP 输出源、DDR 波形回放以及按需求启用的双通道动态输出。
+- 原厂 SG DMA 演示不能原样使用；是否采用 MM2S/SG 必须由 M7 吞吐和缓冲需求证明。
+- M3 的最小 J20 安全测试源不构成上述正式 DAC 子系统。
+- AN9767→AN9238 环回只能提供两个模块和数字链路的联合功能证据，不能拆分证明 AN9767 绝对输出电压、AN9238 绝对增益/极性、频响、失真或两个模块各自的非线性。
+
+当前系统不存在也不使用 AD9361。M3 路线与门禁以 `docs/M3_ROUTE_FREEZE_V1.2.md` 为唯一依据。
 
 ## 4. 当前冻结结论
 
 - `CONFIRMED_*`：M3 的目标采集模块为 AN9238/AD9238，双通道 12-bit、offset binary、FPGA 提供采样时钟、额定最高 65 MSPS。
-- `CONFIRMED_*`：M7 的目标输出模块为 AN9767/AD9767，双通道 14-bit、straight binary、Dual Port、额定最高 125 MSPS。
-- `UNVERIFIED_ON_HARDWARE`：以上均是资料与源码事实，不是手中实物或 AX7Z020 上板验证结果；M3/M7 仍分别受本文件 2.5/3.5 节门禁约束。
-- `PROPOSED / UNVERIFIED_ON_HARDWARE`：AN9238@J21、AN9767@J20 是 M3 V1.0 计划拓扑，不改变上述编码、额定速率和接口时序事实，也不构成上板确认。
+- `CONFIRMED_*`：M3 的最小激励和 M7 的正式输出模块均为 AN9767/AD9767，双通道 14-bit、straight binary、Dual Port、额定最高 125 MSPS。
+- `USER_CONFIRMED`：AN9767@J20/DAC1 到 AN9238@J21/AD1 的物理安装和同轴连接存在；该状态不是测量或实验室证据。
+- `UNVERIFIED_ON_HARDWARE`：资料与源码事实、用户确认和离线实现均不能替代真实 VCCO、物理时序、模拟幅度、频响、失真和稳定性验证。
+- `FULL_DAC_SUBSYSTEM_DEFERRED_TO_M7`：M3 仅实现最小安全激励；完整 DAC 数据通路继续后移到 M7。

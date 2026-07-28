@@ -79,6 +79,14 @@ Release/
 /work/02_m2_dma_ddr/reports/logs/generated/
 
 # ------------------------------------------------------------
+# M3 generated outputs (tracked RTL/config/tests/reports stay visible)
+# ------------------------------------------------------------
+/work/03_m3_an9238_acquisition/generated/
+/work/03_m3_an9238_acquisition/build/
+/work/03_m3_an9238_acquisition/sdk_workspace/
+/work/03_m3_an9238_acquisition/reports/logs/generated/
+
+# ------------------------------------------------------------
 # Python 缓存、测试缓存与虚拟环境
 # ------------------------------------------------------------
 __pycache__/

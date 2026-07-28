@@ -1,0 +1,15 @@
+RUN_ID=dev_m3_full_20260727_195000_r3
+TOOL=Vivado 2019.1
+PART=xc7z020clg400-2
+SYNTH_STATUS=synth_design Complete!
+IMPL_STATUS=write_bitstream Complete!
+WNS=8.301
+TNS=0.0
+WHS=0.032
+THS=0.0
+DRC_ERROR_COUNT=0
+UNCONSTRAINED=0
+NO_CLOCK=0
+BITSTREAM=D:/FPGA/AX7Z020/work/03_m3_an9238_acquisition/generated/full/vivado_project/m3_an9238_acquisition.runs/impl_1/m3_system_wrapper.bit
+HDF=D:/FPGA/AX7Z020/work/03_m3_an9238_acquisition/generated/full/hardware/m3_system.hdf
+M3_IMPLEMENTATION_PASS

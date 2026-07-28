@@ -324,7 +324,7 @@ PS 在 DDR 全局数组中生成每路 4096 个 16-bit 无符号波形样本并�
 
 - 未来 ADC 采集基线：目标模块已确认为 AN9238；选择 `13_ad9238_dma_hdmi` 的“双路采集 IP → AXI-Stream → S2MM → DDR”骨架，在独立新工程中删除/旁路 HDMI，并重写问题采集核心。原厂约66.667 MHz超过AD9238-65额定65 MSPS，不能沿用。
 - 学习 DMA：先用 `10_dma_loopback`，把 `TVALID/TREADY/TLAST`、缓存和中断彻底跑明白，再进入外接 ADC。
-- 当前不应直接使用：`16_ad9767_sg_dma`。目标模块AN9767及管脚语义已确认匹配，但现有工程缺output delay/欠载观测，SG中断重启和在线改缓冲策略不满足稳健实时输出；仍只作为M7参考。
+- 当前不应直接使用：`16_ad9767_sg_dma`。M3 只参考其 DATA/CLK/WRT、straight-binary 和中点语义；J21 PACKAGE_PIN、SG/MM2S、DDR 波形回放、同沿数据更新和无 underflow 状态的发送结构均不得复用。完整连续 DAC 数据通路仍只作为 M7 参考。
 - `06_pl_read_write_ps_ddr` 保留为 DDR/HP 基础知识和自检参考，不作为主数据流起点。
 
 ### 9.2 FIR、DDC、FFT 的插入位置
@@ -398,34 +398,39 @@ PS生成0...16383 straight-binary波形并写DDR<br>
 → 第二级可调增益AD8065<br>
 → BNC标称-5V～+5V。
 
-接口对应结论为`CONFIRMED_SOURCE`，上板行为仍为`UNVERIFIED_ON_HARDWARE`。原厂16的数据寄存器在同一125MHz上升沿改变，外部DAC同沿意图锁存此前已稳定的旧字；但新数据也在有效沿后变化，可能侵蚀datasheet要求的1.5ns hold。现有XDC没有相对CLK/WRT的output delay，也没有冻结ODDR/IOB和板级偏斜，M7应优先改为下降沿附近更新DATA。
+接口对应结论为`CONFIRMED_SOURCE`，上板行为仍为`UNVERIFIED_ON_HARDWARE`。原厂16的数据寄存器在同一125MHz上升沿改变，外部DAC同沿意图锁存此前已稳定的旧字；但新数据也在有效沿后变化，可能侵蚀datasheet要求的1.5ns hold。现有XDC没有相对CLK/WRT的output delay，也没有冻结ODDR/IOB和板级偏斜；M3 最小 J20 接口和 M7 正式路径都必须改为下降沿附近更新 DATA。
 
 ### 11.3 商家例程可复用边界
 
 - AN9238：可复用“FPGA供钟、并行数据寄存、offset-binary减中点、UART/片上逻辑分析”思想；不能复用Quartus/ISE PLL、QSF/UCF和板卡管脚。商家两个平台的六个公共子模块逐文件一致，但顶层因PLL和调试核不同。
 - AN9767：可复用“CLK与WRT同频同相、用0x2000为零点的ROM/递增码测试、将数据变化与有效上升沿分离”的思想；不能复用任何平台管脚、PLL/ROM IP和工程配置。AX7102同步ROM在上升沿更新注册输出，并非天然在下降沿改变DAC DATA；不同平台递增码顶层还存在时钟反相差异，必须重新设计并约束输出相位。
-- AX7Z020 13/16：可以保留J21信号命名和管脚映射作为候选起点，但只有在实测Bank VCCO、核对模块方向并补齐input/output delay后才能冻结为新工程XDC。
+- AX7Z020 13：J21 的 AN9238 信号命名和映射可作为 ADC 交叉参考。AX7Z020 16 的 J21 AN9767 映射只能参考信号语义，不得用于 J20 PACKAGE_PIN；J20 必须独立依据开发板手册/原理图与 AN9767 Pin 表建立。
 
-## 12. M3 V1.0 计划环回链路
+## 12. M3 V1.2 AN9767 外部激励采集链路
 
-状态：`PROPOSED / UNVERIFIED_ON_HARDWARE`。本节记录计划架构，不表示路径已实现或验证；详细门禁以 `docs/M3_ROUTE_FREEZE_V1.0.md` 为准。
+状态：`CANONICAL`。详细门禁以 `docs/M3_ROUTE_FREEZE_V1.2.md` 为唯一依据。用户已确认模块安装、同轴连接、供电、JTAG 和 UART，均标记为 `USER_CONFIRMED`；数字实现与模拟行为必须分别取证。
 
 ```text
-FPGA dac_test_source
--> AN9767@J20
+AX7Z020 FPGA
+-> J20 -> AN9767 DAC1
 -> 模拟同轴线
--> AN9238@J21
--> adc_interface
+-> AN9238 AD1 -> J21
+-> adc_input_capture
 -> adc_async_fifo
 -> sample_format
--> 非阻塞 debug FIFO / packetizer
--> M2 Simple S2MM
--> DDR
+-> adc_debug_packetizer
+-> m3_dma_source_mux
+-> M2 Simple S2MM -> HP0 -> DDR
 -> PS/PC 分析
 ```
 
-- 原厂 AN9767 XDC 是 J21 参考；AN9767@J20 必须依据 AX7Z020 原理图和 J20 完整管脚表重新建立 XDC，不得复制或平移旧管脚。
-- M3 必须先建立 ADC raw 观察出口。悬空或未知模拟输入只能证明 `M3_RAW_PATH_SMOKE_PASS`，不能授予 `M3_RAW_CAPTURE_PASS`。
-- 真实 ADC 不接受 AXI 式反压。debug FIFO/packetizer 是非阻塞调试支路，DMA `TREADY` 不得通过该支路反压 ADC 或实时处理主路径。
-- 环回用于检查声明工况下的联合功能、重复性和相对变化，不能证明 DAC 绝对电压、ADC 绝对增益、频响、THD、SNR、SFDR 或物理时序裕量。
-- 所有通过结论必须绑定 ADC/DAC 频率、通道、包长、包数、捕获模式、ADC 相位和源模式，不能写成任意工况下连续无丢样。
+- AN9767 是独立外部模拟激励，不进入数字 `source_mux`；DAC 控制与 ADC capture/source mux 控制彼此独立。
+- M3 只实现 `FIXED_MID`、三档安全 TWO_LEVEL、小范围 RAMP、小幅 SINE_LUT、确定性中点初始化、控制 CDC 和 J20 XDC，不实现 MM2S/SG/DDR 波形回放、DAC FIFO、双缓冲、DUC 或双通道动态输出。
+- AN9767 DAC1 使用 J20 Pin 3–18；未使用 DAC2 的 Pin 19–34 仍连接 FPGA，必须以连续安全时钟/装载关系和固定 `0x2000` 驱动，不能浮空或出现 X/Z。
+- 开启顺序固定为：AN9238 数字与 raw 路径就绪 → DMA 武装并清理 FIFO/错误 → AN9767 确定性加载 `0x2000` → 检查 `DAC_INIT_DONE`/`DAC_SAFE_MID_ACTIVE` → 有界 capture。动态测试必须在固定中点阶段通过后从 PRESET_1 开始。
+- 真实 ADC 不接受 AXI 式反压。debug packetizer 和 M2 有界抓取不得改变 ADC overflow/samples_dropped 的显式观测语义。
+- `M3_AN9767_STIMULUS_CAPTURE_PASS` 只证明声明工况下安全码变化在 AN9238 数据中形成可重复响应，且 overflow、samples_dropped、DMA 长度、packet sequence 和 guard 正确。
+- 该门禁不能证明 AN9767 绝对输出电压、AN9238 绝对增益、模拟频响、THD、SNR、SFDR、器件非线性或物理时序裕量；必须保留 `M3_LAB_PENDING`、`ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED` 和 `PHYSICAL_IO_MARGIN_UNVERIFIED`。
+- 任何“连续无丢样”结论必须绑定采样率、DAC 模式/频率/码值、通道数、包长、包数、FIFO overflow、DMA 长度、packet sequence、guard、timeout 和 error 状态，不能外推到任意工况。
+
+M7 继续负责完整正式 DAC 数据通路；M3 的最小 AN9767 测试源不构成 M7 连续输出架构。
