@@ -31,7 +31,7 @@ function Run-Vivado([string]$Script,[string]$Name,[string[]]$Sentinels){
     foreach($s in $Sentinels){if($text-notmatch [regex]::Escape($s)){throw "$Name sentinel missing: $s"}}
 }
 Run-Vivado 'package_m3_ips.tcl' 'package' @('M3_PACKAGE_M2_FROZEN_IP_PASS','M3_PACKAGE_ACQUISITION_IP_PASS')
-Run-Vivado 'create_m3_project.tcl' 'create' @('M3_BD_VALIDATE_PASS','M3_ADDRESS_MAP_PASS','M3_DMA_FROZEN_CONFIG_PASS','M3_AN9767_PORT_READBACK_PASS','M3_PROJECT_REBUILD_PASS')
+Run-Vivado 'create_m3_project.tcl' 'create' @('M3_BD_VALIDATE_PASS','M3_ADDRESS_MAP_PASS','M3_DMA_FROZEN_CONFIG_PASS','M3_AUX_RESET_POLARITY_PASS','M3_AN9767_PORT_READBACK_PASS','M3_PROJECT_REBUILD_PASS')
 Run-Vivado 'build_m3_full.tcl' 'build' @('M3_IMPLEMENTATION_PASS','M3_TIMING_PASS','M3_DRC_PASS','M3_CONSTRAINT_PASS','M3_CDC_PASS','M3_AN9767_IO_PASS','M3_AN9767_IOB_PASS','M3_AN9767_FABRIC_DSP_PASS','M3_AN9767_OUTPUT_DELAY_PASS','M3_METHODOLOGY_AUDIT_PASS','M3_BITSTREAM_HDF_PASS')
 # Vivado 2019.1 write_sysdef emits ps7_summary.html through a literal `NA`
 # relative path on Windows. Keep that generated artifact inside M3.

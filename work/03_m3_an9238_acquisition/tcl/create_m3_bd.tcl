@@ -9,6 +9,7 @@ set_property -dict $m0_ps7_properties $ps
 set_property CONFIG.PCW_USE_S_AXI_HP0 {1} $ps
 
 set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_0]
+set_property CONFIG.C_AUX_RESET_HIGH {1} $rst
 set gp [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 gp0_control_interconnect]
 set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {3}] $gp
 set hp [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 hp0_memory_interconnect]
@@ -78,6 +79,9 @@ foreach {prop expected} {CONFIG.c_include_sg 0 CONFIG.c_include_mm2s 0 CONFIG.c_
     CONFIG.c_s_axis_s2mm_tdata_width 32 CONFIG.c_sg_length_width 23 CONFIG.c_include_s2mm_dre 0} {
     if {[get_property $prop $dma] ne $expected} {error "$prop expected=$expected actual=[get_property $prop $dma]"}
 }
+if {[get_property CONFIG.C_AUX_RESET_HIGH $rst] ne "1"} {
+    error "proc_sys_reset aux_reset_in is tied low, so C_AUX_RESET_HIGH must be 1"
+}
 foreach {name offset} {m2_stream_subsystem_0 0x43C00000 m3_top_0 0x43C10000 axi_dma_0 0x40400000} {
     set seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] -filter "NAME =~ *$name*"]
     if {[llength $seg] != 1 || [get_property OFFSET $seg] ne $offset} {error "address readback failed $name $seg"}
@@ -89,4 +93,5 @@ save_bd_design
 puts "M3_BD_VALIDATE_PASS"
 puts "M3_ADDRESS_MAP_PASS"
 puts "M3_DMA_FROZEN_CONFIG_PASS"
+puts "M3_AUX_RESET_POLARITY_PASS"
 puts "M3_AN9767_PORT_READBACK_PASS"
