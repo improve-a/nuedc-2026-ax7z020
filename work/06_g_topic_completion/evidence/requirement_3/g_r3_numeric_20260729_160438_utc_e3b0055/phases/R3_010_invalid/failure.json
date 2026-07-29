@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-07-29T16:05:48.595523+00:00",
+  "failure_type": "InstrumentError",
+  "failure_message": "generator rate readback mismatch: 455111147.52 != 455111111.1111111",
+  "output_off_failure_type": null,
+  "output_off_failure_message": null,
+  "partial_results_preserved": true
+}

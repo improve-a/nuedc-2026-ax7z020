@@ -1,0 +1,41 @@
+{
+  "schema": "g-requirement-3-numeric-summary-v1",
+  "run_id": "g_r3_numeric_20260729_160438_utc_e3b0055",
+  "status": "G_REQUIREMENT_3_AUTOMATION_ABORTED",
+  "display_status": "G_REQUIREMENT_3_DISPLAY_PENDING",
+  "r3_001_reused": true,
+  "completed_cases": 9,
+  "matrix_cases": 12,
+  "official_numeric_pass": 9,
+  "pass_after_retest": 0,
+  "numeric_fail": 0,
+  "invalid_hard_fault_cases": 1,
+  "not_run_cases": 2,
+  "maximum_errors": {
+    "upp_abs_error_mv": {"value": 2.067001173534777, "case_id": "R3_005"},
+    "urms_abs_error_mv": {"value": 0.5567751323791867, "case_id": "R3_005"},
+    "f1_abs_error_hz": {"value": 0.32699999999931606, "case_id": "R3_001"},
+    "component_peak_abs_error_mv": {"value": 0.6384234503624029, "case_id": "R3_005"}
+  },
+  "maximum_baseline_interference_deltas": {
+    "upp_abs_mv": {"value": 0.2430000000000021, "case_id": "R3_008"},
+    "urms_abs_mv": {"value": 0.08999999999999986, "case_id": "R3_008"},
+    "f1_abs_hz": {"value": 0.793999999999869, "case_id": "R3_001"},
+    "component_peak_abs_mv": {"value": 0.10800000000000409, "case_id": "R3_009"}
+  },
+  "worst_response_time_ms": {"value": 218.99999999732245, "case_id": "R3_005"},
+  "suppression_db": "UNAVAILABLE",
+  "adc_totals": {"clip": 0, "drop": 0, "overflow": 0},
+  "runtime_error_totals": {"dma_error": 0, "timeout": 0, "fatal": 0},
+  "abort": {
+    "case_id": "R3_010",
+    "reason": "generator rate readback mismatch: 455111147.52 != 455111111.1111111",
+    "output_off_confirmed": true,
+    "output_off_readback_utc": "2026-07-29T16:05:48.579780+00:00"
+  },
+  "human_gates": {
+    "R3-H1": "DEFERRED",
+    "R3-H2": "DEFERRED",
+    "R3-H3": "DEFERRED"
+  }
+}
