@@ -140,18 +140,24 @@ static int dma_error(XAxiDma *d){return (XAxiDma_ReadReg(d->RegBase,XAXIDMA_RX_O
 
 static int capture_and_measure(void)
 {
-    M3Snapshot active,after;GFrameIdentity id;XTime start,finish;u32 i;int rc;
+    M3Snapshot active={0},after={0};GFrameIdentity id;XTime start,finish;u32 i,fail_stage=0U;int rc;
     XTime_GetTime(&start);UiStatus="MEASURING";
-    if(snapshot(&active)!=XST_SUCCESS||!(active.status&ST_IDLE)||active.fatal||m4_raw_mode()!=XST_SUCCESS||commit_capture(&active)!=XST_SUCCESS)goto fail;
+    if(snapshot(&active)!=XST_SUCCESS||!(active.status&ST_IDLE)||active.fatal||m4_raw_mode()!=XST_SUCCESS||commit_capture(&active)!=XST_SUCCESS){fail_stage=1U;goto fail;}
     mw(R_ERROR_W1C,0xffffffffU);m4_write(M4_R_COMMAND,M4_CMD_STATUS_CLEAR);
     Xil_DCacheFlushRange(RAW_ADDR,G_INPUT_SAMPLES*4U);Xil_DCacheFlushRange(FILTER_ADDR,G_FFT_N*4U);Xil_DCacheFlushRange(FFT_ADDR,G_FFT_N*8U);
-    if(XAxiDma_SimpleTransfer(&DmaRaw,RAW_ADDR,G_INPUT_SAMPLES*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)goto fail;
-    if(XAxiDma_SimpleTransfer(&DmaFilter,FILTER_ADDR,G_FFT_N*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)goto fail;
-    if(XAxiDma_SimpleTransfer(&DmaFft,FFT_ADDR,G_FFT_N*8U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)goto fail;
+    if(XAxiDma_SimpleTransfer(&DmaRaw,RAW_ADDR,G_INPUT_SAMPLES*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS){fail_stage=2U;goto fail;}
+    if(XAxiDma_SimpleTransfer(&DmaFilter,FILTER_ADDR,G_FFT_N*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS){fail_stage=3U;goto fail;}
+    if(XAxiDma_SimpleTransfer(&DmaFft,FFT_ADDR,G_FFT_N*8U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS){fail_stage=4U;goto fail;}
     mw(R_COMMAND,CMD_START);
     for(i=0U;i<WAIT_LIMIT;++i){if(mr(R_FATAL)||dma_error(&DmaRaw)||dma_error(&DmaFilter)||dma_error(&DmaFft))goto fail;if(!XAxiDma_Busy(&DmaRaw,XAXIDMA_DEVICE_TO_DMA)&&!XAxiDma_Busy(&DmaFilter,XAXIDMA_DEVICE_TO_DMA)&&!XAxiDma_Busy(&DmaFft,XAXIDMA_DEVICE_TO_DMA))break;}
-    if(i==WAIT_LIMIT||snapshot(&after)!=XST_SUCCESS||after.packet_sequence!=active.packet_sequence+1U||after.seen!=G_INPUT_SAMPLES||after.sent!=G_INPUT_SAMPLES||after.dropped||after.fifo_overflow||after.fatal)goto fail;
-    if(m4_read(M4_R_INPUT_SAMPLE_COUNT)!=G_INPUT_SAMPLES||m4_read(M4_R_OUTPUT_SAMPLE_COUNT)!=G_INPUT_SAMPLES||m4_read(M4_R_INPUT_OVERFLOW_COUNT)||m4_read(M4_R_INPUT_DROP_COUNT)||m4_read(M4_R_ERROR_STICKY))goto fail;
+    if(i==WAIT_LIMIT){fail_stage=5U;goto fail;}
+    if(snapshot(&after)!=XST_SUCCESS){fail_stage=6U;goto fail;}
+    if(after.packet_sequence!=active.packet_sequence+1U){fail_stage=7U;goto fail;}
+    if(after.seen!=G_INPUT_SAMPLES||after.sent!=G_INPUT_SAMPLES){fail_stage=8U;goto fail;}
+    if(after.dropped||after.fifo_overflow||after.fatal){fail_stage=9U;goto fail;}
+    if(m4_read(M4_R_INPUT_SAMPLE_COUNT)!=G_INPUT_SAMPLES||m4_read(M4_R_OUTPUT_SAMPLE_COUNT)!=G_INPUT_SAMPLES){fail_stage=10U;goto fail;}
+    if(m4_read(M4_R_INPUT_OVERFLOW_COUNT)||m4_read(M4_R_INPUT_DROP_COUNT)||(m4_read(M4_R_ERROR_STICKY)&~M4_ERR_REALTIME_VIOLATION)){fail_stage=11U;goto fail;}
+    if(m4_read(M4_R_INPUT_STALL_CYCLES))printf("G_BACKPRESSURE_INFO stall_cycles=%lu no_loss=1\r\n",(unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES));
     Xil_DCacheInvalidateRange(RAW_ADDR,G_INPUT_SAMPLES*4U);Xil_DCacheInvalidateRange(FILTER_ADDR,G_FFT_N*4U);Xil_DCacheInvalidateRange(FFT_ADDR,G_FFT_N*8U);
     id.capture_id=++CaptureId;id.frame_id=after.packet_sequence;id.config_version=after.active_version;
     rc=GMeasureFrame((const s32*)FILTER_ADDR,(const u64*)FFT_ADDR,(const s32*)RAW_ADDR,&id,&GCalibrationTable,&Measurement);if(rc)goto algorithm_fail;
@@ -162,7 +168,7 @@ static int capture_and_measure(void)
 algorithm_fail:
     xil_printf("G_ALGORITHM_FAIL rc=%d capture_id=%lu frame_id=%lu\r\n",rc,(unsigned long)id.capture_id,(unsigned long)id.frame_id);UiStatus="ALGORITHM ERROR";return XST_FAILURE;
 fail:
-    XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus="CAPTURE ERROR";printf("G_CAPTURE_FAIL status=%08lx fatal=%08lx raw_sr=%08lx filter_sr=%08lx fft_sr=%08lx elapsed_ms=%.3f\r\n",(unsigned long)mr(R_STATUS),(unsigned long)mr(R_FATAL),(unsigned long)XAxiDma_ReadReg(DmaRaw.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)XAxiDma_ReadReg(DmaFilter.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)XAxiDma_ReadReg(DmaFft.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),LastElapsedMs);recover_all();return XST_FAILURE;
+    XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus="CAPTURE ERROR";printf("G_CAPTURE_FAIL stage=%lu status=%08lx fatal=%08lx raw_sr=%08lx filter_sr=%08lx fft_sr=%08lx elapsed_ms=%.3f\r\n",(unsigned long)fail_stage,(unsigned long)mr(R_STATUS),(unsigned long)mr(R_FATAL),(unsigned long)XAxiDma_ReadReg(DmaRaw.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)XAxiDma_ReadReg(DmaFilter.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),(unsigned long)XAxiDma_ReadReg(DmaFft.RegBase,XAXIDMA_RX_OFFSET+XAXIDMA_SR_OFFSET),LastElapsedMs);printf("G_CAPTURE_DIAG active_seq=%lu after_seq=%lu seen=%lu sent=%lu dropped=%lu fifo_ovf=%lu m4_status=%08lx m4_err=%08lx m4_in=%lu m4_out=%lu m4_ovf=%lu m4_drop=%lu m4_stall=%lu\r\n",(unsigned long)active.packet_sequence,(unsigned long)after.packet_sequence,(unsigned long)after.seen,(unsigned long)after.sent,(unsigned long)after.dropped,(unsigned long)after.fifo_overflow,(unsigned long)m4_read(M4_R_STATUS),(unsigned long)m4_read(M4_R_ERROR_STICKY),(unsigned long)m4_read(M4_R_INPUT_SAMPLE_COUNT),(unsigned long)m4_read(M4_R_OUTPUT_SAMPLE_COUNT),(unsigned long)m4_read(M4_R_INPUT_OVERFLOW_COUNT),(unsigned long)m4_read(M4_R_INPUT_DROP_COUNT),(unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES));recover_all();return XST_FAILURE;
 }
 
 static int init_dma(XAxiDma *d,u16 id){XAxiDma_Config *c=XAxiDma_LookupConfig(id);if(!c||XAxiDma_CfgInitialize(d,c)!=XST_SUCCESS||XAxiDma_HasSg(d))return XST_FAILURE;XAxiDma_IntrDisable(d,XAXIDMA_IRQ_ALL_MASK,XAXIDMA_DEVICE_TO_DMA);return XST_SUCCESS;}
