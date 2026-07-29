@@ -142,7 +142,7 @@ static int capture_and_measure(void)
 {
     M3Snapshot active,after;GFrameIdentity id;XTime start,finish;u32 i;int rc;
     XTime_GetTime(&start);UiStatus="MEASURING";
-    if(!(mr(R_STATUS)&ST_IDLE)||mr(R_FATAL)||m4_raw_mode()!=XST_SUCCESS||commit_capture(&active)!=XST_SUCCESS)goto fail;
+    if(snapshot(&active)!=XST_SUCCESS||!(active.status&ST_IDLE)||active.fatal||m4_raw_mode()!=XST_SUCCESS||commit_capture(&active)!=XST_SUCCESS)goto fail;
     mw(R_ERROR_W1C,0xffffffffU);m4_write(M4_R_COMMAND,M4_CMD_STATUS_CLEAR);
     Xil_DCacheFlushRange(RAW_ADDR,G_INPUT_SAMPLES*4U);Xil_DCacheFlushRange(FILTER_ADDR,G_FFT_N*4U);Xil_DCacheFlushRange(FFT_ADDR,G_FFT_N*8U);
     if(XAxiDma_SimpleTransfer(&DmaRaw,RAW_ADDR,G_INPUT_SAMPLES*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)goto fail;
