@@ -1,0 +1,19 @@
+G_BOOT run_id=g_diag_699cf6a_20260729 git=699cf6a1b062add7a237ae9d40747d6b0a774cb1
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182337 frame_id=1 config_version=1 calibrated=0 f1_hz=15039.408 upp=0.272 urms_sample=11.170 urms_model=11.164 components=3 elapsed_ms=60.400 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182337 h=1 frequency_hz=15039.408 peak=0.090 phase_rad=-1.267652 unit=codepk
+G_COMPONENT capture_id=1191182337 h=2 frequency_hz=30078.816 peak=0.040 phase_rad=-2.889090 unit=codepk
+G_COMPONENT capture_id=1191182337 h=11 frequency_hz=165433.486 peak=0.025 phase_rad=-0.172286 unit=codepk
+G_READY commands=MEASURE|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag
+G_STATUS status=UNCALIBRATED calibrated=0 cal_version=UNCALIBRATED page=0 periods=1 last_ms=60.400
+G_COMMAND_PASS command=PAGE_TIME
+G_COMMAND_PASS command=PERIOD_1
+G_COMMAND_PASS command=PERIOD_3
+G_COMMAND_PASS command=PAGE_SPECTRUM
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182338 frame_id=2 config_version=2 calibrated=0 f1_hz=16390.483 upp=0.259 urms_sample=11.120 urms_model=11.115 components=3 elapsed_ms=60.628 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182338 h=1 frequency_hz=16390.483 peak=0.018 phase_rad=-0.175220 unit=codepk
+G_COMPONENT capture_id=1191182338 h=5 frequency_hz=81952.413 peak=0.106 phase_rad=0.684770 unit=codepk
+G_COMPONENT capture_id=1191182338 h=7 frequency_hz=114733.378 peak=0.013 phase_rad=1.535687 unit=codepk
+G_COMMAND_PASS command=MEASURE

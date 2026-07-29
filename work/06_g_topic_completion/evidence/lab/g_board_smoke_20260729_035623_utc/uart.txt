@@ -1,0 +1,11 @@
+G_BOOT run_id=g_diag_699cf6a_20260729 git=699cf6a1b062add7a237ae9d40747d6b0a774cb1
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_CAPTURE_FAIL status=00000299 fatal=00000000 raw_sr=00001002 filter_sr=00001002 fft_sr=00001002 elapsed_ms=4.582
+G_READY commands=MEASURE|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag
+G_STATUS status=CAPTURE ERROR calibrated=0 cal_version=UNCALIBRATED page=0 periods=1 last_ms=4.582
+G_COMMAND_PASS command=PAGE_TIME
+G_COMMAND_PASS command=PERIOD_1
+G_COMMAND_PASS command=PERIOD_3
+G_COMMAND_PASS command=PAGE_SPECTRUM
+G_CAPTURE_FAIL status=00000299 fatal=00000000 raw_sr=00001002 filter_sr=00001002 fft_sr=00001002 elapsed_ms=4.582
+G_COMMAND_FAIL command=MEASURE

@@ -37,6 +37,31 @@ AN9238 AD1 50 MS/s
 
 匹配 AX7Z020 的官方工程 XDC 确认 KEY1=M15、KEY2=M14。KEY1 短按切换时域/频域、长按重测；KEY2 短按切换 1/3 周期、长按进入诊断页，均由软件消抖并单次触发；同时提供 UART 自动测试命令。未找到另外两个可核验 PL 按键管脚，因此不虚构四键 XDC。
 
-## 当前结果与空缺
+## 完整构建和数字板测结果
 
-数字模型 23 例及 PS C 6 例通过；冻结前预构建已完成完整实现和 ELF 链接。最终资源、时序、CDC、bitstream/ELF 哈希只从源码提交冻结后的重建证据补入。以下尚无真实数据：ADC 标定、要求 1/2/3 板测、30 次响应时间、HDMI 屏实拍、按键 smoke、50 Ω、单路 5 V 功耗与模拟前端余量。它们完成前报告结论固定为 `G_TOPIC_PARTIAL_PASS`。
+最终源码提交为 `916b025922ccd3daae03bc8748e4d69bf2a58d3b`。与该提交身份绑定的完整构建 `g_final_916b025_20260729` 已通过 synthesis、implementation、timing、DRC、CDC、bitstream 和 HDF 门禁；软件构建 `g_sw_20260729_122304` 已生成对应 ELF。
+
+| 项目 | 最终值 |
+|---|---:|
+| LUT | 14701 / 53200（27.63%） |
+| FF | 26603 / 106400（25.00%） |
+| BRAM Tile | 32 / 140（22.86%） |
+| DSP48 | 60 / 220（27.27%） |
+| BUFG | 4 / 32 |
+| MMCM | 2 / 4 |
+| IOB | 55 / 125 |
+| WNS | +1.045 ns |
+| WHS | +0.051 ns |
+| DRC error | 0 |
+
+CDC 报告为 CDC-3 Info 55、CDC-6 Warning 1；唯一 warning 位于 Xilinx VTC AXI-Lite IP。DRC 有 43 个 warning 和 8 个 advisory，集中在 Xilinx AXI/VDMA/FIFO RAM 的异步控制检查、无可路由负载和 BRAM WRITE_FIRST 建议，没有 DRC error。
+
+bitstream 的 SHA-256 为 `ce10d81c481eb806b1df7ee4b532b7c2bce564c5e35bd39ea1eed55be0a6a336`；ELF 的 SHA-256 为 `a8c8f918fdff2874eaea24d019d727ab350b8b560fead78788a9fc95fee9d4e5`。证据清单位于 `work/06_g_topic_completion/evidence/final_916b025922cc/manifest.json`。
+
+易失性 JTAG 运行 `g_board_smoke_20260729_042407_utc` 验证了软件启动、1280x720 HDMI 数字初始化、两页面和 1/3 周期 UART 控制，以及两次真实 PL→DMA→PS 测量。两次测量耗时为 60.404 ms 和 60.503 ms，M3/M4 精确计数一致、drop/overflow 为 0；7052 个 stall cycle 为无损 AXI 背压。该运行没有写 QSPI 或 Flash。
+
+## 当前空缺
+
+数字模型 23 例、PS C 6 例和选定 RTL 回归 7/7 均通过，但标定状态仍是 `UNCALIBRATED`。因此板上 UART 数值只证明数字链可运行，不能填入题目要求的 mV 和 Hz 实物误差表。
+
+以下仍无合格物理证据：ADC 零点/幅度/频响标定，要求 1/2/3 板测，30 次端到端响应时间，HDMI 屏实拍及 ≥6 英寸尺寸，按键实物 smoke 和 HDMI 重连，50 ohm/BNC，单路 5 V 功耗及模拟前端余量。报告结论固定为 `G_TOPIC_PARTIAL_PASS`。

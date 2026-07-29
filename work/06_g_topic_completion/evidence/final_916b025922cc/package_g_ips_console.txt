@@ -1,0 +1,280 @@
+
+****** Vivado v2019.1 (64-bit)
+  **** SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+  **** IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
+    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+
+source {D:\FPGA\AX7Z020_g_topic_completion\work\06_g_topic_completion\tcl\package_g_ips.tcl}
+# if {![info exists ::env(G_BUILD_ROOT)] || $::env(G_BUILD_ROOT) eq ""} {error {G_BUILD_ROOT required}}
+# set g [file normalize [file join [file dirname [info script]] ..]]
+# set repo [file normalize [file join $g .. ..]]
+# set root [file normalize $::env(G_BUILD_ROOT)]
+# if {![file exists [file join $root .g_generated_full]]} {error "unsafe G build root $root"}
+# set ::env(M3_BUILD_ROOT) $root
+# set m3_marker [file join $root .m3_generated_full]
+# set fp [open $m3_marker w];
+# puts $fp {G topic isolated packaging marker};
+# close $fp
+# source [file join $repo work 03_m3_an9238_acquisition tcl package_m3_ips.tcl]
+## foreach name {M3_BUILD_ROOT} {if {![info exists ::env($name)] || $::env($name) eq ""} {error "$name required"}}
+## set m3 [file normalize [file join [file dirname [info script]] ..]]
+## set repo [file normalize [file join $m3 .. ..]]
+## set root [file normalize $::env(M3_BUILD_ROOT)]
+## if {![file exists [file join $root .m3_generated_full]]} {error "unsafe M3 build root $root"}
+## set ip_repo [file join $root ip_repo]
+## file mkdir $ip_repo
+## set m2_ip [file join $ip_repo m2_stream_subsystem_1.0]
+## create_project -force m2_stream_subsystem_pack [file join $root pack_m2] -part xc7z020clg400-2
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/pack_m2'
+create_project: Time (s): cpu = 00:00:03 ; elapsed = 00:00:07 . Memory (MB): peak = 357.473 ; gain = 54.688
+## add_files -norecurse [list \
+##     [file join $repo work 01_m1_axis_source rtl m1_axis_source_pkg.sv] \
+##     [file join $repo work 01_m1_axis_source rtl m1_pattern_engine.sv] \
+##     [file join $repo work 01_m1_axis_source rtl m1_status_error.sv] \
+##     [file join $repo work 01_m1_axis_source rtl m1_packet_source.sv] \
+##     [file join $repo work 01_m1_axis_source rtl m1_top.sv] \
+##     [file join $repo work 02_m2_dma_ddr rtl m2_axis_dma_adapter.sv] \
+##     [file join $repo work 02_m2_dma_ddr rtl m2_source_reset_ctrl.sv] \
+##     [file join $repo work 02_m2_dma_ddr rtl m2_ctrl_regs_axi.sv] \
+##     [file join $repo work 02_m2_dma_ddr rtl m2_stream_subsystem.sv]]
+## set_property top m2_stream_subsystem [current_fileset]
+## update_compile_order -fileset sources_1
+## ipx::package_project -root_dir $m2_ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current true -force
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2019.1/data/ip'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ACLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ACLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ARESETN' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ARESETN' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXIS' of definition 'xilinx.com:interface:axis:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXIS' of definition 'xilinx.com:interface:axis:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_RESET' with value 'S_AXI_ARESETN'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ARESETN': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXIS': Added interface parameter 'TDATA_NUM_BYTES' with value '4'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXIS': Added interface parameter 'HAS_TKEEP' with value '1'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXIS': Added interface parameter 'HAS_TLAST' with value '1'.
+INFO: [IP_Flow 19-2181] Payment Required is not set for this core.
+INFO: [IP_Flow 19-2187] The Product Guide file is missing.
+## set core [ipx::current_core]
+## set_property name m2_stream_subsystem $core
+## set_property display_name {Frozen M2 AXI Stream Source Subsystem} $core
+## set_property version 1.0 $core
+## ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:clock_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:reset_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## set s_axi [ipx::get_bus_interfaces S_AXI -of_objects $core]
+## set m_axis [ipx::get_bus_interfaces M_AXIS -of_objects $core]
+## if {[llength $s_axi] != 1 || [llength $m_axis] != 1} {error "M2 interface inference failed"}
+## ipx::associate_bus_interfaces -busif S_AXI -clock S_AXI_ACLK $core
+## ipx::associate_bus_interfaces -busif M_AXIS -clock S_AXI_ACLK $core
+## set mmaps [ipx::get_memory_maps -of_objects $core]
+## if {[llength $mmaps] == 0} {set mmap [ipx::add_memory_map S_AXI $core]} else {set mmap [lindex $mmaps 0]}
+## set blocks [ipx::get_address_blocks -of_objects $mmap]
+## if {[llength $blocks] == 0} {set block [ipx::add_address_block Reg $mmap]} else {set block [lindex $blocks 0]}
+## set_property range 65536 $block
+## set_property width 32 $block
+## ipx::check_integrity -quiet $core
+## ipx::save_core $core
+## close_project
+## puts "M3_PACKAGE_M2_FROZEN_IP_PASS"
+M3_PACKAGE_M2_FROZEN_IP_PASS
+## set m3_ip [file join $ip_repo m3_top_1.0]
+## create_project -force m3_top_pack [file join $root pack_m3] -part xc7z020clg400-2
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/pack_m3'
+## set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
+## set rtl [list \
+##     [file join $m3 rtl m3_pkg.sv] [file join $m3 rtl adc_reset_sync.sv] \
+##     [file join $m3 rtl cdc_toggle_sync.sv] [file join $m3 rtl cdc_snapshot.sv] \
+##     [file join $m3 rtl adc_clocking.sv] [file join $m3 rtl an9767_ctrl_cdc.sv] \
+##     [file join $m3 rtl an9767_test_source.sv] [file join $m3 rtl an9767_dac1_interface.sv] \
+##     [file join $m3 rtl adc_test_source.sv] \
+##     [file join $m3 rtl adc_input_capture.sv] [file join $m3 rtl adc_async_fifo.sv] \
+##     [file join $m3 rtl sample_format.sv] [file join $m3 rtl adc_debug_packetizer.sv] \
+##     [file join $m3 rtl m3_dma_source_mux.sv] [file join $m3 rtl m3_capture_controller.sv] \
+##     [file join $m3 rtl m3_ctrl_regs.sv] [file join $m3 rtl m3_top.sv]]
+## add_files -norecurse $rtl
+## set_property top m3_top [current_fileset]
+## update_compile_order -fileset sources_1
+## ipx::package_project -root_dir $m3_ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current true -force
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'snapshot_data' has a dependency on the module local parameter or undefined parameter 'SNAP_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'adc_snapshot_data' has a dependency on the module local parameter or undefined parameter 'SNAP_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'fifo_wr_count' has a dependency on the module local parameter or undefined parameter 'FIFO_COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'fifo_rd_count' has a dependency on the module local parameter or undefined parameter 'FIFO_COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'meta_wr_count' has a dependency on the module local parameter or undefined parameter 'FIFO_COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'meta_rd_count' has a dependency on the module local parameter or undefined parameter 'FIFO_COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'samples_seen_adc' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'samples_enqueued_adc' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'samples_dropped_adc' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'fifo_hwm_adc' has a dependency on the module local parameter or undefined parameter 'FIFO_COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'legacy_samples_sent' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'samples_sent_axi' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2019.1/data/ip'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ACLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ACLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ARESETN' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ARESETN' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXIS' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXIS_M4' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXIS_M1' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXIS_M4_PACKET' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_RESET' with value 'S_AXI_ARESETN'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'FREQ_HZ' with value '50000000'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ARESETN': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+WARNING: [IP_Flow 19-3158] Bus Interface 'M_AXIS_M4': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+WARNING: [IP_Flow 19-3158] Bus Interface 'S_AXIS_M4_PACKET': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+INFO: [IP_Flow 19-2181] Payment Required is not set for this core.
+INFO: [IP_Flow 19-2187] The Product Guide file is missing.
+## set core [ipx::current_core]
+## set_property name m3_top $core
+## set_property display_name {M3 AN9238 Acquisition and AN9767 Safe Stimulus Subsystem} $core
+## set_property description {AN9238 AD1 capture plus independent AN9767 DAC1 J20 safe test stimulus and static-safe DAC2} $core
+## set_property version 1.0 $core
+## ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:clock_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:reset_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## foreach bus {S_AXI S_AXIS_M1 M_AXIS M_AXIS_M4 S_AXIS_M4_PACKET} {
+##     if {[llength [ipx::get_bus_interfaces $bus -of_objects $core]] != 1} {error "M3 interface inference failed: $bus"}
+##     ipx::associate_bus_interfaces -busif $bus -clock S_AXI_ACLK $core
+## }
+## set s_axi [ipx::get_bus_interfaces S_AXI -of_objects $core]
+## set mmaps [ipx::get_memory_maps -of_objects $core]
+## if {[llength $mmaps] == 0} {set mmap [ipx::add_memory_map S_AXI $core]} else {set mmap [lindex $mmaps 0]}
+## set blocks [ipx::get_address_blocks -of_objects $mmap]
+## if {[llength $blocks] == 0} {set block [ipx::add_address_block Reg $mmap]} else {set block [lindex $blocks 0]}
+## set_property range 65536 $block
+## set_property width 32 $block
+## ipx::check_integrity -quiet $core
+## ipx::save_core $core
+## close_project
+## puts "M3_PACKAGE_ACQUISITION_IP_PASS"
+M3_PACKAGE_ACQUISITION_IP_PASS
+## set m4 [file normalize [file join $repo work 04_m4_dc_fir]]
+## set m4_ip [file join $ip_repo m4_stream_subsystem_1.0]
+## create_project -force m4_stream_subsystem_pack [file join $root pack_m4] -part xc7z020clg400-2
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/pack_m4'
+## set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
+## source [file join $m4 generated fir_ip_config.tcl]
+### set m4_fir_coeff_manifest_sha256 {2781F70B66C093B0D9DC78EE775482C7805EB3A2512DC30AA63D7E661B28F01F}
+### set m4_fir_fixed_profile_sha256 {C56D72BF4372334867664B3F2BAC4E013C5BC9F9A1723DF82D664ED1B498E410}
+### set m4_fir_coeff_vector {1,5,9,5,-13,-38,-43,4,94,153,82,-139,-366,-346,60,649,896,351,-839,-1777,-1383,588,2911,3431,756,-4071,-7406,-4995,4949,19743,33062,38406,33062,19743,4949,-4995,-7406,-4071,756,3431,2911,588,-1383,-1777,-839,351,896,649,60,-346,-366,-139,82,153,94,4,-43,-38,-13,5,9,5,1}
+### proc m4_create_fir_ip {module_name} {
+###     create_ip -name fir_compiler -vendor xilinx.com -library ip -module_name $module_name
+###     set_property -dict [list \
+###         CONFIG.ACLK_INTF.FREQ_HZ {50000000} \
+###         CONFIG.Clock_Frequency {50.0} \
+###         CONFIG.Sample_Frequency {50.0} \
+###         CONFIG.Filter_Type {Single_Rate} \
+###         CONFIG.RateSpecification {Frequency_Specification} \
+###         CONFIG.Number_Channels {1} \
+###         CONFIG.Data_Sign {Signed} \
+###         CONFIG.Data_Width {17} \
+###         CONFIG.Data_Fractional_Bits {0} \
+###         CONFIG.CoefficientSource {Vector} \
+###         CONFIG.Coefficient_Sign {Signed} \
+###         CONFIG.Coefficient_Width {18} \
+###         CONFIG.CoefficientVector $::m4_fir_coeff_vector \
+###         CONFIG.Coefficient_Structure {Inferred} \
+###         CONFIG.Quantization {Integer_Coefficients} \
+###         CONFIG.Output_Rounding_Mode {Full_Precision} \
+###         CONFIG.Optimization_Goal {Area} \
+###         CONFIG.Has_ARESETn {true} \
+###         CONFIG.Has_ACLKEN {false} \
+###         CONFIG.M_DATA_Has_TREADY {true} \
+###         CONFIG.S_DATA_Has_FIFO {true} \
+###         CONFIG.DATA_Has_TLAST {Not_Required} \
+###         CONFIG.Reset_Data_Vector {true}] [get_ips $module_name]
+### }
+## m4_create_fir_ip m4_fir_core
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2019.1/data/ip'.
+## generate_target all [get_ips m4_fir_core]
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'm4_fir_core'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'm4_fir_core'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'm4_fir_core'...
+INFO: [IP_Flow 19-1686] Generating 'C Simulation' target for IP 'm4_fir_core'...
+INFO: [IP_Flow 19-1686] Generating 'Test Bench' target for IP 'm4_fir_core'...
+INFO: [IP_Flow 19-1686] Generating 'Miscellaneous' target for IP 'm4_fir_core'...
+INFO: [xilinx.com:ip:fir_compiler:7.2-1] m4_fir_core: Coefficient Reload not selected, no files generated
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'm4_fir_core'...
+## add_files -norecurse [list \
+##     [file join $m4 rtl format_adapter.sv] \
+##     [file join $m4 rtl dc_blocker.sv] \
+##     [file join $m4 rtl fir_bypass_delay.sv] \
+##     [file join $m4 rtl fir_wrapper.sv] \
+##     [file join $m4 rtl post_scale_quantizer.sv] \
+##     [file join $m4 rtl debug_tap_replica.sv] \
+##     [file join $m4 rtl m4_dsp_pipeline.sv] \
+##     [file join $m4 rtl m4_debug_packetizer.sv] \
+##     [file join $m4 rtl m4_ctrl_regs_axi.sv] \
+##     [file join $m4 rtl m4_stream_subsystem.sv]]
+## set_property top m4_stream_subsystem [current_fileset]
+## update_compile_order -fileset sources_1
+## ipx::package_project -root_dir $m4_ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current true -force
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXIS_PACKET' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXIS_CANONICAL' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ARESETN' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI_ACLK' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ARESETN': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI_ACLK': Added interface parameter 'ASSOCIATED_RESET' with value 'S_AXI_ARESETN'.
+WARNING: [IP_Flow 19-3158] Bus Interface 'M_AXIS_PACKET': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+WARNING: [IP_Flow 19-3158] Bus Interface 'S_AXIS_CANONICAL': FREQ_HZ bus parameter missing from AXI interface when interface is not associated to a clock.
+INFO: [IP_Flow 19-2181] Payment Required is not set for this core.
+INFO: [IP_Flow 19-2187] The Product Guide file is missing.
+## set core [ipx::current_core]
+## set_property name m4_stream_subsystem $core
+## set_property display_name {M4 Bit-Accurate DC FIR Stream Subsystem} $core
+## set_property description {M4 AXI-Lite controlled 44-cycle DC/FIR pipeline and 18-bit debug packetizer} $core
+## set_property version 1.0 $core
+## ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:clock_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## ipx::infer_bus_interfaces xilinx.com:signal:reset_rtl:1.0 $core
+INFO: [IP_Flow 19-3166] Bus Interface 'S_AXI': References existing memory map 'S_AXI'.
+## foreach bus {S_AXI S_AXIS_CANONICAL M_AXIS_PACKET} {
+##     if {[llength [ipx::get_bus_interfaces $bus -of_objects $core]] != 1} {error "M4 interface inference failed: $bus"}
+##     ipx::associate_bus_interfaces -busif $bus -clock S_AXI_ACLK $core
+## }
+## set s_axi [ipx::get_bus_interfaces S_AXI -of_objects $core]
+## set mmaps [ipx::get_memory_maps -of_objects $core]
+## if {[llength $mmaps] == 0} {set mmap [ipx::add_memory_map S_AXI $core]} else {set mmap [lindex $mmaps 0]}
+## set blocks [ipx::get_address_blocks -of_objects $mmap]
+## if {[llength $blocks] == 0} {set block [ipx::add_address_block Reg $mmap]} else {set block [lindex $blocks 0]}
+## set_property range 65536 $block
+## set_property width 32 $block
+## ipx::check_integrity -quiet $core
+## ipx::save_core $core
+## close_project
+## puts "M4_PACKAGE_STREAM_SUBSYSTEM_PASS"
+M4_PACKAGE_STREAM_SUBSYSTEM_PASS
+# puts {G_PACKAGE_FROZEN_M2_M3_M4_PASS}
+G_PACKAGE_FROZEN_M2_M3_M4_PASS
+INFO: [Common 17-206] Exiting Vivado at Wed Jul 29 12:01:04 2026...

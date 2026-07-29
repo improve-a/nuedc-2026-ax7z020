@@ -1,0 +1,112 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
+| Date         : Wed Jul 29 11:13:30 2026
+| Host         : thinkpad running 64-bit major release  (build 9200)
+| Command      : report_clocks -file D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/reports/clocks.rpt
+| Design       : g_system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                   Period(ns)  Waveform(ns)    Attributes  Sources
+clk_fpga_0              20.000      {0.000 10.000}  P           {g_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]}
+clk_fpga_1              10.000      {0.000 5.000}   P           {g_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[1]}
+adc_forward_port_clk    20.000      {0.000 10.000}  P,G         {adc_ad1_clk_o}
+dac1_forward_port_clk   20.000      {0.000 10.000}  P,G         {dac1_clk_o}
+dac2_forward_port_clk   20.000      {0.000 10.000}  P,G         {dac2_clk_o}
+I                       2.000       {0.000 1.000}   P,G,A       {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKOUT0}
+axi_dynclk_0_PXL_CLK_O  10.000      {0.000 4.000}   P,G,A       {g_system_i/axi_dynclk_0/U0/BUFR_inst/O}
+clk_capture_raw         20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT0}
+clk_forward_raw         20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT1}
+clkfb_raw               20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKFBOUT}
+mmcm_fbclk_out          20.000      {0.000 10.000}  P,G,A       {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKFBOUT}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : adc_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_forward_oddr/C
+Master Clock        : clk_forward_raw
+Divide By           : 1
+Generated Sources   : {adc_ad1_clk_o}
+
+Generated Clock     : dac1_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_dac_interface/u_dac1_clk_oddr/C
+Master Clock        : clk_capture_raw
+Divide By           : 1
+Generated Sources   : {dac1_clk_o}
+
+Generated Clock     : dac2_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_dac_interface/u_dac2_clk_oddr/C
+Master Clock        : clk_capture_raw
+Divide By           : 1
+Generated Sources   : {dac2_clk_o}
+
+Generated Clock     : I
+Master Source       : g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 10
+Generated Sources   : {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKOUT0}
+
+Generated Clock     : axi_dynclk_0_PXL_CLK_O
+Master Source       : g_system_i/axi_dynclk_0/U0/BUFR_inst/I
+Master Clock        : I
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 3.000 8.000}
+Generated Sources   : {g_system_i/axi_dynclk_0/U0/BUFR_inst/O}
+
+Generated Clock     : clk_capture_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT0}
+
+Generated Clock     : clk_forward_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT1}
+
+Generated Clock     : clkfb_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKFBOUT}
+
+Generated Clock     : mmcm_fbclk_out
+Master Source       : g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKFBOUT}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+Clock       Jitter(ns)
+clk_fpga_0  0.600
+clk_fpga_1  0.300
+

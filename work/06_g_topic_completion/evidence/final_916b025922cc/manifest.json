@@ -1,0 +1,138 @@
+{
+  "schema": "g-topic-final-evidence-v1",
+  "utc": "2026-07-29T04:24:31.7519706Z",
+  "source_commit": "916b025922ccd3daae03bc8748e4d69bf2a58d3b",
+  "source_tree": "46a6eb7176184a35d871752347534a379728dff4",
+  "source_clean_before_evidence": true,
+  "full_build_run_id": "g_final_916b025_20260729",
+  "software_build_run_id": "g_sw_20260729_122304",
+  "bitstream": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+    "bytes": 4045676,
+    "sha256": "ce10d81c481eb806b1df7ee4b532b7c2bce564c5e35bd39ea1eed55be0a6a336"
+  },
+  "hdf": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\hardware\\g_system.hdf",
+    "bytes": 1170486,
+    "sha256": "a7a739ea52f8b4b058d36501f6de1a4c93fbca5d3c7ba4ab3a5e8e52bd5f7f74"
+  },
+  "elf": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+    "bytes": 799708,
+    "sha256": "a8c8f918fdff2874eaea24d019d727ab350b8b560fead78788a9fc95fee9d4e5"
+  },
+  "copied_reports": [
+    {
+      "name": "build_g_full_console.txt",
+      "bytes": 439889,
+      "sha256": "5568e3b5c9dcc7a4663be2a461ab8acb0a0bf5cb68c0e001d56fee767e6918ad"
+    },
+    {
+      "name": "build_metrics.txt",
+      "bytes": 13225,
+      "sha256": "863c242df6c8fce3a30973a4ea9b139e8fd3edfb03663e86da65c14b41cedaa3"
+    },
+    {
+      "name": "cdc.rpt",
+      "bytes": 22912,
+      "sha256": "bfa514c4944fe0e0b29fba9bbeefbeeb77cff2063468075dce139b17c2da599b"
+    },
+    {
+      "name": "check_timing.rpt",
+      "bytes": 3248,
+      "sha256": "fa923380f228559f1b1ed8753933e42b872c05c5d5afa168bc3edf38c1fb0c2f"
+    },
+    {
+      "name": "clocks.rpt",
+      "bytes": 4915,
+      "sha256": "260f8bcb1ab2325209dcab5279a4b4cb164643c2f7201b20f01949d3754baa8e"
+    },
+    {
+      "name": "create_g_project_console.txt",
+      "bytes": 55721,
+      "sha256": "67ce78f8732ca48d8d0afddbad869ae506e0083d2023ba4040da63f1bd75848d"
+    },
+    {
+      "name": "drc.rpt",
+      "bytes": 76653,
+      "sha256": "a1f75a6eebb1a555cc3fc0073ee1f1614c32ca456471eb549ca70873b4b45b05"
+    },
+    {
+      "name": "g_app.elf.size",
+      "bytes": 101,
+      "sha256": "7c3019a9112569871428691059fc534acb6543a511afa747fc7420f554e15265"
+    },
+    {
+      "name": "io.rpt",
+      "bytes": 125007,
+      "sha256": "2f4a4e462821126ae1fab1ac46c7190109d1ad25fea95dcb2f2503e4ee761e40"
+    },
+    {
+      "name": "methodology.rpt",
+      "bytes": 30655,
+      "sha256": "262768dff5628af2996e967c9a12439a7c885390f731bab448a96e3dc61fce6e"
+    },
+    {
+      "name": "package_g_ips_console.txt",
+      "bytes": 23085,
+      "sha256": "33463aa64752acae69e8cd5214ca901606b17d18dc64ce8d464bc0e9dbc4d6cf"
+    },
+    {
+      "name": "software_build_console.txt",
+      "bytes": 18955,
+      "sha256": "0e198e6b29d4270b347d02fd433383f5b5f75c4acd6858bdcf706da64411bc01"
+    },
+    {
+      "name": "software_identity.json",
+      "bytes": 432,
+      "sha256": "6ade030da91a0f91a9908e1e0009b189730e77fb45288ca5239599dc1ac73e84"
+    },
+    {
+      "name": "source_identity.json",
+      "bytes": 267,
+      "sha256": "002228d392bee3cad3d6b9c63f8ac4150d14f231cafd19ab1b0b1e41c6f938f0"
+    },
+    {
+      "name": "targeted_regression_summary.txt",
+      "bytes": 464,
+      "sha256": "c9238d90cb24e9adddcb1005a56bc7b6d8e1a5daf1fda6c062fe7dfca92ead16"
+    },
+    {
+      "name": "timing_summary.rpt",
+      "bytes": 10902430,
+      "sha256": "40516798a22e2c4bab33ce25afe5ad810b29bf805e6b9cb261295240410eae41"
+    },
+    {
+      "name": "utilization.rpt",
+      "bytes": 12780,
+      "sha256": "2910f3ee3151dce5d11428c36a74c2bf671317a7abeb7835038a1335bba2241a"
+    }
+  ],
+  "lab_manifests": [
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_031427_utc/manifest.json",
+      "sha256": "745487413778b5a5df4bc087bdaac57859557764735b7a92c2412e78b591566f"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_035419_utc/manifest.json",
+      "sha256": "7fc641114466b06c9fe3a9bfda342df972487c478bfd02e7d9b07eb3a4157e45"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_035623_utc/manifest.json",
+      "sha256": "317aa3f38c6ac03c9549cc503a7893000e2c8049ea3f72ace60c11e4addde7ab"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_035815_utc/manifest.json",
+      "sha256": "c62ec2af4d1d595ecaed4a9a6d6b247a75c6d64ce1d4f223618b72efd1045214"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_035910_utc/manifest.json",
+      "sha256": "87830d6fbdd321c61576ef48708f8c53fbe96f8d998a6d654dd59a637e11a11e"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_042407_utc/manifest.json",
+      "sha256": "f7b4b597a687704cce1f8350985219002494a5474d35a6229e16ca67b53dc1fb"
+    }
+  ],
+  "qspi_or_flash_written": false
+}
