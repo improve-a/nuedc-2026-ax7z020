@@ -17,6 +17,7 @@ import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Protocol
@@ -37,6 +38,9 @@ H0_CONFIRMATION = "R3-H0确认，可以开始第三问低幅安全测试"
 CALIBRATION_VERSION = "DGSET-700AE106"
 CALIBRATION_CRC32 = "AB6EB214"
 FIXED_ELF_SHA256 = "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2"
+SCPI_FINITE_DECIMAL_RE = re.compile(
+    r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$"
+)
 
 
 class R3Error(RuntimeError):
@@ -53,6 +57,45 @@ class InstrumentError(R3Error):
 
 class UartError(R3Error):
     """The fixed ELF UART protocol failed or was incomplete."""
+
+
+def parse_scpi_frequency_readback(raw: str, expected_hz: float) -> dict[str, Any]:
+    """Parse a finite positive SCPI decimal and derive its displayed LSB.
+
+    Decimal preserves both trailing zeroes and the exponent, so scientific
+    notation such as ``2.777778E+4`` correctly has a 0.01 Hz resolution.
+    The epsilon covers only binary-float conversion at the comparison edge.
+    """
+    text = str(raw).strip()
+    if not SCPI_FINITE_DECIMAL_RE.fullmatch(text):
+        raise InstrumentError(f"invalid generator frequency readback: {text!r}")
+    try:
+        decimal_value = Decimal(text)
+    except InvalidOperation as exc:
+        raise InstrumentError(
+            f"invalid generator frequency readback: {text!r}"
+        ) from exc
+    value_hz = float(decimal_value)
+    if not decimal_value.is_finite() or not math.isfinite(value_hz) or value_hz <= 0.0:
+        raise InstrumentError(
+            f"generator frequency readback must be finite and positive: {text!r}"
+        )
+    if not math.isfinite(expected_hz) or expected_hz <= 0.0:
+        raise ContractError("expected generator repetition frequency is invalid")
+    resolution_decimal = Decimal(1).scaleb(decimal_value.as_tuple().exponent)
+    resolution_hz = float(resolution_decimal)
+    epsilon_hz = 4.0 * max(math.ulp(value_hz), math.ulp(expected_hz))
+    tolerance_hz = 0.5 * resolution_hz + epsilon_hz
+    error_hz = abs(value_hz - expected_hz)
+    return {
+        "raw": text,
+        "value_hz": value_hz,
+        "resolution_hz": resolution_hz,
+        "epsilon_hz": epsilon_hz,
+        "tolerance_hz": tolerance_hz,
+        "error_hz": error_hz,
+        "within_tolerance": error_hz <= tolerance_hz,
+    }
 
 
 def utc_now() -> str:
@@ -530,6 +573,7 @@ class VirtualDGTransport:
         self.frequency_hz = 1000.0
         self.points = 16384
         self.interpolation = "LINEAR"
+        self.function = "ARB"
         self.vpp = 1.0
         self.offset_v = 0.0
         self.codes: np.ndarray | None = None
@@ -556,6 +600,8 @@ class VirtualDGTransport:
             self.vpp = float(command.split()[-1])
         elif upper.startswith(":TRACE:DATA:POINTS:INTERPOLATE "):
             self.interpolation = command.split()[-1].upper()
+        elif upper.startswith(":SOUR1:FUNC "):
+            self.function = command.split()[-1].upper()
 
     def upload_codes(self, codes: np.ndarray) -> None:
         self.codes = np.array(codes, dtype="<u2", copy=True)
@@ -576,6 +622,8 @@ class VirtualDGTransport:
             response = str(self.points + (1 if self.readback_mismatch else 0))
         elif upper == ":TRACE:DATA:POINTS:INTERPOLATE?":
             response = self.interpolation
+        elif upper == ":SOUR1:FUNC?":
+            response = self.function
         elif upper == ":SOUR1:VOLT?":
             response = f"{self.vpp:.12g}"
         elif upper == ":SOUR1:VOLT:OFFS?":
@@ -646,6 +694,14 @@ class DG4162:
 
     def configure(self, codes: np.ndarray, contract: dict[str, Any]) -> dict[str, Any]:
         self.safe_off()
+        codes_view = np.asarray(codes, dtype="<u2")
+        waveform_sha256_before = sha256_bytes(codes_view.tobytes())
+        expected_waveform_hashes = {
+            str(contract["baseline_waveform_sha256"]),
+            str(contract["interference_waveform_sha256"]),
+        }
+        if waveform_sha256_before not in expected_waveform_hashes:
+            raise ContractError("ARB waveform array does not match the frozen contract")
         self.transport.write(":OUTP1:LOAD 50")
         if not math.isclose(float(self.transport.query(":OUTP1:LOAD?")), 50.0,
                             rel_tol=0.0, abs_tol=0.05):
@@ -656,6 +712,11 @@ class DG4162:
             self.transport.write(text, summary=f":TRACE:DATA:DAC VOLATILE,<points={codes.size}>")
         else:
             uploader(codes)
+        waveform_sha256_after = sha256_bytes(
+            np.asarray(codes, dtype="<u2").tobytes()
+        )
+        if waveform_sha256_after != waveform_sha256_before:
+            raise ContractError("ARB waveform array changed during configuration")
         self.transport.write(":TRACE:DATA:POINTS:INTERPOLATE LINEAR")
         self.transport.write(":SOUR1:FUNC ARB")
         repeat_hz = float(contract["buffer_repetition_frequency_hz"])
@@ -665,7 +726,11 @@ class DG4162:
         self.transport.write(":SOUR1:VOLT:OFFS 0")
 
         points_rb = int(float(self.transport.query(":TRACE:DATA:POINTS? VOLATILE")))
-        repeat_rb = float(self.transport.query(":SOUR1:FREQ?"))
+        function_rb_raw = self.transport.query(":SOUR1:FUNC?").strip()
+        function_rb = function_rb_raw.upper()
+        repeat_rb_raw = self.transport.query(":SOUR1:FREQ?").strip()
+        repeat_quantization = parse_scpi_frequency_readback(repeat_rb_raw, repeat_hz)
+        repeat_rb = float(repeat_quantization["value_hz"])
         interpolation_rb = self.transport.query(
             ":TRACE:DATA:POINTS:INTERPOLATE?"
         ).strip().upper()
@@ -674,14 +739,41 @@ class DG4162:
         error = self.transport.query(":SYST:ERR?").strip()
         actual_rate = points_rb * repeat_rb
         expected_rate = float(contract["actual_sample_rate_hz"])
+        sample_rate_tolerance_hz = (
+            int(contract["N"]) * float(repeat_quantization["tolerance_hz"])
+        )
+        sample_rate_error_hz = abs(actual_rate - expected_rate)
         if points_rb != int(contract["N"]):
             raise InstrumentError(f"generator point readback mismatch: {points_rb}")
+        if function_rb != "ARB":
+            raise InstrumentError(f"generator function is not ARB: {function_rb_raw}")
         if interpolation_rb != "LINEAR":
             raise InstrumentError(f"generator interpolation mismatch: {interpolation_rb}")
-        if not math.isclose(actual_rate, expected_rate, rel_tol=1e-9, abs_tol=0.05):
+        if not bool(repeat_quantization["within_tolerance"]):
             raise InstrumentError(
-                f"generator rate readback mismatch: {actual_rate} != {expected_rate}"
+                "generator repetition-frequency readback exceeds half-LSB tolerance: "
+                f"raw={repeat_rb_raw} error_hz={repeat_quantization['error_hz']} "
+                f"tolerance_hz={repeat_quantization['tolerance_hz']}"
             )
+        if sample_rate_error_hz > sample_rate_tolerance_hz:
+            raise InstrumentError(
+                "generator rate readback mismatch after quantization allowance: "
+                f"{actual_rate} != {expected_rate}, "
+                f"error_hz={sample_rate_error_hz}, "
+                f"tolerance_hz={sample_rate_tolerance_hz}"
+            )
+        thresholds = load_json(THRESHOLDS_PATH)
+        if float(contract["phase_closure_error_rad"]) > float(
+                thresholds["phase_closure_error_rad_max"]):
+            raise ContractError("ARB phase closure no longer satisfies the frozen contract")
+        if int(contract["quantized_phase_closure_error_lsb"]) > int(
+                thresholds["quantized_phase_closure_error_lsb_max"]):
+            raise ContractError("ARB quantized closure no longer satisfies the frozen contract")
+        highest_tone_hz = expected_rate / float(contract["samples_per_highest_tone"])
+        samples_per_highest_tone_rb = actual_rate / highest_tone_hz
+        if samples_per_highest_tone_rb < float(
+                thresholds["minimum_samples_per_highest_tone"]):
+            raise ContractError("ARB readback violates samples-per-highest-tone contract")
         if not math.isclose(vpp_rb, vpp, rel_tol=1e-6, abs_tol=1e-6):
             raise InstrumentError(f"generator Vpp readback mismatch: {vpp_rb} != {vpp}")
         if abs(offset_rb) > 1e-6:
@@ -692,8 +784,24 @@ class DG4162:
             raise InstrumentError("generator became energized during configuration")
         return {
             "points_readback": points_rb,
+            "function_readback_raw": function_rb_raw,
+            "function_readback": function_rb,
+            "repetition_frequency_hz_readback_raw": repeat_rb_raw,
             "repetition_frequency_hz_readback": repeat_rb,
+            "repetition_frequency_resolution_hz": repeat_quantization["resolution_hz"],
+            "repetition_frequency_epsilon_hz": repeat_quantization["epsilon_hz"],
+            "repetition_frequency_tolerance_hz": repeat_quantization["tolerance_hz"],
+            "repetition_frequency_error_hz": repeat_quantization["error_hz"],
             "actual_sample_rate_hz_readback": actual_rate,
+            "actual_sample_rate_error_hz": sample_rate_error_hz,
+            "actual_sample_rate_tolerance_hz": sample_rate_tolerance_hz,
+            "samples_per_highest_tone_readback": samples_per_highest_tone_rb,
+            "phase_closure_error_rad": contract["phase_closure_error_rad"],
+            "quantized_phase_closure_error_lsb": contract[
+                "quantized_phase_closure_error_lsb"
+            ],
+            "waveform_sha256": waveform_sha256_after,
+            "waveform_contract_hash_match": True,
             "interpolation_readback": interpolation_rb,
             "vpp_readback": vpp_rb,
             "offset_v_readback": offset_rb,
