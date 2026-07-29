@@ -1,0 +1,11 @@
+{
+  "captures": 9,
+  "completed": "2026-07-29T09:17:47.892+08:00",
+  "inherited_baseline_run": "m3_lab_20260728_230258_616c74f",
+  "inherited_interference_captures": 18,
+  "result": "G_PROBLEM_MULTITONE_AND_INTERFERENCE_VALIDATION_COMPLETE",
+  "run_id": "g_adc_20260729_091527_6dc23e9",
+  "stage": "G_EVIDENCE_COMPLETE",
+  "started": "2026-07-29T09:15:27.794+08:00",
+  "updated": "2026-07-29T09:17:47.892+08:00"
+}

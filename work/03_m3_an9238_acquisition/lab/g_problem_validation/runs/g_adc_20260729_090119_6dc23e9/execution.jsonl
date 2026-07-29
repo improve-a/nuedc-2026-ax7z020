@@ -1,0 +1,17 @@
+{"event": "stage", "stage": "INITIALIZING", "timestamp": "2026-07-29T09:01:19.542+08:00"}
+{"event": "stage", "stage": "G_PREFLIGHT", "timestamp": "2026-07-29T09:01:19.544+08:00"}
+{"event": "visa_discovery_pass", "generator": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR", "scope": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR", "timestamp": "2026-07-29T09:01:20.868+08:00", "uart": "ASRL4::INSTR"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:01:20.997+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:01:21.028+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:01:21.079+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:01:21.131+08:00"}
+{"error": "HardBlock:UART timeout waiting for b'M3> '", "event": "inherited_application_unavailable", "timestamp": "2026-07-29T09:01:26.179+08:00"}
+{"error": "boot gate missing M3_SW_BOOT RUN_ID=m3_final_20260728_1138_87df871", "event": "stage", "result": "G_TARGETED_HARD_BLOCKED", "stage": "BLOCKED", "timestamp": "2026-07-29T09:01:42.355+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:01:42.386+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:01:42.418+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:01:42.469+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:01:42.522+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:01:42.574+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:01:42.627+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:01:42.697+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-29T09:01:42.744+08:00"}

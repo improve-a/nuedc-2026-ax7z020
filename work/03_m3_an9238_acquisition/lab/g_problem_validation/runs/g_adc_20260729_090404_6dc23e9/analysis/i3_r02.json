@@ -1,0 +1,219 @@
+{
+  "analysis": {
+    "components": [
+      {
+        "expected_peak_mv": 25.0,
+        "frequency_hz": 500000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 0.39453205424524995,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 28.281717282836325,
+          "frequency_hz": 499971.71828271716,
+          "gate_5mv": "PASS",
+          "peak_codes": 10.414087572070288,
+          "peak_mv": 25.39453205424525,
+          "rms_codes": 7.363871942081449,
+          "rms_mv": 17.95664582061596,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 20.828175144140577,
+          "vpp_mv": 50.7890641084905,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 0.37145558896614617,
+          "frequency_hz": 500000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 10.404624104511324,
+          "peak_mv": 25.371455588966146,
+          "phase_deg": -156.1901699241737,
+          "rms_mv": 17.94032829553129,
+          "vpp_mv": 50.74291117793229
+        },
+        "order": 1,
+        "phase_deg": 0.0,
+        "role": "desired",
+        "vpp_mv": 50.0
+      },
+      {
+        "expected_peak_mv": 100.0,
+        "frequency_hz": 1500000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 2.2853127801741095,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 91.23666710266843,
+          "frequency_hz": 1499908.7633328973,
+          "gate_5mv": "PASS",
+          "peak_codes": 41.94636082893525,
+          "peak_mv": 102.28531278017411,
+          "rms_codes": 29.660556188237884,
+          "rms_mv": 72.32663828264815,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 83.8927216578705,
+          "vpp_mv": 204.57062556034822,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 1.3261559064116568,
+          "frequency_hz": 1500000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 41.55301852763281,
+          "peak_mv": 101.32615590641166,
+          "phase_deg": -108.25356490080105,
+          "rms_mv": 71.64841195298902,
+          "vpp_mv": 202.6523118128233
+        },
+        "order": 3,
+        "phase_deg": 0.0,
+        "role": "interference",
+        "vpp_mv": 200.0
+      }
+    ],
+    "direct_true_rms_codes": 30.30610806601446,
+    "endpoint_fullscale_count": 0,
+    "endpoint_zero_count": 0,
+    "joint_fit_r_squared": 0.9992884933610602,
+    "joint_fit_residual_rms_codes": 0.808387605062335,
+    "maximum": 2106,
+    "mean": 2056.7877197265625,
+    "minimum": 2008,
+    "overall_reconstructed_true_rms_mv": 73.8603433158597,
+    "overall_reconstructed_vpp_mv": 228.62587917966243,
+    "raw_vpp_codes": 98,
+    "reconstruction_points": 65536,
+    "sample_count": 8192,
+    "sample_rate_hz": 50000000.0,
+    "separation": {
+      "desired_peak_after_codes": 10.414085690505958,
+      "desired_peak_after_mv": 25.394527466090466,
+      "desired_peak_before_codes": 10.414087572070288,
+      "desired_peak_before_mv": 25.39453205424525,
+      "desired_vpp_after_mv": 50.78905493218093,
+      "desired_vpp_before_mv": 50.7890641084905,
+      "interference_attenuation_db": 63.724088751719876,
+      "interference_peak_after_codes": 0.02732057596654605,
+      "interference_peak_before_codes": 41.94636082893525,
+      "method": "JOINT_MULTISINE_SUBTRACTION"
+    }
+  },
+  "case": "I3",
+  "components": [
+    {
+      "frequency_hz": 500000.0,
+      "order": 1,
+      "phase_deg": 0.0,
+      "role": "desired",
+      "vpp_mv": 50.0
+    },
+    {
+      "frequency_hz": 1500000.0,
+      "order": 3,
+      "phase_deg": 0.0,
+      "role": "interference",
+      "vpp_mv": 200.0
+    }
+  ],
+  "dac_safe": {
+    "active_code": 8192,
+    "dac_error": 0,
+    "dac_status": 3,
+    "fatal": 0
+  },
+  "dg_scpi_errors": [
+    "0,\"No error\""
+  ],
+  "generator_configuration": {
+    "base_frequency_hz": 500000.0,
+    "case": "I3",
+    "commands": [
+      ":SOUR1:APPL:HARM 500000,0.05,0,0",
+      ":SOUR1:HARM:ORDER 3",
+      ":SOUR1:HARM:TYPE USER",
+      ":SOUR1:HARM:USER X010000000000000",
+      ":SOUR1:HARM:AMPL 3,0.2",
+      ":SOUR1:HARM:PHAS 3,0"
+    ],
+    "components": [
+      {
+        "frequency_hz": 500000.0,
+        "order": 1,
+        "phase_deg": 0.0,
+        "role": "desired",
+        "vpp_mv": 50.0
+      },
+      {
+        "frequency_hz": 1500000.0,
+        "order": 3,
+        "phase_deg": 0.0,
+        "role": "interference",
+        "vpp_mv": 200.0
+      }
+    ],
+    "mode": "DG4162_INTERNAL_HARMONIC",
+    "output_after_configuration": "OFF",
+    "queries": {
+      ":SOUR1:APPL?": "\"HARMONIC,5.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"",
+      ":SOUR1:FUNC?": "HARMONIC",
+      ":SOUR1:HARM:AMPL? 3": "2.000000E-01",
+      ":SOUR1:HARM:ORDER?": "3.000000E+00",
+      ":SOUR1:HARM:PHAS? 3": "0.000000E+00",
+      ":SOUR1:HARM:TYPE?": "USER",
+      ":SOUR1:HARM:USER?": "X010000000000000"
+    }
+  },
+  "generator_output_during_capture": {
+    "amplitude_vpp": 0.05,
+    "frequency_hz": 500000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "ON",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:07:58.286+08:00",
+    "waveform": "HARMONIC"
+  },
+  "generator_output_final": {
+    "amplitude_vpp": 0.05,
+    "frequency_hz": 500000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "OFF",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:08:12.017+08:00",
+    "waveform": "HARMONIC"
+  },
+  "group": "INTERFERENCE",
+  "integrity": {
+    "dma_status": 2,
+    "enqueued": 8192,
+    "guard": "PASS",
+    "maximum": 2106,
+    "mean_x1000": 2056787,
+    "minimum": 2008,
+    "otr": 0,
+    "packet_sequence": 14,
+    "peak_to_peak": 98,
+    "rms_code": 2057,
+    "samples": 8192,
+    "samples_dropped": 0,
+    "seen": 8192,
+    "sent": 8192
+  },
+  "label": "i3_r02",
+  "raw_samples_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\adc_raw_captures\\i3_r02.npy",
+  "raw_samples_sha256": "F519F691957111A8C76DBC5BCAA6EC80983F287034D834B1F38EB2CF108FD2AA",
+  "repetition": 2,
+  "timestamp": "2026-07-29T09:08:12.059+08:00",
+  "uart_log_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\uart_logs\\i3_r02.log",
+  "uart_log_sha256": "0641326131EE6F0AEA1E25124509E2DEB78A6D823083D2572939F23B468716FF"
+}

@@ -1,0 +1,203 @@
+{
+  "analysis": {
+    "components": [
+      {
+        "expected_peak_mv": 50.0,
+        "frequency_hz": 50000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 0.45641939860620084,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 63.29651272890624,
+          "frequency_hz": 50063.296512728906,
+          "gate_5mv": "PASS",
+          "peak_codes": 20.69176029972757,
+          "peak_mv": 50.4564193986062,
+          "rms_codes": 14.631284022623952,
+          "rms_mv": 35.6780763111469,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 41.38352059945514,
+          "vpp_mv": 100.9128387972124,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 0.06007080921910557,
+          "frequency_hz": 50000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 20.52922102118813,
+          "peak_mv": 50.060070809219106,
+          "phase_deg": -108.81964729007723,
+          "rms_mv": 35.39781553587757,
+          "vpp_mv": 100.12014161843821
+        },
+        "order": 1,
+        "phase_deg": 0.0,
+        "role": "fundamental",
+        "vpp_mv": 100.0
+      },
+      {
+        "expected_peak_mv": 15.0,
+        "frequency_hz": 150000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 0.43310843548653466,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 59.38936377054779,
+          "frequency_hz": 149940.61063622945,
+          "gate_5mv": "PASS",
+          "peak_codes": 6.328990131146965,
+          "peak_mv": 15.433108435486535,
+          "rms_codes": 4.475271839796756,
+          "rms_mv": 10.912855629519838,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 12.65798026229393,
+          "vpp_mv": 30.86621687097307,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 0.054145632806031685,
+          "frequency_hz": 150000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 6.12917126753463,
+          "peak_mv": 14.945854367193968,
+          "phase_deg": 33.51957188428517,
+          "rms_mv": 10.56831497366943,
+          "vpp_mv": 29.891708734387937
+        },
+        "order": 3,
+        "phase_deg": 0.0,
+        "role": "harmonic",
+        "vpp_mv": 30.0
+      }
+    ],
+    "direct_true_rms_codes": 15.193168304493376,
+    "endpoint_fullscale_count": 0,
+    "endpoint_zero_count": 0,
+    "joint_fit_r_squared": 0.9977102595729329,
+    "joint_fit_residual_rms_codes": 0.7270118250284022,
+    "maximum": 2080,
+    "mean": 2056.412109375,
+    "minimum": 2035,
+    "overall_reconstructed_true_rms_mv": 36.94177345627441,
+    "overall_reconstructed_vpp_mv": 92.04735987564231,
+    "raw_vpp_codes": 45,
+    "reconstruction_points": 65536,
+    "sample_count": 8192,
+    "sample_rate_hz": 50000000.0,
+    "separation": null
+  },
+  "case": "M1",
+  "components": [
+    {
+      "frequency_hz": 50000.0,
+      "order": 1,
+      "phase_deg": 0.0,
+      "role": "fundamental",
+      "vpp_mv": 100.0
+    },
+    {
+      "frequency_hz": 150000.0,
+      "order": 3,
+      "phase_deg": 0.0,
+      "role": "harmonic",
+      "vpp_mv": 30.0
+    }
+  ],
+  "dac_safe": {
+    "active_code": 8192,
+    "dac_error": 0,
+    "dac_status": 3,
+    "fatal": 0
+  },
+  "dg_scpi_errors": [
+    "0,\"No error\""
+  ],
+  "generator_configuration": {
+    "actual_composite_peak_to_peak_v": 0.09202117120751804,
+    "base_frequency_hz": 50000.0,
+    "case": "M1",
+    "components": [
+      {
+        "frequency_hz": 50000.0,
+        "order": 1,
+        "phase_deg": 0.0,
+        "role": "fundamental",
+        "vpp_mv": 100.0
+      },
+      {
+        "frequency_hz": 150000.0,
+        "order": 3,
+        "phase_deg": 0.0,
+        "role": "harmonic",
+        "vpp_mv": 30.0
+      }
+    ],
+    "logical_sample_rate_hz": 100000000.0,
+    "mode": "DG4162_VOLATILE_ARB_EXACT_COMPOSITE",
+    "normalization_scale_vpeak": 0.04601058560375902,
+    "points": 2000,
+    "programmed_amplitude_vpp": 0.09202117120751804,
+    "responses": {
+      ":OUTP1?": "OFF",
+      ":SOUR1:APPL?": "\"USER,5.000000E+04,9.202110E-02,0.000000E+00,0.000000E+00\"",
+      ":SOUR1:FUNC?": "USER"
+    },
+    "upload_ascii_sha256": "5480768E84D58907FF09AF57B092B65617BD50F6CC7856E096944130EEB61106",
+    "waveform_data_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_091527_6dc23e9\\generator_settings\\M1_arb_normalized.npy",
+    "waveform_data_sha256": "50850AC1BE31CC37DC1EA94215A901A8D77AF84160551958355A018D13026C45"
+  },
+  "generator_output_during_capture": {
+    "amplitude_vpp": 0.0920211,
+    "frequency_hz": 50000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "ON",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:15:32.561+08:00",
+    "waveform": "USER"
+  },
+  "generator_output_final": {
+    "amplitude_vpp": 0.0920211,
+    "frequency_hz": 50000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "OFF",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:15:46.267+08:00",
+    "waveform": "USER"
+  },
+  "group": "MULTITONE",
+  "integrity": {
+    "dma_status": 2,
+    "enqueued": 8192,
+    "guard": "PASS",
+    "maximum": 2080,
+    "mean_x1000": 2056412,
+    "minimum": 2035,
+    "otr": 0,
+    "packet_sequence": 28,
+    "peak_to_peak": 45,
+    "rms_code": 2056,
+    "samples": 8192,
+    "samples_dropped": 0,
+    "seen": 8192,
+    "sent": 8192
+  },
+  "label": "m1_arb_r01",
+  "raw_samples_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_091527_6dc23e9\\adc_raw_captures\\m1_arb_r01.npy",
+  "raw_samples_sha256": "DF5436287421273EF75F4797D9E168F323A0CEED6F0456D38A0AB71D0A63977B",
+  "repetition": 1,
+  "timestamp": "2026-07-29T09:15:46.300+08:00",
+  "uart_log_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_091527_6dc23e9\\uart_logs\\m1_arb_r01.log",
+  "uart_log_sha256": "F7485CCA09E700C672844FD817B0DACA5425E34A373FFC84ED1FE0A0017B9890"
+}

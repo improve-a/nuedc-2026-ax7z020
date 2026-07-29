@@ -1,0 +1,3 @@
+G_RUN_ID=g_adc_20260729_090254_6dc23e9
+G_TARGETED_HARD_BLOCKED
+ERROR=DG4162 harmonic phase readback mismatch: 9.000001E+01
