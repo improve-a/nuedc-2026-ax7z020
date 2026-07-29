@@ -1,0 +1,84 @@
+{
+  "schema": "g-requirement-3-diagnostic-access-audit-v1",
+  "status": "R3_DIAGNOSTIC_ACCESS_AUDIT_PASS",
+  "fixed_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+  "ps_change_required_for_official_acceptance": false,
+  "items": [
+    {
+      "item": "RAW DMA frame",
+      "classification": "DERIVABLE",
+      "method": "After MEASURE PASS, read 164160 signed 32-bit words from DDR 0x10000000 with XSCT mrd -bin -file. No target write or ELF change is required.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:93,148-161; local XSCT 2019.1 help mrd"
+    },
+    {
+      "item": "filtered DMA frame",
+      "classification": "DERIVABLE",
+      "method": "After MEASURE PASS, read 8192 signed 32-bit words from DDR 0x10100000 with XSCT mrd -bin -file.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:94,148-161; local XSCT 2019.1 help mrd"
+    },
+    {
+      "item": "ADC min/max code",
+      "classification": "DERIVABLE",
+      "method": "Compute min/max over the read-only RAW DMA frame.",
+      "evidence": "work/06_g_topic_completion/sw/src/g_measurement.c:184,220-221"
+    },
+    {
+      "item": "capture_id",
+      "classification": "AVAILABLE",
+      "method": "Parse G_RESULT capture_id.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:174-175"
+    },
+    {
+      "item": "frame_id",
+      "classification": "AVAILABLE",
+      "method": "Parse G_RESULT frame_id.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:174"
+    },
+    {
+      "item": "config_version",
+      "classification": "AVAILABLE",
+      "method": "Parse G_RESULT config_version.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:174"
+    },
+    {
+      "item": "DMA status",
+      "classification": "DERIVABLE",
+      "method": "A G_COMMAND_PASS can only follow capture success; DMA faults take G_CAPTURE_FAIL and expose raw/filter/fft status registers.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:139,153,180,237-238"
+    },
+    {
+      "item": "drop",
+      "classification": "DERIVABLE",
+      "method": "Capture success requires dropped=0 and M4 input_drop=0; failure emits G_CAPTURE_DIAG.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:157-160,180"
+    },
+    {
+      "item": "overflow",
+      "classification": "DERIVABLE",
+      "method": "Capture success requires fifo_overflow=0 and M4 input_overflow=0; failure emits G_CAPTURE_DIAG.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:158-160,180"
+    },
+    {
+      "item": "fatal",
+      "classification": "DERIVABLE",
+      "method": "Capture success requires fatal=0; failure emits fatal in G_CAPTURE_FAIL.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:153,158,180"
+    },
+    {
+      "item": "response timestamp",
+      "classification": "DERIVABLE",
+      "method": "Host timestamps the last byte of UART MEASURE TX, completed G_RESULT RX and display-complete equivalent RX.",
+      "evidence": "The fixed ELF UART protocol is line-delimited and deterministic."
+    },
+    {
+      "item": "G_DISPLAY_UPDATE_DONE or equivalent",
+      "classification": "AVAILABLE",
+      "method": "Use G_COMMAND_PASS command=MEASURE as the equivalent display-complete event because it is printed only after redraw() returns.",
+      "evidence": "work/06_g_topic_completion/sw/src/main.c:200,237-238"
+    }
+  ],
+  "suppression_characterization": {
+    "status": "UNAVAILABLE",
+    "reason": "Frames can be read for safety and diagnostics, but no traceable raw-path amplitude calibration exists at 1-5 MHz and no frozen filtered-path gain/noise-floor contract exists. Official numerical acceptance does not require suppression_db."
+  }
+}
