@@ -6,8 +6,8 @@ module m3_ctrl_regs #(
 ) (
     output logic [1:0]  shadow_source_mode_o,
     output logic        shadow_capture_format_o,
-    output logic [13:0] shadow_sample_count_o,
-    output logic [13:0] shadow_discard_count_o,
+    output logic [31:0] shadow_sample_count_o,
+    output logic [31:0] shadow_discard_count_o,
     output logic [11:0] shadow_fixed_code_o,
     output logic [30:0] shadow_prbs_seed_o,
     output logic        shadow_dma_source_o,
@@ -43,7 +43,7 @@ module m3_ctrl_regs #(
     input logic [31:0] active_config_version_i,
     input logic [1:0]  active_source_mode_i,
     input logic        active_capture_format_i,
-    input logic [13:0] active_sample_count_i,
+    input logic [31:0] active_sample_count_i,
     input logic        active_dma_source_i,
     input logic [31:0] packet_sequence_i,
     input logic [31:0] samples_seen_i,
@@ -123,7 +123,7 @@ module m3_ctrl_regs #(
     logic [31:0] snap_status_q,snap_active_version_q,snap_packet_sequence_q;
     logic [1:0] snap_active_source_q;
     logic snap_active_format_q,snap_active_dma_q;
-    logic [13:0] snap_active_count_q;
+    logic [31:0] snap_active_count_q;
     logic [31:0] snap_seen_q,snap_enqueued_q,snap_sent_q,snap_dropped_q;
     logic [31:0] snap_fifo_level_q,snap_fifo_hwm_q,snap_fifo_wr_q,snap_fifo_rd_q,snap_fifo_ovf_q,snap_otr_q;
     logic [63:0] snap_first_q,snap_sample_q,snap_start_q,snap_end_q;
@@ -171,7 +171,7 @@ module m3_ctrl_regs #(
             awaddr_q<=0;aw_valid_q<=0;wdata_q<=0;wstrb_q<=0;w_valid_q<=0;bvalid_q<=0;bresp_q<=OKAY;
             rvalid_q<=0;rdata_q<=0;rresp_q<=OKAY;
             shadow_source_mode_o<=m3_pkg::SOURCE_EXTERNAL;shadow_capture_format_o<=m3_pkg::FORMAT_RAW;
-            shadow_sample_count_o<=14'd2;shadow_discard_count_o<=0;shadow_fixed_code_o<=12'h800;
+            shadow_sample_count_o<=32'd2;shadow_discard_count_o<=0;shadow_fixed_code_o<=12'h800;
             shadow_prbs_seed_o<=31'h1;shadow_dma_source_o<=m3_pkg::DMA_SOURCE_M1;
             command_commit_o<=0;command_start_o<=0;command_stop_abort_o<=0;command_soft_reset_o<=0;command_snapshot_o<=0;
             shadow_dac_mode_o<=m3_pkg::DAC_MODE_FIXED_MID;shadow_dac_fixed_code_o<=m3_pkg::DAC_MID;
@@ -207,8 +207,14 @@ module m3_ctrl_regs #(
                 if(write_ok) case(awaddr_q)
                     A_SOURCE:if(wstrb_q[0])shadow_source_mode_o<=wdata_q[1:0];
                     A_FORMAT:if(wstrb_q[0])shadow_capture_format_o<=wdata_q[0];
-                    A_COUNT:begin if(wstrb_q[0])shadow_sample_count_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_sample_count_o[13:8]<=wdata_q[13:8];end
-                    A_DISCARD:begin if(wstrb_q[0])shadow_discard_count_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_discard_count_o[13:8]<=wdata_q[13:8];end
+                    A_COUNT:begin
+                        if(wstrb_q[0])shadow_sample_count_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_sample_count_o[15:8]<=wdata_q[15:8];
+                        if(wstrb_q[2])shadow_sample_count_o[23:16]<=wdata_q[23:16];if(wstrb_q[3])shadow_sample_count_o[31:24]<=wdata_q[31:24];
+                    end
+                    A_DISCARD:begin
+                        if(wstrb_q[0])shadow_discard_count_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_discard_count_o[15:8]<=wdata_q[15:8];
+                        if(wstrb_q[2])shadow_discard_count_o[23:16]<=wdata_q[23:16];if(wstrb_q[3])shadow_discard_count_o[31:24]<=wdata_q[31:24];
+                    end
                     A_FIXED:begin if(wstrb_q[0])shadow_fixed_code_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_fixed_code_o[11:8]<=wdata_q[11:8];end
                     A_PRBS:begin
                         if(wstrb_q[0])shadow_prbs_seed_o[7:0]<=wdata_q[7:0];if(wstrb_q[1])shadow_prbs_seed_o[15:8]<=wdata_q[15:8];
@@ -259,7 +265,7 @@ module m3_ctrl_regs #(
                     A_VERSION:rdata_q<=m3_pkg::M3_VERSION;
                     A_CAP:rdata_q<=32'h0000_7f0f;
                     A_SOURCE:rdata_q<={30'd0,shadow_source_mode_o};A_FORMAT:rdata_q<={31'd0,shadow_capture_format_o};
-                    A_COUNT:rdata_q<={18'd0,shadow_sample_count_o};A_DISCARD:rdata_q<={18'd0,shadow_discard_count_o};
+                    A_COUNT:rdata_q<=shadow_sample_count_o;A_DISCARD:rdata_q<=shadow_discard_count_o;
                     A_FIXED:rdata_q<={20'd0,shadow_fixed_code_o};A_PRBS:rdata_q<={1'b0,shadow_prbs_seed_o};
                     A_DMA_SOURCE:rdata_q<={31'd0,shadow_dma_source_o};A_COMMAND:rdata_q<=0;
                     A_DAC_MODE:rdata_q<={29'd0,shadow_dac_mode_o};A_DAC_FIXED:rdata_q<={18'd0,shadow_dac_fixed_code_o};
@@ -270,7 +276,7 @@ module m3_ctrl_regs #(
                     A_DAC_PHASE_STEP:rdata_q<=shadow_dac_phase_step_o;
                     A_ERROR_W1C:rdata_q<=0;A_STATUS:rdata_q<=snap_status_q;A_FATAL:rdata_q<=fatal_status_o;
                     A_ACTIVE_VERSION:rdata_q<=snap_active_version_q;A_ACTIVE_SOURCE:rdata_q<={30'd0,snap_active_source_q};
-                    A_ACTIVE_FORMAT:rdata_q<={31'd0,snap_active_format_q};A_ACTIVE_COUNT:rdata_q<={18'd0,snap_active_count_q};
+                    A_ACTIVE_FORMAT:rdata_q<={31'd0,snap_active_format_q};A_ACTIVE_COUNT:rdata_q<=snap_active_count_q;
                     A_ACTIVE_DMA:rdata_q<={31'd0,snap_active_dma_q};A_PACKET_SEQ:rdata_q<=snap_packet_sequence_q;
                     A_SEEN:rdata_q<=snap_seen_q;A_ENQUEUED:rdata_q<=snap_enqueued_q;A_SENT:rdata_q<=snap_sent_q;A_DROPPED:rdata_q<=snap_dropped_q;
                     A_FIFO_LEVEL:rdata_q<=snap_fifo_level_q;A_FIFO_HWM:rdata_q<=snap_fifo_hwm_q;A_FIFO_WR:rdata_q<=snap_fifo_wr_q;

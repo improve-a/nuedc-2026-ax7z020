@@ -50,10 +50,11 @@ module m3_top #(
 );
     localparam integer COUNT_W=$clog2(MAX_SAMPLES+1);
     localparam integer FIFO_COUNT_W=$clog2(FIFO_DEPTH+1);
+    localparam integer SNAP_W=470+3*COUNT_W;
     logic adc_clk,mmcm_locked,adc_rst,adc_lock_rst,soft_reset_adc;
     logic [7:0] soft_reset_count_q;
     logic soft_reset_active;
-    logic shadow_format,shadow_dma;logic [1:0] shadow_source;logic [13:0] shadow_count,shadow_discard;
+    logic shadow_format,shadow_dma;logic [1:0] shadow_source;logic [31:0] shadow_count,shadow_discard;
     logic [11:0] shadow_fixed;logic [30:0] shadow_prbs;
     logic cmd_commit,cmd_start,cmd_abort,cmd_soft_reset,cmd_snapshot;
     logic [2:0] shadow_dac_mode;logic [13:0] shadow_dac_fixed,shadow_dac_low,shadow_dac_high;
@@ -61,12 +62,12 @@ module m3_top #(
     logic [31:0] shadow_dac_ramp_div;logic [13:0] shadow_dac_sine_amp;logic [31:0] shadow_dac_phase_step;
     logic cmd_dac_commit,cmd_dac_start,cmd_dac_stop,cmd_dac_force_mid;
     logic [31:0] fatal_status,error_count;logic [7:0] last_error_code;
-    logic snapshot_valid,snapshot_busy;logic [511:0] snapshot_data;
-    logic [511:0] adc_snapshot_data;
+    logic snapshot_valid,snapshot_busy;logic [SNAP_W-1:0] snapshot_data;
+    logic [SNAP_W-1:0] adc_snapshot_data;
 
     logic cap_start_adc,cap_abort_adc,pkt_start_axi,pkt_abort_axi;
     logic [1:0] active_source_adc,active_source_axi;logic active_format_adc,active_format_axi;
-    logic [13:0] active_count_adc,active_count_axi,active_discard_adc;logic [11:0] active_fixed_adc;
+    logic [31:0] active_count_adc,active_count_axi,active_discard_adc;logic [11:0] active_fixed_adc;
     logic [30:0] active_prbs_adc;logic active_dma_axi,config_valid,commit_pending;
     logic [31:0] active_version;logic producer_active_adc,producer_done_adc,capture_fatal_adc;
     logic producer_active_axi,producer_done_axi,capture_fatal_axi;logic [2:0] controller_errors;logic [7:0] controller_error_code;
@@ -263,7 +264,7 @@ module m3_top #(
         dac_dynamic_active,dac_running,dac_safe_mid,dac_init_done,5'd0,samples_seen_adc,samples_enqueued_adc,samples_dropped_adc,
         fifo_wr_count,fifo_hwm_adc,fifo_overflow_count_adc,otr_count_adc,first_error_adc,
         sample_counter_adc,capture_start_adc,capture_end_adc};
-    cdc_snapshot #(.WIDTH(512)) u_snapshot(.src_clk(adc_clk),.src_rst(adc_rst),.src_data_i(adc_snapshot_data),
+    cdc_snapshot #(.WIDTH(SNAP_W)) u_snapshot(.src_clk(adc_clk),.src_rst(adc_rst),.src_data_i(adc_snapshot_data),
         .dst_clk(S_AXI_ACLK),.dst_rst(!S_AXI_ARESETN),.dst_request_i(cmd_snapshot),.dst_busy_o(snapshot_busy),
         .dst_valid_o(snapshot_valid),.dst_data_o(snapshot_data));
 
@@ -304,17 +305,19 @@ module m3_top #(
         .fatal_status_o(fatal_status),.error_count_o(error_count),.last_error_code_o(last_error_code),.status_i(status_word),
         .active_config_version_i(active_version),.active_source_mode_i(active_source_axi),.active_capture_format_i(active_format_axi),
         .active_sample_count_i(active_count_axi),.active_dma_source_i(active_dma_axi),.packet_sequence_i(packet_sequence_q),
-        .samples_seen_i({18'd0,snapshot_data[389:376]}),.samples_enqueued_i({18'd0,snapshot_data[375:362]}),
-        .samples_sent_i({18'd0,samples_sent_axi}),.samples_dropped_i({18'd0,snapshot_data[361:348]}),
-        .fifo_level_i({18'd0,fifo_rd_count}),.fifo_high_watermark_i({18'd0,snapshot_data[333:320]}),
-        .fifo_write_count_i({18'd0,snapshot_data[347:334]}),.fifo_read_count_i(fifo_read_count_q),
+        .samples_seen_i({{(32-COUNT_W){1'b0}},snapshot_data[347+3*COUNT_W:348+2*COUNT_W]}),
+        .samples_enqueued_i({{(32-COUNT_W){1'b0}},snapshot_data[347+2*COUNT_W:348+COUNT_W]}),
+        .samples_sent_i({{(32-COUNT_W){1'b0}},samples_sent_axi}),
+        .samples_dropped_i({{(32-COUNT_W){1'b0}},snapshot_data[347+COUNT_W:348]}),
+        .fifo_level_i({{(32-FIFO_COUNT_W){1'b0}},fifo_rd_count}),.fifo_high_watermark_i({{(32-FIFO_COUNT_W){1'b0}},snapshot_data[333:320]}),
+        .fifo_write_count_i({{(32-FIFO_COUNT_W){1'b0}},snapshot_data[347:334]}),.fifo_read_count_i(fifo_read_count_q),
         .fifo_overflow_count_i(snapshot_data[319:288]),.otr_count_i(snapshot_data[287:256]),
         .first_error_sample_i(snapshot_data[255:192]),.sample_counter_i(snapshot_data[191:128]),
         .capture_start_counter_i(snapshot_data[127:64]),.capture_end_counter_i(snapshot_data[63:0]),
-        .dac_status_i({dac_cdc_busy_axi,snapshot_data[398],snapshot_data[397],snapshot_data[396],snapshot_data[395]}),
-        .dac_active_mode_i(snapshot_data[401:399]),.dac_active_code_i(snapshot_data[415:402]),
-        .dac_config_version_i(snapshot_data[479:448]),.dac_update_counter_i(snapshot_data[511:480]),
-        .dac_error_status_i(snapshot_data[447:416]),
+        .dac_status_i({dac_cdc_busy_axi,snapshot_data[356+3*COUNT_W],snapshot_data[355+3*COUNT_W],snapshot_data[354+3*COUNT_W],snapshot_data[353+3*COUNT_W]}),
+        .dac_active_mode_i(snapshot_data[359+3*COUNT_W:357+3*COUNT_W]),.dac_active_code_i(snapshot_data[373+3*COUNT_W:360+3*COUNT_W]),
+        .dac_config_version_i(snapshot_data[437+3*COUNT_W:406+3*COUNT_W]),.dac_update_counter_i(snapshot_data[469+3*COUNT_W:438+3*COUNT_W]),
+        .dac_error_status_i(snapshot_data[405+3*COUNT_W:374+3*COUNT_W]),
         .S_AXI_ACLK(S_AXI_ACLK),.S_AXI_ARESETN(S_AXI_ARESETN),.S_AXI_AWADDR(S_AXI_AWADDR),.S_AXI_AWPROT(S_AXI_AWPROT),
         .S_AXI_AWVALID(S_AXI_AWVALID),.S_AXI_AWREADY(S_AXI_AWREADY),.S_AXI_WDATA(S_AXI_WDATA),.S_AXI_WSTRB(S_AXI_WSTRB),
         .S_AXI_WVALID(S_AXI_WVALID),.S_AXI_WREADY(S_AXI_WREADY),.S_AXI_BRESP(S_AXI_BRESP),.S_AXI_BVALID(S_AXI_BVALID),.S_AXI_BREADY(S_AXI_BREADY),

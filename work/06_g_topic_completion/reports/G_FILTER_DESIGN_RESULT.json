@@ -1,0 +1,36 @@
+{
+  "analysis_samples": 8192,
+  "coeff_sha256": "9943130f1c3e6023e44832acbcdf5b79f85e5cdc287b21c1170dfbe4efd1de2a",
+  "coefficient_format": "signed Q1.17",
+  "decimation": 20,
+  "fft_bin_spacing_hz": 305.17578125,
+  "fft_n": 8192,
+  "fir_outputs_per_capture": 8208,
+  "float": {
+    "attenuation_at_1mhz_db": 63.05590800084674,
+    "attenuation_at_5mhz_db": 63.746341218155294,
+    "dc_gain_db": -0.018345793007058565,
+    "passband_ripple_db": 0.03689485525340957,
+    "stopband_attenuation_db": 62.97895359675692
+  },
+  "fs_effective_hz": 2500000,
+  "fs_input_hz": 50000000,
+  "group_delay_input_samples": 160,
+  "group_delay_us": 3.1999999999999997,
+  "input_samples_per_capture": 164160,
+  "num_taps": 321,
+  "profile": "G_MEASURE_PROFILE",
+  "quantized": {
+    "attenuation_at_1mhz_db": 62.8235436690537,
+    "attenuation_at_5mhz_db": 63.84982980984355,
+    "dc_gain_db": -0.0181100521265666,
+    "passband_ripple_db": 0.03678401811138086,
+    "stopband_attenuation_db": 61.88783417673883
+  },
+  "requirements": {
+    "passband_ripple_db_max": 0.05,
+    "stopband_attenuation_db_min": 60.0,
+    "stopband_start_hz": 1000000
+  },
+  "warmup_output_samples_discarded": 16
+}

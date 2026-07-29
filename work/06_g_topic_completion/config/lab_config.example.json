@@ -1,0 +1,12 @@
+{
+  "serial_port": "COM4",
+  "baud": 115200,
+  "visa_resource": "USB0::REPLACE_WITH_DG4162_RESOURCE::INSTR",
+  "connection": "DG4162 CH1 50-ohm output -> 50-ohm BNC input -> AN9238 AD1; oscilloscope tee/reference required",
+  "load_ohm": 50,
+  "source_commit": "REPLACE_AFTER_SOURCE_COMMIT",
+  "bitstream": "D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.runs/impl_1/g_system_wrapper.bit",
+  "elf": "D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf",
+  "response_frequency_hz": 100000,
+  "response_upp_mv": 150
+}

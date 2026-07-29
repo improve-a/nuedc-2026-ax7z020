@@ -1,0 +1,889 @@
+{
+  "elapsed_host_seconds": 0.5477537999977358,
+  "gates": {
+    "case_count": 23,
+    "component_amplitude_error_le_5mv": true,
+    "frequency_error_le_1khz": true,
+    "identity_exact": true,
+    "resolution_500hz_monotonic": true,
+    "upp_error_le_5mv": true
+  },
+  "max_component_amplitude_error_mv": 0.11382684640420138,
+  "max_frequency_error_hz": 0.4215240478515625,
+  "max_upp_error_mv": 0.3012498906216763,
+  "resolution_groups": [
+    {
+      "base_hz": 20000.0,
+      "measured_hz": [
+        20000.13987223307,
+        20500.42152404785,
+        20999.908447265625
+      ],
+      "strictly_monotonic": true
+    },
+    {
+      "base_hz": 200000.0,
+      "measured_hz": [
+        200000.2066294352,
+        200500.0909169515,
+        200999.97520446777
+      ],
+      "strictly_monotonic": true
+    },
+    {
+      "base_hz": 450000.0,
+      "measured_hz": [
+        449999.96821085614,
+        450499.8524983724,
+        451000.1341501872
+      ],
+      "strictly_monotonic": true
+    }
+  ],
+  "results": [
+    {
+      "f1_expected_hz": 10000.0,
+      "f1_measured_hz": 10000.0,
+      "frequency_error_hz": 0.0,
+      "index": 1,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.09027779433137084,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 10000.0,
+            "harmonic": 1,
+            "peak_mv": 33.92963394477394,
+            "phase_rad": -2.833470347251135
+          },
+          {
+            "frequency_hz": 30000.0,
+            "harmonic": 3,
+            "peak_mv": 45.90972220566863,
+            "phase_rad": 2.6141734526298057
+          },
+          {
+            "frequency_hz": 40000.0,
+            "harmonic": 4,
+            "peak_mv": 17.96638691987965,
+            "phase_rad": -1.4145609714536458
+          }
+        ],
+        "dc_mv": 1.145779434228131e-13,
+        "f1_hz": 10000.0,
+        "identity": {
+          "capture_id": 1191182337,
+          "config_version": 1,
+          "frame_id": 1
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 1.0240703464753096e-12,
+        "upp_mv": 149.94987549873278,
+        "urms_model_mv": 42.31851670121982,
+        "urms_sample_mv": 42.36950662338998
+      },
+      "upp_error_mv": 0.3012498906216763,
+      "upp_expected_mv": 150.25112538935446,
+      "upp_measured_mv": 149.94987549873278
+    },
+    {
+      "f1_expected_hz": 50000.0,
+      "f1_measured_hz": 49999.95231628418,
+      "frequency_error_hz": 0.0476837158203125,
+      "index": 2,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.05926879506699123,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 49999.95231628418,
+            "harmonic": 1,
+            "peak_mv": 33.94073120493301,
+            "phase_rad": -1.6989878015399447
+          },
+          {
+            "frequency_hz": 149999.85694885254,
+            "harmonic": 3,
+            "peak_mv": 46.041194087608616,
+            "phase_rad": 0.21989964818863383
+          },
+          {
+            "frequency_hz": 199999.80926513672,
+            "harmonic": 4,
+            "peak_mv": 18.036728350677894,
+            "phase_rad": 1.2976071389953738
+          }
+        ],
+        "dc_mv": -1.8442000206898698e-05,
+        "f1_hz": 49999.95231628418,
+        "identity": {
+          "capture_id": 1191182338,
+          "config_version": 1,
+          "frame_id": 2
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.03192456320051489,
+        "upp_mv": 155.59609265814612,
+        "urms_model_mv": 42.409246381745504,
+        "urms_sample_mv": 42.38029686919391
+      },
+      "upp_error_mv": 0.09215473034726074,
+      "upp_expected_mv": 155.50393792779886,
+      "upp_measured_mv": 155.59609265814612
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256836,
+      "frequency_error_hz": 0.095367431640625,
+      "index": 3,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.02307981324870667,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256836,
+            "harmonic": 1,
+            "peak_mv": 33.97692018675129,
+            "phase_rad": -1.4640805269892887
+          },
+          {
+            "frequency_hz": 299999.7138977051,
+            "harmonic": 3,
+            "peak_mv": 45.97981333074329,
+            "phase_rad": -0.18702804081316918
+          },
+          {
+            "frequency_hz": 399999.61853027344,
+            "harmonic": 4,
+            "peak_mv": 17.984069990082162,
+            "phase_rad": -3.023496156320296
+          }
+        ],
+        "dc_mv": -1.7209342826906255e-05,
+        "f1_hz": 99999.90463256836,
+        "identity": {
+          "capture_id": 1191182339,
+          "config_version": 1,
+          "frame_id": 3
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.0638611095390597,
+        "upp_mv": 156.04938868902707,
+        "urms_model_mv": 42.37924676487085,
+        "urms_sample_mv": 42.37860386777495
+      },
+      "upp_error_mv": 0.08405366551170346,
+      "upp_expected_mv": 156.13344235453877,
+      "upp_measured_mv": 156.04938868902707
+    },
+    {
+      "f1_expected_hz": 125000.0,
+      "f1_measured_hz": 125000.0794728597,
+      "frequency_error_hz": 0.0794728596956702,
+      "index": 4,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.08740011078997867,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 125000.0794728597,
+            "harmonic": 1,
+            "peak_mv": 34.00287721812058,
+            "phase_rad": 2.0528717458346053
+          },
+          {
+            "frequency_hz": 375000.2384185791,
+            "harmonic": 3,
+            "peak_mv": 45.91259988921002,
+            "phase_rad": 0.5016998540697137
+          },
+          {
+            "frequency_hz": 500000.3178914388,
+            "harmonic": 4,
+            "peak_mv": 17.962008144864583,
+            "phase_rad": 0.8087192825237465
+          }
+        ],
+        "dc_mv": 6.047519885719657e-06,
+        "f1_hz": 125000.0794728597,
+        "identity": {
+          "capture_id": 1191182340,
+          "config_version": 1,
+          "frame_id": 4
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.05309121050270974,
+        "upp_mv": 142.10472489829328,
+        "urms_model_mv": 42.348531404840514,
+        "urms_sample_mv": 42.351901753858826
+      },
+      "upp_error_mv": 0.21000275759695342,
+      "upp_expected_mv": 142.31472765589024,
+      "upp_measured_mv": 142.10472489829328
+    },
+    {
+      "f1_expected_hz": 200000.0,
+      "f1_measured_hz": 200000.2066294352,
+      "frequency_error_hz": 0.2066294352116529,
+      "index": 5,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.0695981229281557,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 200000.2066294352,
+            "harmonic": 1,
+            "peak_mv": 34.069598122928156,
+            "phase_rad": 2.856012409456588
+          }
+        ],
+        "dc_mv": 8.473068642870283e-06,
+        "f1_hz": 200000.2066294352,
+        "identity": {
+          "capture_id": 1191182341,
+          "config_version": 1,
+          "frame_id": 5
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.029589011125816495,
+        "upp_mv": 68.13919394598203,
+        "urms_model_mv": 24.090843865024457,
+        "urms_sample_mv": 24.089996251381656
+      },
+      "upp_error_mv": 0.13919394694066511,
+      "upp_expected_mv": 67.99999999904136,
+      "upp_measured_mv": 68.13919394598203
+    },
+    {
+      "f1_expected_hz": 10000.0,
+      "f1_measured_hz": 10000.069936116535,
+      "frequency_error_hz": 0.06993611653524567,
+      "index": 6,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.11382684640420138,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 10000.069936116535,
+            "harmonic": 1,
+            "peak_mv": 54.8861731535958,
+            "phase_rad": 1.375511874444755
+          }
+        ],
+        "dc_mv": -0.00017145401536302073,
+        "f1_hz": 10000.069936116535,
+        "identity": {
+          "capture_id": 1191182342,
+          "config_version": 1,
+          "frame_id": 6
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.01609645684447633,
+        "upp_mv": 109.77233423991898,
+        "urms_model_mv": 38.81038523066535,
+        "urms_sample_mv": 38.83815716254087
+      },
+      "upp_error_mv": 0.227665757836931,
+      "upp_expected_mv": 109.9999999977559,
+      "upp_measured_mv": 109.77233423991898
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256836,
+      "frequency_error_hz": 0.095367431640625,
+      "index": 7,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.03735581462021287,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256836,
+            "harmonic": 1,
+            "peak_mv": 54.96264418537979,
+            "phase_rad": 3.002121890329238
+          }
+        ],
+        "dc_mv": 2.6912090454879876e-05,
+        "f1_hz": 99999.90463256836,
+        "identity": {
+          "capture_id": 1191182343,
+          "config_version": 1,
+          "frame_id": 7
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.022040958400228784,
+        "upp_mv": 109.9252875595417,
+        "urms_model_mv": 38.86445841543473,
+        "urms_sample_mv": 38.857341321568185
+      },
+      "upp_error_mv": 0.07471243425339935,
+      "upp_expected_mv": 109.9999999937951,
+      "upp_measured_mv": 109.9252875595417
+    },
+    {
+      "f1_expected_hz": 250000.0,
+      "f1_measured_hz": 250000.15894571942,
+      "frequency_error_hz": 0.15894571942044422,
+      "index": 8,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.08818560796566999,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 250000.15894571942,
+            "harmonic": 1,
+            "peak_mv": 55.08818560796567,
+            "phase_rad": 0.5684939520984159
+          }
+        ],
+        "dc_mv": -2.225612009291067e-05,
+        "f1_hz": 250000.15894571942,
+        "identity": {
+          "capture_id": 1191182344,
+          "config_version": 1,
+          "frame_id": 8
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.03679647549313302,
+        "upp_mv": 110.17635052088828,
+        "urms_model_mv": 38.953229606662056,
+        "urms_sample_mv": 38.95400367022122
+      },
+      "upp_error_mv": 0.17635052202139434,
+      "upp_expected_mv": 109.99999999886688,
+      "upp_measured_mv": 110.17635052088828
+    },
+    {
+      "f1_expected_hz": 400000.0,
+      "f1_measured_hz": 400000.01589457196,
+      "frequency_error_hz": 0.01589457195950672,
+      "index": 9,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.048681505757642185,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 400000.01589457196,
+            "harmonic": 1,
+            "peak_mv": 54.95131849424236,
+            "phase_rad": 2.460454968087293
+          }
+        ],
+        "dc_mv": -1.2801367100622347e-06,
+        "f1_hz": 400000.01589457196,
+        "identity": {
+          "capture_id": 1191182345,
+          "config_version": 1,
+          "frame_id": 9
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.003671151062128202,
+        "upp_mv": 109.90263684991866,
+        "urms_model_mv": 38.85644994242053,
+        "urms_sample_mv": 38.854924476858685
+      },
+      "upp_error_mv": 0.09736314288026904,
+      "upp_expected_mv": 109.99999999279893,
+      "upp_measured_mv": 109.90263684991866
+    },
+    {
+      "f1_expected_hz": 500000.0,
+      "f1_measured_hz": 499999.9205271403,
+      "frequency_error_hz": 0.07947285968111828,
+      "index": 10,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.052754372474606015,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 499999.9205271403,
+            "harmonic": 1,
+            "peak_mv": 24.947245627525394,
+            "phase_rad": -2.0807585450571073
+          }
+        ],
+        "dc_mv": -1.3027190810195642e-06,
+        "f1_hz": 499999.9205271403,
+        "identity": {
+          "capture_id": 1191182346,
+          "config_version": 1,
+          "frame_id": 10
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.008331396593836742,
+        "upp_mv": 49.89447969919152,
+        "urms_model_mv": 17.6403665551497,
+        "urms_sample_mv": 17.641017092353064
+      },
+      "upp_error_mv": 0.10552029963769627,
+      "upp_expected_mv": 49.99999999882922,
+      "upp_measured_mv": 49.89447969919152
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256834,
+      "frequency_error_hz": 0.09536743165517692,
+      "index": 11,
+      "interferer": [
+        1000000.0,
+        100.0
+      ],
+      "max_component_amplitude_error_mv": 0.016990208675810692,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256834,
+            "harmonic": 1,
+            "peak_mv": 24.98300979132419,
+            "phase_rad": 2.460361993838103
+          },
+          {
+            "frequency_hz": 299999.713897705,
+            "harmonic": 3,
+            "peak_mv": 9.995619428907172,
+            "phase_rad": -0.16210083728431454
+          }
+        ],
+        "dc_mv": 3.881391938306232e-06,
+        "f1_hz": 99999.90463256834,
+        "identity": {
+          "capture_id": 1191182347,
+          "config_version": 1,
+          "frame_id": 11
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.053419753674788274,
+        "upp_mv": 62.40887934044622,
+        "urms_model_mv": 19.027127817946894,
+        "urms_sample_mv": 19.02422743130392
+      },
+      "upp_error_mv": 0.0379942194892422,
+      "upp_expected_mv": 62.44687355993546,
+      "upp_measured_mv": 62.40887934044622
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256834,
+      "frequency_error_hz": 0.09536743165517692,
+      "index": 12,
+      "interferer": [
+        1200000.0,
+        100.0
+      ],
+      "max_component_amplitude_error_mv": 0.01698796566408589,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256834,
+            "harmonic": 1,
+            "peak_mv": 24.983012034335914,
+            "phase_rad": 2.460361871803568
+          },
+          {
+            "frequency_hz": 299999.713897705,
+            "harmonic": 3,
+            "peak_mv": 9.995616383082941,
+            "phase_rad": -0.1621005045491464
+          }
+        ],
+        "dc_mv": 5.690139562024114e-06,
+        "f1_hz": 99999.90463256834,
+        "identity": {
+          "capture_id": 1191182348,
+          "config_version": 1,
+          "frame_id": 12
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.039170661918974566,
+        "upp_mv": 62.408872193988216,
+        "urms_model_mv": 19.02712849046847,
+        "urms_sample_mv": 19.024193427867377
+      },
+      "upp_error_mv": 0.03800136594724535,
+      "upp_expected_mv": 62.44687355993546,
+      "upp_measured_mv": 62.408872193988216
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256834,
+      "frequency_error_hz": 0.09536743165517692,
+      "index": 13,
+      "interferer": [
+        2000000.0,
+        100.0
+      ],
+      "max_component_amplitude_error_mv": 0.01698117360936635,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256834,
+            "harmonic": 1,
+            "peak_mv": 24.983018826390634,
+            "phase_rad": 2.4603619135933585
+          },
+          {
+            "frequency_hz": 299999.713897705,
+            "harmonic": 3,
+            "peak_mv": 9.995605207016037,
+            "phase_rad": -0.1620993447015174
+          }
+        ],
+        "dc_mv": 1.1588979740171804e-05,
+        "f1_hz": 99999.90463256834,
+        "identity": {
+          "capture_id": 1191182349,
+          "config_version": 1,
+          "frame_id": 13
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.022545624934059653,
+        "upp_mv": 62.40885548410358,
+        "urms_model_mv": 19.027130013937775,
+        "urms_sample_mv": 19.024167978559408
+      },
+      "upp_error_mv": 0.03801807583187866,
+      "upp_expected_mv": 62.44687355993546,
+      "upp_measured_mv": 62.40885548410358
+    },
+    {
+      "f1_expected_hz": 100000.0,
+      "f1_measured_hz": 99999.90463256834,
+      "frequency_error_hz": 0.09536743165517692,
+      "index": 14,
+      "interferer": [
+        5000000.0,
+        100.0
+      ],
+      "max_component_amplitude_error_mv": 0.016984190705656488,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 99999.90463256834,
+            "harmonic": 1,
+            "peak_mv": 24.983015809294344,
+            "phase_rad": 2.460361779141414
+          },
+          {
+            "frequency_hz": 299999.713897705,
+            "harmonic": 3,
+            "peak_mv": 9.995613568415052,
+            "phase_rad": -0.16209997530715722
+          }
+        ],
+        "dc_mv": -0.016391266216514322,
+        "f1_hz": 99999.90463256834,
+        "identity": {
+          "capture_id": 1191182350,
+          "config_version": 1,
+          "frame_id": 14
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.01564286464984555,
+        "upp_mv": 62.40886732228675,
+        "urms_model_mv": 19.027137289720574,
+        "urms_sample_mv": 19.024185676320453
+      },
+      "upp_error_mv": 0.03800623764870892,
+      "upp_expected_mv": 62.44687355993546,
+      "upp_measured_mv": 62.40886732228675
+    },
+    {
+      "f1_expected_hz": 20000.0,
+      "f1_measured_hz": 20000.13987223307,
+      "frequency_error_hz": 0.13987223307049135,
+      "index": 15,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10156229811854445,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 20000.13987223307,
+            "harmonic": 1,
+            "peak_mv": 49.898437701881456,
+            "phase_rad": 0.8784331696495222
+          }
+        ],
+        "dc_mv": 2.3015319957168655e-05,
+        "f1_hz": 20000.13987223307,
+        "identity": {
+          "capture_id": 1191182351,
+          "config_version": 1,
+          "frame_id": 15
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.029323043818439143,
+        "upp_mv": 99.79686097052547,
+        "urms_model_mv": 35.28352366962237,
+        "urms_sample_mv": 35.28700875172644
+      },
+      "upp_error_mv": 0.20313902766828562,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 99.79686097052547
+    },
+    {
+      "f1_expected_hz": 20500.0,
+      "f1_measured_hz": 20500.42152404785,
+      "frequency_error_hz": 0.4215240478515625,
+      "index": 16,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10172008551900547,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 20500.42152404785,
+            "harmonic": 1,
+            "peak_mv": 49.898279914480995,
+            "phase_rad": 0.8867827574767807
+          }
+        ],
+        "dc_mv": -0.0008604823796128816,
+        "f1_hz": 20500.42152404785,
+        "identity": {
+          "capture_id": 1191182352,
+          "config_version": 1,
+          "frame_id": 16
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.08812452915541881,
+        "upp_mv": 99.79655882476662,
+        "urms_model_mv": 35.28341210756662,
+        "urms_sample_mv": 35.31901330446727
+      },
+      "upp_error_mv": 0.2034411734271373,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 99.79655882476662
+    },
+    {
+      "f1_expected_hz": 21000.0,
+      "f1_measured_hz": 20999.908447265625,
+      "frequency_error_hz": 0.091552734375,
+      "index": 17,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10125297792176013,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 20999.908447265625,
+            "harmonic": 1,
+            "peak_mv": 49.89874702207824,
+            "phase_rad": 0.9033126965212668
+          }
+        ],
+        "dc_mv": 5.156100962005933e-05,
+        "f1_hz": 20999.908447265625,
+        "identity": {
+          "capture_id": 1191182353,
+          "config_version": 1,
+          "frame_id": 17
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.019147614100254423,
+        "upp_mv": 99.79749200833912,
+        "urms_model_mv": 35.28374239206124,
+        "urms_sample_mv": 35.31536813774563
+      },
+      "upp_error_mv": 0.20250798985463803,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 99.79749200833912
+    },
+    {
+      "f1_expected_hz": 200000.0,
+      "f1_measured_hz": 200000.2066294352,
+      "frequency_error_hz": 0.2066294352116529,
+      "index": 18,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10234650253427446,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 200000.2066294352,
+            "harmonic": 1,
+            "peak_mv": 50.102346502534274,
+            "phase_rad": -1.3565517684075228
+          }
+        ],
+        "dc_mv": 1.0144628237140485e-05,
+        "f1_hz": 200000.2066294352,
+        "identity": {
+          "capture_id": 1191182354,
+          "config_version": 1,
+          "frame_id": 18
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.04351595339574964,
+        "upp_mv": 100.20467983243405,
+        "urms_model_mv": 35.42770896530154,
+        "urms_sample_mv": 35.425729786979176
+      },
+      "upp_error_mv": 0.20467983424029512,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.20467983243405
+    },
+    {
+      "f1_expected_hz": 200500.0,
+      "f1_measured_hz": 200500.0909169515,
+      "frequency_error_hz": 0.09091695150709711,
+      "index": 19,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10262325244412551,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 200500.0909169515,
+            "harmonic": 1,
+            "peak_mv": 50.102623252444126,
+            "phase_rad": -1.3441135579885888
+          }
+        ],
+        "dc_mv": 2.295121194201505e-05,
+        "f1_hz": 200500.0909169515,
+        "identity": {
+          "capture_id": 1191182355,
+          "config_version": 1,
+          "frame_id": 19
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.019143911210302934,
+        "upp_mv": 100.20524049334969,
+        "urms_model_mv": 35.427904657045474,
+        "urms_sample_mv": 35.42787325533295
+      },
+      "upp_error_mv": 0.2052404951559339,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.20524049334969
+    },
+    {
+      "f1_expected_hz": 201000.0,
+      "f1_measured_hz": 200999.97520446777,
+      "frequency_error_hz": 0.0247955322265625,
+      "index": 20,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.10288277924433942,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 200999.97520446777,
+            "harmonic": 1,
+            "peak_mv": 50.10288277924434,
+            "phase_rad": -1.3316756316598812
+          }
+        ],
+        "dc_mv": -1.0522691941817848e-06,
+        "f1_hz": 200999.97520446777,
+        "identity": {
+          "capture_id": 1191182356,
+          "config_version": 1,
+          "frame_id": 20
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.005220071548974766,
+        "upp_mv": 100.20576392959919,
+        "urms_model_mv": 35.428088170198386,
+        "urms_sample_mv": 35.43036652564149
+      },
+      "upp_error_mv": 0.20576393140542848,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.20576392959919
+    },
+    {
+      "f1_expected_hz": 450000.0,
+      "f1_measured_hz": 449999.96821085614,
+      "frequency_error_hz": 0.03178914386080578,
+      "index": 21,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.09809849971630058,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 449999.96821085614,
+            "harmonic": 1,
+            "peak_mv": 50.0980984997163,
+            "phase_rad": -2.013831834252703
+          }
+        ],
+        "dc_mv": 5.114634891828709e-07,
+        "f1_hz": 449999.96821085614,
+        "identity": {
+          "capture_id": 1191182357,
+          "config_version": 1,
+          "frame_id": 21
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.006693087542366532,
+        "upp_mv": 100.19619293192088,
+        "urms_model_mv": 35.424705173701,
+        "urms_sample_mv": 35.42464445918764
+      },
+      "upp_error_mv": 0.19619293372711866,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.19619293192088
+    },
+    {
+      "f1_expected_hz": 450500.0,
+      "f1_measured_hz": 450499.8524983724,
+      "frequency_error_hz": 0.14750162762356922,
+      "index": 22,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.09882930115745125,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 450499.8524983724,
+            "harmonic": 1,
+            "peak_mv": 50.09882930115745,
+            "phase_rad": -2.0013938869473233
+          }
+        ],
+        "dc_mv": -1.3088453590299307e-05,
+        "f1_hz": 450499.8524983724,
+        "identity": {
+          "capture_id": 1191182358,
+          "config_version": 1,
+          "frame_id": 22
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.031051866727152592,
+        "upp_mv": 100.19764841029925,
+        "urms_model_mv": 35.425221928358155,
+        "urms_sample_mv": 35.42689037338998
+      },
+      "upp_error_mv": 0.19764841210549378,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.19764841029925
+    },
+    {
+      "f1_expected_hz": 451000.0,
+      "f1_measured_hz": 451000.1341501872,
+      "frequency_error_hz": 0.13415018719388172,
+      "index": 23,
+      "interferer": null,
+      "max_component_amplitude_error_mv": 0.09954979192889368,
+      "measurement": {
+        "components": [
+          {
+            "frequency_hz": 451000.1341501872,
+            "harmonic": 1,
+            "peak_mv": 50.099549791928894,
+            "phase_rad": -1.9930461179043746
+          }
+        ],
+        "dc_mv": 9.659401703600449e-07,
+        "f1_hz": 451000.1341501872,
+        "identity": {
+          "capture_id": 1191182359,
+          "config_version": 1,
+          "frame_id": 23
+        },
+        "model_residual_warning": false,
+        "residual_rms_mv": 0.028240676444526144,
+        "upp_mv": 100.1990913632581,
+        "urms_model_mv": 35.42573139226602,
+        "urms_sample_mv": 35.42775953170911
+      },
+      "upp_error_mv": 0.19909136506434777,
+      "upp_expected_mv": 99.99999999819376,
+      "upp_measured_mv": 100.1990913632581
+    }
+  ],
+  "seed": 1191256102
+}
