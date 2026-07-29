@@ -121,8 +121,8 @@ static int snapshot(M3Snapshot *s)
 
 static int m4_raw_mode(void)
 {
-    u32 before=m4_read(M4_R_CONFIG_VERSION),i;m4_write(M4_R_SHADOW_CONTROL,M4_MODE_RAW);m4_write(M4_R_COMMAND,M4_CMD_COMMIT);
-    for(i=0U;i<1000000U;++i)if((m4_read(M4_R_ACTIVE_CONTROL)&3U)==M4_MODE_RAW && (m4_read(M4_R_CONFIG_VERSION)!=before || before!=0U))return XST_SUCCESS;
+    u32 i;m4_write(M4_R_SHADOW_CONTROL,M4_MODE_RAW);m4_write(M4_R_COMMAND,M4_CMD_COMMIT);
+    for(i=0U;i<1000000U;++i)if((m4_read(M4_R_ACTIVE_CONTROL)&3U)==M4_MODE_RAW && !(m4_read(M4_R_STATUS)&M4_ST_CONTROL_BUSY))return XST_SUCCESS;
     return XST_FAILURE;
 }
 
