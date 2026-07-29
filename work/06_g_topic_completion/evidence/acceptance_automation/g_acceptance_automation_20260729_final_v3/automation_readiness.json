@@ -1,0 +1,40 @@
+{
+  "calibration_amplitudes_mv": [
+    50,
+    100,
+    150,
+    200,
+    250
+  ],
+  "calibration_frequency_points": [
+    10000,
+    20000,
+    50000,
+    100000,
+    200000,
+    300000,
+    400000,
+    500000
+  ],
+  "calibration_zero_output_off": true,
+  "csv_json_fields_complete": true,
+  "dry_run_happy_27_cases": true,
+  "exception_output_off_verified": true,
+  "firmware_main_sha256": "25c1d0be8ffc3af306dfb3f5cf3336acda59975a59865ece0b48279fef59b256",
+  "fixed_thresholds": {
+    "component_peak_abs_error_mv_max": 5.0,
+    "f1_abs_error_hz_max": 1000.0,
+    "response_time_ms_strict_max": 2000.0,
+    "upp_abs_error_mv_max": 5.0,
+    "urms_abs_error_mv_max": 5.0
+  },
+  "incomplete_calibration_blocked": true,
+  "matrix_sha256": "1be837f7b2bdce2be9e385b29fee5e27d1089dfb9e634e179afb4fe631d6a9ee",
+  "physical_calibration_or_cases_executed": false,
+  "requirement_1_or_2_pass_claimed": false,
+  "scope_invalid_overrange_rejected": true,
+  "scope_query_failure_rejected": true,
+  "status": "G_ACCEPTANCE_AUTOMATION_READY",
+  "threshold_failure_evidence_retained": true,
+  "tool_sha256": "bec5b3da17c426b65cab216af1c166e67146a0716a62648fe9bb9facbf727b52"
+}

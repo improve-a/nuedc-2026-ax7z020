@@ -1,0 +1,1 @@
+{"command": ":MEASure:VPP? CHANnel1", "error": "OSError('deterministic VISA query failure')", "kind": "scope_query_failure", "utc": "2026-07-29T06:02:42.609731+00:00"}

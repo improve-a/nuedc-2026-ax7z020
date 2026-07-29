@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "PS software compile/link check for CAL ZERO and dc_code UART additions",
+  "toolchain": "Xilinx SDK 2019.1 arm-none-eabi-gcc",
+  "hardware_definition_source_commit": "916b025922ccd3daae03bc8748e4d69bf2a58d3b",
+  "pl_changed_in_this_round": false,
+  "elf_path": "work/06_g_topic_completion/generated/acceptance_sw_check_v2/g_app/Debug/g_app.elf",
+  "elf_size_bytes": 801044,
+  "elf_loadable_size_bytes": 170744,
+  "elf_sha256": "f2567c49a71326a776c4c5569c54223658afbc664537ccf44c2d824164201c42",
+  "jtag_loaded": false,
+  "flash_or_qspi_written": false,
+  "physical_instrument_commands_sent": false
+}
