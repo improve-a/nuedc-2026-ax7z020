@@ -1,0 +1,21 @@
+G_BOOT run_id=g_ps_cal_20260729 git=a2517f442151e53b37b0c4aefd79d0649d681fdc
+G_CALIBRATION cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182337 frame_id=44 config_version=44 calibrated=1 f1_hz=13463.132 upp=0.184 urms_sample=11.138 urms_model=11.133 components=3 elapsed_ms=60.797 status=CALIBRATED dc_code=11.132489 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=0.220 urms_mv=0.064
+G_COMPONENT capture_id=1191182337 h=1 frequency_hz=13463.132 peak=0.061 phase_rad=-2.311804 unit=codepk peak_mv=0.073 correction=1.0029094322 cal_valid=1
+G_COMPONENT capture_id=1191182337 h=2 frequency_hz=26926.263 peak=0.043 phase_rad=0.727844 unit=codepk peak_mv=0.052 correction=1.0037329181 cal_valid=1
+G_COMPONENT capture_id=1191182337 h=25 frequency_hz=336578.290 peak=0.006 phase_rad=1.897092 unit=codepk peak_mv=0.007 correction=1.0137156866 cal_valid=1
+G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag
+G_STATUS status=CALIBRATED calibrated=1 cal_version=DGSET-700AE106 page=0 periods=1 last_ms=60.797 cal_valid=1 cal_crc=AB6EB214
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182338 frame_id=45 config_version=45 calibrated=1 f1_hz=50000.350 upp=41.782 urms_sample=14.921 urms_model=14.919 components=1 elapsed_ms=24.485 status=CALIBRATED dc_code=-2.089848 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=49.796 urms_mv=17.605
+G_COMPONENT capture_id=1191182338 h=1 frequency_hz=50000.350 peak=20.891 phase_rad=-0.649041 unit=codepk peak_mv=24.898 correction=1.0004174757 cal_valid=1
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182339 frame_id=46 config_version=46 calibrated=1 f1_hz=10000.467 upp=41.715 urms_sample=15.532 urms_model=15.489 components=3 elapsed_ms=60.493 status=CALIBRATED dc_code=-6.650132 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=49.815 urms_mv=16.701
+G_COMPONENT capture_id=1191182339 h=1 frequency_hz=10000.467 peak=17.043 phase_rad=2.308455 unit=codepk peak_mv=20.343 correction=1.0019460323 cal_valid=1
+G_COMPONENT capture_id=1191182339 h=3 frequency_hz=30001.402 peak=8.356 phase_rad=0.170960 unit=codepk peak_mv=9.987 correction=1.0032910515 cal_valid=1
+G_COMPONENT capture_id=1191182339 h=4 frequency_hz=40001.869 peak=5.573 phase_rad=0.837337 unit=codepk peak_mv=6.652 correction=1.0018540847 cal_valid=1
+G_COMMAND_PASS command=MEASURE
+G_COMMAND_PASS command=PAGE_SPECTRUM

@@ -1,0 +1,72 @@
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": "*IDN?", "utc": "2026-07-29T12:30:23.473291+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": "*IDN?", "text": "Rigol Technologies,DG4162,DG4E204903179,00.01.14", "utc": "2026-07-29T12:30:23.476411+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:23.476411+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:23.476411+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:23.481555+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:32.075587+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.075587+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:32.080769+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1:LOAD 50", "utc": "2026-07-29T12:30:32.080769+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T12:30:32.080769+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:UNIT VPP", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FUNC SIN", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FREQ 50000.000000000", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:PHAS 0.000000", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT 0.050000000", "utc": "2026-07-29T12:30:32.099704+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:OFFS 0", "utc": "2026-07-29T12:30:32.100734+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SYST:ERR?", "utc": "2026-07-29T12:30:32.101758+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SYST:ERR?", "text": "0,\"No error\"", "utc": "2026-07-29T12:30:32.157648+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:FREQ?", "utc": "2026-07-29T12:30:32.157648+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:FREQ?", "text": "5.000000E+04", "utc": "2026-07-29T12:30:32.161375+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:VOLT?", "utc": "2026-07-29T12:30:32.161375+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:VOLT?", "text": "5.000000E-02", "utc": "2026-07-29T12:30:32.164449+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:VOLT:OFFS?", "utc": "2026-07-29T12:30:32.164449+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:VOLT:OFFS?", "text": "0.000000E+00", "utc": "2026-07-29T12:30:32.167991+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T12:30:32.167991+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T12:30:32.170568+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.170568+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:32.173318+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 ON", "utc": "2026-07-29T12:30:32.173318+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.174378+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "ON", "utc": "2026-07-29T12:30:32.192275+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:32.660795+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.660795+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:32.678929+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:32.712244+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.713383+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:32.717665+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1:LOAD 50", "utc": "2026-07-29T12:30:32.717665+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T12:30:32.717665+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T12:30:32.736222+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:UNIT VPP", "utc": "2026-07-29T12:30:32.736222+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FUNC ARB", "utc": "2026-07-29T12:30:32.739652+00:00"}
+{"direction": "TX", "instrument": "DG4162", "payload_bytes": 20785, "payload_sha256": "0b6d84c20db6d1c1f0390831aef0bc1b1667880f407a9ef37d36981088eee99c", "text": ":TRACE:DATA:DAC VOLATILE,<points=4096>", "utc": "2026-07-29T12:30:32.739652+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "utc": "2026-07-29T12:30:32.747226+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FREQ 10000.000000000", "utc": "2026-07-29T12:30:32.748324+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:PHAS 0", "utc": "2026-07-29T12:30:32.748324+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT 0.050000000", "utc": "2026-07-29T12:30:32.748324+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:OFFS 0", "utc": "2026-07-29T12:30:32.749431+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SYST:ERR?", "utc": "2026-07-29T12:30:32.749431+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SYST:ERR?", "text": "0,\"No error\"", "utc": "2026-07-29T12:30:32.889701+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:FREQ?", "utc": "2026-07-29T12:30:32.898624+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:FREQ?", "text": "1.000000E+04", "utc": "2026-07-29T12:30:32.902146+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:VOLT?", "utc": "2026-07-29T12:30:32.902146+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:VOLT?", "text": "5.000000E-02", "utc": "2026-07-29T12:30:32.904222+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SOUR1:VOLT:OFFS?", "utc": "2026-07-29T12:30:32.905731+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SOUR1:VOLT:OFFS?", "text": "0.000000E+00", "utc": "2026-07-29T12:30:32.908677+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T12:30:32.908677+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T12:30:32.910911+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.910911+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:32.913986+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 ON", "utc": "2026-07-29T12:30:32.913986+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:32.913986+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "ON", "utc": "2026-07-29T12:30:32.932924+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:33.455265+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:33.455769+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:33.473216+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:33.590701+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:33.593789+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T12:30:33.593789+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T12:30:33.593789+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T12:30:33.598121+00:00"}
