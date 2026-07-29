@@ -1,0 +1,8 @@
+{
+  "status": "REAL_AUTOMATION_PHASE_COMPLETE",
+  "cases": 1,
+  "selected_case_ids": [
+    "R3_006"
+  ],
+  "adc_precheck_executed": false
+}

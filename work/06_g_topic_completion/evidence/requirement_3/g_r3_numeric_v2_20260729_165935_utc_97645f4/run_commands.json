@@ -1,0 +1,9 @@
+{
+  "schema": "g-requirement-3-v2-run-commands-v1",
+  "run_root": "D:\\FPGA\\AX7Z020_g_requirement_3_physical_20260730_v2\\numeric_all12_final_source",
+  "case_pattern": "run_g_requirement_3.py --real --config <frozen-real-config> --confirmation <R3-H0-confirmed> --product-source-commit 97645f450c2dc48671fd584eaa3dfc8d6f5f2ade --cases R3_NNN --output <fresh-case-dir>",
+  "adc_precheck": "R3_001_ONLY_10_AND_50_PERCENT",
+  "later_cases": "--skip-adc-precheck after R3_001 gate passed",
+  "case_watchdog_ms": 180000,
+  "all_cases_remeasured": true
+}

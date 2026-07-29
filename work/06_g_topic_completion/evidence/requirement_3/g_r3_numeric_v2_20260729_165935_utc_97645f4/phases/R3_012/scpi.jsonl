@@ -1,0 +1,52 @@
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.631995+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:14.638160+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.639178+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:14.645372+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.645372+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:14.651534+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.651534+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "timestamp_utc": "2026-07-29T17:01:14.672624+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.673659+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:VOLT 0.475695469581", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.706058+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "timestamp_utc": "2026-07-29T17:01:14.952108+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "timestamp_utc": "2026-07-29T17:01:14.956287+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "timestamp_utc": "2026-07-29T17:01:14.959056+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "timestamp_utc": "2026-07-29T17:01:14.964413+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.756954E-01", "timestamp_utc": "2026-07-29T17:01:14.968671+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "timestamp_utc": "2026-07-29T17:01:14.973767+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "timestamp_utc": "2026-07-29T17:01:14.978029+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:14.983428+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:14.983428+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "timestamp_utc": "2026-07-29T17:01:15.003319+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:15.243277+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:15.263243+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.027862+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:18.034044+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.034044+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:18.041115+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.041115+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "timestamp_utc": "2026-07-29T17:01:18.060963+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.066305+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.097735+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.098247+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.098247+00:00"}
+{"command": ":SOUR1:VOLT 0.475695469581", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.098822+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.098822+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "timestamp_utc": "2026-07-29T17:01:18.331972+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "timestamp_utc": "2026-07-29T17:01:18.334026+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "timestamp_utc": "2026-07-29T17:01:18.337199+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "timestamp_utc": "2026-07-29T17:01:18.341418+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.756954E-01", "timestamp_utc": "2026-07-29T17:01:18.346809+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "timestamp_utc": "2026-07-29T17:01:18.352095+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "timestamp_utc": "2026-07-29T17:01:18.356359+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:18.361817+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.361817+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "timestamp_utc": "2026-07-29T17:01:18.382011+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:18.681282+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:18.701708+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "timestamp_utc": "2026-07-29T17:01:21.554761+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "timestamp_utc": "2026-07-29T17:01:21.560792+00:00"}

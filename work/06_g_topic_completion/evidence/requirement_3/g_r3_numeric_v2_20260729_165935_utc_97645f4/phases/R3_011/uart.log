@@ -1,0 +1,14 @@
+2026-07-29T17:01:06.880926+00:00 TX MEASURE
+2026-07-29T17:01:06.893476+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T17:01:06.963261+00:00 RX G_RESULT capture_id=1191182380 frame_id=44 config_version=44 calibrated=1 f1_hz=125000.079 upp=41.794 urms_sample=16.231 urms_model=16.233 components=3 elapsed_ms=60.218 status=CALIBRATED dc_code=8.537300 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.228 urms_mv=16.572
+2026-07-29T17:01:06.997871+00:00 RX G_COMPONENT capture_id=1191182380 h=1 frequency_hz=125000.079 peak=17.052 phase_rad=-2.783322 unit=codepk peak_mv=20.425 correction=1.0055095200 cal_valid=1
+2026-07-29T17:01:07.032216+00:00 RX G_COMPONENT capture_id=1191182380 h=3 frequency_hz=375000.238 peak=8.533 phase_rad=-2.705410 unit=codepk peak_mv=10.311 correction=1.0143933157 cal_valid=1
+2026-07-29T17:01:07.065388+00:00 RX G_COMPONENT capture_id=1191182380 h=4 frequency_hz=500000.318 peak=4.205 phase_rad=2.607465 unit=codepk peak_mv=5.072 correction=1.0125329019 cal_valid=1
+2026-07-29T17:01:07.072712+00:00 RX G_COMMAND_PASS command=MEASURE
+2026-07-29T17:01:10.175499+00:00 TX MEASURE
+2026-07-29T17:01:10.190950+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T17:01:10.273231+00:00 RX G_RESULT capture_id=1191182381 frame_id=45 config_version=45 calibrated=1 f1_hz=125000.079 upp=42.043 urms_sample=16.304 urms_model=16.305 components=3 elapsed_ms=60.222 status=CALIBRATED dc_code=8.517801 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.525 urms_mv=16.688
+2026-07-29T17:01:10.316962+00:00 RX G_COMPONENT capture_id=1191182381 h=1 frequency_hz=125000.079 peak=17.182 phase_rad=-2.925063 unit=codepk peak_mv=20.581 correction=1.0055095200 cal_valid=1
+2026-07-29T17:01:10.363953+00:00 RX G_COMPONENT capture_id=1191182381 h=3 frequency_hz=375000.238 peak=8.541 phase_rad=-3.135296 unit=codepk peak_mv=10.321 correction=1.0143933157 cal_valid=1
+2026-07-29T17:01:10.414265+00:00 RX G_COMPONENT capture_id=1191182381 h=4 frequency_hz=500000.318 peak=4.296 phase_rad=2.041159 unit=codepk peak_mv=5.181 correction=1.0125329019 cal_valid=1
+2026-07-29T17:01:10.425039+00:00 RX G_COMMAND_PASS command=MEASURE

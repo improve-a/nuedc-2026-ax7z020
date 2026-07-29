@@ -1,0 +1,40 @@
+{
+  "schema": "g-requirement-3-dryrun-summary-v1",
+  "created_utc": "2026-07-29T16:59:23.328116+00:00",
+  "status": "G_REQUIREMENT_3_AUTOMATION_READY",
+  "matrix_cases": 12,
+  "waveform_contracts_passed": 12,
+  "dryrun_final_pass": 12,
+  "pass_after_retest": 1,
+  "fault_injections_blocked": 12,
+  "fault_injections_total": 12,
+  "dangerous_case_id": "R3_005",
+  "dangerous_case_worst_phase_deg": 63,
+  "dangerous_case_minimum_predicted_headroom_codes": 1342.7226686091071,
+  "tested_fJ_min_hz": 1000000,
+  "tested_fJ_max_hz": 5000000,
+  "tested_fJ_range_basis": "Frozen 12-case matrix and DG4162 capability contract",
+  "suppression_characterization": "UNAVAILABLE",
+  "real_instrument_accessed": false,
+  "real_output_enabled": false,
+  "H0_status": "PENDING_USER_CONFIRMATION",
+  "identities": {
+    "tool_sha256": "d772f889072cbb92e6b3fa4f20eb4d390e184c1508f9d02c3292e9d769ef6c19",
+    "runner_sha256": "cfbdc934071f979e644a654718c1b6c755472e08dad9e08697b6656fe81098cd",
+    "matrix_sha256": "a5e79cb85e92e551e332e58cc05ae131864d010cfc45d8fa321b924fea5c71e1",
+    "awg_capability_sha256": "1a6f442ccc68fc73817871e07b2a2bb42ef7620ed747a35d557b8adb3cbb5c90",
+    "adc_safety_sha256": "33cc00e062820f2383e6c4c1d6f9a20459ebced084d9b5ce2f4c2da71e244506",
+    "diagnostic_audit_sha256": "82f821f5dac5f3158b1a7a13ac3928c99a952b5767129f410345f536f58cd011",
+    "thresholds_sha256": "681d03e5e7bcdd0c60545cd1fa8eab06dc0e1db5604506d1f22aee1bc9535fbc",
+    "fixed_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "calibration_version": "DGSET-700AE106",
+    "calibration_crc32": "AB6EB214",
+    "git": {
+      "repo_root": "D:\\FPGA\\AX7Z020_g_requirement_3",
+      "branch": "feat/g-requirement-3",
+      "head": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+      "tree": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+      "clean": true
+    }
+  }
+}

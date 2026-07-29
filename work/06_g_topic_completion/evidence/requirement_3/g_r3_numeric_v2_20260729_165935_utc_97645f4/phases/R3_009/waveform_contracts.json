@@ -1,0 +1,81 @@
+{
+  "contracts": [
+    {
+      "schema": "g-requirement-3-waveform-contract-v1",
+      "case_id": "R3_009",
+      "f1_hz": 50000,
+      "interference_hz": 2500000,
+      "interference_phase_deg": 37.0,
+      "target_ub_upp_mv": 250.0,
+      "interference_upp_mv": 200.0,
+      "N": 16384,
+      "actual_sample_rate_hz": 409599999.99999994,
+      "buffer_repetition_frequency_hz": 24999.999999999996,
+      "buffer_duration_s": 4e-05,
+      "cycles_per_component": {
+        "h1_50000": 2,
+        "h3_150000": 6,
+        "h4_200000": 8,
+        "j_2500000": 100
+      },
+      "phase_closure_error_rad": 2.842170943040401e-14,
+      "quantized_phase_closure_error_lsb": 0,
+      "samples_per_highest_tone": 163.83999999999997,
+      "dense_scaling_grid_points": 262144,
+      "actual_component_peak_mv": {
+        "1": 111.67752616685233,
+        "3": 44.67101046674094,
+        "4": 22.33550523337047
+      },
+      "actual_ub_upp_mv": 249.99998381687698,
+      "actual_ub_urms_mv": 86.50503979797243,
+      "crest_factor": 1.687542134354851,
+      "baseline_total_min_mv": -104.01908432375527,
+      "baseline_total_max_mv": 145.9808994931217,
+      "interference_total_min_mv": -203.97013283467038,
+      "interference_total_max_mv": 245.97333668240384,
+      "actual_case_peak_mv": 245.97333668240384,
+      "worst_phase_envelope_peak_mv": 245.98071536099548,
+      "worst_phase_deg": 31,
+      "worst_phase_total_min_mv": -203.97315653189975,
+      "worst_phase_total_max_mv": 245.98071536099548,
+      "baseline_ub_component_peaks_mv": {
+        "1": 111.67753009455444,
+        "3": 44.67100347176297,
+        "4": 22.335424388317534
+      },
+      "interference_ub_component_peaks_mv": {
+        "1": 111.67737913879724,
+        "3": 44.67125402184439,
+        "4": 22.335436967078735
+      },
+      "ub_component_identity_error_mv": 0.000250550081418055,
+      "ub_component_identity_error_by_harmonic_mv": {
+        "1": 0.00015095575720636134,
+        "3": 0.000250550081418055,
+        "4": 1.2578761200643385e-05
+      },
+      "ub_component_identity_pass": true,
+      "ub_array_sha256": "aa1574d9da493e7620c42cbca5c5e98bcf4bfb2e65012baf4ba24be9313ff5a2",
+      "baseline_waveform_sha256": "2c2f8966886117e845cfdb680dbecd4ba007b4fc7e6969d135e204392e2eda0e",
+      "interference_waveform_sha256": "6bade7687817188a896dbb46ff0a41eb574a03e5304f37ccd6f32171046edf8e",
+      "common_mv_per_arb_unit": 248.4330700492279,
+      "common_generator_vpp_setting": 0.4968661400984558,
+      "generator_offset_v": 0.0,
+      "predicted_total_min_mv": -203.97013283467038,
+      "predicted_total_max_mv": 245.97333668240384,
+      "predicted_adc_min_code": -347.1848955416937,
+      "predicted_adc_max_code": 440.2074469154788,
+      "positive_headroom_codes": 1350.7925530845212,
+      "negative_headroom_codes": 1444.8151044583062,
+      "worst_predicted_adc_min_code": -347.18997190769903,
+      "worst_predicted_adc_max_code": 440.2198346879062,
+      "worst_positive_headroom_codes": 1350.7801653120937,
+      "worst_negative_headroom_codes": 1444.8100280923009,
+      "adc_safety_prediction_pass": true,
+      "fs_out_hz": 2500000.0,
+      "nyquist_hz": 1250000.0,
+      "interference_alias_hz": 0.0
+    }
+  ]
+}

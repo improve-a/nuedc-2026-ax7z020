@@ -1,0 +1,125 @@
+{
+  "dangerous_case_id": "R3_005",
+  "minimum_worst_headroom_codes": 1342.7226686091071,
+  "levels": [
+    {
+      "case_id": "R3_005",
+      "level_percent": 10,
+      "stage": "QUICK_RAW_CAPTURE_PASS",
+      "raw_result": {
+        "raw_min_code": -6,
+        "raw_max_code": 33,
+        "negative_headroom_codes": 1786,
+        "positive_headroom_codes": 1758,
+        "errors": {
+          "dma": 0,
+          "drop": 0,
+          "overflow": 0,
+          "fatal": 0,
+          "timeout": 0
+        },
+        "verdict": "PASS"
+      },
+      "generator_readback": {
+        "points_readback": 16384,
+        "function_readback_raw": "ARB",
+        "function_readback": "ARB",
+        "function_arb_mode_verified": true,
+        "repetition_frequency_hz_readback_raw": "25000",
+        "repetition_frequency_hz_readback": 25000.0,
+        "repetition_frequency_resolution_hz": 1.0,
+        "repetition_frequency_epsilon_hz": 1.4551915228366852e-11,
+        "repetition_frequency_tolerance_hz": 0.5000000000145519,
+        "repetition_frequency_error_hz": 3.637978807091713e-12,
+        "actual_sample_rate_hz_readback": 409600000.0,
+        "actual_sample_rate_error_hz": 5.960464477539063e-08,
+        "actual_sample_rate_tolerance_hz": 8192.000000238419,
+        "samples_per_highest_tone_readback": 341.3333333333333,
+        "phase_closure_error_rad": 7.105427357601002e-15,
+        "quantized_phase_closure_error_lsb": 0,
+        "waveform_sha256": "ee8364a880be0f1e8d6d235dc7ed15a40c70b2448498954c26349937a7c290e2",
+        "waveform_contract_hash_match": true,
+        "interpolation_readback": "LINEAR",
+        "vpp_readback": 0.0505906916267,
+        "offset_v_readback": 0.0,
+        "scpi_error": "0,\"No error\""
+      },
+      "output_off_confirmed_before_next": true
+    },
+    {
+      "case_id": "R3_005",
+      "level_percent": 50,
+      "stage": "QUICK_RAW_CAPTURE_PASS",
+      "raw_result": {
+        "raw_min_code": -73,
+        "raw_max_code": 117,
+        "negative_headroom_codes": 1719,
+        "positive_headroom_codes": 1674,
+        "errors": {
+          "dma": 0,
+          "drop": 0,
+          "overflow": 0,
+          "fatal": 0,
+          "timeout": 0
+        },
+        "verdict": "PASS"
+      },
+      "generator_readback": {
+        "points_readback": 16384,
+        "function_readback_raw": "ARB",
+        "function_readback": "ARB",
+        "function_arb_mode_verified": true,
+        "repetition_frequency_hz_readback_raw": "25000",
+        "repetition_frequency_hz_readback": 25000.0,
+        "repetition_frequency_resolution_hz": 1.0,
+        "repetition_frequency_epsilon_hz": 1.4551915228366852e-11,
+        "repetition_frequency_tolerance_hz": 0.5000000000145519,
+        "repetition_frequency_error_hz": 3.637978807091713e-12,
+        "actual_sample_rate_hz_readback": 409600000.0,
+        "actual_sample_rate_error_hz": 5.960464477539063e-08,
+        "actual_sample_rate_tolerance_hz": 8192.000000238419,
+        "samples_per_highest_tone_readback": 341.3333333333333,
+        "phase_closure_error_rad": 7.105427357601002e-15,
+        "quantized_phase_closure_error_lsb": 0,
+        "waveform_sha256": "ee8364a880be0f1e8d6d235dc7ed15a40c70b2448498954c26349937a7c290e2",
+        "waveform_contract_hash_match": true,
+        "interpolation_readback": "LINEAR",
+        "vpp_readback": 0.252953458133,
+        "offset_v_readback": 0.0,
+        "scpi_error": "0,\"No error\""
+      },
+      "output_off_confirmed_before_next": true
+    },
+    {
+      "case_id": "R3_005",
+      "level_percent": 100,
+      "stage": "READY_FOR_FORMAL_TEST",
+      "raw_result": null,
+      "generator_readback": {
+        "points_readback": 16384,
+        "function_readback_raw": "ARB",
+        "function_readback": "ARB",
+        "function_arb_mode_verified": true,
+        "repetition_frequency_hz_readback_raw": "25000",
+        "repetition_frequency_hz_readback": 25000.0,
+        "repetition_frequency_resolution_hz": 1.0,
+        "repetition_frequency_epsilon_hz": 1.4551915228366852e-11,
+        "repetition_frequency_tolerance_hz": 0.5000000000145519,
+        "repetition_frequency_error_hz": 3.637978807091713e-12,
+        "actual_sample_rate_hz_readback": 409600000.0,
+        "actual_sample_rate_error_hz": 5.960464477539063e-08,
+        "actual_sample_rate_tolerance_hz": 8192.000000238419,
+        "samples_per_highest_tone_readback": 341.3333333333333,
+        "phase_closure_error_rad": 7.105427357601002e-15,
+        "quantized_phase_closure_error_lsb": 0,
+        "waveform_sha256": "ee8364a880be0f1e8d6d235dc7ed15a40c70b2448498954c26349937a7c290e2",
+        "waveform_contract_hash_match": true,
+        "interpolation_readback": "LINEAR",
+        "vpp_readback": 0.505906916267,
+        "offset_v_readback": 0.0,
+        "scpi_error": "0,\"No error\""
+      },
+      "output_off_confirmed_before_next": true
+    }
+  ]
+}

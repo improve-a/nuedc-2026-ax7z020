@@ -1,23 +1,24 @@
-# G题第三问无人值守数值验收状态
+# G题第三问无人值守数值验收状态（V2）
 
-本轮绑定 `R3_PRODUCT_SOURCE_COMMIT=e3b0055e41592deb1c6290ca3efc359ad835a3a9`。
-R3_001 复用既有正式数值结果，未重新打开输出；R3_002～R3_009 均首次测量通过，
-没有数值复测。R3_010 在 baseline 波形配置回读阶段报告实际采样率
-`455111147.52 Hz`，与冻结合同 `455111111.1111111 Hz` 不一致，触发仪器硬故障停止。
-失败段没有进入 OUTPUT ON，最终于 `2026-07-29T16:05:48.579780Z` 回读 `OFF`。
+本轮绑定：
 
-因此当前状态严格为：
+- `R3_PRODUCT_SOURCE_COMMIT_V2=97645f450c2dc48671fd584eaa3dfc8d6f5f2ade`
+- `R3_PRODUCT_SOURCE_TREE_V2=31c3b297dcccd760a776b32c28a92149d5d1ccac`
+
+R3_001～R3_012 已从 V2 源码全部重新执行，没有复用旧 9 例。12/12 官方数值结果均为首次测量 PASS，数值复测 0 次；DMA、timeout、fatal、drop、overflow 总数均为 0。26 个已上电采集段均在采集后回读 OUTPUT OFF，最终回读为 `OFF`。
+
+R3_010 的 DG4162 原始回读为 `2.777778E+04 Hz`，由尾数最低有效位得到重复频率分辨率 `0.01 Hz`。重复频率误差 `0.002222222221462289 Hz` 小于容差 `0.005000000014551915 Hz`；派生采样率误差 `36.40888887643814 Hz` 小于容差 `81.92000023841858 Hz`，故量化回读判据 PASS。波形点数 16384、USER/ARB 模式、LINEAR 插值、相位与量化闭合、最高频率每周期采样点合同均保持通过。
+
+当前状态严格为：
 
 ```text
-G_REQUIREMENT_3_AUTOMATION_ABORTED
+G_REQUIREMENT_3_NUMERIC_PASS
 G_REQUIREMENT_3_DISPLAY_PENDING
-R3_H1_DEFERRED_UNTIL_MORNING
-R3_H2_DEFERRED_UNTIL_MORNING
-R3_H3_DEFERRED_UNTIL_MORNING
+R3_H1_DEFERRED
+R3_H2_DEFERRED
+R3_H3_DEFERRED
 ```
 
-不得输出 `G_REQUIREMENT_3_PASS`。有效覆盖为 9/12，官方数值 PASS 为 9/12，
-PASS_AFTER_RETEST 为 0，普通数值 FAIL 为 0；R3_010 无效，R3_011/R3_012 未运行。
-原始证据和文件哈希位于
-`work/06_g_topic_completion/evidence/requirement_3/g_r3_numeric_20260729_160438_utc_e3b0055/`。
-明早人工清单位于对应 reports 目录的 `R3_MORNING_MANUAL_CHECKLIST.md`。
+在 R3-H1/H2/H3 人工观察完成前，不得输出 `G_REQUIREMENT_3_PASS`、`G_REQUIREMENTS_1_2_3_PASS` 或 `G_TOPIC_FINAL_PASS`。
+
+完整证据位于 `work/06_g_topic_completion/evidence/requirement_3/g_r3_numeric_v2_20260729_165935_utc_97645f4/`。

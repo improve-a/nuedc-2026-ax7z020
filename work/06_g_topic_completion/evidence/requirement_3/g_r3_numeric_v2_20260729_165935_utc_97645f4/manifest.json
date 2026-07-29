@@ -1,0 +1,215 @@
+{
+  "schema": "g-requirement-3-unattended-numeric-evidence-v2",
+  "run_id": "g_r3_numeric_v2_20260729_165935_utc_97645f4",
+  "created_utc": "2026-07-29T17:05:10.737010+00:00",
+  "status": "G_REQUIREMENT_3_NUMERIC_PASS",
+  "display_status": "G_REQUIREMENT_3_DISPLAY_PENDING",
+  "official_matrix_status": "PASS_12_OF_12",
+  "product_identity": {
+    "branch": "feat/g-requirement-3",
+    "r3_product_source_commit_v2": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+    "r3_product_source_tree_v2": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+    "worktree_clean_before_run": true,
+    "source_changed_during_run": false,
+    "all_12_cases_bound_to_v2": true
+  },
+  "preserved_history": {
+    "old_r3_product_source_commit": "e3b0055e41592deb1c6290ca3efc359ad835a3a9",
+    "abort_evidence_commit": "f900fe9986e15a1d3ea0c2935be5c6bfb556afa1",
+    "quantization_fix_commit": "389388fc762d6d3ec8b82acf52563e31fe40431d",
+    "history_rewritten": false,
+    "all_are_ancestors_of_v2": true
+  },
+  "source_hashes": {
+    "tool_sha256": "d772f889072cbb92e6b3fa4f20eb4d390e184c1508f9d02c3292e9d769ef6c19",
+    "runner_sha256": "cfbdc934071f979e644a654718c1b6c755472e08dad9e08697b6656fe81098cd",
+    "targeted_test_sha256": "cc0be908a05a723c433c0095e7aad63b897220484a2bd58c1c7f44b938d44b3a",
+    "matrix_sha256": "a5e79cb85e92e551e332e58cc05ae131864d010cfc45d8fa321b924fea5c71e1",
+    "awg_capability_sha256": "1a6f442ccc68fc73817871e07b2a2bb42ef7620ed747a35d557b8adb3cbb5c90",
+    "adc_safety_sha256": "33cc00e062820f2383e6c4c1d6f9a20459ebced084d9b5ce2f4c2da71e244506",
+    "diagnostic_audit_sha256": "82f821f5dac5f3158b1a7a13ac3928c99a952b5767129f410345f536f58cd011",
+    "thresholds_sha256": "681d03e5e7bcdd0c60545cd1fa8eab06dc0e1db5604506d1f22aee1bc9535fbc"
+  },
+  "frozen_artifacts": {
+    "bit_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+    "hdf_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+    "elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "identity_record": "work/06_g_topic_completion/evidence/g12_closeout/artifact_identity.json",
+    "identity_record_sha256": "cab6b607cf1c61bda5a04a06f28e88f8cc342f8b5ea48fa4695cb330f69c49fb",
+    "bit_hdf_verification_basis": "committed G12 closeout identity; binary copies intentionally not duplicated in R3 worktree",
+    "elf_rehashed_for_v2_archive": true,
+    "rebuilt_or_replaced_for_v2": false
+  },
+  "calibration": {
+    "version": "DGSET-700AE106",
+    "crc32": "AB6EB214",
+    "sha256": "86fb824f20a8d0bc188e136360e59d5a61be4496918b578246a8a4ff50e7c5d1",
+    "unchanged": true
+  },
+  "case_accounting": {
+    "case_ids": [
+      "R3_001",
+      "R3_002",
+      "R3_003",
+      "R3_004",
+      "R3_005",
+      "R3_006",
+      "R3_007",
+      "R3_008",
+      "R3_009",
+      "R3_010",
+      "R3_011",
+      "R3_012"
+    ],
+    "completed": 12,
+    "official_numeric_pass": 12,
+    "first_trial_pass": 12,
+    "pass_after_retest": 0,
+    "numeric_retests": 0,
+    "numeric_fail": 0,
+    "old_case_results_reused": false
+  },
+  "offline_validation": {
+    "targeted_tests_passed": 10,
+    "dry_run_passed": 12,
+    "fault_injections_blocked": 12,
+    "static_check": "PASS",
+    "protected_path_audit": "PASS"
+  },
+  "generator_safety": {
+    "energized_segments": 26,
+    "all_segments_followed_by_off_readback": true,
+    "case_final_off_readbacks": [
+      {
+        "case_id": "R3_001",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T16:59:50.567755+00:00"
+      },
+      {
+        "case_id": "R3_002",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T16:59:58.879612+00:00"
+      },
+      {
+        "case_id": "R3_003",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:07.207291+00:00"
+      },
+      {
+        "case_id": "R3_004",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:15.423364+00:00"
+      },
+      {
+        "case_id": "R3_005",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:23.607339+00:00"
+      },
+      {
+        "case_id": "R3_006",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:31.850382+00:00"
+      },
+      {
+        "case_id": "R3_007",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:40.220094+00:00"
+      },
+      {
+        "case_id": "R3_008",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:48.357030+00:00"
+      },
+      {
+        "case_id": "R3_009",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:00:56.763262+00:00"
+      },
+      {
+        "case_id": "R3_010",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:01:04.965446+00:00"
+      },
+      {
+        "case_id": "R3_011",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:01:13.289196+00:00"
+      },
+      {
+        "case_id": "R3_012",
+        "attempt": 1,
+        "event": "OUTPUT_OFF_READBACK",
+        "response": "OFF",
+        "timestamp_utc": "2026-07-29T17:01:21.560792+00:00"
+      }
+    ],
+    "final_output": "OFF",
+    "final_timestamp_utc": "2026-07-29T17:01:21.560792+00:00"
+  },
+  "r3_010_quantized_readback": {
+    "points_readback": 16384,
+    "function_readback_raw": "USER",
+    "function_arb_mode_verified": true,
+    "interpolation_readback": "LINEAR",
+    "repetition_frequency_hz_target": 27777.777777777777,
+    "repetition_frequency_readback_raw": "2.777778E+04",
+    "repetition_frequency_hz_readback": 27777.78,
+    "repetition_frequency_resolution_hz": 0.01,
+    "repetition_frequency_error_hz": 0.002222222221462289,
+    "repetition_frequency_tolerance_hz": 0.005000000014551915,
+    "actual_sample_rate_hz_target": 455111111.1111111,
+    "actual_sample_rate_hz_readback": 455111147.52,
+    "actual_sample_rate_error_hz": 36.40888887643814,
+    "actual_sample_rate_tolerance_hz": 81.92000023841858,
+    "verdict": "PASS"
+  },
+  "human_gates": {
+    "R3-H1": "DEFERRED",
+    "R3-H2": "DEFERRED",
+    "R3-H3": "DEFERRED"
+  },
+  "file_inventory": {
+    "path": "file_inventory.csv",
+    "files": 171,
+    "bytes": 18541695,
+    "sha256": "3dbe50f0d8a0c1530c6136b344d85896c54724dc6d0bad60b4440d0af2a97316",
+    "copy_verified_files": 166,
+    "all_copy_hashes_match": true,
+    "exclusions": [
+      "manifest.json",
+      "file_inventory.csv"
+    ]
+  },
+  "external_provenance": {
+    "formal_run_root": "D:\\FPGA\\AX7Z020_g_requirement_3_physical_20260730_v2\\numeric_all12_final_source",
+    "post_commit_validation_root": "D:\\FPGA\\AX7Z020_g_requirement_3_v2_validation_20260730\\post_final_source",
+    "intermediate_USER_abort_preserved_externally_but_excluded_from_official_v2_evidence": true
+  },
+  "forbidden_final_statuses_not_claimed": [
+    "G_REQUIREMENT_3_PASS",
+    "G_REQUIREMENTS_1_2_3_PASS",
+    "G_TOPIC_FINAL_PASS"
+  ]
+}

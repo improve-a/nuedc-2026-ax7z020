@@ -1,0 +1,77 @@
+{
+  "all_blocked": true,
+  "results": [
+    {
+      "fault": "non_closed_waveform",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "AWG_WAVEFORM_CONSTRUCTION_FAIL non-closed phase"
+    },
+    {
+      "fault": "ub_identity_mismatch",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "ub identity mismatch"
+    },
+    {
+      "fault": "adc_safety_unresolved",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "ADC_SAFETY_GATE_UNRESOLVED missing=['ADC_SAFE_MIN_CODE']"
+    },
+    {
+      "fault": "generator_readback_mismatch",
+      "blocked": true,
+      "exception": "InstrumentError",
+      "message": "generator point readback mismatch: 16385"
+    },
+    {
+      "fault": "output_off_readback_failure",
+      "blocked": true,
+      "exception": "InstrumentError",
+      "message": "OUTPUT OFF readback failed: 1"
+    },
+    {
+      "fault": "numeric_limit_failure",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "numeric verdict blocked: {'case_id': 'R3_001', 'upp_abs_error_mv': 6.140000000000001, 'urms_abs_error_mv': 6.07, 'f1_abs_error_hz': 0.25, 'component_peak_abs_error_mv': {'1': 0.14000000000000057, '3': 0.046666666666666856, '4': 0.03500000000000014}, 'max_component_peak_abs_error_mv': 0.14000000000000057, 'response_time_ms': 108.0, 'official_checks': {'upp': False, 'urms': False, 'f1': True, 'components': True, 'response_time': True, 'errors_zero': True}, 'official_verdict': 'FAIL', 'interference_delta': None, 'engineering_delta_verdict': None}"
+    },
+    {
+      "fault": "uart_parse_failure",
+      "blocked": true,
+      "exception": "UartError",
+      "message": "UART MEASURE missing G_RESULT or display-complete equivalent"
+    },
+    {
+      "fault": "dma_error",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "numeric verdict blocked: {'case_id': 'R3_001', 'upp_abs_error_mv': 0.020000000000003126, 'urms_abs_error_mv': 0.010000000000001563, 'f1_abs_error_hz': 0.25, 'component_peak_abs_error_mv': {'1': 0.019999999999999574, '3': 0.0066666666666659324, '4': 0.004999999999999893}, 'max_component_peak_abs_error_mv': 0.019999999999999574, 'response_time_ms': 108.0, 'official_checks': {'upp': True, 'urms': True, 'f1': True, 'components': True, 'response_time': True, 'errors_zero': False}, 'official_verdict': 'FAIL', 'interference_delta': None, 'engineering_delta_verdict': None}"
+    },
+    {
+      "fault": "manual_gate_timeout",
+      "blocked": true,
+      "exception": "TimeoutError",
+      "message": "manual gate wait timed out"
+    },
+    {
+      "fault": "incomplete_calibration",
+      "blocked": true,
+      "exception": "UartError",
+      "message": "fixed ELF is not calibrated"
+    },
+    {
+      "fault": "scpi_failure",
+      "blocked": true,
+      "exception": "InstrumentError",
+      "message": "injected SCPI upload failure"
+    },
+    {
+      "fault": "ctrl_c_finally_off",
+      "blocked": true,
+      "exception": "ContractError",
+      "message": "Ctrl+C safely blocked the run"
+    }
+  ]
+}
