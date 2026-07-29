@@ -745,7 +745,11 @@ class DG4162:
         sample_rate_error_hz = abs(actual_rate - expected_rate)
         if points_rb != int(contract["N"]):
             raise InstrumentError(f"generator point readback mismatch: {points_rb}")
-        if function_rb != "ARB":
+        # DG4162 accepts ``ARB`` when selecting a downloaded arbitrary
+        # waveform, but identifies that active waveform class as ``USER``
+        # in the subsequent FUNC? readback.  Both spellings therefore mean
+        # the required ARB mode; built-in functions (for example SIN) do not.
+        if function_rb not in {"ARB", "USER"}:
             raise InstrumentError(f"generator function is not ARB: {function_rb_raw}")
         if interpolation_rb != "LINEAR":
             raise InstrumentError(f"generator interpolation mismatch: {interpolation_rb}")
@@ -786,6 +790,7 @@ class DG4162:
             "points_readback": points_rb,
             "function_readback_raw": function_rb_raw,
             "function_readback": function_rb,
+            "function_arb_mode_verified": True,
             "repetition_frequency_hz_readback_raw": repeat_rb_raw,
             "repetition_frequency_hz_readback": repeat_rb,
             "repetition_frequency_resolution_hz": repeat_quantization["resolution_hz"],

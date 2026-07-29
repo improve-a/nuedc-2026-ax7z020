@@ -99,6 +99,13 @@ class DG4162ReadbackTests(unittest.TestCase):
         with self.assertRaises(r3.InstrumentError):
             self.configure(ScriptedTransport(function_raw="SIN"))
 
+    def test_dg4162_user_readback_verifies_arb_mode(self) -> None:
+        result = self.configure(ScriptedTransport(
+            function_raw="USER", frequency_raw="2.777778E+4"
+        ))
+        self.assertEqual(result["function_readback_raw"], "USER")
+        self.assertTrue(result["function_arb_mode_verified"])
+
     def test_invalid_nonpositive_or_nonfinite_frequency_fails(self) -> None:
         for raw in ("invalid", "NaN", "+NaN", "INF", "0", "-1"):
             with self.subTest(raw=raw), self.assertRaises(r3.InstrumentError):
