@@ -18,7 +18,7 @@
 | 同帧关联 | 单一在途帧；三 DMA 先武装；最终两帧均输出唯一 `capture_id + packet_sequence(frame_id) + active_config_version` | `DIGITAL_PASS` | 有效模拟输入下的连续/恢复板测 |
 | HDMI ≥6 英寸 | 官方 VDMA/VTC/dynclk/rgb2dvi，1280×720，双帧缓冲；数字初始化通过 | `BLOCKED` | 实屏尺寸、图像、无闪屏/重连证据 |
 | 按键选择 | 官方 XDC 确认 KEY1=M15、KEY2=M14；短/长按映射并软件消抖；UART 等价命令通过 | `BLOCKED` | 两键实物 smoke；未核验另外两键 |
-| 每项 <2 s | `XTime` 从测量开始到新结果完成；数字 smoke 仅两次 60.404/60.503 ms | `NOT_RUN` | 至少 30 次 min/mean/P95/max，所有值 <2 s，并含显示刷新 |
+| 每项 <2 s | 无正式模拟输入数字循环 30/30；min/mean/P95/max=60.167/60.444767/60.674/60.702 ms | `DIGITAL_PASS` | 有效标定输入并包含物理显示刷新条件的正式验收 |
 | ADC/频响标定 | 零偏、mV/code、8 频点线性插值；无有效表时强制 `UNCALIBRATED` | `BLOCKED` | 实验室标定表、CRC、版本与时间 |
 | 50 Ω/BNC | 当前 AN9238 资料确认 SMA 与 -5…+5 V 前端，未确认输入端已有 50 Ω 端接 | `BLOCKED` | 原理图/实测输入阻抗，必要时加外部 50 Ω 端接与牢固 BNC |
 | 单路 5 V | 开发板与 AN9238 资料均有 5 V 供电依据；屏幕/整机电流未测 | `BLOCKED` | 同一 5 V 电源、各支路电流与裕量实测 |

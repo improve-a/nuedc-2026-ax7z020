@@ -1,0 +1,193 @@
+G_BOOT run_id=g_sw_20260729_133713 git=916b025922ccd3daae03bc8748e4d69bf2a58d3b
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182337 frame_id=1 config_version=1 calibrated=0 f1_hz=15972.708 upp=0.314 urms_sample=11.207 urms_model=11.199 components=3 elapsed_ms=60.275 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182337 h=1 frequency_hz=15972.708 peak=0.134 phase_rad=-0.314476 unit=codepk
+G_COMPONENT capture_id=1191182337 h=2 frequency_hz=31945.416 peak=0.055 phase_rad=-1.620418 unit=codepk
+G_COMPONENT capture_id=1191182337 h=11 frequency_hz=175699.790 peak=0.005 phase_rad=-1.939889 unit=codepk
+G_READY commands=MEASURE|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag
+G_STATUS status=UNCALIBRATED calibrated=0 cal_version=UNCALIBRATED page=0 periods=1 last_ms=60.275
+G_COMMAND_PASS command=PAGE_TIME
+G_COMMAND_PASS command=PERIOD_1
+G_COMMAND_PASS command=PERIOD_3
+G_COMMAND_PASS command=PAGE_SPECTRUM
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182338 frame_id=2 config_version=2 calibrated=0 f1_hz=16063.849 upp=0.364 urms_sample=11.201 urms_model=11.194 components=3 elapsed_ms=60.383 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182338 h=1 frequency_hz=16063.849 peak=0.132 phase_rad=-0.863816 unit=codepk
+G_COMPONENT capture_id=1191182338 h=2 frequency_hz=32127.698 peak=0.063 phase_rad=-2.283895 unit=codepk
+G_COMPONENT capture_id=1191182338 h=3 frequency_hz=48191.547 peak=0.042 phase_rad=2.718815 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182339 frame_id=3 config_version=3 calibrated=0 f1_hz=15970.071 upp=0.271 urms_sample=11.145 urms_model=11.140 components=3 elapsed_ms=60.485 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182339 h=1 frequency_hz=15970.071 peak=0.098 phase_rad=2.479555 unit=codepk
+G_COMPONENT capture_id=1191182339 h=2 frequency_hz=31940.142 peak=0.047 phase_rad=-2.044914 unit=codepk
+G_COMPONENT capture_id=1191182339 h=12 frequency_hz=191640.854 peak=0.015 phase_rad=1.558622 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182340 frame_id=4 config_version=4 calibrated=0 f1_hz=16029.676 upp=0.243 urms_sample=11.131 urms_model=11.126 components=3 elapsed_ms=60.674 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182340 h=1 frequency_hz=16029.676 peak=0.090 phase_rad=1.127890 unit=codepk
+G_COMPONENT capture_id=1191182340 h=2 frequency_hz=32059.352 peak=0.041 phase_rad=1.969588 unit=codepk
+G_COMPONENT capture_id=1191182340 h=21 frequency_hz=336623.192 peak=0.009 phase_rad=2.130226 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182341 frame_id=5 config_version=5 calibrated=0 f1_hz=15970.866 upp=0.277 urms_sample=11.150 urms_model=11.145 components=3 elapsed_ms=60.468 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182341 h=1 frequency_hz=15970.866 peak=0.092 phase_rad=2.071925 unit=codepk
+G_COMPONENT capture_id=1191182341 h=2 frequency_hz=31941.732 peak=0.051 phase_rad=-2.760866 unit=codepk
+G_COMPONENT capture_id=1191182341 h=3 frequency_hz=47912.598 peak=0.035 phase_rad=-0.972038 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182342 frame_id=6 config_version=6 calibrated=0 f1_hz=15999.873 upp=0.383 urms_sample=11.223 urms_model=11.216 components=3 elapsed_ms=60.409 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182342 h=1 frequency_hz=15999.873 peak=0.131 phase_rad=0.432595 unit=codepk
+G_COMPONENT capture_id=1191182342 h=2 frequency_hz=31999.747 peak=0.075 phase_rad=0.132342 unit=codepk
+G_COMPONENT capture_id=1191182342 h=3 frequency_hz=47999.620 peak=0.041 phase_rad=0.273848 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182343 frame_id=7 config_version=7 calibrated=0 f1_hz=16056.697 upp=0.276 urms_sample=11.162 urms_model=11.156 components=3 elapsed_ms=60.249 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182343 h=1 frequency_hz=16056.697 peak=0.098 phase_rad=-1.317111 unit=codepk
+G_COMPONENT capture_id=1191182343 h=2 frequency_hz=32113.393 peak=0.048 phase_rad=-3.073636 unit=codepk
+G_COMPONENT capture_id=1191182343 h=3 frequency_hz=48170.090 peak=0.034 phase_rad=1.263809 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182344 frame_id=8 config_version=8 calibrated=0 f1_hz=16029.960 upp=0.340 urms_sample=11.195 urms_model=11.189 components=3 elapsed_ms=60.212 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182344 h=1 frequency_hz=16029.960 peak=0.102 phase_rad=-1.699203 unit=codepk
+G_COMPONENT capture_id=1191182344 h=2 frequency_hz=32059.919 peak=0.067 phase_rad=2.343619 unit=codepk
+G_COMPONENT capture_id=1191182344 h=3 frequency_hz=48089.879 peak=0.052 phase_rad=-0.186124 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182345 frame_id=9 config_version=9 calibrated=0 f1_hz=16045.570 upp=0.408 urms_sample=11.240 urms_model=11.233 components=3 elapsed_ms=60.702 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182345 h=1 frequency_hz=16045.570 peak=0.154 phase_rad=3.091940 unit=codepk
+G_COMPONENT capture_id=1191182345 h=2 frequency_hz=32091.141 peak=0.066 phase_rad=-0.561835 unit=codepk
+G_COMPONENT capture_id=1191182345 h=3 frequency_hz=48136.711 peak=0.047 phase_rad=1.997418 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182346 frame_id=10 config_version=10 calibrated=0 f1_hz=15973.668 upp=0.372 urms_sample=11.198 urms_model=11.192 components=3 elapsed_ms=60.592 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182346 h=1 frequency_hz=15973.668 peak=0.121 phase_rad=3.099118 unit=codepk
+G_COMPONENT capture_id=1191182346 h=2 frequency_hz=31947.337 peak=0.081 phase_rad=-0.675400 unit=codepk
+G_COMPONENT capture_id=1191182346 h=3 frequency_hz=47921.005 peak=0.036 phase_rad=1.709176 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182347 frame_id=11 config_version=11 calibrated=0 f1_hz=16058.286 upp=0.383 urms_sample=11.214 urms_model=11.207 components=3 elapsed_ms=60.345 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182347 h=1 frequency_hz=16058.286 peak=0.116 phase_rad=-1.717116 unit=codepk
+G_COMPONENT capture_id=1191182347 h=2 frequency_hz=32116.572 peak=0.080 phase_rad=2.452696 unit=codepk
+G_COMPONENT capture_id=1191182347 h=3 frequency_hz=48174.858 peak=0.043 phase_rad=0.621070 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182348 frame_id=12 config_version=12 calibrated=0 f1_hz=16047.955 upp=0.453 urms_sample=11.269 urms_model=11.261 components=3 elapsed_ms=60.409 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182348 h=1 frequency_hz=16047.955 peak=0.148 phase_rad=-1.542490 unit=codepk
+G_COMPONENT capture_id=1191182348 h=2 frequency_hz=32095.909 peak=0.075 phase_rad=2.923017 unit=codepk
+G_COMPONENT capture_id=1191182348 h=3 frequency_hz=48143.864 peak=0.065 phase_rad=1.240160 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182349 frame_id=13 config_version=13 calibrated=0 f1_hz=16052.326 upp=0.379 urms_sample=11.223 urms_model=11.216 components=3 elapsed_ms=60.443 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182349 h=1 frequency_hz=16052.326 peak=0.134 phase_rad=-3.073003 unit=codepk
+G_COMPONENT capture_id=1191182349 h=2 frequency_hz=32104.651 peak=0.058 phase_rad=-0.518526 unit=codepk
+G_COMPONENT capture_id=1191182349 h=8 frequency_hz=128418.605 peak=0.034 phase_rad=0.538158 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182350 frame_id=14 config_version=14 calibrated=0 f1_hz=15966.314 upp=0.390 urms_sample=11.205 urms_model=11.198 components=3 elapsed_ms=60.541 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182350 h=1 frequency_hz=15966.314 peak=0.136 phase_rad=0.986722 unit=codepk
+G_COMPONENT capture_id=1191182350 h=2 frequency_hz=31932.629 peak=0.076 phase_rad=1.195440 unit=codepk
+G_COMPONENT capture_id=1191182350 h=22 frequency_hz=351258.914 peak=0.018 phase_rad=0.329519 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182351 frame_id=15 config_version=15 calibrated=0 f1_hz=16038.020 upp=0.376 urms_sample=11.178 urms_model=11.171 components=3 elapsed_ms=60.491 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182351 h=1 frequency_hz=16038.020 peak=0.114 phase_rad=0.143814 unit=codepk
+G_COMPONENT capture_id=1191182351 h=2 frequency_hz=32076.041 peak=0.080 phase_rad=-0.160275 unit=codepk
+G_COMPONENT capture_id=1191182351 h=3 frequency_hz=48114.061 peak=0.043 phase_rad=-0.570917 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182352 frame_id=16 config_version=16 calibrated=0 f1_hz=16148.090 upp=0.298 urms_sample=11.194 urms_model=11.188 components=3 elapsed_ms=60.635 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182352 h=1 frequency_hz=16148.090 peak=0.119 phase_rad=1.250768 unit=codepk
+G_COMPONENT capture_id=1191182352 h=2 frequency_hz=32296.181 peak=0.051 phase_rad=2.217005 unit=codepk
+G_COMPONENT capture_id=1191182352 h=3 frequency_hz=48444.271 peak=0.017 phase_rad=-2.978634 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182353 frame_id=17 config_version=17 calibrated=0 f1_hz=15983.979 upp=0.365 urms_sample=11.215 urms_model=11.209 components=3 elapsed_ms=60.558 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182353 h=1 frequency_hz=15983.979 peak=0.136 phase_rad=2.942829 unit=codepk
+G_COMPONENT capture_id=1191182353 h=2 frequency_hz=31967.958 peak=0.056 phase_rad=-0.763378 unit=codepk
+G_COMPONENT capture_id=1191182353 h=3 frequency_hz=47951.937 peak=0.046 phase_rad=1.855651 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182354 frame_id=18 config_version=18 calibrated=0 f1_hz=16051.928 upp=0.366 urms_sample=11.197 urms_model=11.192 components=3 elapsed_ms=60.167 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182354 h=1 frequency_hz=16051.928 peak=0.119 phase_rad=-3.017516 unit=codepk
+G_COMPONENT capture_id=1191182354 h=2 frequency_hz=32103.856 peak=0.062 phase_rad=-0.592047 unit=codepk
+G_COMPONENT capture_id=1191182354 h=3 frequency_hz=48155.785 peak=0.060 phase_rad=2.235869 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182355 frame_id=19 config_version=19 calibrated=0 f1_hz=16029.278 upp=0.407 urms_sample=11.231 urms_model=11.225 components=3 elapsed_ms=60.275 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182355 h=1 frequency_hz=16029.278 peak=0.161 phase_rad=-2.097964 unit=codepk
+G_COMPONENT capture_id=1191182355 h=2 frequency_hz=32058.557 peak=0.066 phase_rad=1.561540 unit=codepk
+G_COMPONENT capture_id=1191182355 h=3 frequency_hz=48087.835 peak=0.039 phase_rad=-1.044902 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182356 frame_id=20 config_version=20 calibrated=0 f1_hz=16084.729 upp=0.288 urms_sample=11.133 urms_model=11.128 components=3 elapsed_ms=60.529 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182356 h=1 frequency_hz=16084.729 peak=0.099 phase_rad=-1.574794 unit=codepk
+G_COMPONENT capture_id=1191182356 h=2 frequency_hz=32169.458 peak=0.053 phase_rad=2.558280 unit=codepk
+G_COMPONENT capture_id=1191182356 h=8 frequency_hz=128677.831 peak=0.015 phase_rad=-1.213051 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182357 frame_id=21 config_version=21 calibrated=0 f1_hz=16077.700 upp=0.352 urms_sample=11.170 urms_model=11.164 components=3 elapsed_ms=60.612 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182357 h=1 frequency_hz=16077.700 peak=0.106 phase_rad=0.454553 unit=codepk
+G_COMPONENT capture_id=1191182357 h=2 frequency_hz=32155.400 peak=0.068 phase_rad=0.287998 unit=codepk
+G_COMPONENT capture_id=1191182357 h=3 frequency_hz=48233.100 peak=0.051 phase_rad=0.324202 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182358 frame_id=22 config_version=22 calibrated=0 f1_hz=16052.723 upp=0.390 urms_sample=11.210 urms_model=11.203 components=3 elapsed_ms=60.235 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182358 h=1 frequency_hz=16052.723 peak=0.126 phase_rad=-0.723021 unit=codepk
+G_COMPONENT capture_id=1191182358 h=2 frequency_hz=32105.446 peak=0.070 phase_rad=-2.006330 unit=codepk
+G_COMPONENT capture_id=1191182358 h=3 frequency_hz=48158.169 peak=0.054 phase_rad=-2.755439 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182359 frame_id=23 config_version=23 calibrated=0 f1_hz=16021.331 upp=0.280 urms_sample=11.181 urms_model=11.175 components=3 elapsed_ms=60.511 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182359 h=1 frequency_hz=16021.331 peak=0.109 phase_rad=1.617727 unit=codepk
+G_COMPONENT capture_id=1191182359 h=2 frequency_hz=32042.662 peak=0.062 phase_rad=2.259244 unit=codepk
+G_COMPONENT capture_id=1191182359 h=8 frequency_hz=128170.649 peak=0.005 phase_rad=1.882943 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182360 frame_id=24 config_version=24 calibrated=0 f1_hz=15962.124 upp=0.316 urms_sample=11.134 urms_model=11.130 components=3 elapsed_ms=60.213 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182360 h=1 frequency_hz=15962.124 peak=0.110 phase_rad=-1.809695 unit=codepk
+G_COMPONENT capture_id=1191182360 h=2 frequency_hz=31924.248 peak=0.057 phase_rad=1.950082 unit=codepk
+G_COMPONENT capture_id=1191182360 h=3 frequency_hz=47886.372 peak=0.041 phase_rad=-0.481829 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182361 frame_id=25 config_version=25 calibrated=0 f1_hz=15994.997 upp=0.422 urms_sample=11.246 urms_model=11.239 components=3 elapsed_ms=60.449 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182361 h=1 frequency_hz=15994.997 peak=0.143 phase_rad=-2.352740 unit=codepk
+G_COMPONENT capture_id=1191182361 h=2 frequency_hz=31989.993 peak=0.095 phase_rad=0.769058 unit=codepk
+G_COMPONENT capture_id=1191182361 h=11 frequency_hz=175944.964 peak=0.012 phase_rad=-0.215130 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182362 frame_id=26 config_version=26 calibrated=0 f1_hz=16094.864 upp=0.370 urms_sample=11.217 urms_model=11.210 components=3 elapsed_ms=60.307 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182362 h=1 frequency_hz=16094.864 peak=0.129 phase_rad=0.023294 unit=codepk
+G_COMPONENT capture_id=1191182362 h=2 frequency_hz=32189.729 peak=0.073 phase_rad=-0.375280 unit=codepk
+G_COMPONENT capture_id=1191182362 h=3 frequency_hz=48284.593 peak=0.035 phase_rad=-1.021455 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182363 frame_id=27 config_version=27 calibrated=0 f1_hz=16066.811 upp=0.297 urms_sample=11.138 urms_model=11.133 components=3 elapsed_ms=60.327 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182363 h=1 frequency_hz=16066.811 peak=0.102 phase_rad=-0.224731 unit=codepk
+G_COMPONENT capture_id=1191182363 h=2 frequency_hz=32133.623 peak=0.061 phase_rad=-1.265243 unit=codepk
+G_COMPONENT capture_id=1191182363 h=3 frequency_hz=48200.434 peak=0.032 phase_rad=-2.179515 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182364 frame_id=28 config_version=28 calibrated=0 f1_hz=16014.576 upp=0.337 urms_sample=11.214 urms_model=11.206 components=3 elapsed_ms=60.483 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182364 h=1 frequency_hz=16014.576 peak=0.117 phase_rad=-0.517906 unit=codepk
+G_COMPONENT capture_id=1191182364 h=2 frequency_hz=32029.152 peak=0.067 phase_rad=-1.564048 unit=codepk
+G_COMPONENT capture_id=1191182364 h=8 frequency_hz=128116.608 peak=0.011 phase_rad=0.964961 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182365 frame_id=29 config_version=29 calibrated=0 f1_hz=16062.578 upp=0.299 urms_sample=11.148 urms_model=11.142 components=3 elapsed_ms=60.484 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182365 h=1 frequency_hz=16062.578 peak=0.095 phase_rad=-1.888432 unit=codepk
+G_COMPONENT capture_id=1191182365 h=2 frequency_hz=32125.155 peak=0.060 phase_rad=1.751503 unit=codepk
+G_COMPONENT capture_id=1191182365 h=3 frequency_hz=48187.733 peak=0.037 phase_rad=-0.537038 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182366 frame_id=30 config_version=30 calibrated=0 f1_hz=15978.813 upp=0.266 urms_sample=11.125 urms_model=11.122 components=3 elapsed_ms=60.562 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182366 h=1 frequency_hz=15978.813 peak=0.104 phase_rad=-1.853544 unit=codepk
+G_COMPONENT capture_id=1191182366 h=2 frequency_hz=31957.626 peak=0.056 phase_rad=1.680853 unit=codepk
+G_COMPONENT capture_id=1191182366 h=6 frequency_hz=95872.879 peak=0.003 phase_rad=2.302513 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182367 frame_id=31 config_version=31 calibrated=0 f1_hz=16159.217 upp=0.255 urms_sample=11.223 urms_model=11.216 components=3 elapsed_ms=60.593 status=UNCALIBRATED
+G_COMPONENT capture_id=1191182367 h=1 frequency_hz=16159.217 peak=0.104 phase_rad=1.693021 unit=codepk
+G_COMPONENT capture_id=1191182367 h=2 frequency_hz=32318.433 peak=0.026 phase_rad=3.070612 unit=codepk
+G_COMPONENT capture_id=1191182367 h=6 frequency_hz=96955.299 peak=0.016 phase_rad=-1.765352 unit=codepk
+G_COMMAND_PASS command=MEASURE

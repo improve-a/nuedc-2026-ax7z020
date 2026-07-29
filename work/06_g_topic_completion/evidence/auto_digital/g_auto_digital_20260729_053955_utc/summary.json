@@ -1,0 +1,15 @@
+{
+  "all_lt_2000ms": true,
+  "capture_fail_count": 0,
+  "command_fail_count": 0,
+  "completed_rows": 30,
+  "dma_error_count": 0,
+  "fatal_count": 0,
+  "max_ms": 60.702,
+  "mean_ms": 60.444766666666666,
+  "min_ms": 60.167,
+  "p95_ms": 60.674,
+  "requested_loops": 30,
+  "success_count": 30,
+  "timeout_count": 0
+}

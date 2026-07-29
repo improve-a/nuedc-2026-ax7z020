@@ -1,0 +1,84 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020_g_auto_digital_916b025\\work\\06_g_topic_completion\\generated\\full\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+      "sha256": "e2de11f34838fbd8f9508e372abdea09e78f8a8cf85a1fa7f0b30f049b92d105"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020_g_auto_digital_916b025\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+      "sha256": "618721d6b9096455a21c98192256a5d0d1c33acf8225c0351d5c8191aeb5b491"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020_g_auto_digital_916b025\\work\\06_g_topic_completion\\generated\\full\\hardware\\g_system.hdf",
+      "sha256": "17833618ff15d9ba30b3cbb12008647930f0d3e4be64ad14087800d0b8ea61db"
+    }
+  },
+  "claims": {
+    "adc_accuracy_verified": false,
+    "physical_hdmi_verified": false,
+    "qspi_or_flash_written": false,
+    "signal_generator_accessed": false,
+    "volatile_jtag_only": true
+  },
+  "failure": "",
+  "gates": {
+    "all_results_under_2s": true,
+    "boot": true,
+    "hdmi_digital_init": true,
+    "lossless_backpressure_proven": true,
+    "no_capture_fail": true,
+    "no_dma_error": true,
+    "no_fatal": true,
+    "no_timeout": true,
+    "period_1": true,
+    "period_3": true,
+    "ready": true,
+    "runner_failure_empty": true,
+    "spectrum_page": true,
+    "thirty_measurements": true,
+    "three_dma_complete_per_measurement": true,
+    "time_page": true,
+    "volatile_jtag_only": true
+  },
+  "run_id": "g_auto_digital_20260729_053955_utc",
+  "schema": "g-auto-digital-v1",
+  "software_identity": {
+    "elf_sha256": "618721d6b9096455a21c98192256a5d0d1c33acf8225c0351d5c8191aeb5b491",
+    "full_build_run_id": "g_auto_digital_916b025_20260729",
+    "hdf_sha256": "17833618ff15d9ba30b3cbb12008647930f0d3e4be64ad14087800d0b8ea61db",
+    "run_id": "g_sw_20260729_133713",
+    "source_commit": "916b025922ccd3daae03bc8748e4d69bf2a58d3b",
+    "source_tree": "46a6eb7176184a35d871752347534a379728dff4",
+    "utc": "2026-07-29T05:38:03.0954749Z"
+  },
+  "source_identity": {
+    "run_id": "g_auto_digital_916b025_20260729",
+    "source_commit": "916b025922ccd3daae03bc8748e4d69bf2a58d3b",
+    "source_tree": "46a6eb7176184a35d871752347534a379728dff4",
+    "utc": "2026-07-29T05:23:12.0479335Z",
+    "worktree_clean": true,
+    "worktree_status": []
+  },
+  "summary": {
+    "all_lt_2000ms": true,
+    "capture_fail_count": 0,
+    "command_fail_count": 0,
+    "completed_rows": 30,
+    "dma_error_count": 0,
+    "fatal_count": 0,
+    "max_ms": 60.702,
+    "mean_ms": 60.444766666666666,
+    "min_ms": 60.167,
+    "p95_ms": 60.674,
+    "requested_loops": 30,
+    "success_count": 30,
+    "timeout_count": 0
+  },
+  "uart_sha256": "b5a7fd3ea71097164ff16e997a37f42d9d12b2cc44dc40b5d6ca29445f9e33fb",
+  "utc": "2026-07-29T05:40:08.986361+00:00",
+  "xsct": {
+    "exit_code": 0,
+    "operation": "VOLATILE_FPGA_AND_ELF_ONLY",
+    "output": "\ninitializing\n  0%    0MB   0.0MB/s  ??:?? ETA\n 28%    1MB   2.2MB/s  ??:?? ETA\n 49%    1MB   1.9MB/s  ??:?? ETA\n 70%    2MB   1.8MB/s  ??:?? ETA\n 91%    3MB   1.7MB/s  ??:?? ETA\n100%    3MB   1.7MB/s  00:02    \n\nDownloading Program -- D:/FPGA/AX7Z020_g_auto_digital_916b025/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf\n\tsection, .text: 0x00000000 - 0x00019627\n\tsection, .init: 0x00019628 - 0x00019633\n\tsection, .fini: 0x00019634 - 0x0001963f\n\tsection, .rodata: 0x00019640 - 0x0001ae77\n\tsection, .mmu_tbl: 0x0001c000 - 0x0001ffff\n\tsection, .data: 0x00020000 - 0x00020b8f\n\tsection, .init_array: 0x00020b90 - 0x00020b93\n\tsection, .fini_array: 0x00020b94 - 0x00020b97\n\tsection, .eh_frame: 0x00020b98 - 0x00020b9b\n\tsection, .ARM.exidx: 0x00020b9c - 0x00020ba3\n\tsection, .bss: 0x00020bc0 - 0x0002312b\n\tsection, .heap: 0x0002312c - 0x0002512f\n\tsection, .stack: 0x00025130 - 0x0002a92f\n\n  0%    0MB   0.0MB/s  ??:?? ETA\n100%    0MB   0.6MB/s  00:00    \n\nSetting PC to Program Start Address 0x00000000\nSuccessfully downloaded D:/FPGA/AX7Z020_g_auto_digital_916b025/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf\nG_JTAG_VOLATILE_PROGRAM_PASS\n"
+  }
+}
