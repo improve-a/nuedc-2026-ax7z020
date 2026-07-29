@@ -1,0 +1,1999 @@
+{
+  "schema": "g12-closeout-manifest-v1",
+  "created_utc": "2026-07-29T13:48:30.7240676Z",
+  "status": "G_REQUIREMENTS_1_2_CLOSEOUT_READY_FOR_EVIDENCE_COMMIT",
+  "g12_closeout_source_commit": "bf3d2847fec70812fd127ab94c0762a01bb2e5f5",
+  "g12_closeout_source_tree": "8057a80c24a561abc519f3d156aa7aa876cc4da1",
+  "measurement_ps_source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc",
+  "prior_final_evidence_commit": "56f5f7ccf72c3db2a37015f8675b2459b6033a9a",
+  "acceptance_tool": {
+    "relative_path": "work/06_g_topic_completion/tools/g_acceptance_automation.py",
+    "sha256": "a96c3124bb1e507f2a2a66a859e703c014f9df23c80086aa36de147f010d28b8",
+    "formal_participation": "CASE_A_CONFIRMED"
+  },
+  "matrix": {
+    "relative_path": "work/06_g_topic_completion/config/G_ACCEPTANCE_MATRIX.csv",
+    "sha256": "1be837f7b2bdce2be9e385b29fee5e27d1089dfb9e634e179afb4fe631d6a9ee"
+  },
+  "artifacts": [
+    {
+      "kind": "BIT",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/vivado_project/g_topic_completion.runs/impl_1/g_system_wrapper.bit",
+      "bytes": 4045676,
+      "last_write_utc": "2026-07-29T07:16:44.4651815Z",
+      "sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+      "expected_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+      "match": true
+    },
+    {
+      "kind": "HDF",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/hardware/g_system.hdf",
+      "bytes": 1170431,
+      "last_write_utc": "2026-07-29T07:18:05.7386263Z",
+      "sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+      "expected_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+      "match": true
+    },
+    {
+      "kind": "ELF",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/g_app.elf",
+      "bytes": 809488,
+      "last_write_utc": "2026-07-29T12:28:37.1794353Z",
+      "sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+      "expected_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+      "match": true
+    }
+  ],
+  "calibration": {
+    "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/calibration.json",
+    "sha256": "86fb824f20a8d0bc188e136360e59d5a61be4496918b578246a8a4ff50e7c5d1",
+    "version": "DGSET-700AE106",
+    "crc32": "AB6EB214",
+    "offset_code": 11.2525146482,
+    "mv_per_code": 1.1912841691073512
+  },
+  "numeric_results": {
+    "summary_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/summary.json",
+    "summary_sha256": "f7696e8ef0bfc318ee7344f041bc466c792995653828bc015fe518dccfc57eb2",
+    "requirement_1": {
+      "passed": 12,
+      "total": 12,
+      "max_upp_error_mv": 2.0235446185144212,
+      "max_urms_error_mv": 0.423721336081627,
+      "max_f1_error_hz": 0.3499999999985448,
+      "max_component_error_mv": 0.6270565458352593,
+      "max_response_time_ms": 155.99999998812564
+    },
+    "requirement_2": {
+      "passed": 15,
+      "total": 15,
+      "max_upp_error_mv": 1.7161881344537733,
+      "max_urms_error_mv": 0.5573676342394549,
+      "max_f1_error_hz": 1.1130000000121072,
+      "max_component_error_mv": 0.7882368675692533,
+      "max_response_time_ms": 156.99999999196734
+    },
+    "dma_error": 0,
+    "timeout": 0,
+    "fatal": 0,
+    "all_pass": true
+  },
+  "manual_display_and_keys": {
+    "manual_log_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/manual_acceptance.jsonl",
+    "manual_log_sha256": "91f2693c5747f0641ebe17adfaa12fabe8e988c1f1668cf603ad603dfa9e3817",
+    "display_summary_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_representative_summary.json",
+    "display_summary_sha256": "5f00d1bf412757b04695b0cb138a366d5dea92c691c34b99736fc4db7a45e690",
+    "key_result": "G_KEY_PHYSICAL_PASS",
+    "key1_short": "PASS",
+    "key2_short": "PASS_AFTER_FIX_RETEST",
+    "key2_toggle_back": "PASS",
+    "key2_long": "PASS",
+    "key1_long": "PASS",
+    "representative_display": "G_DISPLAY_ONLY_REPRESENTATIVE_PASS",
+    "onboard_screen_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/screen_gate.json",
+    "onboard_screen_sha256": "f471959b90d71ad4e469670bfd3880546410997d29e0f48caf6126e16c19ab51",
+    "onboard_mv_display": "PASS",
+    "device_standalone": "PASS"
+  },
+  "onboard_final": {
+    "path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/final_summary.json",
+    "sha256": "983d65d5912847f4c9035913bae171eab406d79932acfbcb5e2ce172a6a1ac69",
+    "verdict": "PASS",
+    "calibration_load": "PASS",
+    "calibration_crc": "PASS",
+    "mv_display": "PASS",
+    "device_standalone": "PASS"
+  },
+  "archived_new_evidence": {
+    "count": 185,
+    "total_bytes": 4240693,
+    "files": [
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_105932_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2601,
+        "sha256": "6a386ef19581545add37fe28938acfda63105b2c1c68ec6c7ad61a25c8af0300",
+        "last_write_utc": "2026-07-29T10:59:40.5144473Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_105932_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 1636,
+        "sha256": "1a53635403a8a1a70aba0acb3947ed34b11a8924260ce92ab95f1864905230d0",
+        "last_write_utc": "2026-07-29T10:59:40.4731333Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/automation_readiness.json",
+        "extension": ".json",
+        "bytes": 1203,
+        "sha256": "3f2e64f9c661e67df18feaf28662bbc6b0be1c95449af56d7d7e08df4efba10c",
+        "last_write_utc": "2026-07-29T11:13:30.5502943Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/exception_off/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 290,
+        "sha256": "a2f6edc3a833b1ca30b390b7a9e5a03157b7f013b2bf38c63e0d83ef0ccbefca",
+        "last_write_utc": "2026-07-29T11:13:30.5467238Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/exception_off/failure.json",
+        "extension": ".json",
+        "bytes": 74,
+        "sha256": "d7c0811e8d5c2883680034084b389c8269c048d250ea305d8af07344ff8bd9e5",
+        "last_write_utc": "2026-07-29T11:13:30.5467238Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/exception_off/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3274,
+        "sha256": "27b129333a755fa9b814757b859172d806f284cc0cbca708c927ad034bac4740",
+        "last_write_utc": "2026-07-29T11:13:30.5467238Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/acceptance.json",
+        "extension": ".json",
+        "bytes": 45096,
+        "sha256": "61d5addbef905bb28189e45e4012e8bcb36a48101649b4b19c7ddbc1a436bfff",
+        "last_write_utc": "2026-07-29T11:13:29.4767831Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/calibration_raw.csv",
+        "extension": ".csv",
+        "bytes": 4898,
+        "sha256": "0e9f7864dbc3f7b1cb72f4bb51f0d65e1a451d1236eaeec55e9a347fce9691be",
+        "last_write_utc": "2026-07-29T11:13:28.5936262Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/calibration_table.c.inc",
+        "extension": ".inc",
+        "bytes": 490,
+        "sha256": "998866d94dd54c1adffe71ac4ec7abc5a709150ea5321ef264a8537d3c0c5318",
+        "last_write_utc": "2026-07-29T11:13:28.5956801Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/calibration_zero.csv",
+        "extension": ".csv",
+        "bytes": 120,
+        "sha256": "d24be9e0b827322ecd4deda7fb62772dbeaad8a1f999be1f310b070a2afb3af4",
+        "last_write_utc": "2026-07-29T11:13:28.5946833Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/calibration.json",
+        "extension": ".json",
+        "bytes": 799,
+        "sha256": "0ed545efc6f25582b43092d909df599a9cec391f466a4009be64604e7e851611",
+        "last_write_utc": "2026-07-29T11:13:28.5946833Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/component_results.csv",
+        "extension": ".csv",
+        "bytes": 6578,
+        "sha256": "fbcb0b3a9b534f0ec80c1a09bceecb9d769dc1672adb5c7c72ee36cea4cf3dbc",
+        "last_write_utc": "2026-07-29T11:13:29.4757864Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 22179,
+        "sha256": "9d3db908cd0ef889318a59939577de1be7dcc6aa37bf43dad511e8c4140b2715",
+        "last_write_utc": "2026-07-29T11:13:29.4717999Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 465922,
+        "sha256": "0b10420966481fca4fddf62efe16604f3d38a6ebd0cc42f507716bfd0fc84adc",
+        "last_write_utc": "2026-07-29T11:13:29.4767831Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/happy/test_results.csv",
+        "extension": ".csv",
+        "bytes": 27668,
+        "sha256": "83da5371bfbf24c0e8a0b64932e3af9698da35fb2fb336feea85f10c0970b87e",
+        "last_write_utc": "2026-07-29T11:13:29.4757864Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/scope_query_failure/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 169,
+        "sha256": "fc9e5a8b2fa5388190bce934bd348f5c0ef89e358854500a4abb8a79870e773e",
+        "last_write_utc": "2026-07-29T11:13:30.5478267Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/scope_query_failure/failure.json",
+        "extension": ".json",
+        "bytes": 74,
+        "sha256": "8225c600cbb3b51508b282e333d989d5711c037bcfff43c6bad2d6f3ebcc4245",
+        "last_write_utc": "2026-07-29T11:13:30.5478267Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/scope_query_failure/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 523,
+        "sha256": "1de535bc1518cad85fe08151f8906b4b2ceb0641314212373bf36506f007a2fa",
+        "last_write_utc": "2026-07-29T11:13:30.5478267Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/acceptance.json",
+        "extension": ".json",
+        "bytes": 45152,
+        "sha256": "f7d5d26d1431aacca740ca33cd95661d58eae97b400585030d4bcf973cebf7ee",
+        "last_write_utc": "2026-07-29T11:13:30.5430230Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/calibration_raw.csv",
+        "extension": ".csv",
+        "bytes": 4898,
+        "sha256": "0e9f7864dbc3f7b1cb72f4bb51f0d65e1a451d1236eaeec55e9a347fce9691be",
+        "last_write_utc": "2026-07-29T11:13:29.6234155Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/calibration_table.c.inc",
+        "extension": ".inc",
+        "bytes": 490,
+        "sha256": "998866d94dd54c1adffe71ac4ec7abc5a709150ea5321ef264a8537d3c0c5318",
+        "last_write_utc": "2026-07-29T11:13:29.6244122Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/calibration_zero.csv",
+        "extension": ".csv",
+        "bytes": 120,
+        "sha256": "d24be9e0b827322ecd4deda7fb62772dbeaad8a1f999be1f310b070a2afb3af4",
+        "last_write_utc": "2026-07-29T11:13:29.6234155Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/calibration.json",
+        "extension": ".json",
+        "bytes": 799,
+        "sha256": "0ed545efc6f25582b43092d909df599a9cec391f466a4009be64604e7e851611",
+        "last_write_utc": "2026-07-29T11:13:29.6244122Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/component_results.csv",
+        "extension": ".csv",
+        "bytes": 6574,
+        "sha256": "e152dd90621652adba3b90eaca7ce349c20bebdde90c5a1ed086a29b3fe49b59",
+        "last_write_utc": "2026-07-29T11:13:30.5420261Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 22179,
+        "sha256": "24aa076b3a0f01bd4c996dc5fe6e3402105dfb3aa41911c6e80d6abe93e8f866",
+        "last_write_utc": "2026-07-29T11:13:30.5373718Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 465922,
+        "sha256": "2750e9f97be6202edb0e8011f3f56f5fc6d60afbd3e20ba83eefabc35fd9957a",
+        "last_write_utc": "2026-07-29T11:13:30.5430230Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/threshold_failure/test_results.csv",
+        "extension": ".csv",
+        "bytes": 27724,
+        "sha256": "0758d34d27faa0c4c5d14446515fc674028d78a18d63249232003446059a268e",
+        "last_write_utc": "2026-07-29T11:13:30.5420261Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_50khz_50mvpp.jpg",
+        "extension": ".jpg",
+        "bytes": 128484,
+        "sha256": "c3c157f1a54eb004a497f2bcb23c2532a93addfb15647a602c93a1ef4ab62b88",
+        "last_write_utc": "2026-07-29T10:35:10.4986565Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_50khz_spectrum_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 141702,
+        "sha256": "11dbb42e9882cb7cb815089e6d846b989a384733fb75e1fc2f5ace59c94e2de4",
+        "last_write_utc": "2026-07-29T11:09:16.6585686Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 297,
+        "sha256": "c62786e3e209f45b676acd8c4df56ddac5fcb61759b28337f00a6f78a1ee5233",
+        "last_write_utc": "2026-07-29T10:33:51.0493810Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 869,
+        "sha256": "ed90abb25269a2f853d26824a3041d7a2ffc42c0dc8a97b20a75c1a5c215e9cf",
+        "last_write_utc": "2026-07-29T10:33:52.2658176Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 2648,
+        "sha256": "2954e5110ccab6e15963a3465e3f545977902f1364df080f7ce9fdccf10708bd",
+        "last_write_utc": "2026-07-29T10:36:05.1812340Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/stop.request",
+        "extension": ".request",
+        "bytes": 38,
+        "sha256": "565929f0b51611db810704c1472b45a8db0ccda6ec39fd2f5757724ae8f71064",
+        "last_write_utc": "2026-07-29T10:36:05.0750406Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/summary.json",
+        "extension": ".json",
+        "bytes": 798,
+        "sha256": "54bf3136e07dcc6c8688a5ea8ad1046c26e95325ef75e12dd7b69318639a904d",
+        "last_write_utc": "2026-07-29T10:36:05.1870522Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_live_20260729_1034_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 453,
+        "sha256": "31d204ed71f9b124bbe8fef648005c352bd0ff6b19d2042f185a8f8d7e0e37be",
+        "last_write_utc": "2026-07-29T10:36:05.1856761Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_prep_20260729_1112_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T11:11:05.8256753Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_prep_20260729_1112_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 2696,
+        "sha256": "41ce4e32f8494b53e03432330596691bcbb51d8d1858bf891fc41256d3473035",
+        "last_write_utc": "2026-07-29T11:11:06.1182159Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_prep_retry_20260729_1116_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 478,
+        "sha256": "352e3de769facf7031414be57ab550c1d19472df61ad1a5af2d27c15d8b5a4ee",
+        "last_write_utc": "2026-07-29T11:14:41.7000164Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_prep_retry_20260729_1116_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3416,
+        "sha256": "8da02d23ebd74f478df2153238a90b0ea6a3e9198d83d31e00ca6fd0b638703e",
+        "last_write_utc": "2026-07-29T11:14:41.7143736Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_prep_retry_20260729_1116_utc/summary.json",
+        "extension": ".json",
+        "bytes": 782,
+        "sha256": "288e7cfdd9b3dbcc967ae418380b14792f81d670b2e468f8815015ae790434b8",
+        "last_write_utc": "2026-07-29T11:14:41.7153994Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 478,
+        "sha256": "b01e3e6d74e158907ae7bec5eefb50b99e4c299307c534c3f84b5e74084df949",
+        "last_write_utc": "2026-07-29T11:19:39.6589391Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1682,
+        "sha256": "3184917a5bff8bf08027357ddae9d3646efd95edce44bacba45f31f74d401aef",
+        "last_write_utc": "2026-07-29T11:19:40.8694038Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3026,
+        "sha256": "38d1bc9cff310f219ad30527aab84fc3e7c034b4bd74a3eaf502e29c37d28038",
+        "last_write_utc": "2026-07-29T11:20:22.1356091Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:20:22.0912098Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/summary.json",
+        "extension": ".json",
+        "bytes": 1137,
+        "sha256": "e1e515c269184bbd84f3156bf3a7fd4d7e8727a1f0e60e0d42bff60abed0ffd0",
+        "last_write_utc": "2026-07-29T11:20:22.1410398Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_live_20260729_1119_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 631,
+        "sha256": "321274bd6f46047ff2dcf1c8b3504e80da6a6f0bb5174735061b0139ea81bfc4",
+        "last_write_utc": "2026-07-29T11:20:22.1400341Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_spectrum_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 135275,
+        "sha256": "5242689a0b1ec3753f2d99907b1ee659216267fcaa506c61ad0f0a80d0dbe1b0",
+        "last_write_utc": "2026-07-29T11:20:14.6378308Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 478,
+        "sha256": "86a250b6f6e687b59116236f81e44349677c6740a889a6ad774207c9a553711f",
+        "last_write_utc": "2026-07-29T11:15:25.1947664Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1679,
+        "sha256": "5d4630b3b9431bdaee9f5c2dd992e5eb48f1fe69724c16f8fe9fe08348ccce42",
+        "last_write_utc": "2026-07-29T11:15:26.4620404Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3026,
+        "sha256": "235003ca562e4f4b2e1e8f6f9c4981cde63b0caa85b79c8dfda767dd05e51ef7",
+        "last_write_utc": "2026-07-29T11:17:34.3542987Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:17:34.2831850Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/summary.json",
+        "extension": ".json",
+        "bytes": 1141,
+        "sha256": "29848c8da6be08a28c921616ac6060dd49188e028f922bbf6975e41f81b85ce3",
+        "last_write_utc": "2026-07-29T11:17:34.3605330Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_live_20260729_1117_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 661,
+        "sha256": "fdf0c783564ab5570111e49c4cd7b165a39b302d65dd2a5793c045be79ef7c19",
+        "last_write_utc": "2026-07-29T11:17:34.3605330Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_001_time_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 132878,
+        "sha256": "627b9ee975b368bfeed0785df0fe558cf1b70ab4db67269b4de0bd260f2ebe6e",
+        "last_write_utc": "2026-07-29T11:17:22.0092671Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_prep_20260729_1128_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 483,
+        "sha256": "1681925b40e70fcf06de504477d4ee23045f992f853ba4a724f30ff45e18431f",
+        "last_write_utc": "2026-07-29T11:27:42.1678704Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_prep_20260729_1128_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3416,
+        "sha256": "c789db5b7658317ba0e79f38d55fe7a80fc0226ed7c3bcb380340abbfb425c75",
+        "last_write_utc": "2026-07-29T11:27:42.1819432Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_prep_20260729_1128_utc/summary.json",
+        "extension": ".json",
+        "bytes": 807,
+        "sha256": "9bc42d994bfa8a1559dd2038485da2a4cc24fc49442d8fe2a890371e238c9652",
+        "last_write_utc": "2026-07-29T11:27:42.1829994Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 483,
+        "sha256": "8d3068b14ee996faba9d83fb3d396b9244b124e4efe4d6035771b02aa6418d13",
+        "last_write_utc": "2026-07-29T11:30:25.8262162Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1686,
+        "sha256": "57933942df7ae85e42f7bfb9b38b2a5ab45332387f86fa0e277e57e16869dbec",
+        "last_write_utc": "2026-07-29T11:30:27.0478042Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3026,
+        "sha256": "f4ed6ebedcfcc89bf1efc4df12cb1e976d32b5d1c7ea677eaaf4b2e582fd34c9",
+        "last_write_utc": "2026-07-29T11:31:42.6079299Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:31:42.5561399Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/summary.json",
+        "extension": ".json",
+        "bytes": 1136,
+        "sha256": "ec33616405b4f9fe569b75a330bd9a9bb39e18ba42582abd52e9a3a3071e8230",
+        "last_write_utc": "2026-07-29T11:31:42.6142900Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_live_20260729_1131_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 639,
+        "sha256": "cd5daa0460a7cd5204af301e0b9eae0033f5ce63bd9a9928004ec1655ee119df",
+        "last_write_utc": "2026-07-29T11:31:42.6132829Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_spectrum_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 137707,
+        "sha256": "de20014b0e28ebf3f08cb0de3ae279b35b0c745370d6edef39adfbe75c36b233",
+        "last_write_utc": "2026-07-29T11:31:35.6773351Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 483,
+        "sha256": "2c2220c2d0d9bdc84ba4b32edbbbbfc0812a3304447f45b15aa502b3843c0210",
+        "last_write_utc": "2026-07-29T11:28:18.7269592Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1681,
+        "sha256": "2232b8267238057da7702466dd9457a206f61b9aa983b7eb9b3b43faffa9296c",
+        "last_write_utc": "2026-07-29T11:28:20.0025144Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3026,
+        "sha256": "6d75f3f586f04b111510fd0c9b4083c13d3b57d299b53434bdcd6b1df71efc48",
+        "last_write_utc": "2026-07-29T11:29:25.9326999Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:29:25.8647022Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/summary.json",
+        "extension": ".json",
+        "bytes": 1138,
+        "sha256": "0fc184e9f19595ec31092d13c88ec3c10047974d88c26351876ed418f5f86a7c",
+        "last_write_utc": "2026-07-29T11:29:25.9373042Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_live_20260729_1129_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 667,
+        "sha256": "e5123c2e924e5af336b1ab2c4704b1c03240330f7e9e90c57bd83820c5d06595",
+        "last_write_utc": "2026-07-29T11:29:25.9358579Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_003_time_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 140358,
+        "sha256": "08c9e918381d76da560c9260394f0fe93b111ed2d7921f271c6e1c35a980c17b",
+        "last_write_utc": "2026-07-29T11:29:12.1944564Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_prep_20260729_1122_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 282,
+        "sha256": "e4e70a19a19a5807f99106568ad39fd98a6ffe7df87ecba425311e60f2136e87",
+        "last_write_utc": "2026-07-29T11:21:40.2867184Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_prep_20260729_1122_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3039,
+        "sha256": "e5fafc4150155c87be14408f62efe71aec2ee66deb3a25f97ef3669540844de9",
+        "last_write_utc": "2026-07-29T11:21:40.3002794Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_prep_20260729_1122_utc/summary.json",
+        "extension": ".json",
+        "bytes": 498,
+        "sha256": "712ebc156eae1815801c46fc96902b1290fbce1274853a92edbe54a9baf73ddf",
+        "last_write_utc": "2026-07-29T11:21:40.3002794Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 282,
+        "sha256": "4525cb73b9766ee258fa85d1c0a273401350137ce5318e7c9aa6a23c6a2a6632",
+        "last_write_utc": "2026-07-29T11:25:43.8868021Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1049,
+        "sha256": "408e124d8e5202c4f174f7ca3cb912185c87e6897a4654766a61ab582402ba3f",
+        "last_write_utc": "2026-07-29T11:25:45.0625397Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 2649,
+        "sha256": "806badee03ecc34551596d8ab43359b005a74427272e141d585067dda1ab0d09",
+        "last_write_utc": "2026-07-29T11:26:41.5306870Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:26:41.4949259Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/summary.json",
+        "extension": ".json",
+        "bytes": 796,
+        "sha256": "c6f0a9b8673d33939abbd9aab0700b77e3f2abd845f66c02aab97afafa13f448",
+        "last_write_utc": "2026-07-29T11:26:41.5361438Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_live_20260729_1126_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 426,
+        "sha256": "88d9743f58ba37b939c85e8fda16b6da817b2aad30f08e10ebc34991f5d050e0",
+        "last_write_utc": "2026-07-29T11:26:41.5361438Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_spectrum_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 135743,
+        "sha256": "7040d249b163ff76bb193d5babc1d36b5fd130994d9536db16eae2ee92c980d9",
+        "last_write_utc": "2026-07-29T11:26:34.2776773Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 282,
+        "sha256": "fad68cb30cfff34dee216e0243975758fa2cba570b3ec4fb54e53a43067baa9f",
+        "last_write_utc": "2026-07-29T11:23:16.1156433Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 1044,
+        "sha256": "faa84c78e386d6013d6f6f58414a8641d4ed6d537a83528a19bb00b190ed7324",
+        "last_write_utc": "2026-07-29T11:23:17.3484813Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 2649,
+        "sha256": "85534d8faa9db51cadc09fa1405705a69a9be2634de37b946ccc04ec447ec880",
+        "last_write_utc": "2026-07-29T11:24:40.1898226Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:24:40.1042661Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/summary.json",
+        "extension": ".json",
+        "bytes": 798,
+        "sha256": "93c87c49d09c521761dfb0d97030a008f9b6b86a2d1dd9c2d08ed3f6b986eb60",
+        "last_write_utc": "2026-07-29T11:24:40.1950677Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_live_20260729_1123_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 455,
+        "sha256": "b0160685c7b9b8978eb58dc47cf78df426283abb811a74cffa925f8b0ad55d68",
+        "last_write_utc": "2026-07-29T11:24:40.1944673Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_r2_013_time_mv_est.jpg",
+        "extension": ".jpg",
+        "bytes": 128535,
+        "sha256": "0602a90f7ca8e3d12cb7a648a3aa8d81bce15e707919def4a3fcef679f3c687b",
+        "last_write_utc": "2026-07-29T11:24:30.7064048Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_representative_summary.json",
+        "extension": ".json",
+        "bytes": 722,
+        "sha256": "5f00d1bf412757b04695b0cb138a366d5dea92c691c34b99736fc4db7a45e690",
+        "last_write_utc": "2026-07-29T11:33:19.3445925Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 297,
+        "sha256": "b1ee23f2960d961da85d9a1b2656ab643741afad116866bd3ee4f2d1ddd51566",
+        "last_write_utc": "2026-07-29T11:08:13.5071719Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/live_state.json",
+        "extension": ".json",
+        "bytes": 877,
+        "sha256": "0e7b257fecbbbf86829f51824c22b69e4d3c101dc0607e9138583c385fc0d5ea",
+        "last_write_utc": "2026-07-29T11:08:14.6735306Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 2648,
+        "sha256": "f3b325bc95ff34190304361a7fd3c03d024e12cb438636ccef093ff778e26d53",
+        "last_write_utc": "2026-07-29T11:09:31.3178581Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/stop.request",
+        "extension": ".request",
+        "bytes": 32,
+        "sha256": "a2f7a3757faf0142c4ef3879be5cfe3177aba2a4dc164d87f16fa1f046c94af8",
+        "last_write_utc": "2026-07-29T11:09:31.2286288Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/summary.json",
+        "extension": ".json",
+        "bytes": 793,
+        "sha256": "0e7604598a93281ea48326eb49692189cc026597ea86855688c8cb5fcf333756",
+        "last_write_utc": "2026-07-29T11:09:31.3255437Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/display_only_spectrum_50khz_50mvpp_20260729_1108_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 424,
+        "sha256": "7e25d64d1eca6348ba1cfce0b1098ba79d44e0b7783caae7f4c86d7b62a80ed7",
+        "last_write_utc": "2026-07-29T11:09:31.3250407Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/calibration_points.csv",
+        "extension": ".csv",
+        "bytes": 1352,
+        "sha256": "268b4e5de2ae39fc3a75aff371eb18e0f86f1a2073870cebe17f06214cf5c96c",
+        "last_write_utc": "2026-07-29T11:53:53.1440905Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/calibration_points.partial.csv",
+        "extension": ".csv",
+        "bytes": 1352,
+        "sha256": "268b4e5de2ae39fc3a75aff371eb18e0f86f1a2073870cebe17f06214cf5c96c",
+        "last_write_utc": "2026-07-29T11:53:53.1557615Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/calibration.json",
+        "extension": ".json",
+        "bytes": 1575,
+        "sha256": "c46d3fc3f0e47794ad7408ae9fb1af1c428f63e5ccd3ef3b93d38c0ca8695d4a",
+        "last_write_utc": "2026-07-29T11:53:53.1451006Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/case_attempts.partial.csv",
+        "extension": ".csv",
+        "bytes": 176,
+        "sha256": "930185b53d03afd2353e2da877df8986f1ae6eb7e2ec060b7ad058f5b531eeec",
+        "last_write_utc": "2026-07-29T11:53:53.1569916Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/case_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 380,
+        "sha256": "f7ca34ecb2a21f47e5a70dc043be3cc45d5ae07432608c159b6f5f8c862f562c",
+        "last_write_utc": "2026-07-29T11:53:53.1557615Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/component_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 176,
+        "sha256": "ed8f1956cb746793808aa3c8281c3db786943332e112362ff57b317164f9edbe",
+        "last_write_utc": "2026-07-29T11:53:53.1569916Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 4017,
+        "sha256": "c6ec74c8a0a20e1ae9fa24b29c35c2b6c3353099b673f90a6dada16e5088b712",
+        "last_write_utc": "2026-07-29T11:53:53.1451006Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/failure.json",
+        "extension": ".json",
+        "bytes": 148,
+        "sha256": "50a61274fbeb3a805dbbf61c3f53048b38148ed625ea77955b82160596fea204",
+        "last_write_utc": "2026-07-29T11:53:53.1569916Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry1/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 26362,
+        "sha256": "1d61b00ffdf845e8558ee4edc3ec99fa113f4fc1a577c062a087fdf91e92e863",
+        "last_write_utc": "2026-07-29T11:53:53.1506543Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/calibration_points.csv",
+        "extension": ".csv",
+        "bytes": 1577,
+        "sha256": "62d1c1952ef5b739e51e72723515888e1417a27b9bf40ad4533f04e35e952cd4",
+        "last_write_utc": "2026-07-29T11:54:32.0138259Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/calibration_points.partial.csv",
+        "extension": ".csv",
+        "bytes": 1577,
+        "sha256": "62d1c1952ef5b739e51e72723515888e1417a27b9bf40ad4533f04e35e952cd4",
+        "last_write_utc": "2026-07-29T11:54:51.3288297Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/calibration.json",
+        "extension": ".json",
+        "bytes": 1577,
+        "sha256": "86fb824f20a8d0bc188e136360e59d5a61be4496918b578246a8a4ff50e7c5d1",
+        "last_write_utc": "2026-07-29T11:54:32.0148540Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/case_attempts.csv",
+        "extension": ".csv",
+        "bytes": 18971,
+        "sha256": "c4afdad02faf8ac6e778243178973cc6c23423b8cfe7d24886f9c146044f8e42",
+        "last_write_utc": "2026-07-29T11:54:51.3182925Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/case_attempts.partial.csv",
+        "extension": ".csv",
+        "bytes": 18971,
+        "sha256": "c4afdad02faf8ac6e778243178973cc6c23423b8cfe7d24886f9c146044f8e42",
+        "last_write_utc": "2026-07-29T11:54:51.3299390Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/case_results.csv",
+        "extension": ".csv",
+        "bytes": 24422,
+        "sha256": "aff36741f172541ee0a8b9b5b1f642054c7fe7723a3619dac8b835f2e82a13c0",
+        "last_write_utc": "2026-07-29T11:54:51.3172871Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/case_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 24422,
+        "sha256": "aff36741f172541ee0a8b9b5b1f642054c7fe7723a3619dac8b835f2e82a13c0",
+        "last_write_utc": "2026-07-29T11:54:51.3293645Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/component_results.csv",
+        "extension": ".csv",
+        "bytes": 6196,
+        "sha256": "8c8af31a31cc6fa5a54d029307c0c0b6e506533177686fb14a03e25e0a7a5fe8",
+        "last_write_utc": "2026-07-29T11:54:51.3182925Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/component_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 6196,
+        "sha256": "8c8af31a31cc6fa5a54d029307c0c0b6e506533177686fb14a03e25e0a7a5fe8",
+        "last_write_utc": "2026-07-29T11:54:51.3305474Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 16595,
+        "sha256": "d4f72697b94688b920dda7ec413fadcccf7188218df86a4286876bf389e4db84",
+        "last_write_utc": "2026-07-29T11:54:51.3195124Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 106864,
+        "sha256": "f2baa9fcc69fbc2e5090bb996859bac16365d60c8b53cd9a09a2e78e3e45e0cd",
+        "last_write_utc": "2026-07-29T11:54:51.3249610Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/summary.json",
+        "extension": ".json",
+        "bytes": 2873,
+        "sha256": "f7696e8ef0bfc318ee7344f041bc466c792995653828bc015fe518dccfc57eb2",
+        "last_write_utc": "2026-07-29T11:54:51.3195124Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/calibration_points.partial.csv",
+        "extension": ".csv",
+        "bytes": 404,
+        "sha256": "91f4c6b03c53c1a8257d913df8977492e949ad05816a5598db82e57ddc69413c",
+        "last_write_utc": "2026-07-29T11:53:11.9273547Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/case_attempts.partial.csv",
+        "extension": ".csv",
+        "bytes": 176,
+        "sha256": "930185b53d03afd2353e2da877df8986f1ae6eb7e2ec060b7ad058f5b531eeec",
+        "last_write_utc": "2026-07-29T11:53:11.9283514Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/case_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 380,
+        "sha256": "f7ca34ecb2a21f47e5a70dc043be3cc45d5ae07432608c159b6f5f8c862f562c",
+        "last_write_utc": "2026-07-29T11:53:11.9283514Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/component_results.partial.csv",
+        "extension": ".csv",
+        "bytes": 176,
+        "sha256": "ed8f1956cb746793808aa3c8281c3db786943332e112362ff57b317164f9edbe",
+        "last_write_utc": "2026-07-29T11:53:11.9283514Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 820,
+        "sha256": "ce902aaa37c48e79ff100bc0be0ce0c16d64967a78c43a74134bc1ec5376ce91",
+        "last_write_utc": "2026-07-29T11:53:11.9190005Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/failure.json",
+        "extension": ".json",
+        "bytes": 145,
+        "sha256": "401edd6177e71282b99cf3bd09e2391a72bdf284f75e5118e09a3beaf197cb72",
+        "last_write_utc": "2026-07-29T11:53:11.9283514Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 4596,
+        "sha256": "2051cb4cf774f7620538f517dd8133fd74f915f5a2fcf6ec5950072b1303c3b7",
+        "last_write_utc": "2026-07-29T11:53:11.9239840Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_063716_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2449,
+        "sha256": "1396bbdc402ccd3af368aae082beace2f33ac0be7885cbb2228179815ad65448",
+        "last_write_utc": "2026-07-29T06:37:24.7882705Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_063716_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 837,
+        "sha256": "9b77e5136acce0c6e58c30547fc9927d28c87ec082b651ad5ae7ae7f008d0741",
+        "last_write_utc": "2026-07-29T06:37:24.7666215Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_063716_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1189,
+        "sha256": "676d2da0eeddb812fb193b3a030bcf3987efd4fd4e8b15cffd7a7e6de9097167",
+        "last_write_utc": "2026-07-29T06:37:24.7666215Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_064858_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2449,
+        "sha256": "a06cb44585b35d1d0b95e430ca9b5a156d5b119b5dbfe250e94d7320d57ad387",
+        "last_write_utc": "2026-07-29T06:49:06.4684809Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_064858_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 838,
+        "sha256": "4dbf094693cc395fd11fadf55fe8f56711d86bb89ca95064e945bc6a85d093d9",
+        "last_write_utc": "2026-07-29T06:49:06.4466110Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_064858_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1189,
+        "sha256": "788f28febad8e7236fe661c7eccb9e5c9cee3d249a20e26deb6e5d1e221af19b",
+        "last_write_utc": "2026-07-29T06:49:06.4476077Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_071926_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2444,
+        "sha256": "f67d9e9cf7e49399de5ec0503abee0617d95fae285a8c1a3063f663b1542d6b3",
+        "last_write_utc": "2026-07-29T07:19:34.8477398Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_071926_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 837,
+        "sha256": "e73f142ce733a2413b0c2f0c8d37fdeb555f72098f294537aac77eb3db86301e",
+        "last_write_utc": "2026-07-29T07:19:34.8211920Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_071926_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1156,
+        "sha256": "588a7a805341f92f96cdc2b6584476df8db5947c4cb2f8e0306ad8a1685269a1",
+        "last_write_utc": "2026-07-29T07:19:34.8211920Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_095833_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2744,
+        "sha256": "6eb6cf2656dcabb94042a83dc9d857ad4a61ef72b85e73c5182b96924f7be19c",
+        "last_write_utc": "2026-07-29T09:58:46.5581424Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_095833_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 837,
+        "sha256": "faf3c139f9a8b05e14a9ad7fd737063d260e3e17c4d5c5cf649d6a3fd932597f",
+        "last_write_utc": "2026-07-29T09:58:46.5338501Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_095833_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1335,
+        "sha256": "854fe395fe428896816af1479780196155645b7e32244cb833299fa076c63e2b",
+        "last_write_utc": "2026-07-29T09:58:46.5338501Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_105917_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2443,
+        "sha256": "57399b48a356f38b771a8c2ca12984644f223eaabb5e88274fe08707356471fb",
+        "last_write_utc": "2026-07-29T10:59:25.8653609Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_105917_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 838,
+        "sha256": "b0f3a1e18ec367c77b1667f004f0ad74df158e3791180ebd0e69cd817bb8b952",
+        "last_write_utc": "2026-07-29T10:59:25.8390125Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_105917_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1156,
+        "sha256": "b731a20111009d9796ed2129da608ac1eb0bc923a7aff2f71e3009d749af36dd",
+        "last_write_utc": "2026-07-29T10:59:25.8400090Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_110056_utc/manifest.json",
+        "extension": ".json",
+        "bytes": 2443,
+        "sha256": "30ebe24c83cfac5b83b02303c45c8d133937dbde9b8d8a8e6b00d866bf3689d3",
+        "last_write_utc": "2026-07-29T11:01:04.6430754Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_110056_utc/uart_boot.txt",
+        "extension": ".txt",
+        "bytes": 835,
+        "sha256": "b69cb7987234c0daf9b37995ab30afc42e7fa3c8439a34b79d8c9be79a308258",
+        "last_write_utc": "2026-07-29T11:01:04.6224865Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_boot_20260729_110056_utc/xsct_program.txt",
+        "extension": ".txt",
+        "bytes": 1189,
+        "sha256": "00163b570ce7c27b37952487a5fa600ec9b121639b5b96113d8161e7b1e5eae4",
+        "last_write_utc": "2026-07-29T11:01:04.6235166Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h1_post_fix_time_waveform.jpg",
+        "extension": ".jpg",
+        "bytes": 131289,
+        "sha256": "90f08065d7b198d49c2a3b0b9a2ea64a67e805c781eea0e274cf56010aa71daf",
+        "last_write_utc": "2026-07-29T07:38:08.3521530Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_1_key1_short_spectrum.jpg",
+        "extension": ".jpg",
+        "bytes": 140213,
+        "sha256": "b3bf976461841db34569fa40e21e1b98322acce634f9356b01681692d004aa0d",
+        "last_write_utc": "2026-07-29T06:52:01.6853379Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_2_diagnosis.json",
+        "extension": ".json",
+        "bytes": 1481,
+        "sha256": "43a474a0bd4baa853c14c5005e9517aef849cfb3f2ae48460533309f6316eeb2",
+        "last_write_utc": "2026-07-29T06:58:03.4413869Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_2_fix_manifest.json",
+        "extension": ".json",
+        "bytes": 1580,
+        "sha256": "7963ad27681b620f9433ad3d82608203cd350f15622eb706d1d0add1825150ee",
+        "last_write_utc": "2026-07-29T07:20:02.1135589Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_2_key2_short_no_waveform.jpg",
+        "extension": ".jpg",
+        "bytes": 106332,
+        "sha256": "a3572859da3ef20090290ce3c6f4d1ff876df150bbad42daeb517d3e54506cee",
+        "last_write_utc": "2026-07-29T06:56:44.6414549Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_2_prepare_page_time.json",
+        "extension": ".json",
+        "bytes": 339,
+        "sha256": "efe6b674c5f0c67fa66e2b77ee769aecd3d6f0d0b1e1fe6dc572d19068673ed2",
+        "last_write_utc": "2026-07-29T06:54:33.5062493Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_2_retest_three_periods.jpg",
+        "extension": ".jpg",
+        "bytes": 132918,
+        "sha256": "0e347eccc2bc9126bd960e0d4dcad91bff7831369c645b1d2a94ab28ee7a5de5",
+        "last_write_utc": "2026-07-29T07:39:24.9596981Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_3_prepare_period3_after_powercycle.json",
+        "extension": ".json",
+        "bytes": 336,
+        "sha256": "362acc4d72681596aa301ac668ac6359131e7d121fa9c621344749003388b82a",
+        "last_write_utc": "2026-07-29T10:00:01.4411624Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_4_key2_long_diagnostic.jpg",
+        "extension": ".jpg",
+        "bytes": 518037,
+        "sha256": "a866d21197d47a8c16db49fa624a285d9417244a9e86e4de3d1808e5779de3bb",
+        "last_write_utc": "2026-07-29T10:04:49.1964480Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_5_key1_long_measurement.jpg",
+        "extension": ".jpg",
+        "bytes": 495681,
+        "sha256": "4c2fb7ce88de67f5a63c39d1b525c0d51b4c5cd8e03076b40dad2ad35ad17a99",
+        "last_write_utc": "2026-07-29T10:08:20.9475205Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_5_key1_long_uart.json",
+        "extension": ".json",
+        "bytes": 793,
+        "sha256": "a26c7694079be5147400dd06525b537ec9229bc076c959ca1be3d9b4d6016b96",
+        "last_write_utc": "2026-07-29T10:07:27.3404833Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h2_5_key1_long_uart.uart.txt",
+        "extension": ".txt",
+        "bytes": 573,
+        "sha256": "2a7c6b327253d03db309fad8e21954c34e981ae640c258fb98532bd6199480f1",
+        "last_write_utc": "2026-07-29T10:07:27.3394725Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h3_zero_20260729_1026_utc/uart.txt",
+        "extension": ".txt",
+        "bytes": 755,
+        "sha256": "4444c89a2923e88688cf7e126f861b8e3a66aac1fcddcccd782b85f0ca558a25",
+        "last_write_utc": "2026-07-29T10:27:41.7945699Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h3_zero_20260729_1026_utc/zero_samples.csv",
+        "extension": ".csv",
+        "bytes": 402,
+        "sha256": "584f9294650551a5a7d85ed2a0cd8d6d1adf855a1e14325b4e603de4b57e93c3",
+        "last_write_utc": "2026-07-29T10:27:41.8040647Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h3_zero_20260729_1026_utc/zero_summary.json",
+        "extension": ".json",
+        "bytes": 2251,
+        "sha256": "18fe2bb3e203e0ed8d8a70c0d9e127d4e6b2a52538ecf924c5a97edeccf51878",
+        "last_write_utc": "2026-07-29T10:27:41.7945699Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_live_20260729_1031_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 293,
+        "sha256": "a9a2fd1e0934be692bf332cde1458e3557689ca595d24f0a2c089f194f3a05d3",
+        "last_write_utc": "2026-07-29T10:30:56.8085089Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_live_20260729_1031_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 3598,
+        "sha256": "b1caf99a45e0d81319bf6692b4385d839f7122ff723b4821e2a2d15ef6f98310",
+        "last_write_utc": "2026-07-29T10:30:57.8481987Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_live_20260729_1031_utc/summary.json",
+        "extension": ".json",
+        "bytes": 300,
+        "sha256": "519a48f4f27379fbcbccf14bf88ebdc11d0b96d50a4057ecc096243bdc3a650d",
+        "last_write_utc": "2026-07-29T10:30:57.8522751Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_prep_20260729_1028_utc/events.jsonl",
+        "extension": ".jsonl",
+        "bytes": 286,
+        "sha256": "cbb64292d972d8c62280b80b8e15ea9abe4005ee9c7970835ff1650e8ecfc4ea",
+        "last_write_utc": "2026-07-29T10:28:39.5177542Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_prep_20260729_1028_utc/scpi.jsonl",
+        "extension": ".jsonl",
+        "bytes": 4059,
+        "sha256": "f2589b207b23716d538b7bb6eb71af4fc1d16b191f8bfcf5b206c889c7b288e4",
+        "last_write_utc": "2026-07-29T10:28:39.5428556Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_prep_20260729_1028_utc/summary.json",
+        "extension": ".json",
+        "bytes": 705,
+        "sha256": "1632880f7c9a75321d31bdffed6e2a59da04e44ec099f21e4720e902b418282a",
+        "last_write_utc": "2026-07-29T10:28:39.5464163Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/h4_visa_discovery.json",
+        "extension": ".json",
+        "bytes": 302,
+        "sha256": "1d3639089b27e366a2ed3205ad046157b1fbb28708de849915ff21a99b70b578",
+        "last_write_utc": "2026-07-29T10:28:00.7162387Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt2_stderr.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:24.5559953Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt2_stdout.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:24.5539303Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt3_stderr.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:43.1189716Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt3_stdout.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:43.1168490Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt4_stderr.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:44:47.2783119Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_attempt4_stdout.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:44:47.2684408Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_stderr.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:01.9932970Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_stdout.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:41:01.9927960Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_vendor_ref_stderr.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:46:00.8580848Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/hw_server_vendor_ref_stdout.txt",
+        "extension": ".txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_write_utc": "2026-07-29T06:46:00.8567943Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/jtag_hdmi_regs_attempt2.txt",
+        "extension": ".txt",
+        "bytes": 941,
+        "sha256": "b3cd573406b16af0403a6adb7c5e22ad6a2678d863bd900375914e52e081179e",
+        "last_write_utc": "2026-07-29T06:41:27.0679933Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/jtag_hdmi_regs_attempt3.txt",
+        "extension": ".txt",
+        "bytes": 3369,
+        "sha256": "f37f9f5d8d00fda1e7891a9829b01d37b432cc3dcdd940e50eca40c0abf27194",
+        "last_write_utc": "2026-07-29T06:41:46.8154184Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/jtag_hdmi_regs_attempt4.txt",
+        "extension": ".txt",
+        "bytes": 5711,
+        "sha256": "51235bcc96a6b2ccdff6bb57971a9657419d943da19746c111887fccaebcb7ea",
+        "last_write_utc": "2026-07-29T06:44:50.3872833Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/jtag_hdmi_regs.txt",
+        "extension": ".txt",
+        "bytes": 939,
+        "sha256": "a17839812f5e0d9e353787621715c934ffee304707c1e0d8408b3c8a9b65d103",
+        "last_write_utc": "2026-07-29T06:41:04.4746032Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/load_vendor_hdmi_reference.tcl",
+        "extension": ".tcl",
+        "bytes": 685,
+        "sha256": "94574cdbc34c27c37421c99c7723e132bd78a15037d35c2b20fce112db1269b0",
+        "last_write_utc": "2026-07-29T06:45:49.3878003Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/read_hdmi_regs.tcl",
+        "extension": ".tcl",
+        "bytes": 1622,
+        "sha256": "3f3568429eb69f80f0f1aaeec7dc25a13c6e4c55d1fd53fb284281790bb179f9",
+        "last_write_utc": "2026-07-29T06:44:34.9674565Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/vendor_hdmi_reference_load.txt",
+        "extension": ".txt",
+        "bytes": 1367,
+        "sha256": "084c66d7d2b16c0b15038e992dbccaa6a9a224c29d07366f2963724f8a311294",
+        "last_write_utc": "2026-07-29T06:46:10.5290244Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/hdmi_diagnosis/vendor_reference_manifest.json",
+        "extension": ".json",
+        "bytes": 1268,
+        "sha256": "7525967fc62d8d9bee80607e23c1615296bc14319671834daefa767d21673b75",
+        "last_write_utc": "2026-07-29T06:48:52.9934903Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/manual_acceptance.jsonl",
+        "extension": ".jsonl",
+        "bytes": 41096,
+        "sha256": "91f2693c5747f0641ebe17adfaa12fabe8e988c1f1668cf603ad603dfa9e3817",
+        "last_write_utc": "2026-07-29T11:34:37.0382388Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/pinned_manifest.json",
+        "extension": ".json",
+        "bytes": 1537,
+        "sha256": "ae23ebad2db5deee186cb2c1314f484ba038cf329d32ff7523792b7c557dea62",
+        "last_write_utc": "2026-07-29T08:02:21.4950822Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/sdk_workspace/g_hw/ps7_init.tcl",
+        "extension": ".tcl",
+        "bytes": 36068,
+        "sha256": "96c815d71053b2581a1d888f8404eb8a34e8ab09beb73ad27cf9f6bd1af09fa6",
+        "last_write_utc": "2026-07-29T07:18:15.2500786Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      },
+      {
+        "category": "A_FORMAL_ACCEPTANCE_EVIDENCE",
+        "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/software_identity.json",
+        "extension": ".json",
+        "bytes": 430,
+        "sha256": "3a2c17fd60252603d40101ff7f24f1864e32a06a9867dfb3b8134e6921ad2f5e",
+        "last_write_utc": "2026-07-29T07:18:56.9939202Z",
+        "classification_reason": "Physical/lab acceptance evidence retained in evidence/**, including failures, partial outputs, watchdog stop records, diagnostics and human-observation artifacts.",
+        "reproducible": false
+      }
+    ]
+  },
+  "closeout_documents": [
+    {
+      "relative_path": "work/06_g_topic_completion/evidence/g12_closeout/file_inventory.csv",
+      "bytes": 84816,
+      "sha256": "5163cdfc4238edd032604ea3affd3d558f0c51be708908f34f715e3042a162ea"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/evidence/g12_closeout/source_identity.json",
+      "bytes": 5639,
+      "sha256": "abfb03f7e4abc9f0acd61635155749c5baefdafbb25f482475a7dc6222c8d8ba"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/evidence/g12_closeout/artifact_identity.json",
+      "bytes": 1825,
+      "sha256": "cab6b607cf1c61bda5a04a06f28e88f8cc342f8b5ea48fa4695cb330f69c49fb"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/evidence/g12_closeout/calibration_identity.json",
+      "bytes": 1104,
+      "sha256": "a353f49f37b355d73c849fcd68a828a254eb248202fb2e3b99f0dae624fa2f3b"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/evidence/g12_closeout/closeout_audit.json",
+      "bytes": 2281,
+      "sha256": "fe4e53f9ff3ad6d16d84596bfc992712109fdf4d359db38158870e52323420e0"
+    }
+  ],
+  "quarantine": {
+    "path": "D:/FPGA/AX7Z020_g12_closeout_quarantine_20260729",
+    "file_count": 0,
+    "manifest_sha256": "08233199577ff80e8e16bb19038351d79382b27d794e78380e6591f843a19e04"
+  },
+  "pending_items": [],
+  "instrument_accessed": false,
+  "dg4162_output_changed": false,
+  "qspi_flash_written": false
+}

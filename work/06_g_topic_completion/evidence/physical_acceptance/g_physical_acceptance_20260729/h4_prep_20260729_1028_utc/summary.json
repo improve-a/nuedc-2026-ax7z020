@@ -1,0 +1,27 @@
+{
+  "failure": "",
+  "final_output": "OFF",
+  "oscilloscope_io_performed": false,
+  "output_on_command_sent": false,
+  "readback": {
+    "amplitude_vpp_v": "5.000000E-02",
+    "frequency_hz": "5.000000E+04",
+    "function": "SIN",
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load_ohm": "50",
+    "offset_v": "0.000000E+00",
+    "output": "OFF",
+    "system_error": "0,\"No error\""
+  },
+  "requested": {
+    "amplitude_vpp_mv": 50.0,
+    "frequency_hz": 50000.0,
+    "function": "SIN",
+    "load_ohm": 50.0,
+    "offset_v": 0.0,
+    "output": "OFF"
+  },
+  "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+  "utc": "2026-07-29T10:28:39.545189+00:00",
+  "verdict": "PASS"
+}

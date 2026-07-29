@@ -1,0 +1,27 @@
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": "*IDN?", "utc": "2026-07-29T11:14:41.518921+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": "*IDN?", "text": "Rigol Technologies,DG4162,DG4E204903179,00.01.14", "utc": "2026-07-29T11:14:41.521978+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T11:14:41.553069+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T11:14:41.553069+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T11:14:41.558440+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1:LOAD 50", "utc": "2026-07-29T11:14:41.559483+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T11:14:41.559483+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T11:14:41.578506+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:UNIT VPP", "utc": "2026-07-29T11:14:41.578506+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FUNC ARB", "utc": "2026-07-29T11:14:41.581524+00:00"}
+{"direction": "TX", "instrument": "DG4162", "payload_bytes": 20785, "payload_sha256": "0b6d84c20db6d1c1f0390831aef0bc1b1667880f407a9ef37d36981088eee99c", "text": ":TRACE:DATA:DAC VOLATILE,<points=4096>", "utc": "2026-07-29T11:14:41.581524+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "utc": "2026-07-29T11:14:41.589885+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:FREQ 10000.000000000", "utc": "2026-07-29T11:14:41.589885+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:PHAS 0", "utc": "2026-07-29T11:14:41.589885+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT 0.050000000", "utc": "2026-07-29T11:14:41.589885+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":SOUR1:VOLT:OFFS 0", "utc": "2026-07-29T11:14:41.590891+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SYST:ERR?", "utc": "2026-07-29T11:14:41.591896+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SYST:ERR?", "text": "0,\"No error\"", "utc": "2026-07-29T11:14:41.700016+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T11:14:41.700016+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T11:14:41.703355+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1:LOAD?", "utc": "2026-07-29T11:14:41.703355+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1:LOAD?", "text": "50", "utc": "2026-07-29T11:14:41.705566+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":SYST:ERR?", "utc": "2026-07-29T11:14:41.705566+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":SYST:ERR?", "text": "0,\"No error\"", "utc": "2026-07-29T11:14:41.708843+00:00"}
+{"direction": "TX", "instrument": "DG4162", "text": ":OUTP1 OFF", "utc": "2026-07-29T11:14:41.708843+00:00"}
+{"direction": "TX_QUERY", "instrument": "DG4162", "text": ":OUTP1?", "utc": "2026-07-29T11:14:41.709898+00:00"}
+{"direction": "RX", "instrument": "DG4162", "query": ":OUTP1?", "text": "OFF", "utc": "2026-07-29T11:14:41.714373+00:00"}

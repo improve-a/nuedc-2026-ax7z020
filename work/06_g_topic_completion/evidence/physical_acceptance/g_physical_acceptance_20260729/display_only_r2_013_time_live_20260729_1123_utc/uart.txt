@@ -1,0 +1,6 @@
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182341 frame_id=5 config_version=5 calibrated=0 f1_hz=500001.113 upp=41.353 urms_sample=15.007 urms_model=15.002 components=1 elapsed_ms=24.516 status=UNCALIBRATED dc_code=3.361189
+G_COMPONENT capture_id=1191182341 h=1 frequency_hz=500001.113 peak=20.676 phase_rad=-0.104113 unit=codepk
+G_COMMAND_PASS command=MEASURE
+G_COMMAND_PASS command=PAGE_TIME
+G_COMMAND_PASS command=PERIOD_1

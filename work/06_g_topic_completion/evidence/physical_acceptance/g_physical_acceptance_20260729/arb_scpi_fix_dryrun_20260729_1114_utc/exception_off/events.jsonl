@@ -1,0 +1,1 @@
+{"kind": "generator_configured", "load_ohm": 50, "signal": {"case_id": "EXCEPTION_OFF", "components": [{"frequency_hz": 100000.0, "harmonic": 1, "peak_mv": 50.0, "phase_deg": 0.0}], "f1_hz": 100000.0, "upp_mv": 100.0}, "storage": "BUILTIN_SINE", "utc": "2026-07-29T11:13:30.546723+00:00"}

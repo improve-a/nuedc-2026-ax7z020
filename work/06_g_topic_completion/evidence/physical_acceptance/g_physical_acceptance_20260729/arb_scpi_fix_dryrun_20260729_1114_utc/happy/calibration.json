@@ -1,0 +1,34 @@
+{
+  "calibration_version": "G-CAL-V1-8D9F107F",
+  "complete": true,
+  "crc32": "0x8D9F107F",
+  "created_utc": "2026-01-01T00:00:00+00:00",
+  "frequency_hz": [
+    10000,
+    20000,
+    50000,
+    100000,
+    200000,
+    300000,
+    400000,
+    500000
+  ],
+  "gain_correction": [
+    0.993069288400966,
+    0.9934804099343587,
+    0.9953626729876442,
+    1.0,
+    1.0133534135864963,
+    1.031184689306046,
+    1.0531292165126638,
+    1.0791788939913052
+  ],
+  "generator_id": "RIGOL TECHNOLOGIES,DG4162,VIRTUAL0001,00.01.14",
+  "load_ohm": 50,
+  "mv_per_code": 0.25180174663142735,
+  "offset_code": 7.25,
+  "oscilloscope_id": "RIGOL TECHNOLOGIES,DS1102E,VIRTUAL0002,00.04.02",
+  "points_per_frequency": 5,
+  "schema": "g-calibration-v1",
+  "zero_sample_count": 5
+}

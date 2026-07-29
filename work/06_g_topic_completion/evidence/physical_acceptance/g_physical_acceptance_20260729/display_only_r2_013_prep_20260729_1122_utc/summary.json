@@ -1,0 +1,23 @@
+{
+  "final_output": "OFF",
+  "load_ohm": 50.0,
+  "offset_v": 0.0,
+  "output_readback": "OFF",
+  "scpi_error": "0,\"No error\"",
+  "signal": {
+    "case_id": "R2_013",
+    "components": [
+      {
+        "frequency_hz": 500000.0,
+        "harmonic": 1,
+        "peak_mv": 25.0,
+        "phase_deg": 0.0
+      }
+    ],
+    "f1_hz": 500000.0,
+    "upp_mv": 50.0
+  },
+  "storage": "BUILTIN_SINE",
+  "utc": "2026-07-29T11:21:40.294773+00:00",
+  "verdict": "PREPARED_OUTPUT_OFF"
+}

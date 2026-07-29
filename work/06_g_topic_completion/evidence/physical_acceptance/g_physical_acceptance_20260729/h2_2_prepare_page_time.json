@@ -1,0 +1,12 @@
+{
+  "command": "PAGE TIME",
+  "dg4162_output_changed": false,
+  "expected_token": "G_COMMAND_PASS command=PAGE_TIME",
+  "failure": "",
+  "instrument_io_performed": false,
+  "measurement_triggered": false,
+  "pass": true,
+  "port": "COM4",
+  "response": "G_COMMAND_PASS command=PAGE_TIME\r\n",
+  "utc": "2026-07-29T06:54:33.504939+00:00"
+}

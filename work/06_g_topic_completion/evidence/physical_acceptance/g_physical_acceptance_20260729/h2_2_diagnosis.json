@@ -1,0 +1,31 @@
+{
+  "gate": "H2-2",
+  "verdict": "NEEDS_RETEST",
+  "source_commit": "6047f692c7df83a3b482719a05401b936dcf8bf4",
+  "dg4162_output": "OFF",
+  "observed": {
+    "period_label_transition": "1 PERIOD_TO_3_PERIODS",
+    "visible_waveform": false,
+    "photo": "h2_2_key2_short_no_waveform.jpg",
+    "photo_sha256": "a3572859da3ef20090290ce3c6f4d1ff876df150bbad42daeb517d3e54506cee"
+  },
+  "uart_measurement": {
+    "calibrated": false,
+    "upp_code": 0.055,
+    "dc_code": 11.022583,
+    "component_peaks_codepk": [0.002, 0.016, 0.009]
+  },
+  "root_cause": "The time-page renderer includes m->dc in every plotted sample but derives its vertical scale only from the sum of AC component peaks. Before zero calibration, dc_code is far larger than the AC scale, so all cyan trace coordinates lie outside the plot while the white center axis remains visible.",
+  "source_evidence": {
+    "file": "work/06_g_topic_completion/sw/src/g_ui.c",
+    "function": "GUiRender",
+    "expression": "v=m->dc; ... v+=component_peak*sin(...)",
+    "scale_expression": "peak=sum(component_peak)"
+  },
+  "safety": {
+    "instrument_write_performed": false,
+    "measurement_triggered": false,
+    "dg4162_output_changed": false
+  },
+  "required_action": "Do not continue H2-3. Either authorize a minimal source correction that centers the displayed AC waveform and rebuild/reload with a new traceable commit, or explicitly revise the gate order so zero calibration precedes the time-page waveform check."
+}

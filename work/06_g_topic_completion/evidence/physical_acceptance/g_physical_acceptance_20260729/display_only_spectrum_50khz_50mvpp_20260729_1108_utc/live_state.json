@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "capture_id": 1191182338,
+      "frequency_hz": 50000.35,
+      "harmonic": 1,
+      "peak": 20.869,
+      "phase_rad": 2.541197,
+      "unit": "codepk"
+    }
+  ],
+  "measurement": {
+    "calibrated": 0,
+    "capture_id": 1191182338,
+    "components": 1,
+    "config_version": 2,
+    "dc_code": 4.363767,
+    "elapsed_ms": 24.588,
+    "f1_hz": 50000.35,
+    "frame_id": 2,
+    "status": "UNCALIBRATED",
+    "upp": 41.738,
+    "urms_model": 15.388,
+    "urms_sample": 15.383
+  },
+  "page": "SPECTRUM",
+  "periods": null,
+  "scope_reference_used": false,
+  "signal": {
+    "frequency_hz": 50000.0,
+    "function": "SIN",
+    "load_ohm": 50.0,
+    "offset_v": 0.0,
+    "vpp_mv": 50.0
+  },
+  "state": "OUTPUT_ON_AWAITING_DISPLAY_OBSERVATION",
+  "stop_file": "stop.request",
+  "utc": "2026-07-29T11:08:14.672299+00:00",
+  "watchdog_seconds": 600.0
+}

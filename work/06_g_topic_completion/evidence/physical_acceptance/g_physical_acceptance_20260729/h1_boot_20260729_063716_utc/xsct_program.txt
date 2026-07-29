@@ -1,0 +1,30 @@
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 27%    1MB   2.1MB/s  ??:?? ETA
+ 49%    1MB   1.8MB/s  ??:?? ETA
+ 74%    2MB   1.8MB/s  ??:?? ETA
+ 99%    3MB   1.8MB/s  ??:?? ETA
+100%    3MB   1.8MB/s  00:02    
+
+Downloading Program -- D:/FPGA/AX7Z020_g_physical_6047f69/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf
+	section, .text: 0x00000000 - 0x0001984b
+	section, .init: 0x0001984c - 0x00019857
+	section, .fini: 0x00019858 - 0x00019863
+	section, .rodata: 0x00019868 - 0x0001b1db
+	section, .mmu_tbl: 0x0001c000 - 0x0001ffff
+	section, .data: 0x00020000 - 0x00020b8f
+	section, .init_array: 0x00020b90 - 0x00020b93
+	section, .fini_array: 0x00020b94 - 0x00020b97
+	section, .eh_frame: 0x00020b98 - 0x00020b9b
+	section, .ARM.exidx: 0x00020b9c - 0x00020ba3
+	section, .bss: 0x00020bc0 - 0x0002312b
+	section, .heap: 0x0002312c - 0x0002512f
+	section, .stack: 0x00025130 - 0x0002a92f
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.6MB/s  00:00    
+
+Setting PC to Program Start Address 0x00000000
+Successfully downloaded D:/FPGA/AX7Z020_g_physical_6047f69/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf
+G_JTAG_VOLATILE_PROGRAM_PASS

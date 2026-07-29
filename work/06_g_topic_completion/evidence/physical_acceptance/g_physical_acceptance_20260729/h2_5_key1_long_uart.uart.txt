@@ -1,0 +1,5 @@
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182338 frame_id=2 config_version=2 calibrated=0 f1_hz=13494.889 upp=0.333 urms_sample=11.204 urms_model=11.197 components=3 elapsed_ms=60.495 status=UNCALIBRATED dc_code=11.196712
+G_COMPONENT capture_id=1191182338 h=1 frequency_hz=13494.889 peak=0.112 phase_rad=2.050419 unit=codepk
+G_COMPONENT capture_id=1191182338 h=2 frequency_hz=26989.778 peak=0.063 phase_rad=-2.993506 unit=codepk
+G_COMPONENT capture_id=1191182338 h=3 frequency_hz=40484.667 peak=0.042 phase_rad=-0.817950 unit=codepk
