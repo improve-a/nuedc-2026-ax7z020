@@ -19,6 +19,8 @@
 
 完整用例见 `work/06_g_topic_completion/config/G_ACCEPTANCE_MATRIX.csv`：要求 1 为 12 例，要求 2 为 15 例，要求 3 为 12 例，500 Hz 步进为 9 例。每例保存仪器设置、负载、实际参考、UART 原文、页面照片/人工确认、误差和哈希。
 
+第1、2问 runner 已实现：H1 使用内置正弦；多分量使用 DG4162 易失性任意波形，逐例保存各分量频率、峰值幅度和相位。DS1102E 给出输入节点实际 Vpp/真有效值；UART 返回同帧 `G_RESULT/G_COMPONENT`。工具输出逐例 CSV、分量 CSV、完整 JSON、SCPI JSONL 和 UART 原文。标定未完成或 CRC 不一致时 runner 拒绝启动。
+
 硬门限：Upp、Urms、每个有效分量峰值绝对误差均 ≤5 mV；f1 误差 ≤1 kHz；响应最大值 <2 s。任一有效例失败则对应 requirement 不 PASS。
 
 ## HDMI/按键/物理

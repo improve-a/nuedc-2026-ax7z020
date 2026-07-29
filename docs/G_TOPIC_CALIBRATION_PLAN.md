@@ -12,7 +12,8 @@
 
 - 频率：10、20、50、100、200、300、400、500 kHz。
 - Upp：50、100、150、200、250 mV。
-- 每点先记录零输入均值，再至少重复 3 次。
+- DG4162 保持 `OUTPUT OFF` 时执行 5 次专用 `CAL ZERO`，取得滤波后零输入均值。
+- 每个频率执行 50、100、150、200、250 mVpp 五个幅度点；DS1102E 每点稳定等待后读取 5 组 Vpp、真有效值和频率并取平均。
 - 增加 490/500 kHz 边缘复核与 1 MHz 干扰不带被测信号的残余检查。
 
 ## 计算
@@ -20,6 +21,6 @@
 1. 每频点拟合一阶幅度增益，检查非线性残差；若残差 >2 mV，不能只靠一维频响表掩盖，需检查前端或增加经审计的分段幅度校正。
 2. 频率增益使用分段线性插值，禁止高阶多项式。
 3. 用独立保留点验证 Upp、Urms、各峰值幅度，所有正式结果携带标定版本。
-4. 写入 C 表前生成 CRC、原始 CSV、拟合 JSON、残差图和源码 diff，由人工复核。
+4. 完成全部零点和 8×5 点后才生成 `calibration_version`、CRC32、原始 CSV、JSON 和 C 初始化片段；缺点、CRC 不符或非有限值均禁止进入验收。
 
-`work/06_g_topic_completion/tools/lab_acceptance.py --calibration` 只采集 UART code-domain 结果，并故意把示波器参考列留空；参考值未补齐时只产生 `CALIBRATION_INCOMPLETE`，不能产生 `G_CALIBRATION_PASS`。
+自动工具入口为 `work/06_g_topic_completion/tools/lab_acceptance.py`。`--dry-run-self-test` 不连接仪器；真实流程只有在 `--run-real`、完整配置和逐字人工确认三重门禁同时满足时才会打开资源。标定表仍需人工复核后才能固化进正式 ELF；工具不会把 dry-run 表写入固件。

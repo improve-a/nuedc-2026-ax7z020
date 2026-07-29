@@ -24,6 +24,7 @@ Reproducible gates (PowerShell from the repository root):
 & .\work\06_g_topic_completion\tools\run_software_build.ps1
 python .\work\06_g_topic_completion\tools\run_g_board_smoke.py
 python .\work\06_g_topic_completion\tools\lab_acceptance.py --discover
+python .\work\06_g_topic_completion\tools\lab_acceptance.py --dry-run-self-test --output .\work\06_g_topic_completion\evidence\acceptance_automation\<RUN_ID>
 & .\work\06_g_topic_completion\tools\collect_final_evidence.ps1
 ```
 
@@ -31,3 +32,7 @@ python .\work\06_g_topic_completion\tools\lab_acceptance.py --discover
 write QSPI/Flash, and its digital HDMI initialization token is not a substitute
 for physical display inspection. Formal calibration/acceptance requires an
 explicit reviewed lab configuration and traceable oscilloscope references.
+The acceptance tool's real mode is additionally locked by the exact human wiring
+confirmation string. Discovery only enumerates VISA/serial resources and sends
+zero SCPI commands. Dry-run calibration/results are simulation evidence and can
+never be used as requirement 1 or requirement 2 physical PASS evidence.

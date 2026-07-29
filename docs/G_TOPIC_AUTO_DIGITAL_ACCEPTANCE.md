@@ -10,6 +10,8 @@
 
 第三项为 `NOT_READY` 不影响本轮数字链 PASS；它表示正式标定和第1、2问物理自动数值验收脚本仍有缺口，不能在人工接线后直接启动。
 
+> 历史状态说明：本文件记录 `g_auto_digital_20260729_053955_utc` 当时的结论。后续工具实现和 dry-run 证据已将自动化状态推进为 `G_ACCEPTANCE_AUTOMATION_READY`；见 `G_TOPIC_ACCEPTANCE_AUTOMATION.md`。本文件中的 `NOT_READY` 不得改写成当时已 READY。
+
 ## 身份和构建
 
 - G_TOPIC_SOURCE_COMMIT：`916b025922ccd3daae03bc8748e4d69bf2a58d3b`
