@@ -19,8 +19,10 @@ typedef struct {
 typedef struct {
     u32 harmonic;
     double frequency_hz;
-    double peak;
+    double peak;       /* Raw fitted peak, codepk; retained for UART compatibility. */
     double phase_rad;
+    double peak_mv;
+    double correction;
 } GComponent;
 
 typedef struct {
@@ -36,6 +38,12 @@ typedef struct {
     double urms_model;
     double residual_rms;
     double raw_upp_crosscheck;
+    double dc_mv;
+    double upp_mv;
+    double urms_mv;
+    double urms_sample_mv;
+    double residual_rms_mv;
+    double raw_upp_crosscheck_mv;
     GComponent component[G_COMPONENTS_MAX];
 } GMeasurement;
 

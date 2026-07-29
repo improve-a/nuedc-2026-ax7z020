@@ -170,9 +170,9 @@ static int capture_and_measure(void)
     if(m4_read(M4_R_INPUT_STALL_CYCLES))printf("G_BACKPRESSURE_INFO stall_cycles=%lu no_loss=1\r\n",(unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES));
     id.capture_id=++CaptureId;id.frame_id=after.packet_sequence;id.config_version=after.active_version;
     rc=GMeasureFrame((const s32*)FILTER_ADDR,(const u64*)FFT_ADDR,(const s32*)RAW_ADDR,&id,&GCalibrationTable,&Measurement);if(rc)goto algorithm_fail;
-    XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus=Measurement.calibrated?"VALID":"UNCALIBRATED";
-    printf("G_RESULT capture_id=%lu frame_id=%lu config_version=%lu calibrated=%lu f1_hz=%.3f upp=%.3f urms_sample=%.3f urms_model=%.3f components=%lu elapsed_ms=%.3f status=%s dc_code=%.6f\r\n",(unsigned long)id.capture_id,(unsigned long)id.frame_id,(unsigned long)id.config_version,(unsigned long)Measurement.calibrated,Measurement.f1_hz,Measurement.upp,Measurement.urms_sample,Measurement.urms_model,(unsigned long)Measurement.component_count,LastElapsedMs,UiStatus,Measurement.dc);
-    for(i=0U;i<Measurement.component_count;++i)printf("G_COMPONENT capture_id=%lu h=%lu frequency_hz=%.3f peak=%.3f phase_rad=%.6f unit=%s\r\n",(unsigned long)id.capture_id,(unsigned long)Measurement.component[i].harmonic,Measurement.component[i].frequency_hz,Measurement.component[i].peak,Measurement.component[i].phase_rad,Measurement.calibrated?"mVpk":"codepk");
+    XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus=Measurement.calibrated?"CALIBRATED":"UNCALIBRATED";
+    printf("G_RESULT capture_id=%lu frame_id=%lu config_version=%lu calibrated=%lu f1_hz=%.3f upp=%.3f urms_sample=%.3f urms_model=%.3f components=%lu elapsed_ms=%.3f status=%s dc_code=%.6f cal_valid=%lu cal_version=%s cal_crc=%08lX upp_mv=%.3f urms_mv=%.3f\r\n",(unsigned long)id.capture_id,(unsigned long)id.frame_id,(unsigned long)id.config_version,(unsigned long)Measurement.calibrated,Measurement.f1_hz,Measurement.upp,Measurement.urms_sample,Measurement.urms_model,(unsigned long)Measurement.component_count,LastElapsedMs,UiStatus,Measurement.dc,(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationTable.version,(unsigned long)GCalibrationTable.crc32,Measurement.upp_mv,Measurement.urms_mv);
+    for(i=0U;i<Measurement.component_count;++i)printf("G_COMPONENT capture_id=%lu h=%lu frequency_hz=%.3f peak=%.3f phase_rad=%.6f unit=codepk peak_mv=%.3f correction=%.10f cal_valid=%lu\r\n",(unsigned long)id.capture_id,(unsigned long)Measurement.component[i].harmonic,Measurement.component[i].frequency_hz,Measurement.component[i].peak,Measurement.component[i].phase_rad,Measurement.component[i].peak_mv,Measurement.component[i].correction,(unsigned long)Measurement.calibrated);
     return XST_SUCCESS;
 algorithm_fail:
     xil_printf("G_ALGORITHM_FAIL rc=%d capture_id=%lu frame_id=%lu\r\n",rc,(unsigned long)id.capture_id,(unsigned long)id.frame_id);UiStatus="ALGORITHM ERROR";return XST_FAILURE;
@@ -248,7 +248,7 @@ static void handle_command(const char *s)
     }else if(!strcmp(s,"PERIOD 3")){
         Periods=3U;redraw();xil_printf("G_COMMAND_PASS command=PERIOD_3\r\n");
     }else if(!strcmp(s,"STATUS")){
-        printf("G_STATUS status=%s calibrated=%lu cal_version=%s page=%lu periods=%lu last_ms=%.3f\r\n",UiStatus,(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",(unsigned long)Page,(unsigned long)Periods,LastElapsedMs);
+        printf("G_STATUS status=%s calibrated=%lu cal_version=%s page=%lu periods=%lu last_ms=%.3f cal_valid=%lu cal_crc=%08lX\r\n",UiStatus,(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",(unsigned long)Page,(unsigned long)Periods,LastElapsedMs,(unsigned long)GCalibrationIsValid(&GCalibrationTable),(unsigned long)GCalibrationTable.crc32);
     }else xil_printf("G_COMMAND_ERROR command=%s\r\n",s);
 }
 
@@ -256,6 +256,7 @@ int main(void)
 {
     char command[96];memset(&Measurement,0,sizeof(Measurement));
     xil_printf("G_BOOT run_id=%s git=%s\r\n",G_BUILD_RUN_ID,G_BUILD_GIT_HEAD);
+    printf("G_CALIBRATION cal_valid=%lu cal_version=%s cal_crc=%08lX\r\n",(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",(unsigned long)GCalibrationTable.crc32);
     if(mr(R_VERSION)!=0x00030002U||m4_read(M4_R_VERSION)!=M4_VERSION_EXPECTED||init_dma(&DmaRaw,DMA_RAW_ID)||init_dma(&DmaFilter,DMA_FILTER_ID)||init_dma(&DmaFft,DMA_FFT_ID)){xil_printf("G_PLATFORM_INIT_FAIL m3=%08lx m4=%08lx\r\n",(unsigned long)mr(R_VERSION),(unsigned long)m4_read(M4_R_VERSION));return 1;}
     if(XGpio_Initialize(&Keys,KEY_GPIO_ID)!=XST_SUCCESS){xil_printf("G_KEY_INIT_FAIL\r\n");return 1;}XGpio_SetDataDirection(&Keys,1,3U);
     if(init_display()!=XST_SUCCESS){xil_printf("G_HDMI_INIT_FAIL\r\n");return 1;}xil_printf("G_HDMI_INIT_PASS mode=1280x720 buffers=2\r\n");

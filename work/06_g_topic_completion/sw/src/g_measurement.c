@@ -180,6 +180,7 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
 {
     u32 harmonics[G_COMPONENTS_MAX], nh=0U, i,n; double coarse=0.0,mean=0.0,coeff[7];
     double refined, scale, dc_offset, sum2=0.0, model2=0.0, minv=1e300,maxv=-1e300;
+    double calibrated_model2=0.0, calibrated_min=1e300, calibrated_max=-1e300;
     s32 raw_min=0x7fffffff,raw_max=(s32)0x80000000U; int calibrated=GCalibrationIsValid(cal);
     if(!filtered||!fft_words||!raw||!identity||!out)return -1;
     memset(out,0,sizeof(*out));out->identity=*identity;out->calibrated=(u32)calibrated;
@@ -189,19 +190,37 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
     refined=refine_frequency(filtered,mean,coarse,harmonics,nh);
     if(joint_fit(filtered,refined,harmonics,nh,coeff,&out->residual_rms))return -3;
     scale=calibrated?cal->mv_per_code:1.0;dc_offset=calibrated?cal->offset_code:0.0;
-    out->f1_hz=refined;out->dc=(coeff[0]-dc_offset)*scale;out->component_count=nh;
+    out->f1_hz=refined;out->dc=coeff[0];out->dc_mv=calibrated?(coeff[0]-dc_offset)*scale:0.0;out->component_count=nh;
     for(i=0U;i<nh;++i){
-        double sin_c=coeff[1U+2U*i],cos_c=coeff[2U+2U*i];double amp=hypot(sin_c,cos_c)*scale;
-        if(calibrated)amp*=GCalibrationGainAt(cal,(double)harmonics[i]*refined);
+        double sin_c=coeff[1U+2U*i],cos_c=coeff[2U+2U*i];double amp=hypot(sin_c,cos_c);
+        double correction=calibrated?GCalibrationGainAt(cal,(double)harmonics[i]*refined):1.0;
         out->component[i].harmonic=harmonics[i];out->component[i].frequency_hz=(double)harmonics[i]*refined;
-        out->component[i].peak=amp;out->component[i].phase_rad=atan2(cos_c,sin_c);model2+=amp*amp/2.0;
+        out->component[i].peak=amp;out->component[i].phase_rad=atan2(cos_c,sin_c);
+        out->component[i].correction=correction;
+        out->component[i].peak_mv=calibrated?amp*scale*correction:0.0;
+        model2+=amp*amp/2.0;calibrated_model2+=out->component[i].peak_mv*out->component[i].peak_mv/2.0;
     }
-    for(n=0U;n<4096U;++n){double phase=2.0*G_PI*(double)n/4096.0,v=out->dc;for(i=0U;i<nh;++i)v+=out->component[i].peak*sin((double)out->component[i].harmonic*phase+out->component[i].phase_rad);if(v<minv)minv=v;if(v>maxv)maxv=v;}
+    for(n=0U;n<4096U;++n){
+        double phase=2.0*G_PI*(double)n/4096.0,v=out->dc,calibrated_v=0.0;
+        for(i=0U;i<nh;++i){
+            double angle=(double)out->component[i].harmonic*phase+out->component[i].phase_rad;
+            v+=out->component[i].peak*sin(angle);calibrated_v+=out->component[i].peak_mv*sin(angle);
+        }
+        if(v<minv)minv=v;
+        if(v>maxv)maxv=v;
+        if(calibrated_v<calibrated_min)calibrated_min=calibrated_v;
+        if(calibrated_v>calibrated_max)calibrated_max=calibrated_v;
+    }
     out->upp=maxv-minv;out->urms_model=sqrt(out->dc*out->dc+model2);
-    for(n=0U;n<G_FFT_N;++n){double v=((double)filtered[n]-dc_offset)*scale;sum2+=v*v;}
+    out->upp_mv=calibrated?calibrated_max-calibrated_min:0.0;
+    out->urms_mv=calibrated?sqrt(calibrated_model2):0.0;
+    for(n=0U;n<G_FFT_N;++n){double raw=(double)filtered[n];double mv=(raw-mean)*scale;sum2+=raw*raw;out->urms_sample_mv+=mv*mv;}
     out->urms_sample=sqrt(sum2/(double)G_FFT_N);
+    out->urms_sample_mv=calibrated?sqrt(out->urms_sample_mv/(double)G_FFT_N):0.0;
     for(n=0U;n<G_INPUT_SAMPLES;++n){if(raw[n]<raw_min)raw_min=raw[n];if(raw[n]>raw_max)raw_max=raw[n];}
-    out->raw_upp_crosscheck=((double)raw_max-(double)raw_min)*scale;
-    out->residual_rms*=scale;out->model_residual_warning=(fabs(out->urms_sample-out->urms_model)>2.0)?1U:0U;
+    out->raw_upp_crosscheck=(double)raw_max-(double)raw_min;
+    out->raw_upp_crosscheck_mv=calibrated?out->raw_upp_crosscheck*scale:0.0;
+    out->residual_rms_mv=calibrated?out->residual_rms*scale:0.0;
+    out->model_residual_warning=calibrated?(fabs(out->urms_sample_mv-out->urms_mv)>2.0?1U:0U):(fabs(out->urms_sample-out->urms_model)>2.0?1U:0U);
     out->valid=1U;return 0;
 }

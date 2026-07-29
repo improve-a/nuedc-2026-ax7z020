@@ -4,6 +4,8 @@
 #include "xil_types.h"
 
 #define G_CAL_POINTS 8U
+#define G_CALIBRATION_EXPECTED_CRC32 0xAB6EB214U
+#define G_CALIBRATION_EXPECTED_VERSION "DGSET-700AE106"
 
 typedef struct {
     u32 valid;
