@@ -1,0 +1,672 @@
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.531051+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.538580+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.538580+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.544562+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.544562+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.551043+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.552121+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.571499+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.573519+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.605310+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.605310+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.605310+00:00"}
+{"command": ":SOUR1:VOLT 0.0505906916267", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.605310+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.606309+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.838612+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.840872+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.844395+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.848977+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "5.059060E-02", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.853522+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.858578+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.862952+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.867746+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.867746+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:36.887556+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:37.140050+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:37.159660+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.130726+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.136805+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.136805+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.143809+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.143809+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.164418+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.167408+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.197613+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.198732+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.198732+00:00"}
+{"command": ":SOUR1:VOLT 0.252953458133", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.198732+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.198732+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.444909+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.447953+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.450663+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.455710+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.529534E-01", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.460379+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.465495+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.470509+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.475493+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.475493+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.495720+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.778095+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:40.797703+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.575299+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.581269+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.581269+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.587713+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.587713+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.608269+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.613056+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.643578+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.643578+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.643578+00:00"}
+{"command": ":SOUR1:VOLT 0.262442825236", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.643578+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.644575+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.901156+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.903725+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.907114+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.912097+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.624428E-01", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.916617+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.921109+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.925095+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.930079+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.930079+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:43.950727+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:44.235398+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:44.255042+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.057682+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.064538+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.064538+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.071201+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.071201+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.091311+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.093874+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.125896+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.125896+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.125896+00:00"}
+{"command": ":SOUR1:VOLT 0.262442825236", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.125896+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.127176+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.359817+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.363161+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.365670+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.370993+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.624428E-01", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.375233+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.380312+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.386141+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.391729+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.391729+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.412124+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.698844+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:47.718761+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:50.560160+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_001", "timestamp_utc": "2026-07-29T16:59:50.567755+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.053873+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.061310+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.061310+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.067349+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.067349+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.073831+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.073831+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.095055+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.096099+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.127865+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.129107+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.129107+00:00"}
+{"command": ":SOUR1:VOLT 0.50670795471", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.129107+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.129107+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.376662+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.378735+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.382316+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.386850+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "5.067079E-01", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.392106+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.396092+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.401722+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.406121+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.406121+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.425840+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.667080+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:52.687336+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.417085+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.423555+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.423555+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.430677+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.430677+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.450934+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.454331+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.485877+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.485877+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.485877+00:00"}
+{"command": ":SOUR1:VOLT 0.50670795471", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.487060+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.487060+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.719477+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.722653+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.725771+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.729762+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "5.067079E-01", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.734900+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.739102+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.744544+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.749461+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.749461+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:55.769250+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:56.050266+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:56.071212+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:58.872608+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_002", "timestamp_utc": "2026-07-29T16:59:58.879612+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.302878+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.309221+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.309221+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.315544+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.315544+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.322816+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.322816+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.342718+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.344737+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.374317+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.374866+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.374866+00:00"}
+{"command": ":SOUR1:VOLT 0.260619739411", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.374866+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.375938+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.633897+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.637059+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.640281+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.644495+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.606197E-01", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.648760+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.654070+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.658222+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.663393+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.663393+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.683453+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.921194+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:00.941640+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.598370+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.604691+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.604691+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.611112+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.611112+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.631651+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.633731+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.665832+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.665832+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.665832+00:00"}
+{"command": ":SOUR1:VOLT 0.260619739411", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.666870+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.666870+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.899959+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.903149+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.906290+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.911473+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.606197E-01", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.914964+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.921086+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.926199+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.931951+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.931951+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:03.951270+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:04.233238+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:04.254408+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:07.200899+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_003", "timestamp_utc": "2026-07-29T17:00:07.207291+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.604125+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.610454+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.610454+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.617633+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.617633+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.623765+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.623765+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.643779+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.645869+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.675960+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.675960+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.676999+00:00"}
+{"command": ":SOUR1:VOLT 0.359664373317", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.676999+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.676999+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.921810+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.925693+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.928801+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.933015+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.596643E-01", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.937628+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.942916+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.947195+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.951538+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.951538+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:08.971666+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:09.216465+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:09.236596+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:11.995988+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.002226+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.002226+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.008655+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.008655+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.028688+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.031888+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.062814+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.062814+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.063839+00:00"}
+{"command": ":SOUR1:VOLT 0.359664373317", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.063839+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.063839+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.297119+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.300436+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.302512+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.307749+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.596643E-01", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.312884+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.317301+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.322482+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.326709+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.326709+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.347203+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.630780+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:12.650768+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:15.417023+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_004", "timestamp_utc": "2026-07-29T17:00:15.423364+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.792755+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.799645+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.799645+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.806730+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.806730+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.813397+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.813397+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.833559+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.835553+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.866485+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.866485+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.866485+00:00"}
+{"command": ":SOUR1:VOLT 0.505906916267", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.866485+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:16.867879+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.112696+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.116053+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.118289+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.123921+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "5.059069E-01", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.128183+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.132769+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.138531+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.142791+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.142791+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.163026+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.404069+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:17.424623+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.178705+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.185168+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.185168+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.191994+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.191994+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.212238+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.215861+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.247541+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.247541+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.247541+00:00"}
+{"command": ":SOUR1:VOLT 0.505906916267", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.247541+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.248608+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.481636+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.483692+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.487006+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.491737+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "5.059069E-01", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.496100+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.501891+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.506228+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.511819+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.511819+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.532330+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.829939+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:20.850598+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:23.600259+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_005", "timestamp_utc": "2026-07-29T17:00:23.607339+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.911320+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.917951+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.917951+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.925520+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.925520+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.932172+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.932172+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.951757+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.954064+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.983908+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.983908+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.983908+00:00"}
+{"command": ":SOUR1:VOLT 0.259818476095", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.983908+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:24.984905+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.229727+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.233093+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.235305+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.241196+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.598184E-01", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.245652+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.250091+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.255589+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.259893+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.259893+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.280235+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.477561+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:25.498665+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.436278+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.442983+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.442983+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.448461+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.448461+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.469246+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.472288+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.504455+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.504455+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.504455+00:00"}
+{"command": ":SOUR1:VOLT 0.259818476095", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.504455+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.505576+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.738456+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.741691+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.743908+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.749325+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.598184E-01", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.754176+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.758432+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.762725+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.768642+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.768642+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:28.788531+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:29.030976+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:29.051006+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:31.843554+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_006", "timestamp_utc": "2026-07-29T17:00:31.850382+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.294485+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.300963+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.300963+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.307309+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.307309+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.313940+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.313940+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.334932+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.336922+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.366954+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.366954+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.368012+00:00"}
+{"command": ":SOUR1:VOLT 0.380667334742", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.368012+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.368012+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.627918+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.631001+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.634404+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.638392+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.806673E-01", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.643663+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.647935+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.653196+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.657899+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.657899+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.677496+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.919317+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:33.939522+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.741613+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.748490+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.748490+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.754594+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.754594+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.775381+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.777656+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.809636+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.809636+00:00"}
+{"command": ":SOUR1:FREQ 10000", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.809636+00:00"}
+{"command": ":SOUR1:VOLT 0.380667334742", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.809636+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:36.810754+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.043854+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.047061+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "1.000000E+04", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.049239+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.054650+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.806673E-01", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.058989+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.063795+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.069152+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.074581+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.074581+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.094158+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.377741+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:37.398298+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:40.213674+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_007", "timestamp_utc": "2026-07-29T17:00:40.220094+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.531238+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.537899+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.537899+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.544660+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.544660+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.550965+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.550965+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.571416+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.572489+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.601789+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.601789+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.603030+00:00"}
+{"command": ":SOUR1:VOLT 0.260517191258", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.603030+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.603030+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.860453+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.863020+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.866136+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.870794+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.605171E-01", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.876287+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.880844+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.885577+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.890202+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.890202+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:41.909225+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:42.146430+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:42.166131+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.918831+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.925491+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.925491+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.931875+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.931875+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.952822+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.956376+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.987443+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.987443+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.987443+00:00"}
+{"command": ":SOUR1:VOLT 0.260517191258", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.987443+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:44.988926+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.222135+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.224703+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.228102+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.232704+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.605171E-01", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.238066+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.242281+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.247865+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.253461+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.253461+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.273635+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.580983+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:45.601465+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:48.349526+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_008", "timestamp_utc": "2026-07-29T17:00:48.357030+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:49.987315+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:49.994647+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:49.994647+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.001011+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.001011+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.007525+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.007525+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.027903+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.030071+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.061653+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.061653+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.061653+00:00"}
+{"command": ":SOUR1:VOLT 0.496866140098", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.062757+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.062757+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.310492+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.313774+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.316951+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.321485+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.968661E-01", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.326132+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.330341+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.335969+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.340372+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.340372+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.359879+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.600881+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:50.621549+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.354118+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.360545+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.361564+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.368000+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.368000+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.388253+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.390270+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.421536+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.421536+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.422575+00:00"}
+{"command": ":SOUR1:VOLT 0.496866140098", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.422575+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.423608+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.655924+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.659136+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.662255+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.667241+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.968661E-01", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.671692+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.677073+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.681547+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.686746+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.686746+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.706900+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:53.991507+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:54.011825+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:56.755909+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_009", "timestamp_utc": "2026-07-29T17:00:56.763262+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.165237+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.171780+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.171780+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.178493+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.178493+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.184675+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.184675+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.204745+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.206808+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.237175+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.237175+00:00"}
+{"command": ":SOUR1:FREQ 27777.7777778", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.237175+00:00"}
+{"command": ":SOUR1:VOLT 0.385256736888", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.237175+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.238677+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.498029+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.500051+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.777778E+04", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.503151+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.508256+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.852567E-01", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.512443+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.517757+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.521929+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.527282+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.527282+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.546305+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.745883+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:00:58.766518+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.606259+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.613678+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.613678+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.620065+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.620065+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.639791+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.641965+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.673719+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.673719+00:00"}
+{"command": ":SOUR1:FREQ 27777.7777778", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.673719+00:00"}
+{"command": ":SOUR1:VOLT 0.385256736888", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.673719+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.674727+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.907206+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.909528+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.777778E+04", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.912616+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.918250+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "3.852567E-01", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.922403+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.927746+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.932012+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.937307+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.937307+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:01.956614+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:02.194649+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:02.215001+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:04.958276+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_010", "timestamp_utc": "2026-07-29T17:01:04.965446+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.450424+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.457223+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.457223+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.463494+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.463494+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.470655+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.470655+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.490853+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.491860+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.521483+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.521483+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.521483+00:00"}
+{"command": ":SOUR1:VOLT 0.262785263541", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.521483+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.522990+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.780355+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.783526+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.786649+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.790795+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.627852E-01", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.795893+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.800107+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.805651+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.809770+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.809770+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:06.830144+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:07.072712+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:07.092302+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.771105+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.777476+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.777476+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.784632+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.784632+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.805305+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.807359+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.839736+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.839736+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.839736+00:00"}
+{"command": ":SOUR1:VOLT 0.262785263541", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.840859+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:09.840859+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.074155+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.076926+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.079515+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.084761+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "2.627852E-01", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.089516+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.093771+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.099297+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.104314+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.104314+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.124491+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.425039+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:10.445410+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:13.282456+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_011", "timestamp_utc": "2026-07-29T17:01:13.289196+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.631995+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.638160+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.639178+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.645372+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.645372+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.651534+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.651534+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.672624+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.673659+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:VOLT 0.475695469581", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.704953+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.706058+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.952108+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.956287+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.959056+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.964413+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.756954E-01", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.968671+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.973767+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.978029+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.983428+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:14.983428+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:15.003319+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:15.243277+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:15.263243+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.027862+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.034044+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.034044+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.041115+00:00"}
+{"command": ":OUTP1:LOAD 50", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.041115+00:00"}
+{"command": ":OUTP1:LOAD?", "direction": "QUERY", "response": "50", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.060963+00:00"}
+{"command": ":TRACE:DATA:DAC VOLATILE,<points=16384>", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.066305+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE LINEAR", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.097735+00:00"}
+{"command": ":SOUR1:FUNC ARB", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.098247+00:00"}
+{"command": ":SOUR1:FREQ 25000", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.098247+00:00"}
+{"command": ":SOUR1:VOLT 0.475695469581", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.098822+00:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.098822+00:00"}
+{"command": ":TRACE:DATA:POINTS? VOLATILE", "direction": "QUERY", "response": "16384", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.331972+00:00"}
+{"command": ":SOUR1:FUNC?", "direction": "QUERY", "response": "USER", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.334026+00:00"}
+{"command": ":SOUR1:FREQ?", "direction": "QUERY", "response": "2.500000E+04", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.337199+00:00"}
+{"command": ":TRACE:DATA:POINTS:INTERPOLATE?", "direction": "QUERY", "response": "LINEAR", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.341418+00:00"}
+{"command": ":SOUR1:VOLT?", "direction": "QUERY", "response": "4.756954E-01", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.346809+00:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "direction": "QUERY", "response": "0.000000E+00", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.352095+00:00"}
+{"command": ":SYST:ERR?", "direction": "QUERY", "response": "0,\"No error\"", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.356359+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.361817+00:00"}
+{"command": ":OUTP1 ON", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.361817+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "ON", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.382011+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.681282+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:18.701708+00:00"}
+{"command": ":OUTP1 OFF", "direction": "TX", "response": null, "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:21.554761+00:00"}
+{"command": ":OUTP1?", "direction": "QUERY", "response": "OFF", "source_phase": "R3_012", "timestamp_utc": "2026-07-29T17:01:21.560792+00:00"}

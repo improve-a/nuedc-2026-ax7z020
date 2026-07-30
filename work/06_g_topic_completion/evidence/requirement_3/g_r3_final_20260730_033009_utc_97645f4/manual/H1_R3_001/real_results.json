@@ -1,0 +1,408 @@
+{
+  "schema": "g-requirement-3-real-results-v1",
+  "product_identity": {
+    "repo_root": "D:\\FPGA\\AX7Z020_g_requirement_3",
+    "branch": "",
+    "head": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+    "tree": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+    "clean": true
+  },
+  "selected_case_ids": [
+    "R3_001"
+  ],
+  "adc_precheck_executed": false,
+  "results": [
+    {
+      "stage": "FORMAL",
+      "case_id": "R3_001",
+      "baseline": {
+        "capture_id": 1191182338,
+        "frame_id": 2,
+        "config_version": 2,
+        "f1_hz": 10000.07,
+        "upp_mv": 50.02,
+        "urms_mv": 16.461,
+        "algorithm_elapsed_ms": 60.445,
+        "components": [
+          {
+            "harmonic": 1,
+            "frequency_hz": 10000.07,
+            "peak_mv": 20.342,
+            "phase_rad": 0.496589
+          },
+          {
+            "harmonic": 3,
+            "frequency_hz": 30000.21,
+            "peak_mv": 10.116,
+            "phase_rad": 2.146016
+          },
+          {
+            "harmonic": 4,
+            "frequency_hz": 40000.28,
+            "peak_mv": 5.083,
+            "phase_rad": 0.935673
+          }
+        ],
+        "response_time_ms": 203.00000000861473,
+        "numeric_done_monotonic_s": 137005.578,
+        "display_done_monotonic_s": 137005.703,
+        "display_done_event": "G_COMMAND_PASS command=MEASURE",
+        "dma_error": 0,
+        "timeout": 0,
+        "fatal": 0,
+        "drop": 0,
+        "overflow": 0,
+        "raw_lines": [
+          "G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1",
+          "G_RESULT capture_id=1191182338 frame_id=2 config_version=2 calibrated=1 f1_hz=10000.070 upp=41.885 urms_sample=15.420 urms_model=15.392 components=3 elapsed_ms=60.445 status=CALIBRATED dc_code=6.842363 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.020 urms_mv=16.461",
+          "G_COMPONENT capture_id=1191182338 h=1 frequency_hz=10000.070 peak=17.042 phase_rad=0.496589 unit=codepk peak_mv=20.342 correction=1.0019459218 cal_valid=1",
+          "G_COMPONENT capture_id=1191182338 h=3 frequency_hz=30000.210 peak=8.464 phase_rad=2.146016 unit=codepk peak_mv=10.116 correction=1.0032912228 cal_valid=1",
+          "G_COMPONENT capture_id=1191182338 h=4 frequency_hz=40000.280 peak=4.259 phase_rad=0.935673 unit=codepk peak_mv=5.083 correction=1.0018543131 cal_valid=1",
+          "G_COMMAND_PASS command=MEASURE"
+        ]
+      },
+      "interference": {
+        "capture_id": 1191182339,
+        "frame_id": 3,
+        "config_version": 3,
+        "f1_hz": 9999.673,
+        "upp_mv": 50.169,
+        "urms_mv": 16.513,
+        "algorithm_elapsed_ms": 60.42,
+        "components": [
+          {
+            "harmonic": 1,
+            "frequency_hz": 9999.673,
+            "peak_mv": 20.39,
+            "phase_rad": 3.043931
+          },
+          {
+            "harmonic": 3,
+            "frequency_hz": 29999.018,
+            "peak_mv": 10.181,
+            "phase_rad": -2.783984
+          },
+          {
+            "harmonic": 4,
+            "frequency_hz": 39998.69,
+            "peak_mv": 5.098,
+            "phase_rad": -1.446381
+          }
+        ],
+        "response_time_ms": 187.0000000053551,
+        "numeric_done_monotonic_s": 137008.734,
+        "display_done_monotonic_s": 137008.843,
+        "display_done_event": "G_COMMAND_PASS command=MEASURE",
+        "dma_error": 0,
+        "timeout": 0,
+        "fatal": 0,
+        "drop": 0,
+        "overflow": 0,
+        "raw_lines": [
+          "G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1",
+          "G_RESULT capture_id=1191182339 frame_id=3 config_version=3 calibrated=1 f1_hz=9999.673 upp=42.010 urms_sample=15.347 urms_model=15.410 components=3 elapsed_ms=60.420 status=CALIBRATED dc_code=6.793470 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.169 urms_mv=16.513",
+          "G_COMPONENT capture_id=1191182339 h=1 frequency_hz=9999.673 peak=17.082 phase_rad=3.043931 unit=codepk peak_mv=20.390 correction=1.0019459023 cal_valid=1",
+          "G_COMPONENT capture_id=1191182339 h=3 frequency_hz=29999.018 peak=8.518 phase_rad=-2.783984 unit=codepk peak_mv=10.181 correction=1.0032913941 cal_valid=1",
+          "G_COMPONENT capture_id=1191182339 h=4 frequency_hz=39998.690 peak=4.271 phase_rad=-1.446381 unit=codepk peak_mv=5.098 correction=1.0018545415 cal_valid=1",
+          "G_COMMAND_PASS command=MEASURE"
+        ]
+      },
+      "evaluation": {
+        "case_id": "R3_001",
+        "upp_abs_error_mv": 0.16900300605566088,
+        "urms_abs_error_mv": 0.043892275000747105,
+        "f1_abs_error_hz": 0.32699999999931606,
+        "component_peak_abs_error_mv": {
+          "1": 0.060092057168390056,
+          "3": 0.016046028584193905,
+          "4": 0.015523014292097237
+        },
+        "max_component_peak_abs_error_mv": 0.060092057168390056,
+        "response_time_ms": 187.0000000053551,
+        "official_checks": {
+          "upp": true,
+          "urms": true,
+          "f1": true,
+          "components": true,
+          "response_time": true,
+          "errors_zero": true
+        },
+        "official_verdict": "PASS",
+        "interference_delta": {
+          "Delta_Upp_mv": 0.1489999999999938,
+          "Delta_Urms_mv": 0.052000000000003155,
+          "Delta_f1_hz": -0.396999999999025,
+          "Delta_component_peak_mv": {
+            "1": 0.04800000000000182,
+            "3": 0.0649999999999995,
+            "4": 0.01499999999999968
+          }
+        },
+        "engineering_delta_verdict": "R3_INTERFERENCE_DELTA_ENGINEERING_PASS"
+      },
+      "baseline_evaluation": {
+        "case_id": "R3_001",
+        "upp_abs_error_mv": 0.020003006055667072,
+        "urms_abs_error_mv": 0.00810772499925605,
+        "f1_abs_error_hz": 0.06999999999970896,
+        "component_peak_abs_error_mv": {
+          "1": 0.012092057168388237,
+          "3": 0.0489539714158056,
+          "4": 0.0005230142920975567
+        },
+        "max_component_peak_abs_error_mv": 0.0489539714158056,
+        "response_time_ms": 203.00000000861473,
+        "official_checks": {
+          "upp": true,
+          "urms": true,
+          "f1": true,
+          "components": true,
+          "response_time": true,
+          "errors_zero": true
+        },
+        "official_verdict": "PASS",
+        "interference_delta": null,
+        "engineering_delta_verdict": null
+      },
+      "baseline_readback": {
+        "points_readback": 16384,
+        "function_readback_raw": "USER",
+        "function_readback": "USER",
+        "function_arb_mode_verified": true,
+        "repetition_frequency_hz_readback_raw": "1.000000E+04",
+        "repetition_frequency_hz_readback": 10000.0,
+        "repetition_frequency_resolution_hz": 0.01,
+        "repetition_frequency_epsilon_hz": 7.275957614183426e-12,
+        "repetition_frequency_tolerance_hz": 0.005000000007275958,
+        "repetition_frequency_error_hz": 0.0,
+        "actual_sample_rate_hz_readback": 163840000.0,
+        "actual_sample_rate_error_hz": 0.0,
+        "actual_sample_rate_tolerance_hz": 81.92000011920929,
+        "samples_per_highest_tone_readback": 163.84,
+        "phase_closure_error_rad": 2.842170943040401e-14,
+        "quantized_phase_closure_error_lsb": 0,
+        "waveform_sha256": "336c90c04a98a81cb95fd008a0a9a20555b102c692d2f76db839b7b8c5b10670",
+        "waveform_contract_hash_match": true,
+        "interpolation_readback": "LINEAR",
+        "vpp_readback": 0.2624428,
+        "offset_v_readback": 0.0,
+        "scpi_error": "0,\"No error\""
+      },
+      "interference_readback": {
+        "points_readback": 16384,
+        "function_readback_raw": "USER",
+        "function_readback": "USER",
+        "function_arb_mode_verified": true,
+        "repetition_frequency_hz_readback_raw": "1.000000E+04",
+        "repetition_frequency_hz_readback": 10000.0,
+        "repetition_frequency_resolution_hz": 0.01,
+        "repetition_frequency_epsilon_hz": 7.275957614183426e-12,
+        "repetition_frequency_tolerance_hz": 0.005000000007275958,
+        "repetition_frequency_error_hz": 0.0,
+        "actual_sample_rate_hz_readback": 163840000.0,
+        "actual_sample_rate_error_hz": 0.0,
+        "actual_sample_rate_tolerance_hz": 81.92000011920929,
+        "samples_per_highest_tone_readback": 163.84,
+        "phase_closure_error_rad": 2.842170943040401e-14,
+        "quantized_phase_closure_error_lsb": 0,
+        "waveform_sha256": "a1ef597f507b0f31f8a6d8efe338a771b57b5af6b2567207f5dfb7ce778e5a26",
+        "waveform_contract_hash_match": true,
+        "interpolation_readback": "LINEAR",
+        "vpp_readback": 0.2624428,
+        "offset_v_readback": 0.0,
+        "scpi_error": "0,\"No error\""
+      },
+      "baseline_frames": {
+        "raw_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\baseline\\raw_dma_s32le.bin",
+        "raw_sha256": "849891218256ec2bf6a04af036ff6405424ac90818503fccbbb89cec76ec0e0b",
+        "raw_min_code": -13,
+        "raw_max_code": 35,
+        "filtered_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\baseline\\filtered_dma_s32le.bin",
+        "filtered_sha256": "f4bdd5c2415955f9c6046e129a6ce3f9fa9544f99fa6c79925622d24aa11507b",
+        "filtered_min_code": -11,
+        "filtered_max_code": 33,
+        "xsct_stdout": "",
+        "raw_safety": {
+          "raw_min_code": -13,
+          "raw_max_code": 35,
+          "negative_headroom_codes": 1779,
+          "positive_headroom_codes": 1756,
+          "errors": {
+            "dma": 0,
+            "timeout": 0,
+            "fatal": 0,
+            "drop": 0,
+            "overflow": 0
+          },
+          "verdict": "PASS"
+        }
+      },
+      "interference_frames": {
+        "raw_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\interference_trial_1\\raw_dma_s32le.bin",
+        "raw_sha256": "cab4e1ac8ff0ac8a94f0b58b9e44bc143750aca36e0fbe93844f8833ac3e05fb",
+        "raw_min_code": -96,
+        "raw_max_code": 118,
+        "filtered_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\interference_trial_1\\filtered_dma_s32le.bin",
+        "filtered_sha256": "e551d7c240fea7be7cea7bda6d2291921dbe58dbf0294fe077097f2801d067f8",
+        "filtered_min_code": -12,
+        "filtered_max_code": 33,
+        "xsct_stdout": "",
+        "raw_safety": {
+          "raw_min_code": -96,
+          "raw_max_code": 118,
+          "negative_headroom_codes": 1696,
+          "positive_headroom_codes": 1673,
+          "errors": {
+            "dma": 0,
+            "timeout": 0,
+            "fatal": 0,
+            "drop": 0,
+            "overflow": 0
+          },
+          "verdict": "PASS"
+        }
+      },
+      "trials": [
+        {
+          "trial_number": 1,
+          "trial_kind": "FIRST_TRIAL",
+          "measurement": {
+            "capture_id": 1191182339,
+            "frame_id": 3,
+            "config_version": 3,
+            "f1_hz": 9999.673,
+            "upp_mv": 50.169,
+            "urms_mv": 16.513,
+            "algorithm_elapsed_ms": 60.42,
+            "components": [
+              {
+                "harmonic": 1,
+                "frequency_hz": 9999.673,
+                "peak_mv": 20.39,
+                "phase_rad": 3.043931
+              },
+              {
+                "harmonic": 3,
+                "frequency_hz": 29999.018,
+                "peak_mv": 10.181,
+                "phase_rad": -2.783984
+              },
+              {
+                "harmonic": 4,
+                "frequency_hz": 39998.69,
+                "peak_mv": 5.098,
+                "phase_rad": -1.446381
+              }
+            ],
+            "response_time_ms": 187.0000000053551,
+            "numeric_done_monotonic_s": 137008.734,
+            "display_done_monotonic_s": 137008.843,
+            "display_done_event": "G_COMMAND_PASS command=MEASURE",
+            "dma_error": 0,
+            "timeout": 0,
+            "fatal": 0,
+            "drop": 0,
+            "overflow": 0,
+            "raw_lines": [
+              "G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1",
+              "G_RESULT capture_id=1191182339 frame_id=3 config_version=3 calibrated=1 f1_hz=9999.673 upp=42.010 urms_sample=15.347 urms_model=15.410 components=3 elapsed_ms=60.420 status=CALIBRATED dc_code=6.793470 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.169 urms_mv=16.513",
+              "G_COMPONENT capture_id=1191182339 h=1 frequency_hz=9999.673 peak=17.082 phase_rad=3.043931 unit=codepk peak_mv=20.390 correction=1.0019459023 cal_valid=1",
+              "G_COMPONENT capture_id=1191182339 h=3 frequency_hz=29999.018 peak=8.518 phase_rad=-2.783984 unit=codepk peak_mv=10.181 correction=1.0032913941 cal_valid=1",
+              "G_COMPONENT capture_id=1191182339 h=4 frequency_hz=39998.690 peak=4.271 phase_rad=-1.446381 unit=codepk peak_mv=5.098 correction=1.0018545415 cal_valid=1",
+              "G_COMMAND_PASS command=MEASURE"
+            ]
+          },
+          "evaluation": {
+            "case_id": "R3_001",
+            "upp_abs_error_mv": 0.16900300605566088,
+            "urms_abs_error_mv": 0.043892275000747105,
+            "f1_abs_error_hz": 0.32699999999931606,
+            "component_peak_abs_error_mv": {
+              "1": 0.060092057168390056,
+              "3": 0.016046028584193905,
+              "4": 0.015523014292097237
+            },
+            "max_component_peak_abs_error_mv": 0.060092057168390056,
+            "response_time_ms": 187.0000000053551,
+            "official_checks": {
+              "upp": true,
+              "urms": true,
+              "f1": true,
+              "components": true,
+              "response_time": true,
+              "errors_zero": true
+            },
+            "official_verdict": "PASS",
+            "interference_delta": {
+              "Delta_Upp_mv": 0.1489999999999938,
+              "Delta_Urms_mv": 0.052000000000003155,
+              "Delta_f1_hz": -0.396999999999025,
+              "Delta_component_peak_mv": {
+                "1": 0.04800000000000182,
+                "3": 0.0649999999999995,
+                "4": 0.01499999999999968
+              }
+            },
+            "engineering_delta_verdict": "R3_INTERFERENCE_DELTA_ENGINEERING_PASS"
+          },
+          "generator_readback": {
+            "points_readback": 16384,
+            "function_readback_raw": "USER",
+            "function_readback": "USER",
+            "function_arb_mode_verified": true,
+            "repetition_frequency_hz_readback_raw": "1.000000E+04",
+            "repetition_frequency_hz_readback": 10000.0,
+            "repetition_frequency_resolution_hz": 0.01,
+            "repetition_frequency_epsilon_hz": 7.275957614183426e-12,
+            "repetition_frequency_tolerance_hz": 0.005000000007275958,
+            "repetition_frequency_error_hz": 0.0,
+            "actual_sample_rate_hz_readback": 163840000.0,
+            "actual_sample_rate_error_hz": 0.0,
+            "actual_sample_rate_tolerance_hz": 81.92000011920929,
+            "samples_per_highest_tone_readback": 163.84,
+            "phase_closure_error_rad": 2.842170943040401e-14,
+            "quantized_phase_closure_error_lsb": 0,
+            "waveform_sha256": "a1ef597f507b0f31f8a6d8efe338a771b57b5af6b2567207f5dfb7ce778e5a26",
+            "waveform_contract_hash_match": true,
+            "interpolation_readback": "LINEAR",
+            "vpp_readback": 0.2624428,
+            "offset_v_readback": 0.0,
+            "scpi_error": "0,\"No error\""
+          },
+          "frames": {
+            "raw_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\interference_trial_1\\raw_dma_s32le.bin",
+            "raw_sha256": "cab4e1ac8ff0ac8a94f0b58b9e44bc143750aca36e0fbe93844f8833ac3e05fb",
+            "raw_min_code": -96,
+            "raw_max_code": 118,
+            "filtered_path": "D:\\FPGA\\AX7Z020_g_requirement_3_manual_20260730\\02_H1_R3_001\\R3_001\\interference_trial_1\\filtered_dma_s32le.bin",
+            "filtered_sha256": "e551d7c240fea7be7cea7bda6d2291921dbe58dbf0294fe077097f2801d067f8",
+            "filtered_min_code": -12,
+            "filtered_max_code": 33,
+            "xsct_stdout": "",
+            "raw_safety": {
+              "raw_min_code": -96,
+              "raw_max_code": 118,
+              "negative_headroom_codes": 1696,
+              "positive_headroom_codes": 1673,
+              "errors": {
+                "dma": 0,
+                "timeout": 0,
+                "fatal": 0,
+                "drop": 0,
+                "overflow": 0
+              },
+              "verdict": "PASS"
+            }
+          }
+        }
+      ],
+      "first_trial_verdict": "PASS",
+      "trial_count": 1,
+      "pass_count": 1,
+      "numeric_retest_count": 0,
+      "stability_warning": false,
+      "final_verdict": "PASS"
+    }
+  ],
+  "complete": true
+}

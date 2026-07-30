@@ -1,0 +1,285 @@
+{
+  "schema": "g-requirement-3-dryrun-manifest-v1",
+  "created_utc": "2026-07-30T03:31:34.433457+00:00",
+  "status": "G_REQUIREMENT_3_PHYSICAL_ACCEPTANCE_PASS",
+  "identities": {
+    "tool_sha256": "d772f889072cbb92e6b3fa4f20eb4d390e184c1508f9d02c3292e9d769ef6c19",
+    "runner_sha256": "cfbdc934071f979e644a654718c1b6c755472e08dad9e08697b6656fe81098cd",
+    "matrix_sha256": "a5e79cb85e92e551e332e58cc05ae131864d010cfc45d8fa321b924fea5c71e1",
+    "awg_capability_sha256": "1a6f442ccc68fc73817871e07b2a2bb42ef7620ed747a35d557b8adb3cbb5c90",
+    "adc_safety_sha256": "33cc00e062820f2383e6c4c1d6f9a20459ebced084d9b5ce2f4c2da71e244506",
+    "diagnostic_audit_sha256": "82f821f5dac5f3158b1a7a13ac3928c99a952b5767129f410345f536f58cd011",
+    "thresholds_sha256": "681d03e5e7bcdd0c60545cd1fa8eab06dc0e1db5604506d1f22aee1bc9535fbc",
+    "fixed_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "calibration_version": "DGSET-700AE106",
+    "calibration_crc32": "AB6EB214",
+    "R3_PRODUCT_SOURCE_COMMIT": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+    "R3_product_tree": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+    "fixed_bit_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+    "fixed_hdf_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+    "CALIBRATION_VERSION": "DGSET-700AE106",
+    "CALIBRATION_CRC32": "AB6EB214"
+  },
+  "files": [
+    {
+      "relative_path": "adc_precheck_results.json",
+      "bytes": 8985,
+      "sha256": "59795265c1f684e44eaec0f81334359f375072f706d244ffff58e42ad49bd1ca"
+    },
+    {
+      "relative_path": "baseline_vs_interference.csv",
+      "bytes": 2227,
+      "sha256": "9e5f62e9e2a65808a8c3f1fd9b94e7ea38fc5fc04cb113a4f3adaf0bae4285cf"
+    },
+    {
+      "relative_path": "case_results.csv",
+      "bytes": 11992,
+      "sha256": "097c3ed315ced365e244f285805cb2723aa5ed373dbb343e1cd8f3f58770661d"
+    },
+    {
+      "relative_path": "component_results.csv",
+      "bytes": 2738,
+      "sha256": "5ea5a3810878a343d51d1038de9a9e93a8ba4589e4f81f8c4b06ae53c080aada"
+    },
+    {
+      "relative_path": "events.jsonl",
+      "bytes": 14790,
+      "sha256": "9aed13ce4dbea778ae0c3407a6f92b168312546b7f81cfd50d3382764c385c49"
+    },
+    {
+      "relative_path": "first_trial_and_retest.csv",
+      "bytes": 1391,
+      "sha256": "4865fe14cf6cb34a3f35feb57d82a6d645975c607326e015890e2e395e6531ff"
+    },
+    {
+      "relative_path": "interference_suppression.csv",
+      "bytes": 1910,
+      "sha256": "8e8e5568139b59da27cc04606233ae012c3284f9f52fb26c8034de0667706ac4"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/events.jsonl",
+      "bytes": 952,
+      "sha256": "b2496e3ffc918188a473bbfc5e1fe2a2bdd9c724790650deb354d6410ddb5240"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/manual_acceptance.jsonl",
+      "bytes": 915,
+      "sha256": "b0928d23b441642fa1a15f138a658fcae02eb78ed77543ab435af9b5e52bb4f4"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/manual_presentation_stdout.log",
+      "bytes": 148,
+      "sha256": "1de3a40c01c1128a738d3e63b2698c2ffb3c827511fe5f796ed8e781d013f939"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/photos/H1_reference_simulation.png",
+      "bytes": 30317,
+      "sha256": "9388365f1de46d3b883e4495d45c446b339ca2f83e1354477678d1dcd2b42933"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/photos/H1_spectrum_page.jpg",
+      "bytes": 132163,
+      "sha256": "9b8266fe0ec864c94014315485c6e5502fd55a0bd5a96811bc18c5d41ef5b247"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/photos/H1_time_page.jpg",
+      "bytes": 119000,
+      "sha256": "ab49c8e4b17286a4ce92dfa5829dba01885e38a2f8b779cc55532c68a6c51eb2"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/R3_001/baseline/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "f4bdd5c2415955f9c6046e129a6ce3f9fa9544f99fa6c79925622d24aa11507b"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/R3_001/baseline/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "849891218256ec2bf6a04af036ff6405424ac90818503fccbbb89cec76ec0e0b"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/R3_001/interference_trial_1/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "e551d7c240fea7be7cea7bda6d2291921dbe58dbf0294fe077097f2801d067f8"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/R3_001/interference_trial_1/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "cab4e1ac8ff0ac8a94f0b58b9e44bc143750aca36e0fbe93844f8833ac3e05fb"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/real_results.json",
+      "bytes": 17239,
+      "sha256": "9337e37ddbdc220e43f895516d2a75598e22b3ed337496e254fa6f3e227a7823"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/scpi.jsonl",
+      "bytes": 6490,
+      "sha256": "e1fd2a4b9680273ed4d1c3852469f5f449198c3dbfd7e8af13e05f1aa1e0a504"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/uart.log",
+      "bytes": 2176,
+      "sha256": "8e4d742755a6c2bde57a59039428d6965d7ad26166810538f84b53299ca3af09"
+    },
+    {
+      "relative_path": "manual/H1_R3_001/waveform_contracts.json",
+      "bytes": 3278,
+      "sha256": "97fbc513eb77d5fc9e6a3eb7f1913fe143f5c0524190fe633f86a343f4c10f0c"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/events.jsonl",
+      "bytes": 952,
+      "sha256": "a947693504097bf57fd382824d83aa305e7ce48227457d1fb11193bc8071c902"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/manual_acceptance.jsonl",
+      "bytes": 1005,
+      "sha256": "0cefe7c6ac52dc1657187f914caa370699e1f30ea0108af1da6363a426622699"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/manual_presentation_stdout.log",
+      "bytes": 148,
+      "sha256": "e35557aa75a36a383d0018b336e6b1bbdccad57cab86402e86d841943566d63c"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/photos/H2_DG4162_settings.jpg",
+      "bytes": 183702,
+      "sha256": "84e050473071dc429aad0322228d7d0e5c671dab084aa1875b7ae5c4d0918a87"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/photos/H2_spectrum_page.jpg",
+      "bytes": 129045,
+      "sha256": "6ad591efbf8d4bb25222e5e08b89cacd71fad57742d113c2bb4427c24cc22178"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/photos/H2_time_page.jpg",
+      "bytes": 131531,
+      "sha256": "0b8c2bdf7de9721da4f12553bbea7e719ef68106a8d08f959726df9438a4f9c2"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/R3_007/baseline/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "81657e075c69f80be76fc2e69d84bb6a8e53076f348bc64208ab186e7c8ae142"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/R3_007/baseline/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "4f42dd95e9b1cf4af152aa574451bb762e4469188fa21e7c3f1227e8c32c9a2d"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/R3_007/interference_trial_1/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "6fa4f23480f8c8bf05cee10984909d819683b027628e1e3c886c5c49e194fd44"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/R3_007/interference_trial_1/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "f58aebc13d5d904edc65c90bf46df3d78a28a35ee106461ad67b02e6aeb9942d"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/real_results.json",
+      "bytes": 17245,
+      "sha256": "3a086c7ee9e196837c18956693cc4d72b22855ea476bc188540c025f84cae600"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/scpi.jsonl",
+      "bytes": 6490,
+      "sha256": "0ec887ee8627081244fd22c87fea1f4a1327fe6b3000353925c30214ba2f9bd9"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/uart.log",
+      "bytes": 2188,
+      "sha256": "7eacddbfda5cfded4eb908316a89da7d60aa4bc213e1113728b027fb5d6c3fbd"
+    },
+    {
+      "relative_path": "manual/H2_R3_007/waveform_contracts.json",
+      "bytes": 3275,
+      "sha256": "ba92e1ab5d098fcd4981bf6d561691de7bce89dc9b22ee5d50d02df2b5e90428"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/events.jsonl",
+      "bytes": 952,
+      "sha256": "63a513d68f582da69270ec4ea3e2da51e6ec2a60ace8528370949eab1d69b130"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/manual_acceptance.jsonl",
+      "bytes": 980,
+      "sha256": "f7fcb79f42c5d23a591e195f92b3be0ae4060f83cbfa2055cfcd17d03853be58"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/manual_presentation_stdout.log",
+      "bytes": 148,
+      "sha256": "6e3d891dc23a1205d75c3c9c33e17d3bd213f4fa4b5a314bc44bf314a1f2f03d"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/photos/H3_spectrum_page.jpg",
+      "bytes": 131977,
+      "sha256": "146d9c2c5414cb8ae6508b3160df5aa9454bf82dad7be7a0415ac08583c19f67"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/photos/H3_time_page.jpg",
+      "bytes": 127375,
+      "sha256": "7ff91329cee23038884170a72a6bb3f6adfbbaacd2a1bfa80eead9d74980f051"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/R3_004/baseline/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "e4576f5e1a7a1f70934a08799e19e59aa56e1ec345ceab0c34623a19a5bc69ab"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/R3_004/baseline/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "46c1369c4029055822c1189441a01e79bdc84a8628255719e91cf0f703ff8c77"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/R3_004/interference_trial_1/filtered_dma_s32le.bin",
+      "bytes": 32768,
+      "sha256": "28d3395362b968baf3aa2e9230f36a34606acd9c726ab997c3fcfd9cc7329efd"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/R3_004/interference_trial_1/raw_dma_s32le.bin",
+      "bytes": 656640,
+      "sha256": "e44b11329471c39791899151ff9ed05bb4b78c1c6cb5bb10bc649542d8da49e6"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/real_results.json",
+      "bytes": 17356,
+      "sha256": "925c4b605568f2e9bc328fc3ff9232cbaa0ccd847651fb5eca01e8ce4a123d65"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/scpi.jsonl",
+      "bytes": 6490,
+      "sha256": "ce3474c66a6e6fa49878142d4b50d232d85bff2a22bb248735d7b8766a12ff0e"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/uart.log",
+      "bytes": 2199,
+      "sha256": "879d1c8554ef1bfa8c49792e830b81b315512c0be4a5218f6970f4d28731dd97"
+    },
+    {
+      "relative_path": "manual/H3_R3_004/waveform_contracts.json",
+      "bytes": 3286,
+      "sha256": "8cfd8ca8ad2a0a291d7f41809462da407b1f8380c0039cede0a68ec442c4b3ce"
+    },
+    {
+      "relative_path": "scpi.jsonl",
+      "bytes": 101391,
+      "sha256": "b855fbb6b9c326a89da5a22b6ff432c34fdba879a82c77098795ce2d47c10831"
+    },
+    {
+      "relative_path": "summary.json",
+      "bytes": 1712,
+      "sha256": "c6ca5346b7c523d5ef423fe5229014db349361849bf9d4e3dd9860181b0ea2c4"
+    },
+    {
+      "relative_path": "uart.log",
+      "bytes": 28217,
+      "sha256": "63db3d8f1326c688541eb776fbbd78329bfb87739392d45b2547ad6082a85853"
+    },
+    {
+      "relative_path": "waveform_contracts.json",
+      "bytes": 38852,
+      "sha256": "980dc278a5a4f4ecb9f4dfd8c71afad5bcfe993704136f878b735ba85fc075d2"
+    }
+  ]
+}
