@@ -70,6 +70,8 @@ set vdma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_vdma:6.3 axi_vdma_disp
 set_property -dict [list CONFIG.c_include_mm2s_dre {1} CONFIG.c_include_s2mm {0} CONFIG.c_m_axis_mm2s_tdata_width {24} \
     CONFIG.c_mm2s_genlock_mode {1} CONFIG.c_mm2s_linebuffer_depth {4096} CONFIG.c_mm2s_max_burst_length {16} CONFIG.c_num_fstores {2}] $vdma
 set dynclk [create_bd_cell -type ip -vlnv digilentinc.com:ip:axi_dynclk:1.0 axi_dynclk_0]
+set video_clk_buf [create_bd_cell -type module -reference g_video_clock_buffer g_video_clock_buffer_0]
+set hdmi_clk [create_bd_cell -type module -reference hdmi_fixed_clock hdmi_fixed_clock_0]
 set vtc [create_bd_cell -type ip -vlnv xilinx.com:ip:v_tc:6.1 v_tc_0]
 set_property -dict [list CONFIG.enable_detection {false} CONFIG.horizontal_blank_generation {true} CONFIG.vertical_blank_generation {true}] $vtc
 set vout [create_bd_cell -type ip -vlnv xilinx.com:ip:v_axi4s_vid_out:4.0 v_axi4s_vid_out_0]
@@ -137,9 +139,12 @@ connect_bd_intf_net [get_bd_intf_pins $hp1/M00_AXI] [get_bd_intf_pins $ps/S_AXI_
 connect_bd_intf_net [get_bd_intf_pins $vdma/M_AXIS_MM2S] [get_bd_intf_pins $vout/video_in]
 connect_bd_intf_net [get_bd_intf_pins $vtc/vtiming_out] [get_bd_intf_pins $vout/vtiming_in]
 connect_bd_intf_net [get_bd_intf_pins $vout/vid_io_out] [get_bd_intf_pins $dvi/RGB]
-connect_bd_net [get_bd_pins $dynclk/LOCKED_O] [get_bd_pins $dvi/aRst_n]
-connect_bd_net [get_bd_pins $dynclk/PXL_CLK_5X_O] [get_bd_pins $dvi/SerialClk]
-connect_bd_net [get_bd_pins $dynclk/PXL_CLK_O] [get_bd_pins $dvi/PixelClk] [get_bd_pins $vout/vid_io_out_clk] [get_bd_pins $vtc/clk]
+# Keep axi_dynclk and its register map so the accepted PS ELF retains the
+# original hardware contract.  Its outputs are deliberately not used by the
+# video path: the fixed source supplies exact CEA-861 74.25/371.25 MHz clocks.
+connect_bd_net [get_bd_pins $hdmi_clk/locked_o] [get_bd_pins $dvi/aRst_n]
+connect_bd_net [get_bd_pins $hdmi_clk/serial_clk_o] [get_bd_pins $dvi/SerialClk]
+connect_bd_net [get_bd_pins $hdmi_clk/pixel_clk_o] [get_bd_pins $dvi/PixelClk] [get_bd_pins $vout/vid_io_out_clk] [get_bd_pins $vtc/clk]
 
 # GP0 register map.
 set controls [list $m2ip $m3ip $dma_raw $m4ip $dma_filter $dma_fft $vdma $dynclk $vtc $keys]
@@ -175,13 +180,17 @@ for {set i 0} {$i < 10} {incr i} {lappend pins50 $gp/M0${i}_ACLK $gp/M0${i}_ARES
 foreach pin [list $hp0/S00_ACLK $hp0/S01_ACLK $hp0/S02_ACLK] {lappend pins50 $pin}
 foreach pin $pins50 {if {[string match *ARESETN $pin]} {continue}; connect_bd_net $f50 [get_bd_pins $pin]}
 
-# 100 MHz independent video memory/stream domain.
-set f100 [get_bd_pins $ps/FCLK_CLK1]
+# 100 MHz independent video memory/stream domain.  Explicitly buffer FCLK1 so
+# VDMA, the video FIFO and the fixed HDMI MMCM share one low-skew clock tree.
+set f100_raw [get_bd_pins $ps/FCLK_CLK1]
+connect_bd_net $f100_raw [get_bd_pins $video_clk_buf/clk_i]
+set f100 [get_bd_pins $video_clk_buf/clk_o]
 foreach pin [list $ps/S_AXI_HP1_ACLK $hp1/ACLK $hp1/S00_ACLK $hp1/M00_ACLK $vdma/m_axi_mm2s_aclk $vdma/m_axis_mm2s_aclk $vout/aclk $rst100/slowest_sync_clk] {
     connect_bd_net $f100 [get_bd_pins $pin]
 }
+connect_bd_net $f100 [get_bd_pins $hdmi_clk/clk_100m_i]
 
-connect_bd_net [get_bd_pins $ps/FCLK_RESET0_N] [get_bd_pins $inv/resetn_in]
+connect_bd_net [get_bd_pins $ps/FCLK_RESET0_N] [get_bd_pins $inv/resetn_in] [get_bd_pins $hdmi_clk/resetn_i]
 connect_bd_net [get_bd_pins $inv/reset_out] [get_bd_pins $rst50/ext_reset_in] [get_bd_pins $rst100/ext_reset_in]
 connect_bd_net [get_bd_pins $c0/dout] [get_bd_pins $rst50/aux_reset_in] [get_bd_pins $rst50/mb_debug_sys_rst] [get_bd_pins $rst100/aux_reset_in] [get_bd_pins $rst100/mb_debug_sys_rst]
 connect_bd_net [get_bd_pins $c1/dout] [get_bd_pins $rst50/dcm_locked] [get_bd_pins $rst100/dcm_locked]

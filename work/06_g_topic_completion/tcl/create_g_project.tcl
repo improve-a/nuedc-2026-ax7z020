@@ -12,10 +12,14 @@ update_ip_catalog
 add_files -norecurse [list \
     [file join $repo work 02_m2_dma_ddr rtl reset_request_inverter.sv] \
     [file join $g rtl g_fir_input_adapter.sv] [file join $g rtl g_fir_output_fanout.sv] \
-    [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv]]
+    [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv] \
+    [file join $repo work 07_hdmi_7inch_debug rtl hdmi_fixed_clock.v] \
+    [file join $repo work 07_hdmi_7inch_debug rtl g_video_clock_buffer.v]]
 foreach file [list [file join $repo work 02_m2_dma_ddr rtl reset_request_inverter.sv] \
     [file join $g rtl g_fir_input_adapter.sv] [file join $g rtl g_fir_output_fanout.sv] \
-    [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv]] {
+    [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv] \
+    [file join $repo work 07_hdmi_7inch_debug rtl hdmi_fixed_clock.v] \
+    [file join $repo work 07_hdmi_7inch_debug rtl g_video_clock_buffer.v]] {
     set_property file_type Verilog [get_files $file]
 }
 add_files -fileset constrs_1 -norecurse [file join $repo work 03_m3_an9238_acquisition xdc m3_an9238_ad1.xdc]

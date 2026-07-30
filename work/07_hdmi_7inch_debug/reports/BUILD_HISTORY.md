@@ -13,3 +13,7 @@
 8. 2026-07-30 14:34:26（Asia/Shanghai），用户在 7 寸屏上观察并回复“彩条正常”。标准 1280×720@60 Hz 最小彩条链人工可见验收通过；不再构建 800×600 回退版本。
 
 当前人工状态：`HDMI_7INCH_COLORBAR_PASS`。该结论仅覆盖最小彩条链，实际 G 题显示链仍需在同一精确时钟方案下单独验证。
+
+9. G 题实际链第一次集成尝试将 `axi_dynclk` 参考时钟改为 100 MHz；综合虽完成，但旧动态时钟 IP 的静态 MMCM 参数会形成 2 GHz VCO Critical Warning。该实现进程被精确终止，未生成或下载测试镜像。
+10. 第二次集成尝试恢复 `axi_dynclk` 原 50 MHz 参考并保持其 AXI/软件合同不变；固定 HDMI 时钟单独使用 FCLK1=100 MHz。布线后 WNS=-0.675 ns，失败路径来自未缓冲 FCLK1 的高扇出时钟偏差。构建门禁判 FAIL，未下载。
+11. 第三次集成尝试在 FCLK1 后加入显式单一 BUFG，统一驱动 VDMA、视频 FIFO 与固定 HDMI MMCM。2026-07-30 15:32（Asia/Shanghai）完整构建通过：WNS=2.163 ns、WHS=0.007 ns、DRC Error=0、Critical Warning=0。实际时钟报告为像素周期 13.468 ns（74.25 MHz）、TMDS 串行周期 2.694 ns（371.25 MHz）；BIT SHA-256=`c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a`，HDF SHA-256=`dc1f38e5f4246d712812aba91594169ae5a59f8d6e85ab82fea764bc73c1b688`。此记录形成时尚未下载。
