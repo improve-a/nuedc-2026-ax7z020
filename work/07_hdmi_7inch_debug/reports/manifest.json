@@ -1,0 +1,73 @@
+{
+  "schema": "ax7z020-hdmi-7inch-debug-v1",
+  "created_utc": "2026-07-30T06:30:19.6955635Z",
+  "branch": "codex/hdmi-7inch-compat-debug",
+  "baseline_commit": "f5becbdfc1fb9115ea74b28651677b9b45653a64",
+  "baseline_tree": "2dce7a5fb70124ee40caa0f0e833375464e570e3",
+  "scope": "isolated HDMI compatibility diagnosis only",
+  "accepted_g_topic_artifacts_modified": false,
+  "measurement_algorithm_modified": false,
+  "adc_path_modified": false,
+  "calibration_modified": false,
+  "qspi_or_flash_written": false,
+  "load_mode": "JTAG_VOLATILE_ONLY",
+  "original_chain": {
+    "h_timing": "1280/110/40/220 total=1650 positive",
+    "v_timing": "720/5/5/20 total=750 positive",
+    "dynclk_register_decode": "D=7 M=52 O=2",
+    "reference_clock_hz": 50000000,
+    "actual_serial_clock_hz": 185714285.7142857,
+    "actual_pixel_clock_hz": 37142857.14285714,
+    "actual_refresh_hz": 30.01443001443,
+    "cea_720p60_compliant": false,
+    "root_cause": "dynclk software assumes 100 MHz while BD supplies 50 MHz"
+  },
+  "test_image": {
+    "video_path": "fixed MMCM -> PL color bars -> rgb2dvi -> TMDS",
+    "vdma_present": false,
+    "vtc_present": false,
+    "ddr_framebuffer_present": false,
+    "pixel_clock_hz": 74250000,
+    "serial_clock_hz": 371250000,
+    "refresh_hz": 60.0,
+    "h_timing": "1280/110/40/220 total=1650 positive",
+    "v_timing": "720/5/5/20 total=750 positive",
+    "wns_ns": 8.795,
+    "whs_ns": 0.121,
+    "drc_violations": 0,
+    "timing_constraints_met": true,
+    "uart_sentinel": "HDMI_720P60_RUNTIME_REPORT_PASS",
+    "jtag_sentinel": "HDMI_720P60_JTAG_VOLATILE_LOAD_PASS",
+    "human_visual_status": "PENDING"
+  },
+  "artifacts": {
+    "bit": {
+      "path": "hb/q/vivado_project/hdmi_colorbar_720p60.runs/impl_1/hdmi_colorbar_system_wrapper.bit",
+      "size": 4045688,
+      "sha256": "f65031f50d9d259a48d1991f90d465f3c3cebdefb1ae1dfe33ce565c951c26ff"
+    },
+    "hdf": {
+      "path": "hb/q/hardware/hdmi_colorbar_system.hdf",
+      "size": 397833,
+      "sha256": "135c01cfd20f83114bbaa1cd73f78f7733a63970478f541e40d54e1f3842cf84"
+    },
+    "elf": {
+      "path": "hb/q/sdk/hdmi_uart/Debug/hdmi_uart.elf",
+      "size": 222964,
+      "sha256": "f988aa9fda21da019bf5831edbb0dee55c7c50014d60cc3b9463e9e1891b2404"
+    }
+  },
+  "source_sha256": {
+    "rtl/hdmi_fixed_clock.v": "100c9f710a84625ee130661656457b1bfea88b20b9d50acb03ccc43a7795fee1",
+    "rtl/hdmi_colorbar_timing.v": "8d5d8c31f3e089497f456f4f96c97281877f25f7f02d6879458acb77824ab051",
+    "sw/src/main.c": "34a68bf6d0f844e01821f24d2574f14fd5093b280e254d4936619ad3a8f189e6",
+    "tcl/create_720p60_project.tcl": "2fc556738d76820bb9955787bbec0a1788ac670ff3c4515387c377a7511301b2"
+  },
+  "report_sha256": {
+    "720p60/clocks.rpt": "d9ef9e74c35c65a38fd5c7ed295724ae0ffdc9adfba6563693e5042221e7e5aa",
+    "720p60/timing_summary.rpt": "18c4de2109e12c54155dab337f6305a0c39c866bfb4b58e0b21f653bfe9a0474",
+    "720p60/drc.rpt": "25c0b0602514068c7481eaf0f567a3a804252a06646ffe75f94409b44e113456",
+    "720p60/jtag_load_720p60.txt": "87bc1cb8017be239a3002ab671740267f171dd1208307e5c55f5dab3f0f8c4f4",
+    "720p60/uart_720p60.txt": "327fafe36c2817b61d3d1957e762608529f55f03500a35b9e7d077d8bb44a988"
+  }
+}

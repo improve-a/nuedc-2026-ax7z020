@@ -1,0 +1,12 @@
+MODE=CEA-861_1280x720p60
+PIXEL_CLOCK_HZ=74250000
+SERIAL_CLOCK_HZ=371250000
+H=1280/110/40/220 total=1650 positive=1
+V=720/5/5/20 total=750 positive=1
+SYNTH_STATUS=synth_design Complete!
+IMPL_STATUS=write_bitstream Complete!
+WNS=8.795
+WHS=0.121
+DRC_ERROR_COUNT=0
+BITSTREAM=D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/q/vivado_project/hdmi_colorbar_720p60.runs/impl_1/hdmi_colorbar_system_wrapper.bit
+HDF=D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/q/hardware/hdmi_colorbar_system.hdf
