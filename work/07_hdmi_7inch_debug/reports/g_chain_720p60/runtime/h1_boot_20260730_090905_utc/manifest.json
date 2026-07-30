@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\i\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+      "sha256": "c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\i\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+      "sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\i\\hardware\\g_system.hdf",
+      "sha256": "dc1f38e5f4246d712812aba91594169ae5a59f8d6e85ab82fea764bc73c1b688"
+    },
+    "ps7_init": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\i\\sdk_workspace\\g_hw\\ps7_init.tcl",
+      "sha256": "96c815d71053b2581a1d888f8404eb8a34e8ab09beb73ad27cf9f6bd1af09fa6"
+    }
+  },
+  "claims": {
+    "instrument_io_performed": false,
+    "physical_hdmi_verified": false,
+    "qspi_or_flash_written": false,
+    "uart_commands_sent": false,
+    "volatile_jtag_only": true
+  },
+  "expected_source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc",
+  "failure": "",
+  "gates": {
+    "boot": true,
+    "dma_startup_no_error_bits": true,
+    "fatal_zero": true,
+    "hdmi_digital_init": true,
+    "no_init_failure": true,
+    "ready": true,
+    "runner_failure_empty": true,
+    "source_identity": true,
+    "xsct_volatile_program": true
+  },
+  "run_id": "h1_boot_20260730_090905_utc",
+  "software_identity": {
+    "elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "integration_bit_sha256": "c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a",
+    "integration_source_commit": "b28725ff2ed3113c15df5902738855426dfcf030",
+    "qspi_or_flash_written": false,
+    "role": "frozen accepted G-topic PS application",
+    "source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc"
+  },
+  "startup_capture_fail_count": 0,
+  "startup_dma_status_values": [],
+  "startup_fatal_values": [],
+  "uart": {
+    "commands_sent": [],
+    "port": "COM4",
+    "sha256": "843abe084db87c8748dc142d1717b62e91856d9a77e3a80eeb7f0feaf803b3ab"
+  },
+  "utc": "2026-07-30T09:09:11.824349+00:00",
+  "xsct": {
+    "exit_code": 0,
+    "operation": "VOLATILE_FPGA_AND_ELF_ONLY"
+  }
+}

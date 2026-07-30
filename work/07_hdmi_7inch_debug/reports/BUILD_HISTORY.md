@@ -20,3 +20,4 @@
 12. 2026-07-30 15:36（Asia/Shanghai），通过 JTAG 易失性装载第三次集成 BIT 与冻结正式 ELF（SHA-256=`42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2`）。UART 自动门禁全部通过：软件提交身份 `a2517f442151e53b37b0c4aefd79d0649d681fdc`、正式标定 `DGSET-700AE106/AB6EB214`、`G_HDMI_INIT_PASS mode=1280x720 buffers=2`、`G_READY`、DMA 启动无错误。未发送 UART 命令，未访问仪器，QSPI/Flash 写入为 0。实际 7 寸屏 G 题界面仍待用户观察，不在此步宣称人工 PASS。
 13. 用户断电并重新上电后，于 2026-07-30 15:44（Asia/Shanghai）再次核验并装载同一 BIT `c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a` 与同一冻结正式 ELF。第二次 JTAG 易失性启动自动门禁全部通过：`G_HDMI_INIT_PASS`、`G_READY`、DMA 启动无错误；UART 命令发送、仪器访问及 QSPI/Flash 写入均为 0。
 14. 用户再次上电后，于 2026-07-30 16:55（Asia/Shanghai）第三次核验并装载同一锁定 BIT 与冻结正式 ELF。JTAG 易失性启动自动门禁再次全部通过，正式标定、`G_HDMI_INIT_PASS`、`G_READY` 与 DMA 无丢失状态均正常；UART 命令发送、仪器访问及 QSPI/Flash 写入仍为 0。
+15. 用户又一次上电后，于 2026-07-30 17:09（Asia/Shanghai）第四次核验并装载同一锁定 BIT 与冻结正式 ELF。JTAG 易失性启动自动门禁全部通过，正式标定、`G_HDMI_INIT_PASS`、`G_READY` 与 DMA 无丢失状态正常；UART 命令发送、仪器访问及 QSPI/Flash 写入均为 0。
