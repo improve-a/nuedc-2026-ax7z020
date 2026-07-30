@@ -10,4 +10,6 @@
 6. `hb/q` 使用与 Digilent `axi_dynclk` 一致的 MMCM 反馈直连拓扑：综合完成、实现完成、WNS=8.795 ns、WHS=0.121 ns、DRC 违规=0、bit/HDF 生成成功。
 7. 最小 UART ELF 构建成功；2026-07-30 14:29（Asia/Shanghai）通过 JTAG 易失性下载。UART 捕获到 `HDMI_720P60_RUNTIME_REPORT_PASS`；QSPI/Flash 写入为 0。
 
-当前人工状态：`HDMI_7INCH_VISUAL_PENDING`。
+8. 2026-07-30 14:34:26（Asia/Shanghai），用户在 7 寸屏上观察并回复“彩条正常”。标准 1280×720@60 Hz 最小彩条链人工可见验收通过；不再构建 800×600 回退版本。
+
+当前人工状态：`HDMI_7INCH_COLORBAR_PASS`。该结论仅覆盖最小彩条链，实际 G 题显示链仍需在同一精确时钟方案下单独验证。

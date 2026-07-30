@@ -38,7 +38,11 @@
     "timing_constraints_met": true,
     "uart_sentinel": "HDMI_720P60_RUNTIME_REPORT_PASS",
     "jtag_sentinel": "HDMI_720P60_JTAG_VOLATILE_LOAD_PASS",
-    "human_visual_status": "PENDING"
+    "human_visual_status": "PASS",
+    "human_observation": "彩条正常",
+    "human_observation_utc": "2026-07-30T06:34:26.7452559Z",
+    "human_verdict": "HDMI_7INCH_COLORBAR_PASS",
+    "fallback_800x600_required": false
   },
   "artifacts": {
     "bit": {
@@ -63,6 +67,7 @@
     "sw/src/main.c": "34a68bf6d0f844e01821f24d2574f14fd5093b280e254d4936619ad3a8f189e6",
     "tcl/create_720p60_project.tcl": "2fc556738d76820bb9955787bbec0a1788ac670ff3c4515387c377a7511301b2"
   },
+  "status": "HDMI_7INCH_COLORBAR_PASS",
   "report_sha256": {
     "720p60/clocks.rpt": "d9ef9e74c35c65a38fd5c7ed295724ae0ffdc9adfba6563693e5042221e7e5aa",
     "720p60/timing_summary.rpt": "18c4de2109e12c54155dab337f6305a0c39c866bfb4b58e0b21f653bfe9a0474",
