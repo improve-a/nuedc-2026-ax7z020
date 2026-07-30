@@ -30,4 +30,6 @@
 - 完整时序报告 SHA-256：`2eee86b74cf73c216a4aa6466d1e80e86102029bbc7bc469a3cb8a69a8d8e83e`（原件位于本 worktree 忽略的 `hb/i/reports/timing_summary.rpt`）；
 - BIT SHA-256：`c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a`；
 - HDF SHA-256：`dc1f38e5f4246d712812aba91594169ae5a59f8d6e85ab82fea764bc73c1b688`；
-- 待执行：仅通过 JTAG 易失性装载上述 BIT 与冻结正式 ELF；随后由用户观察 7 寸屏实际 G 题界面。
+- JTAG 易失性装载与 UART 自动启动门禁：PASS；
+- QSPI/Flash 写入：0；UART 命令发送：0；仪器访问：0；
+- 待执行：由用户观察 7 寸屏实际 G 题界面。人工确认前状态保持 `HDMI_7INCH_G_UI_PENDING`。
