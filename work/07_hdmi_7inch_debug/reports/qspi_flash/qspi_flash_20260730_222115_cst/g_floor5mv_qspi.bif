@@ -1,0 +1,6 @@
+the_ROM_image:
+{
+    [bootloader] D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/r/sdk/fsbl/Debug/fsbl.elf
+    D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/j/vivado_project/g_topic_completion.runs/impl_1/g_system_wrapper.bit
+    D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/r/sdk/g_qspi_app/Debug/g_qspi_app.elf
+}
