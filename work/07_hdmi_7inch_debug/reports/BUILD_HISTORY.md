@@ -21,3 +21,4 @@
 13. 用户断电并重新上电后，于 2026-07-30 15:44（Asia/Shanghai）再次核验并装载同一 BIT `c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a` 与同一冻结正式 ELF。第二次 JTAG 易失性启动自动门禁全部通过：`G_HDMI_INIT_PASS`、`G_READY`、DMA 启动无错误；UART 命令发送、仪器访问及 QSPI/Flash 写入均为 0。
 14. 用户再次上电后，于 2026-07-30 16:55（Asia/Shanghai）第三次核验并装载同一锁定 BIT 与冻结正式 ELF。JTAG 易失性启动自动门禁再次全部通过，正式标定、`G_HDMI_INIT_PASS`、`G_READY` 与 DMA 无丢失状态均正常；UART 命令发送、仪器访问及 QSPI/Flash 写入仍为 0。
 15. 用户又一次上电后，于 2026-07-30 17:09（Asia/Shanghai）第四次核验并装载同一锁定 BIT 与冻结正式 ELF。JTAG 易失性启动自动门禁全部通过，正式标定、`G_HDMI_INIT_PASS`、`G_READY` 与 DMA 无丢失状态正常；UART 命令发送、仪器访问及 QSPI/Flash 写入均为 0。
+16. 用户再次上电后，于 2026-07-30 17:59～18:00（Asia/Shanghai）执行第五次恢复。前两次 XSCT 尝试均在下载前报告 `available targets: none`，其中一次已重启旧 `hw_server`，确认并非 BIT/ELF 或 HDMI 失败；Windows 随后枚举出 FTDI JTAG `VID_0403:PID_6014`。第三次使用同一锁定 BIT 与冻结正式 ELF 成功，正式标定、`G_HDMI_INIT_PASS`、`G_READY` 与 DMA 无丢失状态全部通过。三次尝试均未发送 UART 命令、未访问仪器、未写 QSPI/Flash。
