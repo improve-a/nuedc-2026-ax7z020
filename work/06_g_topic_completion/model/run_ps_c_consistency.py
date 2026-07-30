@@ -41,7 +41,7 @@ def main()->None:
             words=pack24(real_q)|(pack24(imag_q)<<24)
             rp,fp,xp=(tdp/f'r{idx}.bin',tdp/f'f{idx}.bin',tdp/f'x{idx}.bin');raw_i.tofile(rp);filt.tofile(fp);words.tofile(xp)
             out=subprocess.run([str(exe),str(rp),str(fp),str(xp)],check=True,text=True,capture_output=True).stdout.strip()
-            vals={k:float(v) for k,v in re.findall(r'(f1|upp|urms_sample|urms_model|h\d+)=([-+0-9.eE]+)',out)}
+            vals={k:float(v) for k,v in re.findall(r'(?:^|\s)(f1|upp|urms_sample|urms_model|h\d+)=([-+0-9.eE]+)',out)}
             ferr=abs(vals['f1']-f1);worst_f=max(worst_f,ferr)
             by_h={int(k[1:]):v for k,v in vals.items() if k.startswith('h')}
             amp=max(abs(by_h.get(h,float('inf'))-a) for h,a,_ in components);worst_amp=max(worst_amp,amp)

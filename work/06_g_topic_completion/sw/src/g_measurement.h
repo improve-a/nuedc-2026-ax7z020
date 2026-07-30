@@ -9,6 +9,8 @@
 #define G_INPUT_SAMPLES      164160U
 #define G_COMPONENTS_MAX     3U
 #define G_BIN_HZ             (G_FS_HZ / (double)G_FFT_N)
+#define G_COMPONENT_MIN_PEAK_MV 5.0
+#define G_MEASURE_NO_SIGNAL  (-4)
 
 typedef struct {
     u32 capture_id;
@@ -50,5 +52,6 @@ typedef struct {
 int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
                   const s32 raw[G_INPUT_SAMPLES], const GFrameIdentity *identity,
                   const GCalibration *cal, GMeasurement *out);
+int GComponentPeakIsSignal(double peak_mv);
 
 #endif
