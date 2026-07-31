@@ -201,17 +201,25 @@ static int init_dma(XAxiDma *d,u16 id){XAxiDma_Config *c=XAxiDma_LookupConfig(id
 static int init_display(void){XAxiVdma_Config *c=XAxiVdma_LookupConfig(VDMA_ID);if(!c||XAxiVdma_CfgInitialize(&VideoDma,c,c->BaseAddress)!=XST_SUCCESS)return XST_FAILURE;memset((void*)FRAME0_ADDR,0,G_UI_FRAME_BYTES);memset((void*)FRAME1_ADDR,0,G_UI_FRAME_BYTES);Xil_DCacheFlushRange(FRAME0_ADDR,G_UI_FRAME_BYTES);Xil_DCacheFlushRange(FRAME1_ADDR,G_UI_FRAME_BYTES);if(DisplayInitialize(&Display,&VideoDma,VTC_ID,DYNCLK_BASE,Frames,G_UI_STRIDE)!=XST_SUCCESS)return XST_FAILURE;if(DisplaySetMode(&Display,&VMODE_1280x720)!=XST_SUCCESS)return XST_FAILURE;return DisplayStart(&Display);}
 static void redraw(void){GUiRender(Frames[DrawFrame],&Measurement,Page,Periods,UiStatus,GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",LastElapsedMs);if(DisplayChangeFrame(&Display,DrawFrame)==XST_SUCCESS)DrawFrame^=1U;}
 
+static KeyEvent key_release_event(u32 index,double held_ms)
+{
+    if(index==0U)return held_ms<900.0?KEY_PAGE:KEY_NONE;
+    if(index==1U)return held_ms<900.0?KEY_PERIOD:KEY_DIAGNOSTIC;
+    if(index==2U)return held_ms<900.0?KEY_MEASURE:KEY_NONE;
+    return KEY_NONE;
+}
+
 static KeyEvent key_poll(void)
 {
-    static u32 stable=0U,last_raw=0U,debounce[2]={0U,0U},down=0U;static XTime pressed[2];
-    XTime now;u32 i,raw=(~XGpio_DiscreteRead(&Keys,1))&3U;KeyEvent event=KEY_NONE;XTime_GetTime(&now);
-    for(i=0U;i<2U;++i){
+    static u32 stable=0U,last_raw=0U,debounce[3]={0U,0U,0U},down=0U;static XTime pressed[3];
+    XTime now;u32 i,raw=(~XGpio_DiscreteRead(&Keys,1))&7U;KeyEvent event=KEY_NONE;XTime_GetTime(&now);
+    for(i=0U;i<3U;++i){
         u32 mask=1U<<i,changed=(raw^last_raw)&mask;
         if(changed)debounce[i]=0U;else if(debounce[i]<5U)++debounce[i];
         if(debounce[i]==5U&&((raw^stable)&mask)){
             stable^=mask;
             if(stable&mask){down|=mask;pressed[i]=now;}
-            else if(down&mask){double ms=elapsed_ms(pressed[i],now);down&=~mask;if(event==KEY_NONE)event=(i==0U)?(ms>=900.0?KEY_MEASURE:KEY_PAGE):(ms>=900.0?KEY_DIAGNOSTIC:KEY_PERIOD);}
+            else if(down&mask){double ms=elapsed_ms(pressed[i],now);down&=~mask;if(event==KEY_NONE)event=key_release_event(i,ms);}
         }
     }
     last_raw=raw;return event;
@@ -260,8 +268,8 @@ int main(void)
     xil_printf("G_BOOT run_id=%s git=%s\r\n",G_BUILD_RUN_ID,G_BUILD_GIT_HEAD);
     printf("G_CALIBRATION cal_valid=%lu cal_version=%s cal_crc=%08lX\r\n",(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",(unsigned long)GCalibrationTable.crc32);
     if(mr(R_VERSION)!=0x00030002U||m4_read(M4_R_VERSION)!=M4_VERSION_EXPECTED||init_dma(&DmaRaw,DMA_RAW_ID)||init_dma(&DmaFilter,DMA_FILTER_ID)||init_dma(&DmaFft,DMA_FFT_ID)){xil_printf("G_PLATFORM_INIT_FAIL m3=%08lx m4=%08lx\r\n",(unsigned long)mr(R_VERSION),(unsigned long)m4_read(M4_R_VERSION));return 1;}
-    if(XGpio_Initialize(&Keys,KEY_GPIO_ID)!=XST_SUCCESS){xil_printf("G_KEY_INIT_FAIL\r\n");return 1;}XGpio_SetDataDirection(&Keys,1,3U);
+    if(XGpio_Initialize(&Keys,KEY_GPIO_ID)!=XST_SUCCESS){xil_printf("G_KEY_INIT_FAIL\r\n");return 1;}XGpio_SetDataDirection(&Keys,1,7U);
     if(init_display()!=XST_SUCCESS){xil_printf("G_HDMI_INIT_FAIL\r\n");return 1;}xil_printf("G_HDMI_INIT_PASS mode=1280x720 buffers=2\r\n");
-    redraw();capture_and_measure();redraw();xil_printf("G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag\r\n");
+    redraw();capture_and_measure();redraw();xil_printf("G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page key2=short_period,long_diag key3=short_measure\r\n");
     for(;;){KeyEvent e=key_poll();if(e!=KEY_NONE)handle_key(e);if(uart_line(command,sizeof(command)))handle_command(command);usleep(5000U);}return 0;
 }
