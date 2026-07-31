@@ -1,7 +1,7 @@
 # KEY3 短按重采集版本 QSPI 烧写记录
 
-- 状态：`QSPI_FLASH_PROGRAM_VERIFY_PASS`
-- 冷启动状态：等待切换 QSPI 拨码并完全断电重启验证
+- 状态：`QSPI_FLASH_AND_COLD_BOOT_PASS`
+- 冷启动状态：`PASS`（SW1：1=OFF、2=ON）
 - 产品提交：`9cab27a02af9737d09a1dc3119531700cf9f35a5`
 - Flash：Winbond W25Q256，32 MiB
 - 模式：`qspi-x4-single`
@@ -13,4 +13,4 @@
 
 QSPI 专用应用仅把链接入口移至 DDR `0x00100000`；按键映射、测量算法、5 mV 判据、标定和 HDMI 功能与已验收版本一致。写入前，该应用已通过 JTAG 临时运行，串口确认产品提交、标定、HDMI、KEY3 合同和 `G_READY`。
 
-冷启动验收步骤：完全断电，将 SW1 设置为 `1=OFF、2=ON`，再重新上电。验收时不执行任何 JTAG 下载；UART 应出现运行标识 `g_qspi_key3_20260731`、产品提交 `9cab27a...`、`G_HDMI_INIT_PASS` 和 `G_READY`。
+冷启动已在完全断电、SW1 设置为 `1=OFF、2=ON` 后实测。过程中未执行 JTAG 下载，UART 回报运行标识 `g_qspi_key3_20260731`、产品提交 `9cab27a...`、正确标定、`G_HDMI_INIT_PASS`、KEY3 短按重采集合同和 `G_READY`。
