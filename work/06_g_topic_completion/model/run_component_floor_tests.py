@@ -87,6 +87,33 @@ def run_upper_edge_bin_injection(exe: Path, directory: Path) -> tuple[int, str]:
     return result.returncode, result.stdout.strip()
 
 
+def run_upper_edge_divisor_pressure(exe: Path, directory: Path) -> tuple[int, str]:
+    """Rank twelve false subharmonics ahead of the true 500 kHz candidate."""
+    n = np.arange(FFT_N)
+    raw = np.zeros(INPUT_SAMPLES, dtype=np.int32)
+    filtered = np.rint(
+        30.0 * np.sin(2.0 * np.pi * 500_000.0 * n / FS + 0.2)
+    ).astype(np.int32)
+    words = np.zeros(FFT_N, dtype=np.uint64)
+    edge_value = (1 << 22) - 1
+    words[1639] = np.uint64(edge_value)
+    for divisor in range(2, 14):
+        frequency_hz = 500_000.0 / divisor
+        bin_index = int(round(frequency_hz * FFT_N / FS))
+        words[bin_index] = np.uint64(round(edge_value * 0.012))
+    raw_path = directory / "upper_edge_divisor_pressure_raw.bin"
+    filtered_path = directory / "upper_edge_divisor_pressure_filtered.bin"
+    fft_path = directory / "upper_edge_divisor_pressure_fft.bin"
+    raw.tofile(raw_path)
+    filtered.tofile(filtered_path)
+    words.tofile(fft_path)
+    result = subprocess.run(
+        [str(exe), str(raw_path), str(filtered_path), str(fft_path)],
+        text=True, capture_output=True, check=False,
+    )
+    return result.returncode, result.stdout.strip()
+
+
 def parse(output: str) -> tuple[float, dict[int, float]]:
     f1_match = re.search(r"f1=([-+0-9.eE]+)", output)
     if not f1_match:
@@ -150,7 +177,15 @@ def main() -> None:
             raise AssertionError(f"500kHz bounded refinement failed: {output}")
         rows.append("UPPER_EDGE_GUARD_BIN_ACCEPT_PASS " + output)
 
-    rows.append("G_COMPONENT_FLOOR_VECTOR_PASS cases=5 threshold_mvpk=4.500")
+        rc, output = run_upper_edge_divisor_pressure(exe, directory)
+        if rc != 0:
+            raise AssertionError(f"500kHz candidate exhausted by false divisors: rc={rc} {output}")
+        f1, components = parse(output)
+        if abs(f1 - 500_000.0) > 1.0 or 1 not in components:
+            raise AssertionError(f"500kHz divisor-pressure recovery failed: {output}")
+        rows.append("UPPER_EDGE_DIVISOR_PRESSURE_PASS " + output)
+
+    rows.append("G_COMPONENT_FLOOR_VECTOR_PASS cases=6 threshold_mvpk=4.500")
     report = ROOT / "reports" / "G_COMPONENT_FLOOR_TESTS.txt"
     report.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(rows[-1])

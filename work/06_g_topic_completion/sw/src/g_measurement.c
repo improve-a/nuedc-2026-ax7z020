@@ -227,6 +227,13 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
         h1_amp=hypot(coeff[1],coeff[2]);
         h1_correction=calibrated?GCalibrationGainAt(cal,refined):1.0;
         h1_peak_mv=calibrated?h1_amp*scale*h1_correction:0.0;
+        out->candidate_attempts=attempt+1U;
+        out->last_candidate_hz=refined;
+        out->last_candidate_peak_mv=h1_peak_mv;
+        if(refined>=G_COMPONENT_MAX_HZ-G_BIN_HZ){
+            out->edge_candidate_attempted=1U;
+            out->edge_candidate_peak_mv=h1_peak_mv;
+        }
         if(!calibrated||GComponentPeakIsSignal(h1_peak_mv))break;
         rejected[rejected_count++]=refined;
     }

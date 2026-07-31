@@ -33,7 +33,12 @@ typedef struct {
     u32 calibrated;
     u32 component_count;
     u32 model_residual_warning;
+    u32 candidate_attempts;
+    u32 edge_candidate_attempted;
     double f1_hz;
+    double last_candidate_hz;
+    double last_candidate_peak_mv;
+    double edge_candidate_peak_mv;
     double dc;
     double upp;
     double urms_sample;
