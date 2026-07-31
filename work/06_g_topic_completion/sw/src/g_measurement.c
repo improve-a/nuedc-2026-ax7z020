@@ -3,8 +3,10 @@
 #include <string.h>
 
 #define G_PI 3.14159265358979323846
+#define G_COMPONENT_MIN_HZ 10000.0
+#define G_COMPONENT_MAX_HZ 500000.0
 #define G_SEARCH_FIRST_BIN 33U
-#define G_SEARCH_LAST_BIN  1638U
+#define G_SEARCH_LAST_BIN  1639U /* ceil(500 kHz/G_BIN_HZ); bin 1640 is the right guard. */
 #define G_PEAKS_MAX        12U
 #define G_CANDIDATES_MAX   (G_PEAKS_MAX * 32U)
 #define G_REJECT_BAND_HZ   (2.0 * G_BIN_HZ)
@@ -68,25 +70,32 @@ static int coarse_candidate(const u64 fft[G_FFT_N], double *f0_out,
     for (i = G_SEARCH_FIRST_BIN; i <= G_SEARCH_LAST_BIN; ++i) {
         double p = fft_power(fft[i]);
         double pl = (i == G_SEARCH_FIRST_BIN) ? -1.0 : fft_power(fft[i-1U]);
-        double pr = (i == G_SEARCH_LAST_BIN) ? -1.0 : fft_power(fft[i+1U]);
+        double pr = fft_power(fft[i+1U]);
         if (p >= pl && p >= pr) insert_peak(peaks, &npeak, i, p);
         if (p > strongest) strongest = p;
     }
     if (npeak == 0U || strongest <= 0.0) return -1;
+    {
+        u32 edge_bin = (u32)(G_COMPONENT_MAX_HZ / G_BIN_HZ + 0.5);
+        double edge_power = near_power(fft, edge_bin);
+        if (edge_power >= strongest * 0.000064 &&
+            !candidate_rejected(G_COMPONENT_MAX_HZ, rejected, rejected_count))
+            candidates[ncand++] = G_COMPONENT_MAX_HZ;
+    }
     for (i = 0U; i < npeak; ++i) {
         if (peaks[i].power < strongest * 0.0001) continue;
         for (h = 1U; h <= 32U && ncand < G_CANDIDATES_MAX; ++h) {
             double f0 = ((double)peaks[i].bin * G_BIN_HZ) / (double)h;
-            if (f0 >= 10000.0-G_BIN_HZ && f0 <= 500000.0+G_BIN_HZ) {
-                if (f0 < 10000.0) f0 = 10000.0;
-                if (f0 > 500000.0) f0 = 500000.0;
+            if (f0 >= G_COMPONENT_MIN_HZ-G_BIN_HZ && f0 <= G_COMPONENT_MAX_HZ+G_BIN_HZ) {
+                if (f0 < G_COMPONENT_MIN_HZ) f0 = G_COMPONENT_MIN_HZ;
+                if (f0 > G_COMPONENT_MAX_HZ) f0 = G_COMPONENT_MAX_HZ;
                 if (!candidate_rejected(f0, rejected, rejected_count)) candidates[ncand++] = f0;
             }
         }
     }
     for (i = 0U; i < ncand; ++i) {
         double f0 = candidates[i], score = 0.0, energies[33];
-        u32 k1 = (u32)(f0 / G_BIN_HZ + 0.5), hmax = (u32)(500000.0 / f0);
+        u32 k1 = (u32)(f0 / G_BIN_HZ + 0.5), hmax = (u32)(G_COMPONENT_MAX_HZ / f0);
         memset(energies, 0, sizeof(energies));
         if (k1 == 0U || k1 > G_FFT_N/2U || near_power(fft, k1) < strongest * 0.000064) continue;
         if (hmax > 32U) hmax = 32U;
@@ -143,13 +152,17 @@ static double refine_frequency(const s32 x[G_FFT_N], double mean, double coarse,
     double center = coarse, span = 2.0*G_BIN_HZ;
     u32 pass, i;
     for (pass = 0U; pass < 3U; ++pass) {
-        double best = -1.0, best_f = center, step = 2.0*span/(double)(points[pass]-1U);
+        double low = center-span, high = center+span;
+        double best = -1.0, best_f = center, step;
+        if(low<G_COMPONENT_MIN_HZ)low=G_COMPONENT_MIN_HZ;
+        if(high>G_COMPONENT_MAX_HZ)high=G_COMPONENT_MAX_HZ;
+        step=(high-low)/(double)(points[pass]-1U);
         for (i = 0U; i < points[pass]; ++i) {
-            double f = center - span + step*(double)i;
+            double f = low + step*(double)i;
             double score = correlation_score(x, mean, f, h, nh);
             if (score > best) { best = score; best_f = f; }
         }
-        center = best_f; span = step;
+        center = best_f; span = step>0.0?step:span*0.5;
     }
     return center;
 }
