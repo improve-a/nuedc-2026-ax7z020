@@ -1,0 +1,81 @@
+{
+  "schema": "g-requirement-3-adc-safety-v1",
+  "status": "RESOLVED",
+  "adc_module": "AN9238 / AD9238 AD1",
+  "adc_sample_rate_hz": 50000000,
+  "adc_bits": 12,
+  "adc_wire_coding": "offset binary",
+  "fpga_sample_coding": "signed centered code = unsigned_code - 2048",
+  "ADC_RAW_MIN_CODE": -2048,
+  "ADC_RAW_MAX_CODE": 2047,
+  "ADC_SAFE_MIN_CODE": -1792,
+  "ADC_SAFE_MAX_CODE": 1791,
+  "ADC_CLIP_MARGIN_CODES": 256,
+  "MAX_SAFE_INPUT_POSITIVE_MV": 2120.185004308217,
+  "MAX_SAFE_INPUT_NEGATIVE_MV": -2148.186173603423,
+  "formal_calibration": {
+    "path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/calibration.json",
+    "sha256": "86fb824f20a8d0bc188e136360e59d5a61be4496918b578246a8a4ff50e7c5d1",
+    "calibration_version": "DGSET-700AE106",
+    "crc32": "AB6EB214",
+    "offset_code": 11.2525146482,
+    "mv_per_code": 1.1912841691073512,
+    "validated_frequency_min_hz": 10000,
+    "validated_frequency_max_hz": 500000
+  },
+  "prediction_policy": {
+    "amplitude_gain_uncertainty_guard": 2.0,
+    "additional_guard_codes_each_rail": 16,
+    "predicted_min_formula": "offset_code + min_mv / mv_per_code * amplitude_gain_uncertainty_guard - additional_guard_codes_each_rail",
+    "predicted_max_formula": "offset_code + max_mv / mv_per_code * amplitude_gain_uncertainty_guard + additional_guard_codes_each_rail",
+    "basis": "The formal end-to-end scale is more conservative than the module ideal 2.441 mV/code. A further 2x amplitude guard and 16-code rail guard cover uncharacterized 1-5 MHz raw-path gain before measured raw min/max becomes the controlling gate."
+  },
+  "precheck_policy": {
+    "dangerous_case_selection": "minimum predicted positive/negative headroom over a 0..359 degree interference-phase scan",
+    "levels_percent": [10, 50, 100],
+    "raw_capture_levels_percent": [10, 50],
+    "raw_ddr_address": "0x10000000",
+    "raw_sample_count": 164160,
+    "raw_sample_format": "little-endian signed 32-bit words containing centered ADC codes",
+    "each_level_requires_output_off_readback_before_next": true,
+    "measured_pass_condition": "raw_min >= ADC_SAFE_MIN_CODE and raw_max <= ADC_SAFE_MAX_CODE and dma=drop=overflow=fatal=timeout=0"
+  },
+  "historical_evidence": {
+    "largest_formal_requirements_1_2_input_upp_mv": 250.0,
+    "formal_case_count": 27,
+    "formal_case_result": "27/27 PASS",
+    "formal_error_totals": {
+      "dma_error": 0,
+      "fatal": 0,
+      "timeout": 0
+    },
+    "raw_min_max_recorded": false,
+    "raw_min_max_status": "NOT_AVAILABLE_IN_HISTORICAL_UART_EVIDENCE",
+    "path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/summary.json"
+  },
+  "sources": [
+    {
+      "path": "docs/MODULE_FACTS.md",
+      "evidence": "AN9238 nominal -5 V to +5 V input, 12-bit offset-binary mapping and ideal 2.441 mV/code; AN9238 user manual PDF pages 6-10 and AD9238 datasheet pages 6, 16, 19"
+    },
+    {
+      "path": "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+      "line": 11,
+      "evidence": "implemented centered = unsigned 12-bit sample - 2048"
+    },
+    {
+      "path": "work/06_g_topic_completion/sw/src/main.c",
+      "lines": [93, 161, 180],
+      "evidence": "fixed raw DDR address, cache invalidation and capture failure diagnostics"
+    },
+    {
+      "path": "work/06_g_topic_completion/evidence/g12_closeout/calibration_identity.json",
+      "evidence": "formal calibration identity and end-to-end scale"
+    }
+  ],
+  "unresolved_nonblocking_items": [
+    "AN9238 OTR is not routed in the fixed design",
+    "historical UART evidence has no raw min/max fields",
+    "1-5 MHz raw-path physical gain is not calibrated; the 10/50 percent read-only raw precheck is mandatory"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "completed_utc": "2026-07-29T11:29:25.937304+00:00",
+  "components": [
+    {
+      "capture_id": 1191182343,
+      "frequency_hz": 10000.0,
+      "harmonic": 1,
+      "peak": 58.733,
+      "phase_rad": -0.026796,
+      "unit": "codepk"
+    },
+    {
+      "capture_id": 1191182343,
+      "frequency_hz": 110000.0,
+      "harmonic": 11,
+      "peak": 28.752,
+      "phase_rad": 2.10868,
+      "unit": "codepk"
+    },
+    {
+      "capture_id": 1191182343,
+      "frequency_hz": 170000.0,
+      "harmonic": 17,
+      "peak": 19.238,
+      "phase_rad": -0.941946,
+      "unit": "codepk"
+    }
+  ],
+  "failure": "",
+  "final_output": "OFF",
+  "measurement": {
+    "calibrated": 0,
+    "capture_id": 1191182343,
+    "components": 3,
+    "config_version": 7,
+    "dc_code": 3.389819,
+    "elapsed_ms": 60.247,
+    "f1_hz": 10000.0,
+    "frame_id": 7,
+    "status": "UNCALIBRATED",
+    "upp": 210.178,
+    "urms_model": 48.318,
+    "urms_sample": 48.35
+  },
+  "output_was_on": true,
+  "scope_reference_used": false,
+  "started_utc": "2026-07-29T11:28:18.430515+00:00",
+  "stop_reason": "HUMAN_PHOTO_RECEIVED_OUTPUT_OFF",
+  "verdict": "PASS"
+}

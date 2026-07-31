@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
+      "sha256": "50BE97C0645E4229E386D22ED6182E0377E63A30F82C523CB4AA825CFE89352C"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\sdk_m4_integration_20260728_092115_utc\\m3_app\\Debug\\m3_app.elf",
+      "sha256": "17017B2A44232D1C0BBDBC686B6B7A357ACFFBB89886256F701E984832E696DF"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\hardware\\m3_system.hdf",
+      "sha256": "B97451F5CA3FAF9EE5E3F9C024E3792F4D2B5DCF44420EDBD442E1AB1BDB2FCF"
+    }
+  },
+  "bd_observation": {
+    "BD_VALIDATE": "PASS",
+    "CANONICAL_INTF_NET": "m3_top_0_M_AXIS_M4",
+    "CAPTURE_ABORT_I_NET": "m3_top_0_m4_capture_abort_o",
+    "CAPTURE_START_I_NET": "m3_top_0_m4_capture_start_o",
+    "CONTROL_INTF_NET": "gp0_control_interconnect_M03_AXI",
+    "IRQ_CONCAT_PORTS": "3",
+    "M3_EXTERNAL_ENABLE": "1",
+    "M4_ADDRESS": "0x43C20000",
+    "M4_CLOCK_NET": "processing_system7_0_FCLK_CLK0",
+    "M4_INTERFACE_PINS": "M_AXIS_PACKET,S_AXI,S_AXIS_CANONICAL",
+    "M4_IRQ_NET": "m4_stream_subsystem_0_m4_irq_o",
+    "M4_RANGE": "0x00010000",
+    "M4_RESET_NET": "proc_sys_reset_0_peripheral_aresetn",
+    "M4_SCALAR_PINS": "M_AXIS_PACKET_TDATA,M_AXIS_PACKET_TKEEP,M_AXIS_PACKET_TLAST,M_AXIS_PACKET_TREADY,M_AXIS_PACKET_TVALID,S_AXIS_CANONICAL_M3_CONFIG_VERSION,S_AXIS_CANONICAL_SAMPLE_INDEX,S_AXIS_CANONICAL_SOURCE_ID,S_AXIS_CANONICAL_TDATA,S_AXIS_CANONICAL_TREADY,S_AXIS_CANONICAL_TVALID,S_AXI_ACLK,S_AXI_ARADDR,S_AXI_ARESETN,S_AXI_ARPROT,S_AXI_ARREADY,S_AXI_ARVALID,S_AXI_AWADDR,S_AXI_AWPROT,S_AXI_AWREADY,S_AXI_AWVALID,S_AXI_BREADY,S_AXI_BRESP,S_AXI_BVALID,S_AXI_RDATA,S_AXI_RREADY,S_AXI_RRESP,S_AXI_RVALID,S_AXI_WDATA,S_AXI_WREADY,S_AXI_WSTRB,S_AXI_WVALID,capture_abort_i,capture_start_i,m4_irq_o,packetizer_busy_o,packetizer_done_o,packetizer_error_o,packetizer_fatal_o,producer_active_i,producer_done_i,producer_fatal_i,requested_samples_i,samples_sent_o,soft_reset_i",
+    "M4_VLNV": "user.org:user:m4_stream_subsystem:1.0",
+    "PACKETIZER_BUSY_O_NET": "m4_stream_subsystem_0_packetizer_busy_o",
+    "PACKETIZER_DONE_O_NET": "m4_stream_subsystem_0_packetizer_done_o",
+    "PACKETIZER_ERROR_O_NET": "m4_stream_subsystem_0_packetizer_error_o",
+    "PACKETIZER_FATAL_O_NET": "m4_stream_subsystem_0_packetizer_fatal_o",
+    "PACKET_INTF_NET": "m4_stream_subsystem_0_M_AXIS_PACKET",
+    "PRODUCER_ACTIVE_I_NET": "m3_top_0_m4_producer_active_o",
+    "PRODUCER_DONE_I_NET": "m3_top_0_m4_producer_done_o",
+    "PRODUCER_FATAL_I_NET": "m3_top_0_m4_producer_fatal_o",
+    "REQUESTED_SAMPLES_I_NET": "m3_top_0_m4_requested_samples_o",
+    "SAMPLES_SENT_O_NET": "m4_stream_subsystem_0_samples_sent_o",
+    "SOFT_RESET_I_NET": "m3_top_0_m4_soft_reset_o"
+  },
+  "build_root_evidence": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc",
+  "clock_reset": {
+    "clock_net": "processing_system7_0_FCLK_CLK0",
+    "reset_net": "proc_sys_reset_0_peripheral_aresetn"
+  },
+  "debug_dma_ownership_observed": {
+    "concurrent_capture_supported": false,
+    "dma_path": "M4_PACKET_TO_M3_MUX_TO_AXI_DMA_0_S2MM",
+    "m3_to_m4_canonical_interface": "m3_top_0_M_AXIS_M4",
+    "m4_to_m3_packet_interface": "m4_stream_subsystem_0_M_AXIS_PACKET"
+  },
+  "fir": {
+    "coefficients_sha256": "31128713AD681920D72B59B4E888EA97DA6E17938B1456FA07C6CD289775751B",
+    "data_width": 17,
+    "ip_vlnv": "xilinx.com:ip:fir_compiler:7.2 revision 12",
+    "measured_axis_latency": 41,
+    "measured_inflight_capacity": 70,
+    "output_width": 35,
+    "xci_model_latency": 38,
+    "xci_sha256": "342C9703F3F3F4E2C2DDFB66C055B5E94DE08AC90A0A3E58453261ADACC0310B"
+  },
+  "hardware_address": "0x43C20000",
+  "hdf_software_macro": "0x43C20000",
+  "manifest_name": "m4_integration_manifest_v1",
+  "manifest_version": 1,
+  "planned_observed_checks": {
+    "artifacts_present": true,
+    "bd_validate": true,
+    "canonical_connected": true,
+    "cdc_pass": true,
+    "clock_connected": true,
+    "control_connected": true,
+    "drc_pass": true,
+    "fir_coefficients": true,
+    "fir_data_width": true,
+    "fir_measured_capacity": true,
+    "fir_measured_latency": true,
+    "fir_output_width": true,
+    "fir_taps": true,
+    "fir_tready": true,
+    "hardware_address": true,
+    "hardware_range": true,
+    "hdf_software_address": true,
+    "hdf_software_range": true,
+    "implementation_complete": true,
+    "irq_connected": true,
+    "lifecycle_all_connected": true,
+    "m3_external_packetizer": true,
+    "m4_vlnv": true,
+    "packet_connected": true,
+    "reset_connected": true,
+    "software_uses_generated_macro": true,
+    "timing_pass": true
+  },
+  "planned_observed_match": true,
+  "planned_profile_sha256": "1BEE49475A90F5467106DFD5760559099262FE532FA054CE91121346C6B9DB60",
+  "run_id": "m4_integration_20260728_092115_utc"
+}

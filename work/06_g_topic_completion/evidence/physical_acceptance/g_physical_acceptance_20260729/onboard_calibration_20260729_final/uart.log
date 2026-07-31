@@ -1,0 +1,16 @@
+2026-07-29T12:30:31.998251+00:00 TX STATUS
+2026-07-29T12:30:32.075587+00:00 RX G_STATUS status=CALIBRATED calibrated=1 cal_version=DGSET-700AE106 page=0 periods=1 last_ms=60.797 cal_valid=1 cal_crc=AB6EB214
+2026-07-29T12:30:32.542803+00:00 TX MEASURE
+2026-07-29T12:30:32.659459+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T12:30:32.659459+00:00 RX G_RESULT capture_id=1191182338 frame_id=45 config_version=45 calibrated=1 f1_hz=50000.350 upp=41.782 urms_sample=14.921 urms_model=14.919 components=1 elapsed_ms=24.485 status=CALIBRATED dc_code=-2.089848 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=49.796 urms_mv=17.605
+2026-07-29T12:30:32.659459+00:00 RX G_COMPONENT capture_id=1191182338 h=1 frequency_hz=50000.350 peak=20.891 phase_rad=-0.649041 unit=codepk peak_mv=24.898 correction=1.0004174757 cal_valid=1
+2026-07-29T12:30:32.660795+00:00 RX G_COMMAND_PASS command=MEASURE
+2026-07-29T12:30:33.283359+00:00 TX MEASURE
+2026-07-29T12:30:33.455265+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T12:30:33.455265+00:00 RX G_RESULT capture_id=1191182339 frame_id=46 config_version=46 calibrated=1 f1_hz=10000.467 upp=41.715 urms_sample=15.532 urms_model=15.489 components=3 elapsed_ms=60.493 status=CALIBRATED dc_code=-6.650132 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=49.815 urms_mv=16.701
+2026-07-29T12:30:33.455265+00:00 RX G_COMPONENT capture_id=1191182339 h=1 frequency_hz=10000.467 peak=17.043 phase_rad=2.308455 unit=codepk peak_mv=20.343 correction=1.0019460323 cal_valid=1
+2026-07-29T12:30:33.455265+00:00 RX G_COMPONENT capture_id=1191182339 h=3 frequency_hz=30001.402 peak=8.356 phase_rad=0.170960 unit=codepk peak_mv=9.987 correction=1.0032910515 cal_valid=1
+2026-07-29T12:30:33.455265+00:00 RX G_COMPONENT capture_id=1191182339 h=4 frequency_hz=40001.869 peak=5.573 phase_rad=0.837337 unit=codepk peak_mv=6.652 correction=1.0018540847 cal_valid=1
+2026-07-29T12:30:33.455265+00:00 RX G_COMMAND_PASS command=MEASURE
+2026-07-29T12:30:33.483458+00:00 TX PAGE SPECTRUM
+2026-07-29T12:30:33.590701+00:00 RX G_COMMAND_PASS command=PAGE_SPECTRUM

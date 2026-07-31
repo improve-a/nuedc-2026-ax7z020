@@ -1,0 +1,17 @@
+{
+  "board_device_id": "AX7Z020__XC7Z020_CLG400",
+  "operating_system": "Microsoft Windows 10.0.26200.8875",
+  "python_executable": "D:/python3.12.3/python.exe",
+  "python_package_versions": {
+    "numpy": "2.3.2",
+    "scipy": "1.16.0"
+  },
+  "python_version": "3.12.4",
+  "sdk_executable": "E:/vivado/SDK/2019.1/bin/xsdk.bat",
+  "sdk_version": "2019.1",
+  "target_part": "xc7z020clg400-2",
+  "vivado_executable": "E:/vivado/Vivado/2019.1/bin/vivado.bat",
+  "vivado_version": "2019.1 build 2552052",
+  "xsct_executable": "E:/vivado/SDK/2019.1/bin/xsct.bat",
+  "xsct_version": "xsct 2019.1 (Tcl 8.5.14)"
+}

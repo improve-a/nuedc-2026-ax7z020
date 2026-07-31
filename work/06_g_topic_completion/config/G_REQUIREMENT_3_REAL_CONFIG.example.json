@@ -1,0 +1,11 @@
+{
+  "schema": "g-requirement-3-real-config-example-v1",
+  "copy_outside_repository_before_use": true,
+  "generator_resource": "REPLACE_WITH_READ_ONLY_DISCOVERED_DG4162_VISA_RESOURCE",
+  "uart_port": "REPLACE_WITH_CONFIRMED_ZYNQ_UART_PORT",
+  "baudrate": 115200,
+  "xsct_path": "E:\\vivado\\SDK\\2019.1\\bin\\xsct.bat",
+  "hw_server_url": "tcp:127.0.0.1:3121",
+  "scope_reference": "R3_AWG_REFERENCE_SCOPE_NOT_USED unless a separately confirmed DS1102E 1 Mohm observer is present",
+  "safety_note": "The real runner refuses to open resources before exact R3-H0 confirmation, exact product HEAD, and a clean worktree."
+}

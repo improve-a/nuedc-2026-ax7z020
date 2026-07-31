@@ -1,0 +1,25 @@
+{
+  "command": [
+    "E:/vivado/Vivado/2019.1/bin/vivado.bat",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-nolog",
+    "-notrace",
+    "-source",
+    "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tcl\\run_m4_ooc_synth.tcl"
+  ],
+  "exit_code": 0,
+  "fir_xci": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_ooc_20260728_095118_utc\\project\\m4_ooc.srcs\\sources_1\\ip\\m4_fir_core\\m4_fir_core.xci",
+  "fir_xci_sha256": "841E485883D880BE1B9AFA814715E710BFD3C775DA82F74E6F8079828B999084",
+  "observed": {
+    "M4_OOC_DRC_ERROR_COUNT": "0",
+    "M4_OOC_WHS": "0.19445911049842834",
+    "M4_OOC_WNS": "1.54529273509979248"
+  },
+  "output_root": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_ooc_20260728_095118_utc",
+  "part": "xc7z020clg400-2",
+  "run_id": "m4_ooc_20260728_095118_utc",
+  "status": "M4_OOC_SYNTH_PASS",
+  "top": "m4_stream_subsystem"
+}

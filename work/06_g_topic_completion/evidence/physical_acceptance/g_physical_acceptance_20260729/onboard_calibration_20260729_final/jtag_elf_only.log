@@ -1,0 +1,22 @@
+
+Downloading Program -- D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf
+	section, .text: 0x00000000 - 0x00019d43
+	section, .init: 0x00019d44 - 0x00019d4f
+	section, .fini: 0x00019d50 - 0x00019d5b
+	section, .rodata: 0x00019d60 - 0x0001b7bf
+	section, .mmu_tbl: 0x0001c000 - 0x0001ffff
+	section, .data: 0x00020000 - 0x00020b8f
+	section, .init_array: 0x00020b90 - 0x00020b93
+	section, .fini_array: 0x00020b94 - 0x00020b97
+	section, .eh_frame: 0x00020b98 - 0x00020b9b
+	section, .ARM.exidx: 0x00020b9c - 0x00020ba3
+	section, .bss: 0x00020bc0 - 0x0002318b
+	section, .heap: 0x0002318c - 0x0002518f
+	section, .stack: 0x00025190 - 0x0002a98f
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.5MB/s  00:00    
+
+Setting PC to Program Start Address 0x00000000
+Successfully downloaded D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf
+G_JTAG_ELF_ONLY_LOAD_PASS PL_REPROGRAMMED=NO

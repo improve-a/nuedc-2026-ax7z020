@@ -1,0 +1,37 @@
+{
+  "bitstream": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+  "bitstream_sha256": "b4df15f43f7009758e147b41b6d95645b25b5b9f5de7c31cdbe41056f64cb583",
+  "claims": {
+    "adc_accuracy_verified": false,
+    "physical_hdmi_verified": false,
+    "qspi_or_flash_written": false,
+    "volatile_jtag_only": true
+  },
+  "elf": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+  "elf_sha256": "7778ab328c3eb88b59f742338c41a10538408b47ae6a5f9a1e5b6e3ce837c6d2",
+  "failure": "",
+  "gates": {
+    "boot": true,
+    "hdmi_digital_init": true,
+    "no_init_failure": true,
+    "period_1": true,
+    "period_3": true,
+    "ready": true,
+    "runner_failure_empty": true,
+    "spectrum_page": true,
+    "status": true,
+    "time_page": true,
+    "xsct_volatile_program": true
+  },
+  "measurement_attempted": true,
+  "measurement_command_pass": false,
+  "run_id": "g_board_smoke_20260729_031427_utc",
+  "source_commit": "067d638b05fbd195f9197067719fddaaebe16436",
+  "uart_sha256": "f9c946167ea59e9047bbe68eb6d7c4b76eddcc02d277d1aebe7300f94558f7c3",
+  "utc": "2026-07-29T03:14:35.757736+00:00",
+  "xsct": {
+    "exit_code": 0,
+    "operation": "VOLATILE_FPGA_AND_ELF_ONLY",
+    "output": "\ninitializing\n  0%    0MB   0.0MB/s  ??:?? ETA\n 27%    1MB   2.1MB/s  ??:?? ETA\n 49%    1MB   1.8MB/s  ??:?? ETA\n 74%    2MB   1.8MB/s  ??:?? ETA\n 94%    3MB   1.7MB/s  ??:?? ETA\n100%    3MB   1.8MB/s  00:02    \n\nDownloading Program -- D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf\n\tsection, .text: 0x00000000 - 0x00019327\n\tsection, .init: 0x00019328 - 0x00019333\n\tsection, .fini: 0x00019334 - 0x0001933f\n\tsection, .rodata: 0x00019340 - 0x0001aa87\n\tsection, .mmu_tbl: 0x0001c000 - 0x0001ffff\n\tsection, .data: 0x00020000 - 0x00020b8f\n\tsection, .init_array: 0x00020b90 - 0x00020b93\n\tsection, .fini_array: 0x00020b94 - 0x00020b97\n\tsection, .eh_frame: 0x00020b98 - 0x00020b9b\n\tsection, .ARM.exidx: 0x00020b9c - 0x00020ba3\n\tsection, .bss: 0x00020bc0 - 0x0002312b\n\tsection, .heap: 0x0002312c - 0x0002512f\n\tsection, .stack: 0x00025130 - 0x0002a92f\n\n  0%    0MB   0.0MB/s  ??:?? ETA\n100%    0MB   0.6MB/s  00:00    \n\nSetting PC to Program Start Address 0x00000000\nSuccessfully downloaded D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/sdk_workspace/g_app/Debug/g_app.elf\nG_JTAG_VOLATILE_PROGRAM_PASS\n"
+  }
+}

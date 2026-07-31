@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-07-29T12:31:04.0016855Z",
+  "bitstream_rebuilt": false,
+  "hdf_rebuilt": false,
+  "elf_rebuilt": true,
+  "pl_reprogrammed": false,
+  "qspi_flash_written": false,
+  "fixed_bit_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+  "fixed_hdf_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+  "new_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+  "elf_file_size_bytes": 809488,
+  "elf_memory_size_bytes": 172336,
+  "calibration_version": "DGSET-700AE106",
+  "calibration_crc32": "AB6EB214",
+  "software_source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc",
+  "automatic_representative_gate": "PASS",
+  "screen_gate": "PASS",
+  "screen_photo": "screen_calibrated_r2_001.jpg",
+  "screen_photo_sha256": "24f36ece0baf31c1aa8544125c44b78e7078263a606b6d36ea9d3a03ab62079a",
+  "dg4162_final_output": "OFF"
+}

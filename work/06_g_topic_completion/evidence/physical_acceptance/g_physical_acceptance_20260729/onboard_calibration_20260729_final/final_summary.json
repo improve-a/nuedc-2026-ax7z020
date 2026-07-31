@@ -1,0 +1,30 @@
+{
+  "verdict": "PASS",
+  "bitstream_rebuilt": false,
+  "hdf_rebuilt": false,
+  "elf_rebuilt": true,
+  "pl_reprogrammed": false,
+  "qspi_flash_written": false,
+  "calibration_load": "PASS",
+  "calibration_crc": "PASS",
+  "mv_display": "PASS",
+  "representative_measurement": "PASS",
+  "device_standalone": "PASS",
+  "single_errors": {
+    "f1_hz": 0.35,
+    "upp_mv": 0.204,
+    "urms_mv": 0.0726695297,
+    "peak_mv": 0.102
+  },
+  "composite_errors_vs_archived": {
+    "f1_hz": 0.794,
+    "upp_mv": 0.0067847299,
+    "urms_mv": 0.0017785427,
+    "max_component_peak_mv": 0.0387243089
+  },
+  "dma_error": 0,
+  "timeout": 0,
+  "fatal": 0,
+  "dg4162_final_output": "OFF",
+  "software_source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc"
+}

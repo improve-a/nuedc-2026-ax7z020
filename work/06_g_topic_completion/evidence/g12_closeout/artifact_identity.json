@@ -1,0 +1,38 @@
+{
+  "schema": "g12-artifact-identity-v1",
+  "created_utc": "2026-07-29T13:48:30.7240676Z",
+  "selection_policy": "Exact evidence paths only; no newest-file substitution.",
+  "artifacts": [
+    {
+      "kind": "BIT",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/vivado_project/g_topic_completion.runs/impl_1/g_system_wrapper.bit",
+      "bytes": 4045676,
+      "last_write_utc": "2026-07-29T07:16:44.4651815Z",
+      "sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+      "expected_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+      "match": true
+    },
+    {
+      "kind": "HDF",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/pinned_retest_image_02d4370/hardware/g_system.hdf",
+      "bytes": 1170431,
+      "last_write_utc": "2026-07-29T07:18:05.7386263Z",
+      "sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+      "expected_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+      "match": true
+    },
+    {
+      "kind": "ELF",
+      "relative_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/g_app.elf",
+      "bytes": 809488,
+      "last_write_utc": "2026-07-29T12:28:37.1794353Z",
+      "sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+      "expected_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+      "match": true
+    }
+  ],
+  "bitstream_rebuilt": false,
+  "hdf_rebuilt": false,
+  "elf_rebuilt_for_onboard_calibration": true,
+  "qspi_flash_written": false
+}

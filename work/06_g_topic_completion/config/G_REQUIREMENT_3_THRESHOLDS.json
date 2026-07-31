@@ -1,0 +1,19 @@
+{
+  "schema": "g-requirement-3-thresholds-v1",
+  "upp_abs_error_mv_max": 5.0,
+  "urms_abs_error_mv_max": 5.0,
+  "f1_abs_error_hz_max": 1000.0,
+  "component_peak_abs_error_mv_max": 5.0,
+  "response_time_ms_strict_max": 2000.0,
+  "engineering_delta_upp_mv_max": 5.0,
+  "engineering_delta_urms_mv_max": 5.0,
+  "engineering_delta_f1_hz_max": 1000.0,
+  "engineering_delta_component_peak_mv_max": 5.0,
+  "ub_component_identity_error_mvpk_strict_max": 0.1,
+  "phase_closure_error_rad_max": 1e-10,
+  "quantized_phase_closure_error_lsb_max": 1,
+  "minimum_samples_per_highest_tone": 20.0,
+  "maximum_numeric_retests": 2,
+  "fs_out_hz": 2500000.0,
+  "nyquist_hz": 1250000.0
+}

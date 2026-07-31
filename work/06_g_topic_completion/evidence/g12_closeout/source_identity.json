@@ -1,0 +1,110 @@
+{
+  "schema": "g12-source-identity-v1",
+  "created_utc": "2026-07-29T13:48:30.7240676Z",
+  "branch": "archive/g-requirements-1-2-closeout",
+  "initial_head": "56f5f7ccf72c3db2a37015f8675b2459b6033a9a",
+  "initial_tree": "81f566cad2a4db0b0629408d2c5428cb712671da",
+  "measurement_ps_source_commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc",
+  "g12_closeout_source_commit": "bf3d2847fec70812fd127ab94c0762a01bb2e5f5",
+  "g12_closeout_source_tree": "8057a80c24a561abc519f3d156aa7aa876cc4da1",
+  "tool_participation_decision": "CASE_A_FORMAL_ACCEPTANCE_SOURCE",
+  "tool_worktree_sha256": "a96c3124bb1e507f2a2a66a859e703c014f9df23c80086aa36de147f010d28b8",
+  "tool_pre_closeout_head_sha256": "bec5b3da17c426b65cab216af1c166e67146a0716a62648fe9bb9facbf727b52",
+  "tool_diff": "DG4162 ARB upload corrected from DATA:DAC/DATA:POIN:INTERP to TRACE:DATA:DAC/TRACE:DATA:POINTS:INTERPOLATE.",
+  "proof": {
+    "dry_run_identity": {
+      "path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/arb_scpi_fix_dryrun_20260729_1114_utc/automation_readiness.json",
+      "sha256": "3f2e64f9c661e67df18feaf28662bbc6b0be1c95449af56d7d7e08df4efba10c",
+      "recorded_tool_sha256": "a96c3124bb1e507f2a2a66a859e703c014f9df23c80086aa36de147f010d28b8",
+      "status": "G_ACCEPTANCE_AUTOMATION_READY"
+    },
+    "final_r1_r2": {
+      "summary_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/summary.json",
+      "summary_sha256": "f7696e8ef0bfc318ee7344f041bc466c792995653828bc015fe518dccfc57eb2",
+      "scpi_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/scpi.jsonl",
+      "scpi_sha256": "f2baa9fcc69fbc2e5090bb996859bac16365d60c8b53cd9a09a2e78e3e45e0cd",
+      "corrected_scpi_record_count": 42,
+      "completed_utc": "2026-07-29T19:54:51.318292+08:00",
+      "r1": "12/12",
+      "r2": "15/15"
+    },
+    "onboard_and_mv_display": {
+      "scpi_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/scpi.jsonl",
+      "scpi_sha256": "838441af7da621ee8947645f1400690be369cb22811844823b49eade3ffbbace",
+      "corrected_scpi_record_count": 2,
+      "runner_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/run_representative_gate.py",
+      "runner_imports_tool": true,
+      "final_summary_path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/onboard_calibration_20260729_final/final_summary.json"
+    }
+  },
+  "participation": {
+    "requirement_1_12_cases": true,
+    "requirement_2_15_cases": true,
+    "formal_setpoint_calibration": true,
+    "onboard_calibration_representative_gate": true,
+    "independent_mv_display": true,
+    "final_evidence_generation": true
+  },
+  "source_files": [
+    {
+      "relative_path": "work/06_g_topic_completion/tools/g_acceptance_automation.py",
+      "bytes": 50654,
+      "sha256": "a96c3124bb1e507f2a2a66a859e703c014f9df23c80086aa36de147f010d28b8",
+      "git_blob": "3caae448c5d6651ff3df155a68b4df7b733bbda8"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/monitor_g_key_measure.py",
+      "bytes": 4562,
+      "sha256": "f5bfa9394956158e406c5e0e893c25f351eb036b00ca9d96be2d2b512a106549",
+      "git_blob": "ccee27f63fab18a9548eb3e9a9de844d4338a235"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/prepare_g_h4.py",
+      "bytes": 3893,
+      "sha256": "3ec6fde3b3267cc64416df307e6012b270805407c137460e0ce3725dd9e6931c",
+      "git_blob": "28a71778325ace3b67c9f74d7d80669de44ff7e7"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_display_only_live.py",
+      "bytes": 7732,
+      "sha256": "f8344616660fdbbe15404c475242bf95c11ab81cf87a4cac105d6be36b118f64",
+      "git_blob": "9b90db193064bf7238d609a838f1e40aa869b51c"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_h1_boot.py",
+      "bytes": 8600,
+      "sha256": "fb19a46219daf97c1dec220f67601126a4a93ede5ec3beec38b0f882572dca11",
+      "git_blob": "6611459968951839c9c32299e32e39882948741d"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_h4_live.py",
+      "bytes": 4179,
+      "sha256": "06576c1820ab49baedd2a1f2e2ae33e3de0a4efc6e589d5b63e96ba792aa3118",
+      "git_blob": "429e7656f5e66d8a227945afdb3dc20b1f06a5e8"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_setpoint_acceptance.py",
+      "bytes": 31214,
+      "sha256": "38d0673207ffe15b520ba50a17a95fd945ff58d5e7a7dd7061cdc2226dad28fa",
+      "git_blob": "7302e8d7afc50bf3b5fe65ea73307d39766c25c3"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_uart_safe_command.py",
+      "bytes": 2948,
+      "sha256": "11588b580f3f5cd20d52eeb99e65a3714bf13659b3638368518da2118d6842d6",
+      "git_blob": "2a184f628a44980852d8fa425a64277add0963d7"
+    },
+    {
+      "relative_path": "work/06_g_topic_completion/tools/run_g_zero_calibration.py",
+      "bytes": 6480,
+      "sha256": "c993acfabca841e64dd0c6e205e98175372a3f83d14fc743581ba8bccd7f7a72",
+      "git_blob": "91053babe389f5a279d94a8594f39da2f2516adc"
+    }
+  ],
+  "validation": {
+    "ast_parse": "PASS",
+    "virtual_dry_run": "G_ACCEPTANCE_AUTOMATION_READY",
+    "onboard_calibration_consistency": "PASS",
+    "real_instrument_accessed": false
+  }
+}

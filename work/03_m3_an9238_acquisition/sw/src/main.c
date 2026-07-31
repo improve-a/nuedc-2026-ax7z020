@@ -7,6 +7,7 @@
 #include "xil_printf.h"
 #include "xstatus.h"
 #include "m3_build_identity.h"
+#include "m4_regs.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -144,7 +145,7 @@
 #define DAC_ST_COMMIT_BUSY 0x10U
 
 #define M3_MAX_SAMPLES  8192U
-#define MAX_WORDS       (M3_MAX_SAMPLES/2U)
+#define MAX_WORDS       M3_MAX_SAMPLES
 #define GUARD_WORDS     16U
 #define SLOT_WORDS      (GUARD_WORDS+MAX_WORDS+GUARD_WORDS)
 #define SLOT_BYTES      (SLOT_WORDS*4U)
@@ -171,10 +172,48 @@ static slot_t Slots[3];
 static volatile u32 IrqIoc,IrqErr,IrqUnknown,IrqAck,IrqLast;
 static slot_t *LastSlot;
 static u32 LastSamples;
+static u32 ActiveM4Mode;
 
 static inline void mw(u32 o,u32 v){Xil_Out32(M3_BASE+o,v);}
 static inline u32 mr(u32 o){return Xil_In32(M3_BASE+o);}
 static inline u32 m2r(u32 o){return Xil_In32(M2_BASE+o);}
+static const char *m4_mode_name(u32 mode)
+{
+    static const char *names[4]={"RAW","DC_ONLY","FIR_ONLY","DC_FIR"};
+    return (mode<4U)?names[mode]:"INVALID";
+}
+
+static int m4_wait_idle(void)
+{
+    u32 i;
+    for(i=0;i<100000U;++i)if((m4_read(M4_R_STATUS)&(M4_ST_IDLE|M4_ST_CONTROL_BUSY))==M4_ST_IDLE)return XST_SUCCESS;
+    return XST_FAILURE;
+}
+
+static int m4_set_mode(u32 mode)
+{
+    u32 before,before_active,i,active;
+    if(mode>3U||m4_wait_idle()!=XST_SUCCESS)return XST_FAILURE;
+    before=m4_read(M4_R_CONFIG_VERSION);
+    before_active=m4_read(M4_R_ACTIVE_CONTROL)&3U;
+    m4_write(M4_R_SHADOW_CONTROL,mode);
+    m4_write(M4_R_COMMAND,M4_CMD_COMMIT);
+    for(i=0;i<100000U;++i){
+        active=m4_read(M4_R_ACTIVE_CONTROL)&3U;
+        if(active==mode){
+            if(mode==before_active||m4_read(M4_R_CONFIG_VERSION)!=before){
+                ActiveM4Mode=mode;
+                xil_printf("M4_MODE_COMMIT_PASS mode=%s config_version=%lu\r\n",m4_mode_name(mode),(unsigned long)m4_read(M4_R_CONFIG_VERSION));
+                return XST_SUCCESS;
+            }
+        }
+    }
+    xil_printf("M4_MODE_COMMIT_FAIL requested=%s active=%lu status=%08lx errors=%08lx rejects=%lu\r\n",
+        m4_mode_name(mode),(unsigned long)(m4_read(M4_R_ACTIVE_CONTROL)&3U),
+        (unsigned long)m4_read(M4_R_STATUS),(unsigned long)m4_read(M4_R_ERROR_STICKY),
+        (unsigned long)m4_read(M4_R_COMMIT_REJECT_COUNT));
+    return XST_FAILURE;
+}
 static u32 prbs_next(u32 s){return ((s<<1)|(((s>>30)^(s>>27))&1U))&0x7FFFFFFFU;}
 static u32 isqrt_u64(uint64_t value)
 {
@@ -213,27 +252,26 @@ static u16 formatted_expected(u16 raw,u32 format)
     return raw;
 }
 
-static int sample_container_valid(u16 v,u32 format)
+static int sample_container_valid(u32 v)
 {
-    if(format==FORMAT_RAW)return (v&0xE000U)==0U;
-    return ((v&0xF000U)==0U)||((v&0xF000U)==0xF000U);
+    return ((v&0xFFFC0000U)==0U)||((v&0xFFFC0000U)==0xFFFC0000U);
 }
 
 static int slot_verify(slot_t *s,u32 source,u32 format,u32 samples,u32 fixed,u32 seed,int exact)
 {
-    volatile u32 *p=(volatile u32*)s->base;u32 i,w,fail=0,state=seed?seed:1U;u16 got,exp;
-    int32_t sample_value,minv=32767,maxv=-32768;int64_t sum=0;uint64_t sumsq=0;u32 rms;
+    volatile u32 *p=(volatile u32*)s->base;u32 i,w,fail=0,state=seed?seed:1U,got18,exp18;u16 exp;
+    int32_t sample_value,minv=131071,maxv=-131072;int64_t sum=0;uint64_t sumsq=0;u32 rms;
     Xil_DCacheInvalidateRange((INTPTR)s->base,SLOT_BYTES);
     for(i=0;i<GUARD_WORDS;++i)if(p[i]!=(FRONT_GUARD^i))++fail;
-    for(i=0;i<samples;++i){w=p[GUARD_WORDS+(i>>1)];got=(u16)((i&1U)?(w>>16):(w&0xffffU));
-        if(!sample_container_valid(got,format))++fail;
-        if(exact){u16 raw;if(source==SRC_COUNTER)raw=(u16)(i&0xfffU);else if(source==SRC_FIXED)raw=(u16)(fixed&0xfffU);else {raw=(u16)(state&0xfffU);state=prbs_next(state);}exp=formatted_expected(raw,format);if(got!=exp){if(fail<5U)xil_printf("M3_MISMATCH i=%lu got=%04x exp=%04x\r\n",(unsigned long)i,got,exp);++fail;}}
-        sample_value=(format==FORMAT_SIGNED)?(int32_t)(int16_t)got:(int32_t)got;
+    for(i=0;i<samples;++i){w=p[GUARD_WORDS+i];got18=w&0x3ffffU;
+        if(!sample_container_valid(w))++fail;
+        if(exact){u16 raw;if(source==SRC_COUNTER)raw=(u16)(i&0xfffU);else if(source==SRC_FIXED)raw=(u16)(fixed&0xfffU);else {raw=(u16)(state&0xfffU);state=prbs_next(state);}exp=formatted_expected(raw,format);exp18=((u32)(int32_t)(int16_t)exp)&0x3ffffU;if(got18!=exp18){if(fail<5U)xil_printf("M4_MISMATCH i=%lu got=%05lx exp=%05lx\r\n",(unsigned long)i,(unsigned long)got18,(unsigned long)exp18);++fail;}}
+        sample_value=(got18&0x20000U)?(int32_t)(got18|0xfffc0000U):(int32_t)got18;
         if(sample_value<minv)minv=sample_value;
         if(sample_value>maxv)maxv=sample_value;
         sum+=sample_value;sumsq+=(uint64_t)((int64_t)sample_value*(int64_t)sample_value);
     }
-    for(i=samples/2U;i<MAX_WORDS;++i)if(p[GUARD_WORDS+i]!=POISON)++fail;
+    for(i=samples;i<MAX_WORDS;++i)if(p[GUARD_WORDS+i]!=POISON)++fail;
     for(i=0;i<GUARD_WORDS;++i)if(p[GUARD_WORDS+MAX_WORDS+i]!=(REAR_GUARD^i))++fail;
     rms=isqrt_u64(sumsq/samples);
     xil_printf("M3_DATA_STATS slot=%c samples=%lu min=%ld max=%ld mean_x1000=%ld RMS_code=%lu peak_to_peak=%lu FFT_peak=HOST_ANALYZER_REQUIRED exact=%d guard_result=%s\r\n",
@@ -266,6 +304,14 @@ static void print_status(void)
     xil_printf("DAC_STATUS=%08lx DAC_MODE=%lu DAC_ACTIVE_CODE=%04lx DAC_CONFIG_VERSION=%lu DAC_UPDATE_COUNTER=%lu DAC_ERROR_STATUS=%08lx DAC_UPDATE_HZ=%u\r\n",
         (unsigned long)s.dac_status,(unsigned long)s.dac_mode,(unsigned long)s.dac_code,
         (unsigned long)s.dac_config_ver,(unsigned long)s.dac_updates,(unsigned long)s.dac_errors,DAC_UPDATE_HZ);
+    xil_printf("M4_STATUS version=%08lx capability=%08lx mode=%s status=%08lx config_version=%lu errors=%08lx in=%lu out=%lu stalls=%lu max_stall=%lu sat_pos=%lu sat_neg=%lu debug_drop=%lu\r\n",
+        (unsigned long)m4_read(M4_R_VERSION),(unsigned long)m4_read(M4_R_CAPABILITY),
+        m4_mode_name(m4_read(M4_R_ACTIVE_CONTROL)&3U),(unsigned long)m4_read(M4_R_STATUS),
+        (unsigned long)m4_read(M4_R_CONFIG_VERSION),(unsigned long)m4_read(M4_R_ERROR_STICKY),
+        (unsigned long)m4_read(M4_R_INPUT_SAMPLE_COUNT),(unsigned long)m4_read(M4_R_OUTPUT_SAMPLE_COUNT),
+        (unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES),(unsigned long)m4_read(M4_R_MAX_STALL),
+        (unsigned long)m4_read(M4_R_SAT_POS_COUNT),(unsigned long)m4_read(M4_R_SAT_NEG_COUNT),
+        (unsigned long)m4_read(M4_R_DEBUG_DROP_COUNT));
 }
 
 static int wait_idle(void)
@@ -383,13 +429,15 @@ static slot_t *free_slot(u32 ordinal){slot_t *s=&Slots[ordinal&1U];if(s->state==
 
 static int capture_once(u32 source,u32 format,u32 samples,u32 discard,u32 fixed,u32 seed,int use_irq,u32 ordinal,int exact)
 {
-    slot_t *slot=free_slot(ordinal);snapshot_t before,after;u32 i,sr,bytes=samples*2U,stage=0U;int rc=XST_FAILURE;
+    slot_t *slot=free_slot(ordinal);snapshot_t before,after;u32 i,sr,bytes=samples*4U,stage=0U;int rc=XST_FAILURE;
     if(!slot||samples<2U||samples>M3_MAX_SAMPLES||(samples&1U))return XST_FAILURE;
     stage=1U;
     if(wait_idle()!=XST_SUCCESS)goto fail;
     /* Route ADC to S2MM while every producer is idle, before arming DMA. */
     stage=2U;
     if(commit_config(source,format,samples,discard,fixed,seed,1U)!=XST_SUCCESS)goto fail;
+    m4_write(M4_R_COMMAND,M4_CMD_STATUS_CLEAR);
+    if(m4_read(M4_R_INPUT_SAMPLE_COUNT)!=0U||m4_read(M4_R_OUTPUT_SAMPLE_COUNT)!=0U)goto fail;
     stage=3U;
     mw(R_ERROR_W1C,0xffffffffU);slot_prepare(slot);if(take_snapshot(&before)!=XST_SUCCESS)goto fail;
     IrqIoc=IrqErr=IrqUnknown=IrqAck=IrqLast=0U;XAxiDma_IntrAckIrq(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);
@@ -409,6 +457,9 @@ static int capture_once(u32 source,u32 format,u32 samples,u32 discard,u32 fixed,
     stage=8U;
     if(take_snapshot(&after)!=XST_SUCCESS)goto fail;
     if(after.packet_seq!=before.packet_seq+1U||after.seen!=samples||after.enqueued!=samples||after.sent!=samples||after.dropped!=0U||after.fifo_ovf!=0U||after.otr!=0U||after.fatal!=0U||!(after.status&ST_IDLE))goto fail;
+    if(m4_read(M4_R_INPUT_SAMPLE_COUNT)!=samples||m4_read(M4_R_OUTPUT_SAMPLE_COUNT)!=samples||
+       m4_read(M4_R_INPUT_OVERFLOW_COUNT)!=0U||m4_read(M4_R_INPUT_DROP_COUNT)!=0U||
+       m4_read(M4_R_DEBUG_DROP_COUNT)!=0U||m4_read(M4_R_ERROR_STICKY)!=0U)goto fail;
     LastSlot=slot;LastSamples=samples;slot->state=SLOT_COMPLETE;
     xil_printf("M3_CAPTURE_PASS slot=%c source=%lu format=%lu samples=%lu mode=%s seq=%lu hwm=%lu samples_seen=%lu samples_enqueued=%lu samples_sent=%lu samples_dropped=%lu FIFO_high_water=%lu OTR_count=%lu DMA_status=%08lx guard_result=PASS\r\n",
         slot->name,(unsigned long)source,(unsigned long)format,(unsigned long)samples,use_irq?"IRQ":"POLLING",
@@ -422,13 +473,40 @@ fail:
     return rc;
 }
 
-static int selftest_counter(void){if(capture_once(SRC_COUNTER,FORMAT_RAW,258U,3U,0,1U,0,0,1)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_COUNTER,FORMAT_SIGNED,4096U,0,0,1U,1,1,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_COUNTER_PASS\r\n");return XST_SUCCESS;}
-static int selftest_fixed(void){if(capture_once(SRC_FIXED,FORMAT_RAW,258U,0,0x5a5U,1U,0,0,1)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_FIXED,FORMAT_SIGNED,258U,0,0x055U,1U,1,1,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_FIXED_PASS\r\n");return XST_SUCCESS;}
-static int selftest_prbs(void){if(capture_once(SRC_PRBS,FORMAT_RAW,4096U,0,0,0x13579U,1,0,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_PRBS_PASS\r\n");return XST_SUCCESS;}
+static int selftest_counter(void){if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_COUNTER,FORMAT_RAW,258U,3U,0,1U,0,0,1)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_COUNTER,FORMAT_SIGNED,4096U,0,0,1U,1,1,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_COUNTER_PASS\r\n");return XST_SUCCESS;}
+static int selftest_fixed(void){if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_FIXED,FORMAT_RAW,258U,0,0x5a5U,1U,0,0,1)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_FIXED,FORMAT_SIGNED,258U,0,0x055U,1U,1,1,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_FIXED_PASS\r\n");return XST_SUCCESS;}
+static int selftest_prbs(void){if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS)return XST_FAILURE;if(capture_once(SRC_PRBS,FORMAT_RAW,4096U,0,0,0x13579U,1,0,1)!=XST_SUCCESS)return XST_FAILURE;xil_printf("M3_SELFTEST_PRBS_PASS\r\n");return XST_SUCCESS;}
+
+static int m4_capture_mode(u32 mode,u32 source,u32 samples,u32 ordinal)
+{
+    u32 format=(source==SRC_FIXED)?FORMAT_RAW:FORMAT_SIGNED;
+    u32 fixed=(source==SRC_FIXED)?0x800U:0U;
+    int exact=(mode==M4_MODE_RAW);
+    if(m4_set_mode(mode)!=XST_SUCCESS)return XST_FAILURE;
+    if(capture_once(source,format,samples,0U,fixed,0x13579U,1,ordinal,exact)!=XST_SUCCESS)return XST_FAILURE;
+    xil_printf("M4_CAPTURE_PASS mode=%s source=%lu samples=%lu in=%lu out=%lu stalls=%lu max_stall=%lu sat_pos=%lu sat_neg=%lu errors=%08lx\r\n",
+        m4_mode_name(mode),(unsigned long)source,(unsigned long)samples,
+        (unsigned long)m4_read(M4_R_INPUT_SAMPLE_COUNT),(unsigned long)m4_read(M4_R_OUTPUT_SAMPLE_COUNT),
+        (unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES),(unsigned long)m4_read(M4_R_MAX_STALL),
+        (unsigned long)m4_read(M4_R_SAT_POS_COUNT),(unsigned long)m4_read(M4_R_SAT_NEG_COUNT),
+        (unsigned long)m4_read(M4_R_ERROR_STICKY));
+    return XST_SUCCESS;
+}
+
+static int m4_board_digital(void)
+{
+    if(dac_force_mid()!=XST_SUCCESS)return XST_FAILURE;
+    if(m4_capture_mode(M4_MODE_RAW,SRC_COUNTER,4096U,0U)!=XST_SUCCESS)return XST_FAILURE;
+    if(m4_capture_mode(M4_MODE_DC_ONLY,SRC_FIXED,4096U,1U)!=XST_SUCCESS)return XST_FAILURE;
+    if(m4_capture_mode(M4_MODE_FIR_ONLY,SRC_COUNTER,4096U,0U)!=XST_SUCCESS)return XST_FAILURE;
+    if(m4_capture_mode(M4_MODE_DC_FIR,SRC_PRBS,4096U,1U)!=XST_SUCCESS)return XST_FAILURE;
+    if(dac_force_mid()!=XST_SUCCESS)return XST_FAILURE;
+    xil_printf("M4_BOARD_DIGITAL_PASS modes=4 DAC_SAFE_MID=1\r\n");return XST_SUCCESS;
+}
 
 static int stress_internal(void)
 {
-    u32 i;for(i=0;i<100U;++i)if(capture_once(SRC_COUNTER,FORMAT_RAW,4096U,0,0,1U,1,i,1)!=XST_SUCCESS)return XST_FAILURE;
+    u32 i;if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS)return XST_FAILURE;for(i=0;i<100U;++i)if(capture_once(SRC_COUNTER,FORMAT_RAW,4096U,0,0,1U,1,i,1)!=XST_SUCCESS)return XST_FAILURE;
     for(i=0;i<16U;++i)if(capture_once(SRC_COUNTER,FORMAT_RAW,M3_MAX_SAMPLES,0,0,1U,1,i,1)!=XST_SUCCESS)return XST_FAILURE;
     xil_printf("M3_INTERNAL_STRESS_PASS captures=116\r\n");return XST_SUCCESS;
 }
@@ -438,7 +516,7 @@ static int negative_active_command(u32 command,u32 expected_error_mask)
     slot_t *slot=&Slots[2];u32 i;int observed=0;snapshot_t snap;
     if(wait_idle()!=XST_SUCCESS||commit_config(SRC_COUNTER,FORMAT_RAW,M3_MAX_SAMPLES,0,0,1U,1U)!=XST_SUCCESS)return XST_FAILURE;
     mw(R_ERROR_W1C,0xffffffffU);slot_prepare(slot);XAxiDma_IntrDisable(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);
-    if(XAxiDma_SimpleTransfer(&Dma,(UINTPTR)slot->payload,M3_MAX_SAMPLES*2U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)return XST_FAILURE;
+    if(XAxiDma_SimpleTransfer(&Dma,(UINTPTR)slot->payload,M3_MAX_SAMPLES*4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)return XST_FAILURE;
     mw(R_COMMAND,CMD_START);mw(R_COMMAND,command);
     if(expected_error_mask!=0U){for(i=0;i<SNAP_WAIT&&(mr(R_FATAL)&expected_error_mask)==0U;++i){}observed=(i!=SNAP_WAIT);}
     else {for(i=0;i<1000U;++i)if(take_snapshot(&snap)==XST_SUCCESS&&(snap.status&ST_IDLE)){observed=1;break;}}
@@ -452,7 +530,7 @@ static int negative_short_btt(void)
     const u32 samples=258U;slot_t *slot=&Slots[2];u32 i;
     if(wait_idle()!=XST_SUCCESS||commit_config(SRC_COUNTER,FORMAT_RAW,samples,0,0,1U,1U)!=XST_SUCCESS)return XST_FAILURE;
     mw(R_ERROR_W1C,0xffffffffU);slot_prepare(slot);IrqIoc=IrqErr=IrqUnknown=0;XAxiDma_IntrAckIrq(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);XAxiDma_IntrEnable(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);
-    if(XAxiDma_SimpleTransfer(&Dma,(UINTPTR)slot->payload,samples*2U-4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)return XST_FAILURE;
+    if(XAxiDma_SimpleTransfer(&Dma,(UINTPTR)slot->payload,samples*4U-4U,XAXIDMA_DEVICE_TO_DMA)!=XST_SUCCESS)return XST_FAILURE;
     mw(R_COMMAND,CMD_START);for(i=0;i<WAIT_LIMIT&&!IrqErr;++i){}
     XAxiDma_IntrDisable(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);
     if(i==WAIT_LIMIT||!IrqErr){recover_path();return XST_FAILURE;}
@@ -463,6 +541,7 @@ static int negative_short_btt(void)
 static int recovery_tests(void)
 {
     u32 i;
+    if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS)return XST_FAILURE;
     if(wait_idle()!=XST_SUCCESS||commit_config(SRC_COUNTER,FORMAT_RAW,3U,0,0,1U,1U)!=XST_SUCCESS)return XST_FAILURE;
     mw(R_COMMAND,CMD_START);for(i=0;i<1000U&&mr(R_FATAL)==0U;++i){} /* odd count must reject */
     if(mr(R_FATAL)==0U||recover_path()!=XST_SUCCESS)return XST_FAILURE;
@@ -480,7 +559,7 @@ static void dump_last(u32 limit)
 {
     volatile u32 *p;u32 i,w;if(!LastSlot){xil_printf("M3_DUMP_EMPTY\r\n");return;}if(limit==0U||limit>LastSamples)limit=LastSamples;p=(volatile u32*)LastSlot->payload;Xil_DCacheInvalidateRange((INTPTR)LastSlot->base,SLOT_BYTES);
     xil_printf("M3_DUMP_BEGIN slot=%c samples=%lu shown=%lu\r\n",LastSlot->name,(unsigned long)LastSamples,(unsigned long)limit);
-    for(i=0;i<limit;++i){w=p[i>>1];xil_printf("SAMPLE,%lu,%04x\r\n",(unsigned long)i,(unsigned)((i&1U)?(w>>16):(w&0xffffU)));}xil_printf("M3_DUMP_END\r\n");
+    for(i=0;i<limit;++i){w=p[i];xil_printf("SAMPLE,%lu,%08lx\r\n",(unsigned long)i,(unsigned long)w);}xil_printf("M3_DUMP_END\r\n");
 }
 
 static u32 parse_u32(const char *s,int *ok)
@@ -495,7 +574,7 @@ static int read_line(char *buf,u32 n)
 
 static void help(void)
 {
-    xil_printf("COMMANDS: STATUS DAC_STATUS DAC_MID DAC_TWO_LEVEL_1 DAC_TWO_LEVEL_2 DAC_TWO_LEVEL_3 DAC_RAMP_SAFE DAC_SINE_SAFE DAC_STOP DAC_FORCE_MID LOOPBACK_CAPTURE [samples] SELFTEST_COUNTER SELFTEST_FIXED SELFTEST_PRBS RAW_SMOKE [samples] RAW_CAPTURE [samples] STRESS RECOVERY DUMP [samples]\r\n");
+    xil_printf("COMMANDS: STATUS M4_MODE_RAW M4_MODE_DC_ONLY M4_MODE_FIR_ONLY M4_MODE_DC_FIR M4_CAPTURE_RAW [samples] M4_CAPTURE_DC_ONLY [samples] M4_CAPTURE_FIR_ONLY [samples] M4_CAPTURE_DC_FIR [samples] M4_BOARD_DIGITAL DAC_STATUS DAC_MID DAC_TWO_LEVEL_1 DAC_TWO_LEVEL_2 DAC_TWO_LEVEL_3 DAC_RAMP_SAFE DAC_SINE_SAFE DAC_STOP DAC_FORCE_MID LOOPBACK_CAPTURE [samples] SELFTEST_COUNTER SELFTEST_FIXED SELFTEST_PRBS RAW_SMOKE [samples] RAW_CAPTURE [samples] STRESS RECOVERY DUMP [samples]\r\n");
 }
 
 static void dispatch(char *line)
@@ -505,7 +584,16 @@ static void dispatch(char *line)
     if(!argc)return;
     if(!strcmp(argv[0],"STATUS")||!strcmp(argv[0],"DAC_STATUS")){print_status();return;}
     if(!strcmp(argv[0],"DUMP")){if(argc>1)samples=parse_u32(argv[1],&ok);dump_last(ok?samples:0U);return;}
-    if(!strcmp(argv[0],"DAC_MID")||!strcmp(argv[0],"DAC_FORCE_MID"))rc=dac_force_mid();
+    if(!strcmp(argv[0],"M4_MODE_RAW"))rc=m4_set_mode(M4_MODE_RAW);
+    else if(!strcmp(argv[0],"M4_MODE_DC_ONLY"))rc=m4_set_mode(M4_MODE_DC_ONLY);
+    else if(!strcmp(argv[0],"M4_MODE_FIR_ONLY"))rc=m4_set_mode(M4_MODE_FIR_ONLY);
+    else if(!strcmp(argv[0],"M4_MODE_DC_FIR"))rc=m4_set_mode(M4_MODE_DC_FIR);
+    else if(!strcmp(argv[0],"M4_CAPTURE_RAW")){if(argc>1)samples=parse_u32(argv[1],&ok);if(ok)rc=m4_capture_mode(M4_MODE_RAW,SRC_COUNTER,samples,0U);}
+    else if(!strcmp(argv[0],"M4_CAPTURE_DC_ONLY")){if(argc>1)samples=parse_u32(argv[1],&ok);if(ok)rc=m4_capture_mode(M4_MODE_DC_ONLY,SRC_FIXED,samples,0U);}
+    else if(!strcmp(argv[0],"M4_CAPTURE_FIR_ONLY")){if(argc>1)samples=parse_u32(argv[1],&ok);if(ok)rc=m4_capture_mode(M4_MODE_FIR_ONLY,SRC_COUNTER,samples,0U);}
+    else if(!strcmp(argv[0],"M4_CAPTURE_DC_FIR")){if(argc>1)samples=parse_u32(argv[1],&ok);if(ok)rc=m4_capture_mode(M4_MODE_DC_FIR,SRC_PRBS,samples,0U);}
+    else if(!strcmp(argv[0],"M4_BOARD_DIGITAL"))rc=m4_board_digital();
+    else if(!strcmp(argv[0],"DAC_MID")||!strcmp(argv[0],"DAC_FORCE_MID"))rc=dac_force_mid();
     else if(!strcmp(argv[0],"DAC_STOP")){mw(R_COMMAND,CMD_DAC_STOP);rc=dac_wait(DAC_ST_INIT_DONE|DAC_ST_SAFE_MID,DAC_ST_RUNNING|DAC_ST_DYNAMIC|DAC_ST_COMMIT_BUSY,0);if(rc!=XST_SUCCESS)rc=dac_force_mid();}
     else if(!strcmp(argv[0],"DAC_TWO_LEVEL_1"))rc=dac_start_safe(DAC_MODE_TWO_LEVEL,0x1FF0U,0x2010U);
     else if(!strcmp(argv[0],"DAC_TWO_LEVEL_2"))rc=dac_start_safe(DAC_MODE_TWO_LEVEL,0x1FC0U,0x2040U);
@@ -533,11 +621,13 @@ int main(void)
 {
     XAxiDma_Config *dc;char line[160];
     xil_printf("\r\nM3_SW_BOOT RUN_ID=%s Git_HEAD=%s source_manifest_hash=%s\r\nSTIMULUS_SOURCE=AN9767_DAC1 DAC_CONNECTOR=J20 ACTIVE_ADC_INPUT=AN9238_AD1\r\n",M3_BUILD_RUN_ID,M3_BUILD_GIT_HEAD,M3_BUILD_SOURCE_MANIFEST_HASH);Xil_DCacheEnable();
-    if(mr(R_VERSION)!=M3_VERSION_EXPECTED||m2r(0x0000U)!=M2_MAGIC_EXPECTED){xil_printf("M3_HW_ID_FAIL m3=%08lx m2=%08lx\r\n",(unsigned long)mr(R_VERSION),(unsigned long)m2r(0x0000U));return 1;}
+    if(mr(R_VERSION)!=M3_VERSION_EXPECTED||m2r(0x0000U)!=M2_MAGIC_EXPECTED||m4_read(M4_R_VERSION)!=M4_VERSION_EXPECTED){xil_printf("M3_HW_ID_FAIL m3=%08lx m2=%08lx m4=%08lx\r\n",(unsigned long)mr(R_VERSION),(unsigned long)m2r(0x0000U),(unsigned long)m4_read(M4_R_VERSION));return 1;}
     if(layout_slots()!=XST_SUCCESS){xil_printf("M3_SLOT_LAYOUT_FAIL\r\n");return 1;}
     dc=XAxiDma_LookupConfig(XPAR_AXIDMA_0_DEVICE_ID);if(!dc||XAxiDma_CfgInitialize(&Dma,dc)!=XST_SUCCESS||XAxiDma_HasSg(&Dma)||irq_setup()!=XST_SUCCESS){xil_printf("M3_PLATFORM_INIT_FAIL\r\n");return 1;}
     XAxiDma_IntrDisable(&Dma,IRQ_ALL,XAXIDMA_DEVICE_TO_DMA);mw(R_ERROR_W1C,0xffffffffU);
     if(dac_force_mid()!=XST_SUCCESS){xil_printf("M3_DAC_SAFE_BOOT_FAIL\r\n");return 1;}
+    ActiveM4Mode=m4_read(M4_R_ACTIVE_CONTROL)&3U;
+    if(m4_set_mode(M4_MODE_RAW)!=XST_SUCCESS){xil_printf("M4_SAFE_RAW_BOOT_FAIL\r\n");return 1;}
     xil_printf("M3_PLATFORM_INIT_PASS capability=%08lx max_samples=%u header_words=0 adc_fs_hz=50000000\r\n",(unsigned long)mr(R_CAPABILITY),M3_MAX_SAMPLES);help();
     for(;;){xil_printf("M3> ");if(read_line(line,sizeof(line)))dispatch(line);}
 }

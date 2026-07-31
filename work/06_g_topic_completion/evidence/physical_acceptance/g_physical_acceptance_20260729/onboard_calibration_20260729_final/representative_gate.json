@@ -1,0 +1,169 @@
+{
+  "automatic_pass": true,
+  "composite": {
+    "archived_case": {
+      "attempt_count": "1",
+      "calibration_crc32": "AB6EB214",
+      "calibration_version": "DGSET-700AE106",
+      "case_id": "R2_001",
+      "component_results_json": "[{\"frequency_measured_hz\": 9999.673, \"frequency_reference_hz\": 10000.0, \"harmonic\": 1, \"peak_abs_error_mv\": 0.034157542487079695, \"peak_measured_mv\": 20.336595846264025, \"peak_reference_mv\": 20.370753388751105, \"phase_measured_rad\": 2.931383, \"phase_programmed_deg\": 182.3}, {\"frequency_measured_hz\": 29999.018, \"frequency_reference_hz\": 30000.0, \"harmonic\": 3, \"peak_abs_error_mv\": 0.030981831644387725, \"peak_measured_mv\": 9.9692061955607, \"peak_reference_mv\": 10.000188027205088, \"phase_measured_rad\": 2.033759, \"phase_programmed_deg\": 159.2}, {\"frequency_measured_hz\": 39998.69, \"frequency_reference_hz\": 40000.0, \"harmonic\": 4, \"peak_abs_error_mv\": 0.02393229075948522, \"peak_measured_mv\": 6.690724308896209, \"peak_reference_mv\": 6.666792018136724, \"phase_measured_rad\": -2.954322, \"phase_programmed_deg\": 247.27}]",
+      "dma_error": "0",
+      "f1_abs_error_hz": "0.32699999999931606",
+      "f1_measured_hz": "9999.673",
+      "f1_reference_hz": "10000.0",
+      "failure_reasons": "",
+      "fatal": "0",
+      "generator_id": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+      "load_ohm": "50.0",
+      "max_component_peak_abs_error_mv": "0.034157542487079695",
+      "reference_mode": "DG4162_SETPOINT",
+      "requirement": "R2",
+      "response_time_ms": "156.00000000267755",
+      "timeout": "0",
+      "upp_abs_error_mv": "0.17821527008769067",
+      "upp_measured_mv": "49.82178472991231",
+      "upp_reference_mv": "50.0",
+      "urms_abs_error_mv": "0.02527360258466871",
+      "urms_measured_mv": "16.699221457324647",
+      "urms_reference_mv": "16.724495059909316",
+      "verdict": "PASS"
+    },
+    "component_deltas_mv": {
+      "1": 0.006404153735974916,
+      "3": 0.01779380443930023,
+      "4": 0.03872430889620926
+    },
+    "components": [
+      {
+        "cal_valid": "1",
+        "capture_id": "1191182339",
+        "correction": "1.0019460323",
+        "frequency_hz": "10000.467",
+        "h": "1",
+        "peak": "17.043",
+        "peak_mv": "20.343",
+        "phase_rad": "2.308455",
+        "unit": "codepk"
+      },
+      {
+        "cal_valid": "1",
+        "capture_id": "1191182339",
+        "correction": "1.0032910515",
+        "frequency_hz": "30001.402",
+        "h": "3",
+        "peak": "8.356",
+        "peak_mv": "9.987",
+        "phase_rad": "0.170960",
+        "unit": "codepk"
+      },
+      {
+        "cal_valid": "1",
+        "capture_id": "1191182339",
+        "correction": "1.0018540847",
+        "frequency_hz": "40001.869",
+        "h": "4",
+        "peak": "5.573",
+        "peak_mv": "6.652",
+        "phase_rad": "0.837337",
+        "unit": "codepk"
+      }
+    ],
+    "errors_vs_archived": {
+      "f1_hz": 0.793999999999869,
+      "max_component_peak_mv": 0.03872430889620926,
+      "upp_mv": 0.0067847299123116045,
+      "urms_mv": 0.0017785426753533784
+    },
+    "host_response_ms": 171.99999999138527,
+    "pass": true,
+    "readback": {
+      "amplitude_vpp": 0.05,
+      "frequency_hz": 10000.0,
+      "load_ohm": 50.0,
+      "offset_v": 0.0,
+      "output": "OFF"
+    },
+    "result": {
+      "cal_crc": "AB6EB214",
+      "cal_valid": "1",
+      "cal_version": "DGSET-700AE106",
+      "calibrated": "1",
+      "capture_id": "1191182339",
+      "components": "3",
+      "config_version": "46",
+      "dc_code": "-6.650132",
+      "elapsed_ms": "60.493",
+      "f1_hz": "10000.467",
+      "frame_id": "46",
+      "status": "CALIBRATED",
+      "upp": "41.715",
+      "upp_mv": "49.815",
+      "urms_model": "15.489",
+      "urms_mv": "16.701",
+      "urms_sample": "15.532"
+    },
+    "signal": "R2_001"
+  },
+  "safety": {
+    "dg4162_output": "OFF",
+    "dma_error": 0,
+    "fatal": 0,
+    "timeout": 0
+  },
+  "single": {
+    "components": [
+      {
+        "cal_valid": "1",
+        "capture_id": "1191182338",
+        "correction": "1.0004174757",
+        "frequency_hz": "50000.350",
+        "h": "1",
+        "peak": "20.891",
+        "peak_mv": "24.898",
+        "phase_rad": "-0.649041",
+        "unit": "codepk"
+      }
+    ],
+    "errors": {
+      "f1_hz": 0.3499999999985448,
+      "peak_mv": 0.10200000000000031,
+      "upp_mv": 0.20400000000000063,
+      "urms_mv": 0.07266952966368478
+    },
+    "host_response_ms": 125.0,
+    "pass": true,
+    "readback": {
+      "amplitude_vpp": 0.05,
+      "frequency_hz": 50000.0,
+      "load_ohm": 50.0,
+      "offset_v": 0.0,
+      "output": "OFF"
+    },
+    "result": {
+      "cal_crc": "AB6EB214",
+      "cal_valid": "1",
+      "cal_version": "DGSET-700AE106",
+      "calibrated": "1",
+      "capture_id": "1191182338",
+      "components": "1",
+      "config_version": "45",
+      "dc_code": "-2.089848",
+      "elapsed_ms": "24.485",
+      "f1_hz": "50000.350",
+      "frame_id": "45",
+      "status": "CALIBRATED",
+      "upp": "41.782",
+      "upp_mv": "49.796",
+      "urms_model": "14.919",
+      "urms_mv": "17.605",
+      "urms_sample": "14.921"
+    },
+    "signal": "ONBOARD_GATE_50K_50MV"
+  },
+  "startup": {
+    "cal_crc": "AB6EB214",
+    "cal_valid": 1,
+    "cal_version": "DGSET-700AE106",
+    "pass": true
+  }
+}

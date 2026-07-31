@@ -1,0 +1,16 @@
+{
+  "schema": "g-requirement-3-real-results-v1",
+  "product_identity": {
+    "repo_root": "D:\\FPGA\\AX7Z020_g_requirement_3",
+    "branch": "feat/g-requirement-3",
+    "head": "e3b0055e41592deb1c6290ca3efc359ad835a3a9",
+    "tree": "a69a7812dda89d5296d36916c38d6b9aead1112e",
+    "clean": true
+  },
+  "selected_case_ids": [
+    "R3_010"
+  ],
+  "adc_precheck_executed": false,
+  "results": [],
+  "complete": false
+}

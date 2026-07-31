@@ -1,0 +1,22 @@
+{
+  "utc": "2026-07-29T12:37:02Z",
+  "verdict": "PASS",
+  "photo": "screen_calibrated_r2_001.jpg",
+  "photo_sha256": "24f36ece0baf31c1aa8544125c44b78e7078263a606b6d36ea9d3a03ab62079a",
+  "human_confirmation": true,
+  "visual_inspection": true,
+  "calibrated_text": "CALIBRATED",
+  "calibration_text": "CAL: DGSET-700AE106",
+  "f1_khz": 10.000,
+  "upp_mv": 49.815,
+  "urms_mv": 16.701,
+  "last_ms": 60.5,
+  "components": [
+    {"harmonic": 1, "frequency_khz": 10.0, "peak_mvpk": 20.34},
+    {"harmonic": 3, "frequency_khz": 30.0, "peak_mvpk": 9.99},
+    {"harmonic": 4, "frequency_khz": 40.0, "peak_mvpk": 6.65}
+  ],
+  "est_absent": true,
+  "uncalibrated_absent": true,
+  "page_clear_stable": true
+}

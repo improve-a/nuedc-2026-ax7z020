@@ -87,6 +87,18 @@ Release/
 /work/03_m3_an9238_acquisition/reports/logs/generated/
 
 # ------------------------------------------------------------
+# G topic generated outputs (handwritten sources and release reports stay visible)
+# ------------------------------------------------------------
+/work/06_g_topic_completion/generated/
+/work/06_g_topic_completion/sdk_workspace/
+/NA/
+
+# HDMI 7-inch compatibility debug outputs (handwritten sources stay tracked)
+/work/07_hdmi_7inch_debug/generated/
+/work/07_hdmi_7inch_debug/sdk_workspace/
+/hb/
+
+# ------------------------------------------------------------
 # Python 缓存、测试缓存与虚拟环境
 # ------------------------------------------------------------
 __pycache__/

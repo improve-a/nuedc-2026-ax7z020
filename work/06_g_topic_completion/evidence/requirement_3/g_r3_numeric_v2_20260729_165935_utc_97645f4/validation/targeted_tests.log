@@ -1,0 +1,15 @@
+test_beyond_half_lsb_fails (__main__.DG4162ReadbackTests.test_beyond_half_lsb_fails) ... ok
+test_dg4162_user_readback_verifies_arb_mode (__main__.DG4162ReadbackTests.test_dg4162_user_readback_verifies_arb_mode) ... ok
+test_exception_path_confirms_output_off (__main__.DG4162ReadbackTests.test_exception_path_confirms_output_off) ... ok
+test_half_lsb_boundary_passes (__main__.DG4162ReadbackTests.test_half_lsb_boundary_passes) ... ok
+test_invalid_nonpositive_or_nonfinite_frequency_fails (__main__.DG4162ReadbackTests.test_invalid_nonpositive_or_nonfinite_frequency_fails) ... ok
+test_r3_010_quantized_readback_passes (__main__.DG4162ReadbackTests.test_r3_010_quantized_readback_passes) ... ok
+test_scientific_notation_uses_mantissa_lsb (__main__.DG4162ReadbackTests.test_scientific_notation_uses_mantissa_lsb) ... ok
+test_wrong_function_mode_fails (__main__.DG4162ReadbackTests.test_wrong_function_mode_fails) ... ok
+test_wrong_interpolation_fails (__main__.DG4162ReadbackTests.test_wrong_interpolation_fails) ... ok
+test_wrong_point_count_fails (__main__.DG4162ReadbackTests.test_wrong_point_count_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.517s
+
+OK

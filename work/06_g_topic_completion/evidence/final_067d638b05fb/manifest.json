@@ -1,0 +1,118 @@
+{
+  "schema": "g-topic-final-evidence-v1",
+  "utc": "2026-07-29T03:14:41.2786135Z",
+  "source_commit": "067d638b05fbd195f9197067719fddaaebe16436",
+  "source_tree": "7ce477f79927f5551d4959774da7617ce01d016c",
+  "source_clean_before_evidence": true,
+  "full_build_run_id": "g_final_067d638_20260729",
+  "software_build_run_id": "g_sw_20260729_111341",
+  "bitstream": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+    "bytes": 4045676,
+    "sha256": "b4df15f43f7009758e147b41b6d95645b25b5b9f5de7c31cdbe41056f64cb583"
+  },
+  "hdf": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\hardware\\g_system.hdf",
+    "bytes": 1170486,
+    "sha256": "07b67252bf12b6d2d3fd60b477a2a9f6975004e0714a0644cabee865ffd1b7d0"
+  },
+  "elf": {
+    "path": "D:\\FPGA\\AX7Z020_g_topic_completion\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+    "bytes": 793612,
+    "sha256": "7778ab328c3eb88b59f742338c41a10538408b47ae6a5f9a1e5b6e3ce837c6d2"
+  },
+  "copied_reports": [
+    {
+      "name": "build_g_full_console.txt",
+      "bytes": 439145,
+      "sha256": "908dc4febd8235386798fe748c3c7d7ce8628704e3a0acc284ec74b28040079e"
+    },
+    {
+      "name": "build_metrics.txt",
+      "bytes": 13225,
+      "sha256": "bf3b700e9902814d7dba974817625cf4a7ac0e7cc0bff721a86cf8faa08c38f2"
+    },
+    {
+      "name": "cdc.rpt",
+      "bytes": 22912,
+      "sha256": "5f3e6249709c74aacd29af8df28f914b01f0387a113bb5e633d32ea0b18a629c"
+    },
+    {
+      "name": "check_timing.rpt",
+      "bytes": 3248,
+      "sha256": "3b2e26951a2f5c3fc9d8e4abfcbefd621ff2c8421044ab044a7eb810db463aaf"
+    },
+    {
+      "name": "clocks.rpt",
+      "bytes": 4915,
+      "sha256": "55bf36d1be334175e1576a0e206b5f45b3a8579bbeee69533de393d65b90f565"
+    },
+    {
+      "name": "create_g_project_console.txt",
+      "bytes": 55499,
+      "sha256": "cff718df4a7950e801731120172d59792779332608f1150189fc15a5a8841a83"
+    },
+    {
+      "name": "drc.rpt",
+      "bytes": 76653,
+      "sha256": "cd362fca4e03ed2af487f9edabeda71a490c7a157a855197f947520fd992784e"
+    },
+    {
+      "name": "g_app.elf.size",
+      "bytes": 101,
+      "sha256": "e56cde7209130d26f006dd874dc690514f3355b9849cfa1f5bd2258c5e1fd7d8"
+    },
+    {
+      "name": "io.rpt",
+      "bytes": 125007,
+      "sha256": "ec670f7aa6e9a897da93a13096491865d7bbcd7494822a9c6c65b7f5c7b4c3af"
+    },
+    {
+      "name": "methodology.rpt",
+      "bytes": 30655,
+      "sha256": "b9e56b5e966b0b0c66305456aff78005ce91e0f41ee33cb591e45272228c03e7"
+    },
+    {
+      "name": "package_g_ips_console.txt",
+      "bytes": 22976,
+      "sha256": "14ba519d7b1554d981d3b897aae9d6cf2bdb2dd379e2750dbd8bea8efa16a0cb"
+    },
+    {
+      "name": "software_build_console.txt",
+      "bytes": 18955,
+      "sha256": "c55ea3ced6ce507e9a161be079df8067cc05de4cae6cbbc96d2ae71333339683"
+    },
+    {
+      "name": "software_identity.json",
+      "bytes": 432,
+      "sha256": "de8f49886fcb8c6295434323bee1523f577a0d969dfb6e58797fe64d10603edf"
+    },
+    {
+      "name": "source_identity.json",
+      "bytes": 267,
+      "sha256": "efa86673ed42f6eeef759c1ec949f26b0f63d327faa241b6a8c86285708fe49a"
+    },
+    {
+      "name": "targeted_regression_summary.txt",
+      "bytes": 464,
+      "sha256": "12a28d9c9087d747b1f158c05eeb3c97e17b7a264165079b43766b84f3d5d34d"
+    },
+    {
+      "name": "timing_summary.rpt",
+      "bytes": 10902430,
+      "sha256": "984a29fb0fecee1ad03ebb16c7647b906100c2f3cdfbc514e4e882161b772b04"
+    },
+    {
+      "name": "utilization.rpt",
+      "bytes": 12780,
+      "sha256": "e5a392f03ee0f93799746b36341b3e9b3bab938922122d844f74ae1a33ddc54d"
+    }
+  ],
+  "lab_manifests": [
+    {
+      "path": "work/06_g_topic_completion/evidence/lab/g_board_smoke_20260729_031427_utc/manifest.json",
+      "sha256": "745487413778b5a5df4bc087bdaac57859557764735b7a92c2412e78b591566f"
+    }
+  ],
+  "qspi_or_flash_written": false
+}

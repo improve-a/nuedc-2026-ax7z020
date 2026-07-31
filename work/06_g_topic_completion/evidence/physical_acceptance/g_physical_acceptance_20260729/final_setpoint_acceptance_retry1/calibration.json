@@ -1,0 +1,60 @@
+{
+  "calibration_point_count": 10,
+  "calibration_version": "DGSET-FCF47898",
+  "complete": true,
+  "crc32": "C6F3BCCD",
+  "created_utc": "2026-07-29T11:53:53.144090+00:00",
+  "frequency_hz": [
+    10000,
+    20000,
+    50000,
+    100000,
+    200000,
+    300000,
+    400000,
+    500000
+  ],
+  "gain_correction": [
+    1.001945902303718,
+    953.898041988699,
+    1.000417453580177,
+    1.0035750047224605,
+    1.011313041479995,
+    1.0130705731958183,
+    1.014834224273484,
+    1.0125329018503992
+  ],
+  "generator_id": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+  "linearity_max_abs_residual_mv": 0.13909067489868576,
+  "linearity_residual_mv": [
+    0.13909067489868576,
+    0.020863969270187965,
+    -0.035995105338486155
+  ],
+  "load_ohm": 50.0,
+  "mv_per_code": 1.1912841691073512,
+  "offset_code": 11.2525146482,
+  "offset_sample_stddev_code": 0.047265539850347815,
+  "offset_samples_code": [
+    11.329101562,
+    11.235961914,
+    11.220458984,
+    11.264770508,
+    11.212280273
+  ],
+  "oscilloscope_id": "NOT_USED_DG4162_SETPOINT_REFERENCE",
+  "raw_mv_per_code_by_frequency": {
+    "10000": 1.1936022917164,
+    "100000": 1.1955430156377025,
+    "20000": 1136.3636363636365,
+    "200000": 1.204761216326924,
+    "300000": 1.2068549360366885,
+    "400000": 1.2089559456453407,
+    "50000": 1.1917814749487534,
+    "500000": 1.2062144166747082
+  },
+  "reference_mode": "DG4162_SETPOINT",
+  "schema": "g-calibration-dg4162-setpoint-v1",
+  "scope_reference_used": false,
+  "zero_sample_count": 5
+}

@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020_g_physical_6047f69\\work\\06_g_topic_completion\\generated\\full\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+      "sha256": "c822a38fc424c3489eeac1d452d49c1aa8afb2d799a26839b4a3676f96047b12"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020_g_physical_6047f69\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+      "sha256": "69fe3e8cd1e69ec2ba79bff378c36820a6e2d30adf34bf4d03516436a9eb324a"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020_g_physical_6047f69\\work\\06_g_topic_completion\\generated\\full\\hardware\\g_system.hdf",
+      "sha256": "6130fa9f2f9435587495876311397b57002c48115abfba77f924189116046f10"
+    },
+    "ps7_init": {
+      "path": "D:\\FPGA\\AX7Z020_g_physical_6047f69\\work\\06_g_topic_completion\\generated\\full\\sdk_workspace\\g_hw\\ps7_init.tcl",
+      "sha256": "96c815d71053b2581a1d888f8404eb8a34e8ab09beb73ad27cf9f6bd1af09fa6"
+    }
+  },
+  "claims": {
+    "instrument_io_performed": false,
+    "physical_hdmi_verified": false,
+    "qspi_or_flash_written": false,
+    "uart_commands_sent": false,
+    "volatile_jtag_only": true
+  },
+  "expected_source_commit": "a38831f8c39b26254f423becda4f7ad11ae9f4eb",
+  "failure": "",
+  "gates": {
+    "boot": true,
+    "dma_startup_no_error_bits": true,
+    "fatal_zero": true,
+    "hdmi_digital_init": true,
+    "no_init_failure": true,
+    "ready": true,
+    "runner_failure_empty": true,
+    "source_identity": true,
+    "xsct_volatile_program": true
+  },
+  "run_id": "h1_boot_20260729_110056_utc",
+  "software_identity": {
+    "elf_sha256": "69fe3e8cd1e69ec2ba79bff378c36820a6e2d30adf34bf4d03516436a9eb324a",
+    "full_build_run_id": "g_mv_display_20260729",
+    "hdf_sha256": "6130fa9f2f9435587495876311397b57002c48115abfba77f924189116046f10",
+    "run_id": "g_sw_20260729_185728",
+    "source_commit": "a38831f8c39b26254f423becda4f7ad11ae9f4eb",
+    "source_tree": "5eb2a026e53b115c3e71b783e6316e33e10761a0",
+    "utc": "2026-07-29T10:59:04.2295692Z"
+  },
+  "startup_capture_fail_count": 0,
+  "startup_dma_status_values": [],
+  "startup_fatal_values": [],
+  "uart": {
+    "commands_sent": [],
+    "port": "COM4",
+    "sha256": "b69cb7987234c0daf9b37995ab30afc42e7fa3c8439a34b79d8c9be79a308258"
+  },
+  "utc": "2026-07-29T11:01:04.623516+00:00",
+  "xsct": {
+    "exit_code": 0,
+    "operation": "VOLATILE_FPGA_AND_ELF_ONLY"
+  }
+}

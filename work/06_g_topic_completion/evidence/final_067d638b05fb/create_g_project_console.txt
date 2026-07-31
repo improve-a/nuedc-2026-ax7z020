@@ -1,0 +1,407 @@
+
+****** Vivado v2019.1 (64-bit)
+  **** SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+  **** IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
+    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+
+source {D:\FPGA\AX7Z020_g_topic_completion\work\06_g_topic_completion\tcl\create_g_project.tcl}
+# if {![info exists ::env(G_BUILD_ROOT)] || $::env(G_BUILD_ROOT) eq ""} {error {G_BUILD_ROOT required}}
+# set g [file normalize [file join [file dirname [info script]] ..]]
+# set repo [file normalize [file join $g .. ..]]
+# set root [file normalize $::env(G_BUILD_ROOT)]
+# if {![file exists [file join $root .g_generated_full]]} {error "unsafe G build root $root"}
+# create_project -force g_topic_completion [file join $root vivado_project] -part xc7z020clg400-2
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project'
+# set_property target_language Verilog [current_project]
+# set_property simulator_language Mixed [current_project]
+# set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
+# set_property ip_repo_paths [list [file join $root ip_repo] [file join $g vendor_ip]] [current_project]
+# update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2019.1/data/ip'.
+# add_files -norecurse [list \
+#     [file join $repo work 02_m2_dma_ddr rtl reset_request_inverter.sv] \
+#     [file join $g rtl g_fir_input_adapter.sv] [file join $g rtl g_fir_output_fanout.sv] \
+#     [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv]]
+# foreach file [list [file join $repo work 02_m2_dma_ddr rtl reset_request_inverter.sv] \
+#     [file join $g rtl g_fir_input_adapter.sv] [file join $g rtl g_fir_output_fanout.sv] \
+#     [file join $g rtl g_fft_config_gate.sv] [file join $g rtl g_fft_output_packer.sv]] {
+#     set_property file_type Verilog [get_files $file]
+# }
+# add_files -fileset constrs_1 -norecurse [file join $repo work 03_m3_an9238_acquisition xdc m3_an9238_ad1.xdc]
+# set dac_xdc [file join $repo work 03_m3_an9238_acquisition xdc m3_an9767_j20.xdc]
+# add_files -fileset constrs_1 -norecurse $dac_xdc
+# set_property USED_IN_SYNTHESIS false [get_files $dac_xdc]
+# add_files -fileset constrs_1 -norecurse [file join $g xdc g_hdmi_key.xdc]
+# source [file join $g tcl create_g_bd.tcl]
+## set g [file normalize [file join [file dirname [info script]] ..]]
+## set repo [file normalize [file join $g .. ..]]
+## source [file join $g coeffs g_r20_q17_vector.tcl]
+### set g_r20_coeff_vector {52,13,15,16,17,19,20,21,22,23,23,23,23,23,22,22,20,19,17,14,11,8,4,0,-4,-9,-14,-20,-25,-31,-37,-43,-50,-56,-62,-68,-74,-79,-84,-89,-93,-96,-99,-101,-102,-102,-101,-99,-96,-92,-86,-80,-72,-63,-53,-41,-29,-15,-1,15,31,47,65,83,101,119,137,154,172,188,204,218,232,244,254,262,269,273,274,273,270,264,254,242,227,209,188,164,137,107,75,40,3,-37,-78,-120,-164,-209,-254,-299,-344,-388,-431,-473,-512,-548,-582,-612,-638,-659,-676,-687,-693,-692,-684,-670,-649,-620,-583,-539,-487,-427,-359,-282,-198,-107,-7,99,213,333,460,592,729,871,1017,1166,1319,1473,1628,1784,1940,2094,2247,2397,2543,2686,2823,2954,3079,3197,3307,3409,3501,3584,3657,3719,3771,3811,3840,3857,3863,3857,3840,3811,3771,3719,3657,3584,3501,3409,3307,3197,3079,2954,2823,2686,2543,2397,2247,2094,1940,1784,1628,1473,1319,1166,1017,871,729,592,460,333,213,99,-7,-107,-198,-282,-359,-427,-487,-539,-583,-620,-649,-670,-684,-692,-693,-687,-676,-659,-638,-612,-582,-548,-512,-473,-431,-388,-344,-299,-254,-209,-164,-120,-78,-37,3,40,75,107,137,164,188,209,227,242,254,264,270,273,274,273,269,262,254,244,232,218,204,188,172,154,137,119,101,83,65,47,31,15,-1,-15,-29,-41,-53,-63,-72,-80,-86,-92,-96,-99,-101,-102,-102,-101,-99,-96,-93,-89,-84,-79,-74,-68,-62,-56,-50,-43,-37,-31,-25,-20,-14,-9,-4,0,4,8,11,14,17,19,20,22,22,23,23,23,23,23,22,21,20,19,17,16,15,13,52}
+## create_bd_design g_system
+Wrote  : <D:\FPGA\AX7Z020_g_topic_completion\work\06_g_topic_completion\generated\full\vivado_project\g_topic_completion.srcs\sources_1\bd\g_system\g_system.bd> 
+## set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0]
+## source -notrace [file join $repo work 00_m0_base config ax7z020_ps7_properties.tcl]
+## set_property -dict $m0_ps7_properties $ps
+## set_property -dict [list \
+##     CONFIG.PCW_USE_S_AXI_HP0 {1} \
+##     CONFIG.PCW_USE_S_AXI_HP1 {1} \
+##     CONFIG.PCW_EN_CLK1_PORT {1} \
+##     CONFIG.PCW_FPGA_FCLK1_ENABLE {1} \
+##     CONFIG.PCW_FPGA1_PERIPHERAL_FREQMHZ {100.0}] $ps
+## set c0 [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_zero_0]
+## set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {1}] $c0
+## set c1 [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_one_0]
+## set_property -dict [list CONFIG.CONST_VAL {1} CONFIG.CONST_WIDTH {1}] $c1
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'resetn_in' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'resetn_in' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'reset_out' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'reset_out' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 'resetn_in': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'reset_out': Added interface parameter 'POLARITY' with value 'ACTIVE_HIGH'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+## set inv [create_bd_cell -type module -reference reset_request_inverter resetn_inverter_0]
+## set rst50 [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_50m]
+## set_property CONFIG.C_AUX_RESET_HIGH {1} $rst50
+## set rst100 [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_100m]
+## set_property CONFIG.C_AUX_RESET_HIGH {1} $rst100
+## set gp [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 gp0_control_interconnect]
+## set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {10}] $gp
+WARNING: [BD 41-1753] The name 'hp0_acquisition_interconnect' you have specified is long. The Windows OS has path length limitations. It is recommended you use shorter names(less than 25 characters) to reduce the likelihood of issues when/if running on windows OS.
+## set hp0 [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 hp0_acquisition_interconnect]
+## set_property -dict [list CONFIG.NUM_SI {3} CONFIG.NUM_MI {1}] $hp0
+## set hp1 [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 hp1_video_interconnect]
+## set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $hp1
+## set dma_raw [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 axi_dma_raw]
+## set_property -dict [list CONFIG.c_include_sg {0} CONFIG.c_include_mm2s {0} CONFIG.c_include_s2mm {1} CONFIG.c_sg_length_width {23} CONFIG.c_include_s2mm_dre {0}] $dma_raw
+## set dma_filter [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 axi_dma_filter]
+## set_property -dict [list CONFIG.c_include_sg {0} CONFIG.c_include_mm2s {0} CONFIG.c_include_s2mm {1} CONFIG.c_sg_length_width {23} CONFIG.c_include_s2mm_dre {0}] $dma_filter
+## set dma_fft [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 axi_dma_fft]
+## set_property -dict [list CONFIG.c_include_sg {0} CONFIG.c_include_mm2s {0} CONFIG.c_include_s2mm {1} CONFIG.c_sg_length_width {23} CONFIG.c_include_s2mm_dre {0}] $dma_fft
+## set m2ip [create_bd_cell -type ip -vlnv user.org:user:m2_stream_subsystem:1.0 m2_stream_subsystem_0]
+## set m3ip [create_bd_cell -type ip -vlnv user.org:user:m3_top:1.0 m3_top_0]
+## set_property -dict [list CONFIG.M4_EXTERNAL_ENABLE {1} CONFIG.MAX_SAMPLES {164160}] $m3ip
+## set m4ip [create_bd_cell -type ip -vlnv user.org:user:m4_stream_subsystem:1.0 m4_stream_subsystem_0]
+## set_property CONFIG.MAX_SAMPLES {164160} $m4ip
+## set raw_bcast [create_bd_cell -type ip -vlnv xilinx.com:ip:axis_broadcaster:1.1 raw_axis_broadcaster]
+## set_property -dict [list CONFIG.NUM_MI {2} CONFIG.S_TDATA_NUM_BYTES {4}] $raw_bcast
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+## set fir_in [create_bd_cell -type module -reference g_fir_input_adapter g_fir_input_adapter_0]
+## set fir [create_bd_cell -type ip -vlnv xilinx.com:ip:fir_compiler:7.2 g_r20_fir_0]
+## set_property -dict [list \
+##     CONFIG.Clock_Frequency {50.0} CONFIG.Sample_Frequency {50.0} \
+##     CONFIG.Filter_Type {Decimation} CONFIG.Rate_Change_Type {Integer} CONFIG.Decimation_Rate {20} \
+##     CONFIG.Number_Channels {1} CONFIG.Data_Sign {Signed} CONFIG.Data_Width {18} CONFIG.Data_Fractional_Bits {0} \
+##     CONFIG.CoefficientSource {Vector} CONFIG.Coefficient_Sign {Signed} CONFIG.Coefficient_Width {18} \
+##     CONFIG.CoefficientVector $::g_r20_coeff_vector CONFIG.Coefficient_Structure {Symmetric} \
+##     CONFIG.Quantization {Integer_Coefficients} CONFIG.Output_Rounding_Mode {Full_Precision} \
+##     CONFIG.Optimization_Goal {Area} CONFIG.Has_ARESETn {true} CONFIG.M_DATA_Has_TREADY {true} \
+##     CONFIG.S_DATA_Has_FIFO {true} CONFIG.DATA_Has_TLAST {Packet_Framing} CONFIG.Reset_Data_Vector {true}] $fir
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'output_count' has a dependency on the module local parameter or undefined parameter 'COUNT_W'.
+WARNING: [IP_Flow 19-587] [HDL Parser] HDL port or parameter 'emit' has a dependency on the module local parameter or undefined parameter 'TOTAL_OUTPUTS'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis_fft' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis_sample' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis_fft'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+## set fanout [create_bd_cell -type module -reference g_fir_output_fanout g_fir_output_fanout_0]
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis_config' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+## set fft_gate [create_bd_cell -type module -reference g_fft_config_gate g_fft_config_gate_0]
+create_bd_cell: Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 625.797 ; gain = 50.938
+## set fft [create_bd_cell -type ip -vlnv xilinx.com:ip:xfft:9.1 g_fft_8192_0]
+## set_property -dict [list CONFIG.transform_length {8192} \
+##     CONFIG.implementation_options {radix_4_burst_io} CONFIG.input_width {24} CONFIG.phase_factor_width {24} \
+##     CONFIG.scaling_options {block_floating_point} CONFIG.rounding_modes {convergent_rounding} \
+##     CONFIG.output_ordering {natural_order} CONFIG.throttle_scheme {nonrealtime} CONFIG.target_clock_frequency {50} \
+##     CONFIG.xk_index {false} CONFIG.aresetn {true}] $fft
+WARNING: [IP_Flow 19-5101] Packaging a component with a SystemVerilog top file is not fully supported. Please refer to UG1118 'Creating and Packaging Custom IP'.
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/ip_repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/vendor_ip'.
+## set fft_pack [create_bd_cell -type module -reference g_fft_output_packer g_fft_output_packer_0]
+## set vdma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_vdma:6.3 axi_vdma_display]
+## set_property -dict [list CONFIG.c_include_mm2s_dre {1} CONFIG.c_include_s2mm {0} CONFIG.c_m_axis_mm2s_tdata_width {24} \
+##     CONFIG.c_mm2s_genlock_mode {1} CONFIG.c_mm2s_linebuffer_depth {4096} CONFIG.c_mm2s_max_burst_length {16} CONFIG.c_num_fstores {2}] $vdma
+## set dynclk [create_bd_cell -type ip -vlnv digilentinc.com:ip:axi_dynclk:1.0 axi_dynclk_0]
+## set vtc [create_bd_cell -type ip -vlnv xilinx.com:ip:v_tc:6.1 v_tc_0]
+## set_property -dict [list CONFIG.enable_detection {false} CONFIG.horizontal_blank_generation {true} CONFIG.vertical_blank_generation {true}] $vtc
+## set vout [create_bd_cell -type ip -vlnv xilinx.com:ip:v_axi4s_vid_out:4.0 v_axi4s_vid_out_0]
+## set_property -dict [list CONFIG.C_ADDR_WIDTH {11} CONFIG.C_HAS_ASYNC_CLK {1} CONFIG.C_VTG_MASTER_SLAVE {1}] $vout
+## set dvi [create_bd_cell -type ip -vlnv digilentinc.com:ip:rgb2dvi:1.3 rgb2dvi_0]
+## set_property -dict [list CONFIG.kClkRange {1} CONFIG.kGenerateSerialClk {false} CONFIG.kRstActiveHigh {false}] $dvi
+## set keys [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_keys]
+## set_property -dict [list CONFIG.C_GPIO_WIDTH {2} CONFIG.C_ALL_INPUTS {1} CONFIG.C_INTERRUPT_PRESENT {0}] $keys
+## set irqcat [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 irq_concat]
+## set_property CONFIG.NUM_PORTS {7} $irqcat
+## make_bd_intf_pins_external [get_bd_intf_pins $ps/DDR];
+## set_property name DDR [get_bd_intf_ports DDR_0]
+## make_bd_intf_pins_external [get_bd_intf_pins $ps/FIXED_IO];
+## set_property name FIXED_IO [get_bd_intf_ports FIXED_IO_0]
+## make_bd_pins_external [get_bd_pins $m3ip/adc_ad1_data_i];
+## set_property name adc_ad1_data_i [get_bd_ports adc_ad1_data_i_0]
+## make_bd_pins_external [get_bd_pins $m3ip/adc_ad1_clk_o];
+## set_property name adc_ad1_clk_o [get_bd_ports adc_ad1_clk_o_0]
+## foreach port {dac1_data_o dac1_clk_o dac1_wrt_o dac2_data_o dac2_clk_o dac2_wrt_o} {
+##     make_bd_pins_external [get_bd_pins $m3ip/$port]; set_property name $port [get_bd_ports ${port}_0]
+## }
+## make_bd_intf_pins_external [get_bd_intf_pins $dvi/TMDS];
+## set_property name TMDS [get_bd_intf_ports TMDS_0]
+## make_bd_intf_pins_external [get_bd_intf_pins $keys/GPIO];
+## set_property name keys [get_bd_intf_ports GPIO_0]
+## connect_bd_intf_net [get_bd_intf_pins $ps/M_AXI_GP0] [get_bd_intf_pins $gp/S00_AXI]
+## connect_bd_intf_net [get_bd_intf_pins $m2ip/M_AXIS] [get_bd_intf_pins $m3ip/S_AXIS_M1]
+## connect_bd_intf_net [get_bd_intf_pins $m3ip/M_AXIS_M4] [get_bd_intf_pins $m4ip/S_AXIS_CANONICAL]
+## connect_bd_intf_net [get_bd_intf_pins $m4ip/M_AXIS_PACKET] [get_bd_intf_pins $raw_bcast/S_AXIS]
+## connect_bd_intf_net [get_bd_intf_pins $raw_bcast/M00_AXIS] [get_bd_intf_pins $m3ip/S_AXIS_M4_PACKET]
+## connect_bd_intf_net [get_bd_intf_pins $m3ip/M_AXIS] [get_bd_intf_pins $dma_raw/S_AXIS_S2MM]
+## foreach {m3pin m4pin} {
+##     M_AXIS_M4_SAMPLE_INDEX S_AXIS_CANONICAL_SAMPLE_INDEX M_AXIS_M4_SOURCE_ID S_AXIS_CANONICAL_SOURCE_ID
+##     M_AXIS_M4_M3_CONFIG_VERSION S_AXIS_CANONICAL_M3_CONFIG_VERSION m4_capture_start_o capture_start_i
+##     m4_capture_abort_o capture_abort_i m4_soft_reset_o soft_reset_i m4_requested_samples_o requested_samples_i
+##     m4_producer_active_o producer_active_i m4_producer_done_o producer_done_i m4_producer_fatal_o producer_fatal_i
+## } {connect_bd_net [get_bd_pins $m3ip/$m3pin] [get_bd_pins $m4ip/$m4pin]}
+## foreach {m4pin m3pin} {packetizer_busy_o m4_packetizer_busy_i packetizer_done_o m4_packetizer_done_i packetizer_fatal_o m4_packetizer_fatal_i packetizer_error_o m4_packetizer_error_i samples_sent_o m4_samples_sent_i} {
+##     connect_bd_net [get_bd_pins $m4ip/$m4pin] [get_bd_pins $m3ip/$m3pin]
+## }
+## connect_bd_net [get_bd_pins $m2ip/dbg_busy_o] [get_bd_pins $m3ip/m1_busy_i]
+## connect_bd_net [get_bd_pins $c0/dout] [get_bd_pins $m3ip/dma_active_i]
+## connect_bd_intf_net [get_bd_intf_pins $raw_bcast/M01_AXIS] [get_bd_intf_pins $fir_in/s_axis]
+## connect_bd_intf_net [get_bd_intf_pins $fir_in/m_axis] [get_bd_intf_pins $fir/S_AXIS_DATA]
+## connect_bd_intf_net [get_bd_intf_pins $fir/M_AXIS_DATA] [get_bd_intf_pins $fanout/s_axis]
+## connect_bd_intf_net [get_bd_intf_pins $fanout/m_axis_sample] [get_bd_intf_pins $dma_filter/S_AXIS_S2MM]
+## connect_bd_intf_net [get_bd_intf_pins $fanout/m_axis_fft] [get_bd_intf_pins $fft_gate/s_axis]
+## connect_bd_intf_net [get_bd_intf_pins $fft_gate/m_axis] [get_bd_intf_pins $fft/S_AXIS_DATA]
+## connect_bd_intf_net [get_bd_intf_pins $fft_gate/m_axis_config] [get_bd_intf_pins $fft/S_AXIS_CONFIG]
+## connect_bd_intf_net [get_bd_intf_pins $fft/M_AXIS_DATA] [get_bd_intf_pins $fft_pack/s_axis]
+## connect_bd_intf_net [get_bd_intf_pins $fft_pack/m_axis] [get_bd_intf_pins $dma_fft/S_AXIS_S2MM]
+## connect_bd_net [get_bd_pins $c1/dout] [get_bd_pins $fft/m_axis_status_tready]
+WARNING: [BD 41-1306] The connection to interface pin /g_fft_8192_0/m_axis_status_tready is being overridden by the user. This pin will not be connected as a part of interface connection M_AXIS_STATUS
+## connect_bd_intf_net [get_bd_intf_pins $dma_raw/M_AXI_S2MM] [get_bd_intf_pins $hp0/S00_AXI]
+## connect_bd_intf_net [get_bd_intf_pins $dma_filter/M_AXI_S2MM] [get_bd_intf_pins $hp0/S01_AXI]
+## connect_bd_intf_net [get_bd_intf_pins $dma_fft/M_AXI_S2MM] [get_bd_intf_pins $hp0/S02_AXI]
+## connect_bd_intf_net [get_bd_intf_pins $hp0/M00_AXI] [get_bd_intf_pins $ps/S_AXI_HP0]
+## connect_bd_intf_net [get_bd_intf_pins $vdma/M_AXI_MM2S] [get_bd_intf_pins $hp1/S00_AXI]
+## connect_bd_intf_net [get_bd_intf_pins $hp1/M00_AXI] [get_bd_intf_pins $ps/S_AXI_HP1]
+## connect_bd_intf_net [get_bd_intf_pins $vdma/M_AXIS_MM2S] [get_bd_intf_pins $vout/video_in]
+## connect_bd_intf_net [get_bd_intf_pins $vtc/vtiming_out] [get_bd_intf_pins $vout/vtiming_in]
+## connect_bd_intf_net [get_bd_intf_pins $vout/vid_io_out] [get_bd_intf_pins $dvi/RGB]
+## connect_bd_net [get_bd_pins $dynclk/LOCKED_O] [get_bd_pins $dvi/aRst_n]
+WARNING: [BD 41-1731] Type mismatch between connected pins: /axi_dynclk_0/LOCKED_O(undef) and /rgb2dvi_0/aRst_n(rst)
+## connect_bd_net [get_bd_pins $dynclk/PXL_CLK_5X_O] [get_bd_pins $dvi/SerialClk]
+## connect_bd_net [get_bd_pins $dynclk/PXL_CLK_O] [get_bd_pins $dvi/PixelClk] [get_bd_pins $vout/vid_io_out_clk] [get_bd_pins $vtc/clk]
+## set controls [list $m2ip $m3ip $dma_raw $m4ip $dma_filter $dma_fft $vdma $dynclk $vtc $keys]
+## for {set i 0} {$i < [llength $controls]} {incr i} {
+##     set cell [lindex $controls $i]
+##     set bus [expr {$cell eq $dynclk ? "s00_axi" : ($cell eq $vtc ? "ctrl" : ($cell eq $keys ? "S_AXI" : ($cell in [list $m2ip $m3ip $m4ip] ? "S_AXI" : "S_AXI_LITE")))}]
+##     connect_bd_intf_net [get_bd_intf_pins $gp/M0${i}_AXI] [get_bd_intf_pins $cell/$bus]
+## }
+## foreach {cell bus offset} [list \
+##     $m2ip S_AXI 0x43C00000 $m3ip S_AXI 0x43C10000 $dma_raw S_AXI_LITE 0x40400000 $m4ip S_AXI 0x43C20000 \
+##     $dma_filter S_AXI_LITE 0x40410000 $dma_fft S_AXI_LITE 0x40420000 $vdma S_AXI_LITE 0x43000000 \
+##     $dynclk s00_axi 0x43C30000 $vtc ctrl 0x43C40000 $keys S_AXI 0x41200000] {
+##     set seg [get_bd_addr_segs $cell/$bus/*]
+##     assign_bd_address -offset $offset -range 64K -target_address_space [get_bd_addr_spaces $ps/Data] $seg
+## }
+Slave segment </m2_stream_subsystem_0/S_AXI/reg0> is being mapped into address space </processing_system7_0/Data> at <0x43C0_0000 [ 64K ]>
+Slave segment </m3_top_0/S_AXI/reg0> is being mapped into address space </processing_system7_0/Data> at <0x43C1_0000 [ 64K ]>
+Slave segment </axi_dma_raw/S_AXI_LITE/Reg> is being mapped into address space </processing_system7_0/Data> at <0x4040_0000 [ 64K ]>
+Slave segment </m4_stream_subsystem_0/S_AXI/reg0> is being mapped into address space </processing_system7_0/Data> at <0x43C2_0000 [ 64K ]>
+Slave segment </axi_dma_filter/S_AXI_LITE/Reg> is being mapped into address space </processing_system7_0/Data> at <0x4041_0000 [ 64K ]>
+Slave segment </axi_dma_fft/S_AXI_LITE/Reg> is being mapped into address space </processing_system7_0/Data> at <0x4042_0000 [ 64K ]>
+Slave segment </axi_vdma_display/S_AXI_LITE/Reg> is being mapped into address space </processing_system7_0/Data> at <0x4300_0000 [ 64K ]>
+Slave segment </axi_dynclk_0/s00_axi/reg0> is being mapped into address space </processing_system7_0/Data> at <0x43C3_0000 [ 64K ]>
+Slave segment </v_tc_0/ctrl/Reg> is being mapped into address space </processing_system7_0/Data> at <0x43C4_0000 [ 64K ]>
+Slave segment </axi_gpio_keys/S_AXI/Reg> is being mapped into address space </processing_system7_0/Data> at <0x4120_0000 [ 64K ]>
+## assign_bd_address [get_bd_addr_segs $ps/S_AXI_HP0/HP0_DDR_LOWOCM]
+Slave segment </processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM> is being mapped into address space </axi_dma_fft/Data_S2MM> at <0x0000_0000 [ 1G ]>
+Slave segment </processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM> is being mapped into address space </axi_dma_filter/Data_S2MM> at <0x0000_0000 [ 1G ]>
+Slave segment </processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM> is being mapped into address space </axi_dma_raw/Data_S2MM> at <0x0000_0000 [ 1G ]>
+## assign_bd_address [get_bd_addr_segs $ps/S_AXI_HP1/HP1_DDR_LOWOCM]
+Slave segment </processing_system7_0/S_AXI_HP1/HP1_DDR_LOWOCM> is being mapped into address space </axi_vdma_display/Data_MM2S> at <0x0000_0000 [ 1G ]>
+## foreach {pin source} [list In0 $dma_raw/s2mm_introut In1 $m3ip/m3_irq_o In2 $m4ip/m4_irq_o In3 $dma_filter/s2mm_introut In4 $dma_fft/s2mm_introut In5 $vdma/mm2s_introut In6 $vtc/irq] {
+##     connect_bd_net [get_bd_pins $irqcat/$pin] [get_bd_pins $source]
+## }
+## connect_bd_net [get_bd_pins $irqcat/dout] [get_bd_pins $ps/IRQ_F2P]
+## set f50 [get_bd_pins $ps/FCLK_CLK0]
+## set pins50 [list $ps/M_AXI_GP0_ACLK $ps/S_AXI_HP0_ACLK $gp/ACLK $gp/S00_ACLK $hp0/ACLK $hp0/M00_ACLK \
+##     $m2ip/S_AXI_ACLK $m3ip/S_AXI_ACLK $m4ip/S_AXI_ACLK $dma_raw/s_axi_lite_aclk $dma_raw/m_axi_s2mm_aclk \
+##     $dma_filter/s_axi_lite_aclk $dma_filter/m_axi_s2mm_aclk $dma_fft/s_axi_lite_aclk $dma_fft/m_axi_s2mm_aclk \
+##     $raw_bcast/aclk $fir_in/aclk $fir/aclk $fanout/aclk $fft_gate/aclk $fft/aclk $fft_pack/aclk \
+##     $vdma/s_axi_lite_aclk $dynclk/s00_axi_aclk $dynclk/REF_CLK_I $vtc/s_axi_aclk $keys/s_axi_aclk $rst50/slowest_sync_clk]
+## for {set i 0} {$i < 10} {incr i} {lappend pins50 $gp/M0${i}_ACLK $gp/M0${i}_ARESETN}
+## foreach pin [list $hp0/S00_ACLK $hp0/S01_ACLK $hp0/S02_ACLK] {lappend pins50 $pin}
+## foreach pin $pins50 {if {[string match *ARESETN $pin]} {continue}; connect_bd_net $f50 [get_bd_pins $pin]}
+## set f100 [get_bd_pins $ps/FCLK_CLK1]
+## foreach pin [list $ps/S_AXI_HP1_ACLK $hp1/ACLK $hp1/S00_ACLK $hp1/M00_ACLK $vdma/m_axi_mm2s_aclk $vdma/m_axis_mm2s_aclk $vout/aclk $rst100/slowest_sync_clk] {
+##     connect_bd_net $f100 [get_bd_pins $pin]
+## }
+## connect_bd_net [get_bd_pins $ps/FCLK_RESET0_N] [get_bd_pins $inv/resetn_in]
+## connect_bd_net [get_bd_pins $inv/reset_out] [get_bd_pins $rst50/ext_reset_in] [get_bd_pins $rst100/ext_reset_in]
+## connect_bd_net [get_bd_pins $c0/dout] [get_bd_pins $rst50/aux_reset_in] [get_bd_pins $rst50/mb_debug_sys_rst] [get_bd_pins $rst100/aux_reset_in] [get_bd_pins $rst100/mb_debug_sys_rst]
+## connect_bd_net [get_bd_pins $c1/dout] [get_bd_pins $rst50/dcm_locked] [get_bd_pins $rst100/dcm_locked]
+## set r50i [get_bd_pins $rst50/interconnect_aresetn]
+## connect_bd_net $r50i [get_bd_pins $gp/ARESETN] [get_bd_pins $gp/S00_ARESETN] [get_bd_pins $hp0/ARESETN] [get_bd_pins $hp0/S00_ARESETN] [get_bd_pins $hp0/S01_ARESETN] [get_bd_pins $hp0/S02_ARESETN] [get_bd_pins $hp0/M00_ARESETN]
+## for {set i 0} {$i < 10} {incr i} {connect_bd_net $r50i [get_bd_pins $gp/M0${i}_ARESETN]}
+## set r50p [get_bd_pins $rst50/peripheral_aresetn]
+## connect_bd_net $r50p [get_bd_pins $m2ip/S_AXI_ARESETN] [get_bd_pins $m3ip/S_AXI_ARESETN] [get_bd_pins $m4ip/S_AXI_ARESETN] \
+##     [get_bd_pins $dma_raw/axi_resetn] [get_bd_pins $dma_filter/axi_resetn] [get_bd_pins $dma_fft/axi_resetn] \
+##     [get_bd_pins $raw_bcast/aresetn] [get_bd_pins $fir_in/aresetn] [get_bd_pins $fir/aresetn] [get_bd_pins $fanout/aresetn] \
+##     [get_bd_pins $fft_gate/aresetn] [get_bd_pins $fft/aresetn] [get_bd_pins $fft_pack/aresetn] [get_bd_pins $vdma/axi_resetn] \
+##     [get_bd_pins $dynclk/s00_axi_aresetn] [get_bd_pins $vtc/s_axi_aresetn] [get_bd_pins $keys/s_axi_aresetn]
+## set r100i [get_bd_pins $rst100/interconnect_aresetn]
+## connect_bd_net $r100i [get_bd_pins $hp1/ARESETN] [get_bd_pins $hp1/S00_ARESETN] [get_bd_pins $hp1/M00_ARESETN]
+## validate_bd_design
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /g_r20_fir_0 Data_Sign has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /g_r20_fir_0 Data_Width has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:fir_compiler:7.2-913] /g_r20_fir_0 Data_Fractional_Bits has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:xfft:9.1-913] /g_fft_8192_0 input_width has been set to manual on the GUI. It will not be updated during validation with a propagated value.
+INFO: [xilinx.com:ip:axi_vdma:6.3-16] /axi_vdma_display 
+                    All clocks connected to AXI VDMA are not identical, therefore configuring AXI-VDMA in ASYNC mode.
+WARNING: [BD 41-926] Following properties on interface pin /g_fir_output_fanout_0/s_axis have been updated from connected ip. They may not be synchronized with cell properties. You can set property on interface pin directly to confirm the value and resolve the warning.
+	LAYERED_METADATA=xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 36} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 40} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 36} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value path} size {attribs {resolve_type generated dependency path_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency path_stride format long minimum {} maximum {}} value 40} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency out_width format long minimum {} maximum {}} value 36} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency out_fractwidth format long minimum {} maximum {}} value 0} signed {attribs {resolve_type generated dependency out_signed format bool minimum {} maximum {}} value true}}}}}}}}} TDATA_WIDTH 40 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_data_valid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data_valid} enabled {attribs {resolve_type generated dependency data_valid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency data_valid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0}}} field_chanid {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chanid} enabled {attribs {resolve_type generated dependency chanid_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency chanid_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency chanid_bitoffset format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_user {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value user} enabled {attribs {resolve_type generated dependency user_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency user_bitwidth format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type generated dependency user_bitoffset format long minimum {} maximum {}} value 0}}}}}} TUSER_WIDTH 0}
+
+WARNING: [BD 41-926] Following properties on interface pin /g_fft_output_packer_0/s_axis have been updated from connected ip. They may not be synchronized with cell properties. You can set property on interface pin directly to confirm the value and resolve the warning.
+	LAYERED_METADATA=xilinx.com:interface:datatypes:1.0 {TDATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 393216} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value chan} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type generated dependency chan_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 393216} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_xn_re {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value xn_re} enabled {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 393192} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} size {attribs {resolve_type generated dependency frame_size format long minimum {} maximum {}} value 8192} stride {attribs {resolve_type generated dependency frame_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency xn_width format long minimum {} maximum {}} value 24} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency xn_fractwidth format long minimum {} maximum {}} value 23} signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true}}}}}}} field_xn_im {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value xn_im} enabled {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 393192} bitoffset {attribs {resolve_type generated dependency xn_im_offset format long minimum {} maximum {}} value 24} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} size {attribs {resolve_type generated dependency frame_size format long minimum {} maximum {}} value 8192} stride {attribs {resolve_type generated dependency frame_stride format long minimum {} maximum {}} value 48} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency xn_width format long minimum {} maximum {}} value 24} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type generated dependency xn_fractwidth format long minimum {} maximum {}} value 23} signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true}}}}}}}}}}}} TDATA_WIDTH 48 TUSER {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 5} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} struct {field_xk_index {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value xk_index} enabled {attribs {resolve_type generated dependency xk_index_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type generated dependency xk_index_width format long minimum {} maximum {}} value 0} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} field_blk_exp {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value blk_exp} enabled {attribs {resolve_type generated dependency blk_exp_enabled format bool minimum {} maximum {}} value true} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 5} bitoffset {attribs {resolve_type generated dependency blk_exp_offset format long minimum {} maximum {}} value 0} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 8} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 5} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}}}} field_ovflo {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value ovflo} enabled {attribs {resolve_type generated dependency ovflo_enabled format bool minimum {} maximum {}} value false} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type automatic dependency {} format long minimum {} maximum {}} value 1} bitoffset {attribs {resolve_type generated dependency ovflo_offset format long minimum {} maximum {}} value 8} array_type {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} size {attribs {resolve_type generated dependency chan_size format long minimum {} maximum {}} value 1} stride {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 1} datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 1} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}}}}}}} TUSER_WIDTH 8}
+
+WARNING: [BD 41-927] Following properties on pin /m2_stream_subsystem_0/S_AXI_ACLK have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /m3_top_0/S_AXI_ACLK have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /m4_stream_subsystem_0/S_AXI_ACLK have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /g_fir_input_adapter_0/aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /g_fir_output_fanout_0/aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /g_fft_config_gate_0/aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /g_fft_output_packer_0/aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /axi_dynclk_0/REF_CLK_I have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /axi_dynclk_0/PXL_CLK_O have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_axi_dynclk_0_0_PXL_CLK_O 
+WARNING: [BD 41-927] Following properties on pin /axi_dynclk_0/PXL_CLK_5X_O have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_axi_dynclk_0_0_PXL_CLK_5X_O 
+WARNING: [BD 41-927] Following properties on pin /axi_dynclk_0/s00_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_processing_system7_0_0_FCLK_CLK0 
+WARNING: [BD 41-927] Following properties on pin /rgb2dvi_0/PixelClk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_axi_dynclk_0_0_PXL_CLK_O 
+WARNING: [BD 41-927] Following properties on pin /rgb2dvi_0/SerialClk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=g_system_axi_dynclk_0_0_PXL_CLK_5X_O 
+## save_bd_design
+Wrote  : <D:\FPGA\AX7Z020_g_topic_completion\work\06_g_topic_completion\generated\full\vivado_project\g_topic_completion.srcs\sources_1\bd\g_system\g_system.bd> 
+## puts {G_BD_VALIDATE_PASS}
+G_BD_VALIDATE_PASS
+## puts {G_ADDRESS_MAP_PASS}
+G_ADDRESS_MAP_PASS
+## puts {G_R20_FFT_HDMI_TOPOLOGY_PASS}
+G_R20_FFT_HDMI_TOPOLOGY_PASS
+# set bd [get_files */g_system.bd]
+# generate_target all $bd
+INFO: [BD 41-1662] The design 'g_system.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/hp0_acquisition_interconnect/m00_couplers/auto_pc/m_axi_rid'(2) to net 'auto_pc_to_m00_couplers_RID'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/hp0_acquisition_interconnect/m00_couplers/auto_pc/m_axi_bid'(2) to net 'auto_pc_to_m00_couplers_BID'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_WID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_WID'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_ARID'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_AWID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_AWID'(2) - Only lower order bits will be connected.
+VHDL Output written to : D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/synth/g_system.v
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/hp0_acquisition_interconnect/m00_couplers/auto_pc/m_axi_rid'(2) to net 'auto_pc_to_m00_couplers_RID'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/hp0_acquisition_interconnect/m00_couplers/auto_pc/m_axi_bid'(2) to net 'auto_pc_to_m00_couplers_BID'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_WID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_WID'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_ARID'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-235] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_AWID'(6) to net 'hp0_acquisition_interconnect_M00_AXI_AWID'(2) - Only lower order bits will be connected.
+VHDL Output written to : D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/sim/g_system.v
+VHDL Output written to : D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/hdl/g_system_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block const_zero_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block const_one_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block resetn_inverter_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_50m .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_100m .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block gp0_control_interconnect/xbar .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/ip/g_system_auto_pc_0/g_system_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block gp0_control_interconnect/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hp0_acquisition_interconnect/xbar .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/ip/g_system_auto_us_0/g_system_auto_us_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hp0_acquisition_interconnect/s00_couplers/auto_us .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/ip/g_system_auto_us_1/g_system_auto_us_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hp0_acquisition_interconnect/s01_couplers/auto_us .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/ip/g_system_auto_pc_1/g_system_auto_pc_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hp0_acquisition_interconnect/m00_couplers/auto_pc .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'd:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/ip/g_system_auto_pc_2/g_system_auto_pc_2_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hp1_video_interconnect/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_dma_raw .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_dma_filter .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_dma_fft .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block m2_stream_subsystem_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block m3_top_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block m4_stream_subsystem_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block raw_axis_broadcaster .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_fir_input_adapter_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_r20_fir_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_fir_output_fanout_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_fft_config_gate_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_fft_8192_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block g_fft_output_packer_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_vdma_display .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_dynclk_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block v_tc_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block v_axi4s_vid_out_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rgb2dvi_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_gpio_keys .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block irq_concat .
+Exporting to file D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/hw_handoff/g_system.hwh
+Generated Block Design Tcl file D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/hw_handoff/g_system_bd.tcl
+Generated Hardware Definition File D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/bd/g_system/synth/g_system.hwdef
+generate_target: Time (s): cpu = 00:00:11 ; elapsed = 00:00:14 . Memory (MB): peak = 886.617 ; gain = 216.938
+# make_wrapper -files $bd -top -import
+WARNING: [Vivado 12-3482] The generated wrapper file has already been imported into the project, the imported file is:
+'D:/FPGA/AX7Z020_g_topic_completion/work/06_g_topic_completion/generated/full/vivado_project/g_topic_completion.srcs/sources_1/imports/hdl/g_system_wrapper.v'
+# set_property top g_system_wrapper [current_fileset]
+# update_compile_order -fileset sources_1
+# puts {G_PROJECT_CREATE_PASS}
+G_PROJECT_CREATE_PASS
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Wed Jul 29 10:57:46 2026...

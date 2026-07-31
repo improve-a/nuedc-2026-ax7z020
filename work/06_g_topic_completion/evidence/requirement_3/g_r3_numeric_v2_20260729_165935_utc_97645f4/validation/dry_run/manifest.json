@@ -1,0 +1,101 @@
+{
+  "schema": "g-requirement-3-dryrun-manifest-v1",
+  "created_utc": "2026-07-29T16:59:23.460151+00:00",
+  "status": "G_REQUIREMENT_3_AUTOMATION_READY",
+  "identities": {
+    "tool_sha256": "d772f889072cbb92e6b3fa4f20eb4d390e184c1508f9d02c3292e9d769ef6c19",
+    "runner_sha256": "cfbdc934071f979e644a654718c1b6c755472e08dad9e08697b6656fe81098cd",
+    "matrix_sha256": "a5e79cb85e92e551e332e58cc05ae131864d010cfc45d8fa321b924fea5c71e1",
+    "awg_capability_sha256": "1a6f442ccc68fc73817871e07b2a2bb42ef7620ed747a35d557b8adb3cbb5c90",
+    "adc_safety_sha256": "33cc00e062820f2383e6c4c1d6f9a20459ebced084d9b5ce2f4c2da71e244506",
+    "diagnostic_audit_sha256": "82f821f5dac5f3158b1a7a13ac3928c99a952b5767129f410345f536f58cd011",
+    "thresholds_sha256": "681d03e5e7bcdd0c60545cd1fa8eab06dc0e1db5604506d1f22aee1bc9535fbc",
+    "fixed_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "calibration_version": "DGSET-700AE106",
+    "calibration_crc32": "AB6EB214",
+    "git": {
+      "repo_root": "D:\\FPGA\\AX7Z020_g_requirement_3",
+      "branch": "feat/g-requirement-3",
+      "head": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+      "tree": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+      "clean": true
+    }
+  },
+  "files": [
+    {
+      "relative_path": "adc_precheck_state_machine.json",
+      "bytes": 4992,
+      "sha256": "762d98eeb06c8ff464aa1d8291aee5d07dd3af4b65f6ca5e3ffdc8adbd8a9ce8"
+    },
+    {
+      "relative_path": "baseline_vs_interference.csv",
+      "bytes": 2243,
+      "sha256": "479e723eb7a11a24ccc37b990a2f1e04684d5070b6d326f0b0775e9303241134"
+    },
+    {
+      "relative_path": "case_results.csv",
+      "bytes": 12203,
+      "sha256": "91961a1e98b20c27b43cf2c708d583d760b8ba9e3606482db53938ce6cae4376"
+    },
+    {
+      "relative_path": "component_results.csv",
+      "bytes": 2948,
+      "sha256": "b475fd4d719716c47b46db1daf2cf3d1753cc1141926785c863ad40c1ae40e26"
+    },
+    {
+      "relative_path": "events.jsonl",
+      "bytes": 10339,
+      "sha256": "792748ba97a7b09126f5295d3dc12b6f7d4fd389b0cd08fb687cd855476e48e3"
+    },
+    {
+      "relative_path": "fault_injection.json",
+      "bytes": 3166,
+      "sha256": "86360abd5543d10d6b7891753ccaee1712ab4c22b20328ec55978e9981e11bb5"
+    },
+    {
+      "relative_path": "first_trial_and_retest.csv",
+      "bytes": 1351,
+      "sha256": "6156e1f490850a6040d788b8b3db3e2bf00bf570806d855f716667965ee9625f"
+    },
+    {
+      "relative_path": "generator_readbacks.json",
+      "bytes": 28440,
+      "sha256": "87df8d15a73b467f60a8e28f26ac2575b5dde79b2d069fa1a539914f8c90ccfc"
+    },
+    {
+      "relative_path": "interference_suppression.csv",
+      "bytes": 1910,
+      "sha256": "8e8e5568139b59da27cc04606233ae012c3284f9f52fb26c8034de0667706ac4"
+    },
+    {
+      "relative_path": "manual_acceptance.jsonl",
+      "bytes": 140,
+      "sha256": "6f9af2f719946e02e4d56c137689ccbbc9f9f162c8b8483ecfc8441f91c869c5"
+    },
+    {
+      "relative_path": "readiness.json",
+      "bytes": 401,
+      "sha256": "008bb037a80b7c62e765faabc76a2c079069d1a9d2264c853a029d93ed4196ba"
+    },
+    {
+      "relative_path": "scpi.jsonl",
+      "bytes": 83869,
+      "sha256": "d5c19fa6071c9df11a3937a26ae48102e27297c4384f47d3815aaad738c8fd87"
+    },
+    {
+      "relative_path": "summary.json",
+      "bytes": 1917,
+      "sha256": "98b3889a936437d465337a27eab692c27f4bcbb773563e5e54ed643a1eca4f6a"
+    },
+    {
+      "relative_path": "uart.log",
+      "bytes": 22466,
+      "sha256": "1c006f57aafc58380e400382efa2a533aa7532968ba904aad3fb29b1a5b76aac"
+    },
+    {
+      "relative_path": "waveform_contracts.json",
+      "bytes": 38909,
+      "sha256": "9c2fe1236237e3152d8fc0175a86dd41b296b55b2a7d07a6eba432a0fd48dccd"
+    }
+  ]
+}

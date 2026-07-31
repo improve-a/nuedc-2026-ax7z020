@@ -1,0 +1,51 @@
+{
+  "address_plan": {
+    "m4_control_addr_range": 65536,
+    "m4_control_base_addr": "0x43C20000",
+    "m4_debug_base_addr": "0x43C28000",
+    "m4_debug_is_control_subwindow": true
+  },
+  "backpressure_architecture": "SCHEME_A_NATIVE_AXIS_TREADY_STALLABLE_FIR_COMPILER",
+  "counter_saturation_rule": "SATURATE_AT_ALL_ONES_NO_WRAP",
+  "counter_width": 32,
+  "debug_dma_ownership": {
+    "concurrent_capture_supported": false,
+    "debug_buffer_depth_samples": 8192,
+    "debug_buffer_ownership": "M4_REPLICA_PRODUCER__M3_PACKETIZER_CONSUMER__PS_DMA_BUFFER_OWNER_AFTER_IOC",
+    "debug_capture_ownership": "EXCLUSIVE_M3_PACKET_SAFE_SOURCE_MUX_OWNER",
+    "debug_drop_event": "ONE_EVENT_PER_MAIN_PATH_SAMPLE_WHOSE_SELECTED_DEBUG_REPLICA_IS_NOT_ENQUEUED",
+    "debug_source_select_semantics": "ONLY_WHEN_M3_CAPTURE_M4_PIPELINE_AND_DMA_ARE_IDLE",
+    "dma_channel_ownership": "ONE_OF_M1_OR_M4_DEBUG_OWNS_AXI_DMA_0_S2MM"
+  },
+  "m4_config_version_update_rule": "INCREMENT_MODULO_2_POW_32_ON_ACCEPTED_ALGORITHM_BEHAVIOR_COMMIT",
+  "m4_config_version_w": 32,
+  "register_plan": {
+    "ACTIVE_CONTROL": "0x0050",
+    "CAPABILITY": "0x0004",
+    "COMMAND": "0x0014",
+    "COMMIT_REJECT_COUNT": "0x0024",
+    "CONFIG_VERSION": "0x001C",
+    "DEBUG_DROP_COUNT": "0x0048",
+    "DEBUG_STATUS": "0x8000",
+    "ERROR_STICKY": "0x0020",
+    "INPUT_DROP_COUNT": "0x002C",
+    "INPUT_OVERFLOW_COUNT": "0x0028",
+    "INPUT_SAMPLE_COUNT": "0x0038",
+    "INPUT_STALL_CYCLES": "0x0034",
+    "MAX_CONSECUTIVE_STALL": "0x004C",
+    "OUTPUT_SAMPLE_COUNT": "0x003C",
+    "OUTPUT_SAT_NEG_COUNT": "0x0044",
+    "OUTPUT_SAT_POS_COUNT": "0x0040",
+    "SHADOW_CONTROL": "0x0010",
+    "STATUS": "0x0018",
+    "VERSION": "0x0000"
+  },
+  "same_cycle_priority": [
+    "RESET",
+    "ACCEPTED_ALGORITHM_STATE_CLEAR_OR_COMMIT",
+    "STAGE_FIRE",
+    "HOLD"
+  ],
+  "status_clear_semantics": "CLEAR_STICKY_AND_COUNTERS__PRESERVE_ALGORITHM_STATE_AND_PIPELINE",
+  "algorithm_state_clear_semantics": "CLEAR_DC_FIR_HISTORY_WARMUP_AND_ALL_PIPELINE_VALID__PRESERVE_STATUS_UNLESS_STATUS_CLEAR_ALSO_ACCEPTED"
+}

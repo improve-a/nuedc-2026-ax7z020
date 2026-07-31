@@ -1,0 +1,54 @@
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~ "*Cortex-A9*#0"}
+
+proc rd {label address {count 1}} {
+    puts "G_HDMI_REG $label address=$address count=$count"
+    puts [mrd -force $address $count]
+}
+
+rd VDMA_MM2S_CR       0x43000000
+rd VDMA_MM2S_SR       0x43000004
+rd VDMA_PARKPTR       0x43000028
+rd VDMA_VERSION       0x4300002C
+rd VDMA_VSIZE         0x43000050
+rd VDMA_HSIZE         0x43000054
+rd VDMA_STRIDE        0x43000058
+rd VDMA_FRAME0        0x4300005C
+rd VDMA_FRAME1        0x43000060
+
+rd DYNCLK_CTRL        0x43C30000
+rd DYNCLK_STATUS      0x43C30004
+rd DYNCLK_CLK_L       0x43C30008
+rd DYNCLK_FB_L        0x43C3000C
+rd DYNCLK_FB_H_CLK_H  0x43C30010
+rd DYNCLK_DIV         0x43C30014
+rd DYNCLK_LOCK_L      0x43C30018
+rd DYNCLK_FLTR_LOCK_H 0x43C3001C
+
+rd VTC_CTL            0x43C40000
+rd VTC_ISR            0x43C40004
+rd VTC_ERROR          0x43C40008
+rd VTC_VERSION        0x43C40010
+rd VTC_GASIZE         0x43C40060
+rd VTC_GTSTAT         0x43C40064
+rd VTC_GPOL           0x43C4006C
+rd VTC_GHSIZE         0x43C40070
+rd VTC_GVSIZE         0x43C40074
+rd VTC_GHSYNC         0x43C40078
+rd VTC_GVBHOFF        0x43C4007C
+rd VTC_GVSYNC         0x43C40080
+rd VTC_GVSHOFF        0x43C40084
+
+rd PS_FPGA0_CLK_CTRL  0xF8000170
+rd PS_FPGA1_CLK_CTRL  0xF8000180
+rd PS_FPGA_RST_CTRL   0xF8000240
+rd FRAME0_HEAD        0x11000000 16
+rd FRAME1_HEAD        0x11300000 16
+rd FRAME0_TITLE_G     0x11017760 24
+rd FRAME1_TITLE_G     0x11317760 24
+rd FRAME0_CAL_TEXT    0x1103A810 24
+rd FRAME1_CAL_TEXT    0x1133A810 24
+
+puts {G_HDMI_READONLY_SNAPSHOT_PASS writes=0 resets=0 uart_commands=0}
+disconnect
+exit 0

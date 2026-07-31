@@ -1,0 +1,7 @@
+no targets found with "name =~ "*APU*"". available targets: none
+    while executing
+"error "no targets found with \"$params(filter)\". available targets:$target_list""
+    (procedure "targets" line 177)
+    invoked from within
+"targets -set -nocase -filter {name =~ "*APU*"}"
+    (file "D:\FPGA\AX7Z020_hdmi_7inch_debug\work\06_g_topic_completion\tcl\program_g_board.tcl" line 7)

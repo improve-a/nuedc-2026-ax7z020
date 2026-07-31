@@ -1,0 +1,41 @@
+{
+  "center_tap_compensation": "FORCE_INTEGER_DC_GAIN_TO_2_POW_COEF_FRAC_W",
+  "coef_frac_w": 17,
+  "coef_w": 18,
+  "design": {
+    "bands_norm_f_over_fs": [
+      0.0,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "desired": [
+      1.0,
+      0.0
+    ],
+    "grid_density": 32,
+    "max_iterations": 100,
+    "method": "SCIPY_SIGNAL_REMEZ",
+    "random_seed": 0,
+    "weights": [
+      1.0,
+      10.0
+    ]
+  },
+  "filter_type": "LOWPASS",
+  "fir_output_shift": 0,
+  "fir_taps": 63,
+  "frequency_normalization": "F_OVER_FS",
+  "is_final_contest_profile": false,
+  "linear_phase_required": true,
+  "normalization_frequency_norm_fs": 0.0,
+  "passband_edge_norm_fs": 0.1,
+  "passband_ripple_max_db": 0.05,
+  "profile_name": "REFERENCE_LPF_63_V1",
+  "profile_version": 1,
+  "quantization_rounding": "ROUND_TO_NEAREST_TIES_AWAY_FROM_ZERO",
+  "stopband_attenuation_min_db": 60.0,
+  "stopband_edge_norm_fs": 0.2,
+  "symmetry_type": "TYPE_I",
+  "target_gain": 1.0
+}

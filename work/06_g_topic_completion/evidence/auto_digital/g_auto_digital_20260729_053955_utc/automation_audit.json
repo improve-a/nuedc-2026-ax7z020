@@ -1,0 +1,40 @@
+{
+  "run_id": "g_auto_digital_20260729_053955_utc",
+  "visa_discovery": {
+    "ds1102e": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "dg4162": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "uart": "ASRL4::INSTR",
+    "passed": true
+  },
+  "uart_communication_passed": true,
+  "signal_generator_accessed": false,
+  "generator_output_off_in_finally": true,
+  "csv_generation_present": true,
+  "json_generation_present": true,
+  "thresholds": {
+    "amplitude_error_mv": {
+      "required": 5.0,
+      "fixed_in_physical_runner": false
+    },
+    "frequency_error_hz": {
+      "required": 1000.0,
+      "fixed_in_physical_runner": false
+    },
+    "response_time_ms": {
+      "required": 2000.0,
+      "fixed_in_physical_runner": true
+    }
+  },
+  "requirement_1_cases": 12,
+  "requirement_2_cases": 15,
+  "requirement_1_executed": 0,
+  "requirement_2_executed": 0,
+  "missing_capabilities": [
+    "automatic DS1102E reference acquisition",
+    "DG4162 composite harmonic/arbitrary waveform executor",
+    "requirement 1 and 2 matrix runner",
+    "5 mV and 1 kHz physical acceptance gates",
+    "per-case physical error CSV and JSON verdict"
+  ],
+  "status": "G_ACCEPTANCE_AUTOMATION_NOT_READY"
+}

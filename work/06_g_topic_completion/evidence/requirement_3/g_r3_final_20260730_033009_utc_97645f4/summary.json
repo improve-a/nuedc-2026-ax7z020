@@ -1,0 +1,34 @@
+{
+  "schema": "g-requirement-3-final-summary-v1",
+  "created_utc": "2026-07-30T03:31:34.249518+00:00",
+  "status": "G_REQUIREMENT_3_PHYSICAL_ACCEPTANCE_PASS",
+  "cases_passed": 12,
+  "cases_total": 12,
+  "pass_after_retest": 0,
+  "manual_gates": {
+    "R3-H0": "CONFIRMED",
+    "R3-H1": "PASS",
+    "R3-H2": "PASS",
+    "R3-H3": "PASS"
+  },
+  "representative_photo_count": 8,
+  "suppression_characterization": "UNAVAILABLE",
+  "identities": {
+    "tool_sha256": "d772f889072cbb92e6b3fa4f20eb4d390e184c1508f9d02c3292e9d769ef6c19",
+    "runner_sha256": "cfbdc934071f979e644a654718c1b6c755472e08dad9e08697b6656fe81098cd",
+    "matrix_sha256": "a5e79cb85e92e551e332e58cc05ae131864d010cfc45d8fa321b924fea5c71e1",
+    "awg_capability_sha256": "1a6f442ccc68fc73817871e07b2a2bb42ef7620ed747a35d557b8adb3cbb5c90",
+    "adc_safety_sha256": "33cc00e062820f2383e6c4c1d6f9a20459ebced084d9b5ce2f4c2da71e244506",
+    "diagnostic_audit_sha256": "82f821f5dac5f3158b1a7a13ac3928c99a952b5767129f410345f536f58cd011",
+    "thresholds_sha256": "681d03e5e7bcdd0c60545cd1fa8eab06dc0e1db5604506d1f22aee1bc9535fbc",
+    "fixed_elf_sha256": "42667ba91da76ecb1f4ff0f89ad249af5c0bfc0d886d377bee85a4f9e005e3a2",
+    "calibration_version": "DGSET-700AE106",
+    "calibration_crc32": "AB6EB214",
+    "R3_PRODUCT_SOURCE_COMMIT": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+    "R3_product_tree": "31c3b297dcccd760a776b32c28a92149d5d1ccac",
+    "fixed_bit_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+    "fixed_hdf_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+    "CALIBRATION_VERSION": "DGSET-700AE106",
+    "CALIBRATION_CRC32": "AB6EB214"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\j\\vivado_project\\g_topic_completion.runs\\impl_1\\g_system_wrapper.bit",
+      "sha256": "c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\j\\sdk_workspace\\g_app\\Debug\\g_app.elf",
+      "sha256": "448e81467fe2106a9506bf08f32b7fe768a9f37331853cab9bcf9db24d88ddca"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\j\\hardware\\g_system.hdf",
+      "sha256": "dc1f38e5f4246d712812aba91594169ae5a59f8d6e85ab82fea764bc73c1b688"
+    },
+    "ps7_init": {
+      "path": "D:\\FPGA\\AX7Z020_hdmi_7inch_debug\\hb\\j\\sdk_workspace\\g_hw\\ps7_init.tcl",
+      "sha256": "96c815d71053b2581a1d888f8404eb8a34e8ab09beb73ad27cf9f6bd1af09fa6"
+    }
+  },
+  "claims": {
+    "instrument_io_performed": false,
+    "physical_hdmi_verified": false,
+    "qspi_or_flash_written": false,
+    "uart_commands_sent": false,
+    "volatile_jtag_only": true
+  },
+  "expected_source_commit": "d0c05fc39934c79744545273310dd2baa45873de",
+  "failure": "",
+  "gates": {
+    "boot": true,
+    "dma_startup_no_error_bits": true,
+    "fatal_zero": true,
+    "hdmi_digital_init": true,
+    "no_init_failure": true,
+    "ready": true,
+    "runner_failure_empty": true,
+    "source_identity": true,
+    "xsct_volatile_program": true
+  },
+  "run_id": "h1_boot_20260730_111242_utc",
+  "software_identity": {
+    "bit_sha256": "c66a08477a30a93ab47328940e64b1be683a562badc6187d93276eae0ff9d87a",
+    "component_floor_mvpk": 5.0,
+    "elf_sha256": "448e81467fe2106a9506bf08f32b7fe768a9f37331853cab9bcf9db24d88ddca",
+    "hdf_sha256": "dc1f38e5f4246d712812aba91594169ae5a59f8d6e85ab82fea764bc73c1b688",
+    "qspi_or_flash_written": false,
+    "run_id": "g_floor5mv_20260730",
+    "source_commit": "d0c05fc39934c79744545273310dd2baa45873de"
+  },
+  "startup_capture_fail_count": 0,
+  "startup_dma_status_values": [],
+  "startup_fatal_values": [],
+  "uart": {
+    "commands_sent": [],
+    "port": "COM4",
+    "sha256": "8f6fb69e318997d152fefe84e4307c4c6ef0ee84ebc8b54abe36f7a7e19f0324"
+  },
+  "utc": "2026-07-30T11:12:51.175100+00:00",
+  "xsct": {
+    "exit_code": 0,
+    "operation": "VOLATILE_FPGA_AND_ELF_ONLY"
+  }
+}

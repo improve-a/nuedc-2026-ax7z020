@@ -1,0 +1,63 @@
+{
+  "evidence_only_paths": [
+    "work/04_m4_dc_fir/reports/evidence",
+    "work/04_m4_dc_fir/reports/final_runs",
+    "work/04_m4_dc_fir/reports/logs"
+  ],
+  "generated_paths": [
+    "work/04_m4_dc_fir/coeffs",
+    "work/04_m4_dc_fir/generated",
+    "work/04_m4_dc_fir/vectors"
+  ],
+  "integration_whitelist_paths": [
+    "docs/CURRENT_STATUS.md",
+    "work/03_m3_an9238_acquisition/config/M3_REGISTER_MAP.md",
+    "work/03_m3_an9238_acquisition/reports/M3_DESIGN.md",
+    "work/03_m3_an9238_acquisition/rtl/m3_top.sv",
+    "work/03_m3_an9238_acquisition/sw/create_m3_workspace.tcl",
+    "work/03_m3_an9238_acquisition/sw/src/m3_build_identity.h",
+    "work/03_m3_an9238_acquisition/sw/src/main.c",
+    "work/03_m3_an9238_acquisition/tcl/build_m3_full.tcl",
+    "work/03_m3_an9238_acquisition/tcl/create_m3_bd.tcl",
+    "work/03_m3_an9238_acquisition/tcl/create_m3_project.tcl",
+    "work/03_m3_an9238_acquisition/tcl/package_m3_ips.tcl",
+    "work/03_m3_an9238_acquisition/tcl/run_ooc_synth.tcl",
+    "work/03_m3_an9238_acquisition/tools/run_full_build.ps1",
+    "work/03_m3_an9238_acquisition/tools/run_sim.ps1",
+    "work/03_m3_an9238_acquisition/tools/run_software_build.ps1"
+  ],
+  "manifest_version": 1,
+  "new_m4_paths": [
+    "docs/M4_DC_BLOCKER_CONTRACT_V1.md",
+    "docs/M4_DSP_ALGORITHM_FRAMEWORK_V1.1.md",
+    "docs/M4_FIR_PROFILE_CONTRACT_V1.md",
+    "docs/M4_FIXED_POINT_CONTRACT_V1.md",
+    "docs/M4_M3_HANDOFF_CONTRACT_V1.md",
+    "docs/M4_STREAM_AND_CONFIG_CONTRACT_V1.md",
+    "work/04_m4_dc_fir"
+  ],
+  "protected_paths": [
+    "docs/M0_M2_FINAL_ARCHITECTURE.md",
+    "work/00_m0_base",
+    "work/01_m1_axis_source",
+    "work/02_m2_dma_ddr",
+    "work/03_m3_an9238_acquisition/reports/evidence",
+    "work/03_m3_an9238_acquisition/rtl/adc_async_fifo.sv",
+    "work/03_m3_an9238_acquisition/rtl/adc_clocking.sv",
+    "work/03_m3_an9238_acquisition/rtl/adc_debug_packetizer.sv",
+    "work/03_m3_an9238_acquisition/rtl/adc_input_capture.sv",
+    "work/03_m3_an9238_acquisition/rtl/adc_reset_sync.sv",
+    "work/03_m3_an9238_acquisition/rtl/adc_test_source.sv",
+    "work/03_m3_an9238_acquisition/rtl/an9767_ctrl_cdc.sv",
+    "work/03_m3_an9238_acquisition/rtl/an9767_dac1_interface.sv",
+    "work/03_m3_an9238_acquisition/rtl/an9767_test_source.sv",
+    "work/03_m3_an9238_acquisition/rtl/cdc_snapshot.sv",
+    "work/03_m3_an9238_acquisition/rtl/cdc_toggle_sync.sv",
+    "work/03_m3_an9238_acquisition/rtl/m3_capture_controller.sv",
+    "work/03_m3_an9238_acquisition/rtl/m3_ctrl_regs.sv",
+    "work/03_m3_an9238_acquisition/rtl/m3_dma_source_mux.sv",
+    "work/03_m3_an9238_acquisition/rtl/m3_pkg.sv",
+    "work/03_m3_an9238_acquisition/rtl/sample_format.sv",
+    "work/03_m3_an9238_acquisition/xdc"
+  ]
+}

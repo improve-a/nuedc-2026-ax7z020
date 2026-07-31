@@ -28,6 +28,10 @@ repo -set $local_repo
 createhw -name m3_hw -hwspec $hdf
 createapp -name m3_app -hwproject m3_hw -proc ps7_cortexa9_0 -os standalone -lang C -app {Empty Application}
 file copy -force [file join $m3 sw src main.c] [file join $ws m3_app src main.c]
+set m4 [file normalize [file join $m3 .. 04_m4_dc_fir]]
+set m4_regs [file join $m4 sw m4_regs.h]
+if {![file exists $m4_regs]} { error "M4 software register contract missing: $m4_regs" }
+file copy -force $m4_regs [file join $ws m3_app src m4_regs.h]
 set identity [file join $ws m3_app src m3_build_identity.h]
 set f [open $identity w]
 puts $f "#ifndef M3_BUILD_IDENTITY_H"

@@ -11,7 +11,7 @@ set_property CONFIG.PCW_USE_S_AXI_HP0 {1} $ps
 set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_0]
 set_property CONFIG.C_AUX_RESET_HIGH {1} $rst
 set gp [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 gp0_control_interconnect]
-set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {3}] $gp
+set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {4}] $gp
 set hp [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 hp0_memory_interconnect]
 set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] $hp
 set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 axi_dma_0]
@@ -19,8 +19,10 @@ set_property -dict [list CONFIG.c_include_sg {0} CONFIG.c_include_mm2s {0} CONFI
     CONFIG.c_sg_length_width {23} CONFIG.c_include_s2mm_dre {0}] $dma
 set m2ip [create_bd_cell -type ip -vlnv user.org:user:m2_stream_subsystem:1.0 m2_stream_subsystem_0]
 set m3ip [create_bd_cell -type ip -vlnv user.org:user:m3_top:1.0 m3_top_0]
+set_property CONFIG.M4_EXTERNAL_ENABLE {1} $m3ip
+set m4ip [create_bd_cell -type ip -vlnv user.org:user:m4_stream_subsystem:1.0 m4_stream_subsystem_0]
 set irqcat [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 irq_concat]
-set_property CONFIG.NUM_PORTS {2} $irqcat
+set_property CONFIG.NUM_PORTS {3} $irqcat
 set inv [create_bd_cell -type module -reference reset_request_inverter resetn_inverter_0]
 set c0 [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 const_zero_0]
 set_property -dict [list CONFIG.CONST_VAL {0} CONFIG.CONST_WIDTH {1}] $c0
@@ -44,30 +46,54 @@ connect_bd_intf_net [get_bd_intf_pins $ps/M_AXI_GP0] [get_bd_intf_pins $gp/S00_A
 connect_bd_intf_net [get_bd_intf_pins $gp/M00_AXI] [get_bd_intf_pins $m2ip/S_AXI]
 connect_bd_intf_net [get_bd_intf_pins $gp/M01_AXI] [get_bd_intf_pins $m3ip/S_AXI]
 connect_bd_intf_net [get_bd_intf_pins $gp/M02_AXI] [get_bd_intf_pins $dma/S_AXI_LITE]
+connect_bd_intf_net [get_bd_intf_pins $gp/M03_AXI] [get_bd_intf_pins $m4ip/S_AXI]
 connect_bd_intf_net [get_bd_intf_pins $m2ip/M_AXIS] [get_bd_intf_pins $m3ip/S_AXIS_M1]
 connect_bd_intf_net [get_bd_intf_pins $m3ip/M_AXIS] [get_bd_intf_pins $dma/S_AXIS_S2MM]
+connect_bd_intf_net [get_bd_intf_pins $m3ip/M_AXIS_M4] [get_bd_intf_pins $m4ip/S_AXIS_CANONICAL]
+connect_bd_intf_net [get_bd_intf_pins $m4ip/M_AXIS_PACKET] [get_bd_intf_pins $m3ip/S_AXIS_M4_PACKET]
+foreach {m3pin m4pin} {
+    M_AXIS_M4_SAMPLE_INDEX S_AXIS_CANONICAL_SAMPLE_INDEX
+    M_AXIS_M4_SOURCE_ID S_AXIS_CANONICAL_SOURCE_ID
+    M_AXIS_M4_M3_CONFIG_VERSION S_AXIS_CANONICAL_M3_CONFIG_VERSION
+    m4_capture_start_o capture_start_i
+    m4_capture_abort_o capture_abort_i
+    m4_soft_reset_o soft_reset_i
+    m4_requested_samples_o requested_samples_i
+    m4_producer_active_o producer_active_i
+    m4_producer_done_o producer_done_i
+    m4_producer_fatal_o producer_fatal_i
+} {connect_bd_net [get_bd_pins $m3ip/$m3pin] [get_bd_pins $m4ip/$m4pin]}
+foreach {m4pin m3pin} {
+    packetizer_busy_o m4_packetizer_busy_i
+    packetizer_done_o m4_packetizer_done_i
+    packetizer_fatal_o m4_packetizer_fatal_i
+    packetizer_error_o m4_packetizer_error_i
+    samples_sent_o m4_samples_sent_i
+} {connect_bd_net [get_bd_pins $m4ip/$m4pin] [get_bd_pins $m3ip/$m3pin]}
 connect_bd_intf_net [get_bd_intf_pins $dma/M_AXI_S2MM] [get_bd_intf_pins $hp/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins $hp/M00_AXI] [get_bd_intf_pins $ps/S_AXI_HP0]
 connect_bd_net [get_bd_pins $m2ip/dbg_busy_o] [get_bd_pins $m3ip/m1_busy_i]
 connect_bd_net [get_bd_pins $c0/dout] [get_bd_pins $m3ip/dma_active_i]
 connect_bd_net [get_bd_pins $dma/s2mm_introut] [get_bd_pins $irqcat/In0]
 connect_bd_net [get_bd_pins $m3ip/m3_irq_o] [get_bd_pins $irqcat/In1]
+connect_bd_net [get_bd_pins $m4ip/m4_irq_o] [get_bd_pins $irqcat/In2]
 connect_bd_net [get_bd_pins $irqcat/dout] [get_bd_pins $ps/IRQ_F2P]
 
 set fclk [get_bd_pins $ps/FCLK_CLK0]
-foreach pin [list $ps/M_AXI_GP0_ACLK $ps/S_AXI_HP0_ACLK $gp/ACLK $gp/S00_ACLK $gp/M00_ACLK $gp/M01_ACLK $gp/M02_ACLK \
+foreach pin [list $ps/M_AXI_GP0_ACLK $ps/S_AXI_HP0_ACLK $gp/ACLK $gp/S00_ACLK $gp/M00_ACLK $gp/M01_ACLK $gp/M02_ACLK $gp/M03_ACLK \
     $hp/ACLK $hp/S00_ACLK $hp/M00_ACLK $m2ip/S_AXI_ACLK $m3ip/S_AXI_ACLK \
-    $dma/s_axi_lite_aclk $dma/m_axi_s2mm_aclk $rst/slowest_sync_clk] {connect_bd_net $fclk [get_bd_pins $pin]}
+    $m4ip/S_AXI_ACLK $dma/s_axi_lite_aclk $dma/m_axi_s2mm_aclk $rst/slowest_sync_clk] {connect_bd_net $fclk [get_bd_pins $pin]}
 connect_bd_net [get_bd_pins $ps/FCLK_RESET0_N] [get_bd_pins $inv/resetn_in]
 connect_bd_net [get_bd_pins $inv/reset_out] [get_bd_pins $rst/ext_reset_in]
 connect_bd_net [get_bd_pins $c0/dout] [get_bd_pins $rst/aux_reset_in] [get_bd_pins $rst/mb_debug_sys_rst]
 connect_bd_net [get_bd_pins $c1/dout] [get_bd_pins $rst/dcm_locked]
 connect_bd_net [get_bd_pins $rst/interconnect_aresetn] [get_bd_pins $gp/ARESETN] [get_bd_pins $gp/S00_ARESETN] \
     [get_bd_pins $gp/M00_ARESETN] [get_bd_pins $gp/M01_ARESETN] [get_bd_pins $gp/M02_ARESETN] \
+    [get_bd_pins $gp/M03_ARESETN] \
     [get_bd_pins $hp/ARESETN] [get_bd_pins $hp/S00_ARESETN] [get_bd_pins $hp/M00_ARESETN]
-connect_bd_net [get_bd_pins $rst/peripheral_aresetn] [get_bd_pins $m2ip/S_AXI_ARESETN] [get_bd_pins $m3ip/S_AXI_ARESETN] [get_bd_pins $dma/axi_resetn]
+connect_bd_net [get_bd_pins $rst/peripheral_aresetn] [get_bd_pins $m2ip/S_AXI_ARESETN] [get_bd_pins $m3ip/S_AXI_ARESETN] [get_bd_pins $m4ip/S_AXI_ARESETN] [get_bd_pins $dma/axi_resetn]
 
-foreach {cell offset} [list $m2ip 0x43C00000 $m3ip 0x43C10000 $dma 0x40400000] {
+foreach {cell offset} [list $m2ip 0x43C00000 $m3ip 0x43C10000 $m4ip 0x43C20000 $dma 0x40400000] {
     set seg [get_bd_addr_segs $cell/[expr {$cell eq $dma ? "S_AXI_LITE" : "S_AXI"}]/*]
     if {[llength $seg] != 1} {error "register segment missing for $cell: $seg"}
     assign_bd_address -offset $offset -range 64K -target_address_space [get_bd_addr_spaces $ps/Data] $seg
@@ -82,7 +108,7 @@ foreach {prop expected} {CONFIG.c_include_sg 0 CONFIG.c_include_mm2s 0 CONFIG.c_
 if {[get_property CONFIG.C_AUX_RESET_HIGH $rst] ne "1"} {
     error "proc_sys_reset aux_reset_in is tied low, so C_AUX_RESET_HIGH must be 1"
 }
-foreach {name offset} {m2_stream_subsystem_0 0x43C00000 m3_top_0 0x43C10000 axi_dma_0 0x40400000} {
+foreach {name offset} {m2_stream_subsystem_0 0x43C00000 m3_top_0 0x43C10000 m4_stream_subsystem_0 0x43C20000 axi_dma_0 0x40400000} {
     set seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces $ps/Data] -filter "NAME =~ *$name*"]
     if {[llength $seg] != 1 || [get_property OFFSET $seg] ne $offset} {error "address readback failed $name $seg"}
 }

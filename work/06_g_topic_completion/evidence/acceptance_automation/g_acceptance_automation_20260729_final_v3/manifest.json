@@ -1,0 +1,32 @@
+{
+  "run_id": "g_acceptance_automation_20260729_final_v3",
+  "status": "G_ACCEPTANCE_AUTOMATION_READY",
+  "source_commit": "6047f692c7df83a3b482719a05401b936dcf8bf4",
+  "source_tree": "80b0cd2afa7237991888a27d2a74f7cb35c1e707",
+  "dry_run_command": "python work/06_g_topic_completion/tools/lab_acceptance.py --dry-run-self-test --output work/06_g_topic_completion/evidence/acceptance_automation/g_acceptance_automation_20260729_final_v3",
+  "dry_run_case_count": 27,
+  "requirement_1_simulated_case_count": 12,
+  "requirement_2_simulated_case_count": 15,
+  "calibration_zero_samples": 5,
+  "calibration_frequency_amplitude_points": 40,
+  "targeted_rtl_regression": "7/7 PASS",
+  "python_model": "23/23 PASS",
+  "ps_c_consistency": "6/6 PASS",
+  "ps_software_compile_link": "PASS",
+  "visa_discovery_mode": "READ_ONLY_RESOURCE_ENUMERATION",
+  "physical_scpi_commands_sent": 0,
+  "physical_calibration_executed": false,
+  "physical_requirement_cases_executed": false,
+  "requirement_1_or_2_pass_claimed": false,
+  "artifact_sha256": {
+    "automation_readiness.json": "6064bf7d71fb4c4f16f7707f5d67961d578ee799d117fbb7812982fb7dc3ec8c",
+    "happy/acceptance.json": "fbc4e0f7646346c31e109c0250d36704cfff525641b64ebbb711d3a99ed079dc",
+    "happy/calibration.json": "0ed545efc6f25582b43092d909df599a9cec391f466a4009be64604e7e851611",
+    "happy/test_results.csv": "83da5371bfbf24c0e8a0b64932e3af9698da35fb2fb336feea85f10c0970b87e",
+    "happy/component_results.csv": "fbcb0b3a9b534f0ec80c1a09bceecb9d769dc1672adb5c7c72ee36cea4cf3dbc",
+    "threshold_failure/acceptance.json": "63c56c886c9f7ad0f62d88f532168fd75c9dbdfe45b4afda33dff207e9d79bc4",
+    "exception_off/failure.json": "d7c0811e8d5c2883680034084b389c8269c048d250ea305d8af07344ff8bd9e5",
+    "read_only_discovery.json": "1d3639089b27e366a2ed3205ad046157b1fbb28708de849915ff21a99b70b578",
+    "software_compile_check.json": "d7f6d4cfd501fa6c11f817cbd5b535b6c6103a2d4334d13bc72603ed04f3eab8"
+  }
+}

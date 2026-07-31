@@ -9,7 +9,7 @@ module tb_m3_ctrl_regs;
     logic [15:0] S_AXI_ARADDR; logic [2:0] S_AXI_ARPROT; logic S_AXI_ARVALID; logic S_AXI_ARREADY;
     logic [31:0] S_AXI_RDATA; logic [1:0] S_AXI_RRESP; logic S_AXI_RVALID; logic S_AXI_RREADY;
     logic [1:0] shadow_source_mode_o; logic shadow_capture_format_o;
-    logic [13:0] shadow_sample_count_o, shadow_discard_count_o;
+    logic [31:0] shadow_sample_count_o, shadow_discard_count_o;
     logic [11:0] shadow_fixed_code_o; logic [30:0] shadow_prbs_seed_o; logic shadow_dma_source_o;
     logic command_commit_o, command_start_o, command_stop_abort_o, command_soft_reset_o, command_snapshot_o;
     logic [2:0] shadow_dac_mode_o;
@@ -25,7 +25,7 @@ module tb_m3_ctrl_regs;
     logic [31:0] error_events_i; logic [7:0] error_code_i;
     logic [31:0] status_i, active_config_version_i, packet_sequence_i;
     logic [1:0] active_source_mode_i; logic active_capture_format_i;
-    logic [13:0] active_sample_count_i; logic active_dma_source_i;
+    logic [31:0] active_sample_count_i; logic active_dma_source_i;
     logic [31:0] samples_seen_i,samples_enqueued_i,samples_sent_i,samples_dropped_i;
     logic [31:0] fifo_level_i,fifo_high_watermark_i,fifo_write_count_i,fifo_read_count_i,fifo_overflow_count_i,otr_count_i;
     logic [63:0] first_error_sample_i,sample_counter_i,capture_start_counter_i,capture_end_counter_i;
@@ -112,6 +112,14 @@ module tb_m3_ctrl_regs;
         axi_read(16'h0018,2'b00,32'h102,1);
         axi_read(16'h0020,2'b00,32'h5bc,1);
 
+        // G profile extends the capture contract beyond the historical 14-bit
+        // 8192-sample limit.  Prove all four byte lanes and snapshot readback.
+        axi_write(16'h0018,32'd164160,4'hf,0,2'b00);
+        axi_write(16'h001c,32'd320,4'hf,1,2'b00);
+        axi_read(16'h0018,2'b00,32'd164160,1);
+        axi_read(16'h001c,2'b00,32'd320,1);
+        active_sample_count_i=32'd164160;
+
         axi_write(16'h0030,32'h00000013,4'h1,1,2'b00);
         if(commit_pulses!=1 || start_pulses!=1 || snapshot_pulses!=1) $fatal(1,"W1P pulse count mismatch");
 
@@ -143,6 +151,7 @@ module tb_m3_ctrl_regs;
         axi_read(16'h0044,2'b00,32'h4,1);
 
         axi_read(16'h0060,2'b00,32'd258,1);
+        axi_read(16'h0054,2'b00,32'd164160,1);
         axi_read(16'h0090,2'b00,32'h55667788,1);
         axi_read(16'h00b0,2'b00,32'd1,1);
         axi_read(16'h0140,2'b00,32'h17,1);
@@ -156,6 +165,7 @@ module tb_m3_ctrl_regs;
         axi_read(16'h0002,2'b10,0,0);
         axi_read(16'h0160,2'b10,0,0);
 
+        $display("G_M3_EXTENDED_COUNT_REGS_PASS count=164160");
         $display("M3_CTRL_REGS_AXI_PASS");
         $finish;
     end

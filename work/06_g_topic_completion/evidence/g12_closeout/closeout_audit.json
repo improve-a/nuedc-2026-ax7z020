@@ -1,0 +1,63 @@
+{
+  "schema": "g12-closeout-audit-v1",
+  "created_utc": "2026-07-29T13:48:30.7240676Z",
+  "authorization_scope": "G题第1、2问遗留内容审计与Git收尾归档",
+  "original_worktree": "D:/FPGA/AX7Z020_g_topic_completion",
+  "initial_branch": "feat/g-topic-completion",
+  "initial_head": "56f5f7ccf72c3db2a37015f8675b2459b6033a9a",
+  "initial_tree": "81f566cad2a4db0b0629408d2c5428cb712671da",
+  "anchors": [
+    {
+      "commit": "a2517f442151e53b37b0c4aefd79d0649d681fdc",
+      "exists": true,
+      "ancestor_of_initial_head": true
+    },
+    {
+      "commit": "56f5f7ccf72c3db2a37015f8675b2459b6033a9a",
+      "exists": true,
+      "ancestor_of_initial_head": true
+    }
+  ],
+  "initial_status": {
+    "modified_files": [
+      "work/06_g_topic_completion/tools/g_acceptance_automation.py"
+    ],
+    "untracked_count": 193,
+    "untracked_bytes": 4310301,
+    "staged_count": 0
+  },
+  "classification": {
+    "A_formal_evidence_count": 185,
+    "B_repeatable_temporary_count": 0,
+    "C_pending_count": 0,
+    "pending": [],
+    "formal_source_files_committed": 9,
+    "reason": "All remaining untracked files were under evidence/** and are part of physical/lab acceptance, including preserved failures and partial results."
+  },
+  "quarantine": {
+    "path": "D:/FPGA/AX7Z020_g12_closeout_quarantine_20260729",
+    "file_count": 0,
+    "manifest_path": "D:/FPGA/AX7Z020_g12_closeout_quarantine_20260729/quarantine_manifest.json",
+    "manifest_sha256": "08233199577ff80e8e16bb19038351d79382b27d794e78380e6591f843a19e04",
+    "files_copied": 0,
+    "files_deleted": 0
+  },
+  "source_commit": "bf3d2847fec70812fd127ab94c0762a01bb2e5f5",
+  "source_tree": "8057a80c24a561abc519f3d156aa7aa876cc4da1",
+  "source_commit_message": "fix(g-topic): preserve final requirements 1-2 acceptance tooling",
+  "prohibited_operations": {
+    "reset_hard": false,
+    "git_clean": false,
+    "stash": false,
+    "git_add_dot": false,
+    "git_add_A": false,
+    "rebase": false,
+    "push": false,
+    "qspi_flash_write": false,
+    "instrument_access": false,
+    "dg4162_state_change": false,
+    "file_deletion": false
+  },
+  "status_before_evidence_commit": "SOURCE_COMMITTED_EVIDENCE_UNTRACKED",
+  "pending_count": 0
+}

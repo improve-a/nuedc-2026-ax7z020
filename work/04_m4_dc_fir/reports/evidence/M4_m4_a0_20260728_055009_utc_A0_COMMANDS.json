@@ -1,0 +1,115 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "name": "git_head",
+    "output": "616c74f45f9bd567b5eeafe58e76c29b956eaba1"
+  },
+  {
+    "command": [
+      "git",
+      "cat-file",
+      "-e",
+      "87df871fc972f174f4e4065060ecc0bb4677c124^{commit}"
+    ],
+    "exit_code": 0,
+    "name": "product_commit_exists",
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "cat-file",
+      "-e",
+      "036f896e0ddc9231d8d84299cae80edc4e972e6a^{commit}"
+    ],
+    "exit_code": 0,
+    "name": "evidence_commit_exists",
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "87df871fc972f174f4e4065060ecc0bb4677c124",
+      "036f896e0ddc9231d8d84299cae80edc4e972e6a"
+    ],
+    "exit_code": 0,
+    "name": "product_is_evidence_ancestor",
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "name": "evidence_is_head_ancestor",
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "87df871fc972f174f4e4065060ecc0bb4677c124..036f896e0ddc9231d8d84299cae80edc4e972e6a"
+    ],
+    "exit_code": 0,
+    "name": "product_evidence_diff",
+    "output": "docs/CURRENT_STATUS.md\nwork/03_m3_an9238_acquisition/reports/M3_BOARD_STATUS.md\nwork/03_m3_an9238_acquisition/reports/M3_EXTERNAL_STIMULUS_STATUS.md\nwork/03_m3_an9238_acquisition/reports/M3_FINAL_STATUS.md\nwork/03_m3_an9238_acquisition/reports/M3_REGRESSION_STATUS.md\nwork/03_m3_an9238_acquisition/reports/evidence/M3_CDC_RECOVERY_DEFECT_RESOLUTION_20260728.md\nwork/03_m3_an9238_acquisition/reports/evidence/M3_EXECUTION_STATE.md\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_cdc_recovery_fix_20260728_113322_SIM_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1107_b6913ec_IMPLEMENTATION_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1107_b6913ec_OOC_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1107_b6913ec_SIM_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1107_b6913ec_SOFTWARE_BUILD_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_BOARD_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_ENTER_M4_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_IMPLEMENTATION_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_METHODOLOGY_AUDIT.md\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_OOC_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_REGRESSION_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_SIM_PASS.txt\nwork/03_m3_an9238_acquisition/reports/evidence/M3_m3_final_20260728_1138_87df871_SOFTWARE_BUILD_PASS.txt"
+  },
+  {
+    "command": [
+      "E:/vivado/Vivado/2019.1/bin/vivado.bat",
+      "-version"
+    ],
+    "exit_code": 0,
+    "name": "vivado_version",
+    "output": "Vivado v2019.1 (64-bit)\nSW Build 2552052 on Fri May 24 14:49:42 MDT 2019\nIP Build 2548770 on Fri May 24 18:01:18 MDT 2019\nCopyright 1986-2019 Xilinx, Inc. All Rights Reserved."
+  },
+  {
+    "command": [
+      "E:/vivado/SDK/2019.1/bin/xsct.bat",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tcl\\query_xsct_version.tcl"
+    ],
+    "exit_code": 0,
+    "name": "xsct_version",
+    "output": "XSCT_TCL_VERSION=8.5.14\nXSCT_VERSION=xsct 2019.1\nSW Build 0 on \nCopyright 1986-2018 Xilinx, Inc. All Rights Reserved."
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\extract_m3_handoff.py"
+    ],
+    "exit_code": 0,
+    "name": "extract_m3_handoff",
+    "output": "M4_M3_HANDOFF_PASS"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\validate_platform_profile.py",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_platform_profile_v1.json"
+    ],
+    "exit_code": 0,
+    "name": "validate_platform_profile",
+    "output": "M4_PLATFORM_PROFILE_PASS fields=45"
+  },
+  {
+    "command": [
+      "D:\\python3.12.3\\python.exe",
+      "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\tools\\validate_file_scope.py"
+    ],
+    "exit_code": 0,
+    "name": "validate_file_scope",
+    "output": "warning: unable to access 'C:\\Users\\52760/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\52760/.config/git/ignore': Permission denied\nM4_FILE_SCOPE_PASS changed_paths=14"
+  }
+]

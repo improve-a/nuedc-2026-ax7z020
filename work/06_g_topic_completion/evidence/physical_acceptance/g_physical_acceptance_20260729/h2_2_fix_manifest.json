@@ -1,0 +1,41 @@
+{
+  "authorization": "授权最小修复时间页直流居中显示，重新构建、JTAG加载并复测H1和H2-2。快速完成。",
+  "base_commit": "6047f692c7df83a3b482719a05401b936dcf8bf4",
+  "source_commit": "02d43708be19fca743728eff9946f5419937f67a",
+  "source_tree": "f178611ee9324a90d74e110bf7a8689eb26fbfae",
+  "change": {
+    "file": "work/06_g_topic_completion/sw/src/g_ui.c",
+    "function": "GUiRender",
+    "before": "time trace starts at m->dc",
+    "after": "time trace starts at 0.0 and displays AC components centered on the plot",
+    "measurement_logic_changed": false,
+    "calibration_logic_changed": false,
+    "pl_logic_changed": false
+  },
+  "build": {
+    "full_build_run_id": "g_full_20260729_145914",
+    "software_build_run_id": "g_sw_20260729_151811",
+    "wns_ns": 1.045,
+    "whs_ns": 0.051,
+    "drc_error_count": 0,
+    "bit_sha256": "68338115ea1c3c8c6a6ab94a481821d61d7a3c4332b3f88d333bf5bdcd8f11b9",
+    "hdf_sha256": "a49cfe847e0990cb88a8f9c5c3f67fe638cee7865ebf58c2fb07ea2669ff8ee2",
+    "elf_sha256": "097cb5596a4c24bc7a95e99887ed7dcc376070ea7b0e1e37a8ca00268847a2ec"
+  },
+  "load": {
+    "evidence": "h1_boot_20260729_071926_utc/manifest.json",
+    "mode": "VOLATILE_FPGA_AND_ELF_ONLY",
+    "source_identity_pass": true,
+    "hdmi_digital_init_pass": true,
+    "dma_startup_no_error_bits": true,
+    "fatal_zero": true,
+    "ready": true,
+    "uart_commands_sent": 0,
+    "qspi_or_flash_written": false
+  },
+  "safety": {
+    "dg4162_output": "OFF",
+    "instrument_io_performed": false
+  },
+  "physical_retest_required": ["H1", "H2-2"]
+}

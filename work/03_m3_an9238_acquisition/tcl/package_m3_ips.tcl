@@ -73,7 +73,7 @@ ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
 ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core
 ipx::infer_bus_interfaces xilinx.com:signal:clock_rtl:1.0 $core
 ipx::infer_bus_interfaces xilinx.com:signal:reset_rtl:1.0 $core
-foreach bus {S_AXI S_AXIS_M1 M_AXIS} {
+foreach bus {S_AXI S_AXIS_M1 M_AXIS M_AXIS_M4 S_AXIS_M4_PACKET} {
     if {[llength [ipx::get_bus_interfaces $bus -of_objects $core]] != 1} {error "M3 interface inference failed: $bus"}
     ipx::associate_bus_interfaces -busif $bus -clock S_AXI_ACLK $core
 }
@@ -88,3 +88,50 @@ ipx::check_integrity -quiet $core
 ipx::save_core $core
 close_project
 puts "M3_PACKAGE_ACQUISITION_IP_PASS"
+
+# Package the M4 stream subsystem with the formally characterized FIR Compiler.
+set m4 [file normalize [file join $repo work 04_m4_dc_fir]]
+set m4_ip [file join $ip_repo m4_stream_subsystem_1.0]
+create_project -force m4_stream_subsystem_pack [file join $root pack_m4] -part xc7z020clg400-2
+set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
+source [file join $m4 generated fir_ip_config.tcl]
+m4_create_fir_ip m4_fir_core
+generate_target all [get_ips m4_fir_core]
+add_files -norecurse [list \
+    [file join $m4 rtl format_adapter.sv] \
+    [file join $m4 rtl dc_blocker.sv] \
+    [file join $m4 rtl fir_bypass_delay.sv] \
+    [file join $m4 rtl fir_wrapper.sv] \
+    [file join $m4 rtl post_scale_quantizer.sv] \
+    [file join $m4 rtl debug_tap_replica.sv] \
+    [file join $m4 rtl m4_dsp_pipeline.sv] \
+    [file join $m4 rtl m4_debug_packetizer.sv] \
+    [file join $m4 rtl m4_ctrl_regs_axi.sv] \
+    [file join $m4 rtl m4_stream_subsystem.sv]]
+set_property top m4_stream_subsystem [current_fileset]
+update_compile_order -fileset sources_1
+ipx::package_project -root_dir $m4_ip -vendor user.org -library user -taxonomy /UserIP -import_files -set_current true -force
+set core [ipx::current_core]
+set_property name m4_stream_subsystem $core
+set_property display_name {M4 Bit-Accurate DC FIR Stream Subsystem} $core
+set_property description {M4 AXI-Lite controlled 44-cycle DC/FIR pipeline and 18-bit debug packetizer} $core
+set_property version 1.0 $core
+ipx::infer_bus_interfaces xilinx.com:interface:aximm_rtl:1.0 $core
+ipx::infer_bus_interfaces xilinx.com:interface:axis_rtl:1.0 $core
+ipx::infer_bus_interfaces xilinx.com:signal:clock_rtl:1.0 $core
+ipx::infer_bus_interfaces xilinx.com:signal:reset_rtl:1.0 $core
+foreach bus {S_AXI S_AXIS_CANONICAL M_AXIS_PACKET} {
+    if {[llength [ipx::get_bus_interfaces $bus -of_objects $core]] != 1} {error "M4 interface inference failed: $bus"}
+    ipx::associate_bus_interfaces -busif $bus -clock S_AXI_ACLK $core
+}
+set s_axi [ipx::get_bus_interfaces S_AXI -of_objects $core]
+set mmaps [ipx::get_memory_maps -of_objects $core]
+if {[llength $mmaps] == 0} {set mmap [ipx::add_memory_map S_AXI $core]} else {set mmap [lindex $mmaps 0]}
+set blocks [ipx::get_address_blocks -of_objects $mmap]
+if {[llength $blocks] == 0} {set block [ipx::add_address_block Reg $mmap]} else {set block [lindex $blocks 0]}
+set_property range 65536 $block
+set_property width 32 $block
+ipx::check_integrity -quiet $core
+ipx::save_core $core
+close_project
+puts "M4_PACKAGE_STREAM_SUBSYSTEM_PASS"

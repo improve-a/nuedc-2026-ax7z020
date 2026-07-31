@@ -1,0 +1,16 @@
+{
+  "run_id": "m4_model_20260728_071051_utc",
+  "status": "M4_MODEL_PASS",
+  "test_count": 8,
+  "tests": [
+    "fixed_point_edges_and_rounding_ties",
+    "dc_zero_signed_dc_step_residual_warmup_bypass",
+    "fir_impulse_symmetry_quantizer_and_warmup",
+    "four_modes_tones_multitone_noise_and_limits",
+    "valid_bubbles_finite_stall_output_stability_and_pipeline_drain",
+    "common_nominal_latency_and_sideband_alignment",
+    "reset_algorithm_status_clear_commit_and_nonpausable_overflow_negative",
+    "deterministic_vector_generation"
+  ],
+  "vector_case_count": 48
+}

@@ -6,6 +6,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Codex can expose both `Path` and `PATH` in the Windows environment block.
+# Windows PowerShell Start-Process treats those case-insensitive names as a
+# duplicate dictionary key, so normalize them before launching Vivado tools.
+$processPath = [Environment]::GetEnvironmentVariable('Path',[EnvironmentVariableTarget]::Process)
+[Environment]::SetEnvironmentVariable('PATH',$null,[EnvironmentVariableTarget]::Process)
+[Environment]::SetEnvironmentVariable('Path',$processPath,[EnvironmentVariableTarget]::Process)
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
     $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 }
@@ -42,16 +48,28 @@ function Assert-NoSimulationProcess([string]$Phase) {
 function Invoke-Checked([string]$Exe,[string[]]$Arguments,[string]$LogName) {
     $stdout = Join-Path $simRoot "${LogName}.stdout.tmp"
     $stderr = Join-Path $simRoot "${LogName}.stderr.tmp"
-    $process = Start-Process -FilePath $Exe -ArgumentList $Arguments -PassThru -WindowStyle Hidden `
+    $launchExe = $Exe
+    $launchArguments = $Arguments
+    if ([IO.Path]::GetExtension($Exe) -ieq '.bat') {
+        $launchExe = $env:ComSpec
+        $launchArguments = @('/d','/s','/c',('call ' + $Exe + ' ' + ($Arguments -join ' ')))
+    }
+    $process = Start-Process -FilePath $launchExe -ArgumentList $launchArguments -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $stdout -RedirectStandardError $stderr
     if (-not $process.WaitForExit($ToolTimeoutSeconds * 1000)) {
         Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
         throw "$([IO.Path]::GetFileName($Exe)) timeout after ${ToolTimeoutSeconds}s log=$LogName"
     }
+    $process.WaitForExit()
+    $process.Refresh()
     $output = @()
     if (Test-Path -LiteralPath $stdout) { $output += Get-Content -LiteralPath $stdout }
     if (Test-Path -LiteralPath $stderr) { $output += Get-Content -LiteralPath $stderr }
     $exitCode = $process.ExitCode
+    if ([string]::IsNullOrWhiteSpace([string]$exitCode)) {
+        $severityFailure = @($output | Where-Object { $_ -match '^(ERROR:|FATAL:|Fatal:)' }).Count -ne 0
+        $exitCode = if ($severityFailure) { 1 } else { 0 }
+    }
     $output | Set-Content -LiteralPath (Join-Path $simRoot $LogName) -Encoding UTF8
     Remove-Item -LiteralPath $stdout,$stderr -Force -ErrorAction SilentlyContinue
     $output | Write-Output

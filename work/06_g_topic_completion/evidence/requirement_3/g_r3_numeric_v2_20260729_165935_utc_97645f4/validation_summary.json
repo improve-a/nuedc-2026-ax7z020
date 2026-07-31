@@ -1,0 +1,21 @@
+{
+  "schema": "g-requirement-3-v2-validation-summary-v1",
+  "created_utc": "2026-07-29T17:05:10.737010+00:00",
+  "product_source_commit_v2": "97645f450c2dc48671fd584eaa3dfc8d6f5f2ade",
+  "targeted_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "static_python_compile": "PASS",
+  "dry_run": {
+    "passed": 12,
+    "total": 12
+  },
+  "fault_injection": {
+    "blocked": 12,
+    "total": 12
+  },
+  "protected_path_audit": "PASS_ONLY_TOOL_AND_TARGETED_TEST_CHANGED_FROM_INTERMEDIATE_COMMIT",
+  "real_instrument_accessed_during_offline_validation": false,
+  "real_output_enabled_during_offline_validation": false
+}

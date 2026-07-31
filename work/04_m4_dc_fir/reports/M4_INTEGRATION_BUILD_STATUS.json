@@ -1,0 +1,8 @@
+{
+  "bit": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
+  "build_root": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc",
+  "elf": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\sdk_m4_integration_20260728_092115_utc\\m3_app\\Debug\\m3_app.elf",
+  "hdf": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\hardware\\m3_system.hdf",
+  "run_id": "m4_integration_20260728_092115_utc",
+  "status": "M4_INTEGRATION_BUILD_PASS"
+}

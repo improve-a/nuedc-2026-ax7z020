@@ -1,0 +1,29 @@
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 28%    1MB   2.2MB/s  ??:?? ETA
+ 50%    1MB   1.9MB/s  ??:?? ETA
+ 72%    2MB   1.8MB/s  ??:?? ETA
+ 96%    3MB   1.8MB/s  ??:?? ETA
+100%    3MB   1.8MB/s  00:02    
+
+Downloading Program -- D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/q/sdk/hdmi_uart/Debug/hdmi_uart.elf
+	section, .text: 0x00100000 - 0x00102f2f
+	section, .init: 0x00102f30 - 0x00102f3b
+	section, .fini: 0x00102f3c - 0x00102f47
+	section, .rodata: 0x00102f48 - 0x0010368f
+	section, .data: 0x00103690 - 0x00103c8f
+	section, .eh_frame: 0x00103c90 - 0x00103c93
+	section, .mmu_tbl: 0x00104000 - 0x00107fff
+	section, .init_array: 0x00108000 - 0x00108003
+	section, .fini_array: 0x00108004 - 0x00108007
+	section, .bss: 0x00108008 - 0x001082df
+	section, .heap: 0x001082e0 - 0x0010a2df
+	section, .stack: 0x0010a2e0 - 0x0010dadf
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.5MB/s  00:00    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/q/sdk/hdmi_uart/Debug/hdmi_uart.elf
+HDMI_720P60_JTAG_VOLATILE_LOAD_PASS qspi_flash_written=0

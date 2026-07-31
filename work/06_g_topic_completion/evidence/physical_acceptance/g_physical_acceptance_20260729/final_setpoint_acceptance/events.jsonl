@@ -1,0 +1,4 @@
+{"bitstream_regenerated": false, "inherited_calibration_points": 2, "inherited_zero": true, "kind": "run_started", "reference_mode": "DG4162_SETPOINT", "utc": "2026-07-29T11:53:11.141200+00:00"}
+{"kind": "generator_configured", "load_ohm": 50, "signal": {"case_id": "CAL_010K_050MV", "components": [{"frequency_hz": 10000.0, "harmonic": 1, "peak_mv": 25.0, "phase_deg": 0.0}], "f1_hz": 10000.0, "upp_mv": 50.0}, "storage": "BUILTIN_SINE", "utc": "2026-07-29T11:53:11.409925+00:00"}
+{"amplitude_vpp": 0.05, "case_id": "CAL_010K_050MV", "frequency_hz": 10000.0, "kind": "generator_readback_verified", "load_ohm": 50.0, "offset_v": 0.0, "output": "OFF", "utc": "2026-07-29T11:53:11.425127+00:00"}
+{"error": "component count mismatch for CAL_010K_050MV", "kind": "run_failed", "utc": "2026-07-29T11:53:11.919000+00:00"}
