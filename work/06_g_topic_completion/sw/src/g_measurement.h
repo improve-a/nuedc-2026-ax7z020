@@ -9,7 +9,7 @@
 #define G_INPUT_SAMPLES      164160U
 #define G_COMPONENTS_MAX     3U
 #define G_BIN_HZ             (G_FS_HZ / (double)G_FFT_N)
-#define G_COMPONENT_MIN_PEAK_MV 5.0
+#define G_COMPONENT_MIN_PEAK_MV 4.5
 #define G_MEASURE_NO_SIGNAL  (-4)
 
 typedef struct {

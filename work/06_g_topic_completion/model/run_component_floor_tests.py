@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Host-vector tests for the calibrated 5 mVpk component floor."""
+"""Host-vector tests for the calibrated 4.5 mVpk component floor."""
 from __future__ import annotations
 
 import re
@@ -91,8 +91,8 @@ def main() -> None:
             raise AssertionError(output)
         f1, components = parse(output)
         if abs(f1 - 50_000.0) > 1_000.0:
-            raise AssertionError(f"sub-5mV lower spur became fundamental: {output}")
-        if not components or min(components.values()) < 5.0:
+            raise AssertionError(f"sub-4.5mV lower spur became fundamental: {output}")
+        if not components or min(components.values()) < 4.5:
             raise AssertionError(f"sub-threshold component leaked: {output}")
         rows.append("LOWER_SPUR_REJECT_PASS " + output)
 
@@ -120,7 +120,7 @@ def main() -> None:
             raise AssertionError(f"below-floor-only signal not classified as noise: rc={rc} {output}")
         rows.append("BELOW_FLOOR_NO_SIGNAL_PASS " + output)
 
-    rows.append("G_COMPONENT_FLOOR_VECTOR_PASS cases=4 threshold_mvpk=5.000")
+    rows.append("G_COMPONENT_FLOOR_VECTOR_PASS cases=4 threshold_mvpk=4.500")
     report = ROOT / "reports" / "G_COMPONENT_FLOOR_TESTS.txt"
     report.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(rows[-1])
