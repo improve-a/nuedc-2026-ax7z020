@@ -8,6 +8,7 @@
 #define G_SEARCH_FIRST_BIN 33U
 #define G_SEARCH_LAST_BIN  1639U /* ceil(500 kHz/G_BIN_HZ); bin 1640 is the right guard. */
 #define G_PEAKS_MAX        12U
+#define G_CANDIDATE_ATTEMPTS_MAX 32U
 #define G_CANDIDATES_MAX   (G_PEAKS_MAX * 32U)
 #define G_REJECT_BAND_HZ   (2.0 * G_BIN_HZ)
 
@@ -50,7 +51,7 @@ int GComponentPeakIsSignal(double peak_mv)
     return isfinite(peak_mv) && peak_mv >= G_COMPONENT_MIN_PEAK_MV;
 }
 
-static int candidate_rejected(double f0, const double rejected[G_PEAKS_MAX], u32 count)
+static int candidate_rejected(double f0, const double rejected[G_CANDIDATE_ATTEMPTS_MAX], u32 count)
 {
     u32 i;
     for (i = 0U; i < count; ++i)
@@ -207,7 +208,7 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
                   const GCalibration *cal, GMeasurement *out)
 {
     u32 harmonics[G_COMPONENTS_MAX], nh=0U, i,n,attempt,rejected_count=0U;
-    double rejected[G_PEAKS_MAX],coarse=0.0,mean=0.0,coeff[7],fit_residual=0.0;
+    double rejected[G_CANDIDATE_ATTEMPTS_MAX],coarse=0.0,mean=0.0,coeff[7],fit_residual=0.0;
     double refined, scale, dc_offset, sum2=0.0, model2=0.0, minv=1e300,maxv=-1e300;
     double calibrated_model2=0.0, calibrated_min=1e300, calibrated_max=-1e300;
     s32 raw_min=0x7fffffff,raw_max=(s32)0x80000000U; int calibrated=GCalibrationIsValid(cal);
@@ -217,7 +218,7 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
     mean/=(double)G_FFT_N;
     scale=calibrated?cal->mv_per_code:1.0;dc_offset=calibrated?cal->offset_code:0.0;
     memset(rejected,0,sizeof(rejected));
-    for(attempt=0U;attempt<G_PEAKS_MAX;++attempt){
+    for(attempt=0U;attempt<G_CANDIDATE_ATTEMPTS_MAX;++attempt){
         double h1_amp,h1_correction,h1_peak_mv;
         nh=0U;
         if(coarse_candidate(fft_words,&coarse,harmonics,&nh,rejected,rejected_count))
@@ -237,7 +238,7 @@ int GMeasureFrame(const s32 filtered[G_FFT_N], const u64 fft_words[G_FFT_N],
         if(!calibrated||GComponentPeakIsSignal(h1_peak_mv))break;
         rejected[rejected_count++]=refined;
     }
-    if(attempt==G_PEAKS_MAX)return G_MEASURE_NO_SIGNAL;
+    if(attempt==G_CANDIDATE_ATTEMPTS_MAX)return G_MEASURE_NO_SIGNAL;
     out->f1_hz=refined;out->dc=coeff[0];out->dc_mv=calibrated?(coeff[0]-dc_offset)*scale:0.0;
     for(i=0U;i<nh;++i){
         double sin_c=coeff[1U+2U*i],cos_c=coeff[2U+2U*i];double amp=hypot(sin_c,cos_c);

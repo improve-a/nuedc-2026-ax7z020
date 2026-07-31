@@ -97,9 +97,8 @@ def run_upper_edge_divisor_pressure(exe: Path, directory: Path) -> tuple[int, st
     words = np.zeros(FFT_N, dtype=np.uint64)
     edge_value = (1 << 22) - 1
     words[1639] = np.uint64(edge_value)
-    for divisor in range(2, 14):
-        frequency_hz = 500_000.0 / divisor
-        bin_index = int(round(frequency_hz * FFT_N / FS))
+    for divisor in range(2, 21):
+        bin_index = int(round(1639.0 / divisor))
         words[bin_index] = np.uint64(round(edge_value * 0.012))
     raw_path = directory / "upper_edge_divisor_pressure_raw.bin"
     filtered_path = directory / "upper_edge_divisor_pressure_filtered.bin"
