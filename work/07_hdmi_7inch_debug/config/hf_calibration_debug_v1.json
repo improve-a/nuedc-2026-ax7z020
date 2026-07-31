@@ -1,0 +1,59 @@
+{
+  "schema": "g-high-frequency-calibration-debug-v1",
+  "status": "EXPERIMENTAL_JTAG_ONLY",
+  "parent_version": "DGSET-700AE106",
+  "parent_crc32": "AB6EB214",
+  "offset_code": 11.2525146482,
+  "mv_per_code": 1.1912841691,
+  "frequency_hz": [
+    10000.0,
+    20000.0,
+    50000.0,
+    100000.0,
+    200000.0,
+    300000.0,
+    400000.0,
+    500000.0
+  ],
+  "gain_correction": [
+    1.0019459023,
+    1.0047281526,
+    1.0004174536,
+    1.0035750047,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "policy": "retain <=100 kHz correction; unity correction from 200 kHz through 500 kHz",
+  "canonical_payload_crc32": "CB09EFA8",
+  "canonical_payload_sha256": "04cee9ddd564f5b1be90b46306cbb2c01e29d18db828b167348b32063c541d60",
+  "manual_baseline": [
+    {
+      "case": "68.5 kHz + H5 + H7",
+      "expected_vpp_mv": 222.2,
+      "measured_vpp_mv": 225.009,
+      "components": [
+        {"harmonic": 5, "expected_mvpk": 90.0, "measured_mvpk": 91.12},
+        {"harmonic": 7, "expected_mvpk": 20.15, "measured_mvpk": 20.51}
+      ]
+    },
+    {
+      "case": "68.5 kHz + H3 + H7",
+      "expected_vpp_mv": 194.9,
+      "measured_vpp_mv": 198.132,
+      "components": [
+        {"harmonic": 3, "expected_mvpk": 90.0, "measured_mvpk": 91.3},
+        {"harmonic": 7, "expected_mvpk": 20.15, "measured_mvpk": 20.44}
+      ]
+    },
+    {
+      "case": "68.5 kHz large H1 + H3 + H7",
+      "expected_vpp_mv": 194.7,
+      "measured_vpp_mv": 195.459,
+      "components": [
+        {"harmonic": 1, "expected_mvpk": 90.0}
+      ]
+    }
+  ]
+}
