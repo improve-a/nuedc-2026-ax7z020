@@ -1,0 +1,88 @@
+{
+  "schema": "g-topic-qspi-flash-v1",
+  "run_id": "qspi_flash_key3_20260731_120315_cst",
+  "created_at": "2026-07-31T12:03:35.7858070+08:00",
+  "status": "QSPI_FLASH_PROGRAM_VERIFY_PASS",
+  "cold_boot_status": "PENDING_USER_POWER_CYCLE_IN_QSPI_MODE",
+  "authorization": "User explicitly requested writing the accepted KEY3 short-recapture program to QSPI flash.",
+  "repository": {
+    "worktree": "D:/FPGA/AX7Z020_hdmi_7inch_debug",
+    "branch": "codex/key3-short-recapture",
+    "product_source_commit": "9cab27a02af9737d09a1dc3119531700cf9f35a5",
+    "product_source_tree": "42ad927a724adbdbc3805edeb448c8414750e093"
+  },
+  "hardware": {
+    "device": "XC7Z020-CLG400",
+    "flash_detected": "Winbond W25Q256",
+    "flash_capacity_bytes": 33554432,
+    "flash_erase_sector_bytes": 4096,
+    "programming_boot_mode_register": "0x00000000",
+    "programming_boot_mode": "JTAG",
+    "flash_type": "qspi-x4-single",
+    "offset": 0
+  },
+  "boot_image": {
+    "path": "D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/s/boot/BOOT.bin",
+    "size": 4300260,
+    "sha256": "86c35155521e4e2cc2d149d9131cf99ee9a1be4de2d8ce4d23f1d08bec4b9c74",
+    "partition_order": [
+      "fsbl.elf",
+      "g_system_wrapper.bit",
+      "g_qspi_app.elf"
+    ]
+  },
+  "artifacts": {
+    "fsbl_elf": {
+      "sha256": "77c1b9f9c0a6fb6b841df2a69b488f748bb5c29d6050e48cb73597d4a0c09b25"
+    },
+    "bit": {
+      "sha256": "b9da495b36d293d4e27a4d0b6085b440a898ba1ddb97164e0be7270209b211f3"
+    },
+    "hdf": {
+      "sha256": "ce5280c4add6b7ebdbaf87a72a5fb346dbef4955c70be988dff352e9656200f9"
+    },
+    "qspi_app_elf": {
+      "entry_address": "0x00100000",
+      "sha256": "c078646bc3d16296e2a7fb16e8517f5fa8bee04a24d431eb8f78473031dd9365",
+      "embedded_run_id": "g_qspi_key3_20260731",
+      "embedded_product_commit": "9cab27a02af9737d09a1dc3119531700cf9f35a5",
+      "calibration_version": "DGSET-700AE106",
+      "calibration_crc": "AB6EB214"
+    }
+  },
+  "preflash_jtag_gate": {
+    "result": "PASS",
+    "checks": [
+      "DDR application entry is 0x00100000",
+      "G_BOOT identity matched current product commit",
+      "G_CALIBRATION identity matched",
+      "G_HDMI_INIT_PASS observed",
+      "KEY3 short-measure contract observed",
+      "G_READY observed"
+    ]
+  },
+  "flash_gates": {
+    "erase": "PASS",
+    "blank_check": "PASS",
+    "program": "PASS",
+    "verify": "PASS",
+    "program_flash_exit_code": 0
+  },
+  "evidence_sha256": {
+    "bootgen_console.txt": "c77a67c71160b2c771bb974ce06de6e92f09c892816169db8d459454548342d8",
+    "bootgen_internal_log.txt": "ed8edf1a5c219709ee25034a7ce37aebdb5f415d7c4e0061880d2b10da8eb26e",
+    "g_key3_qspi.bif": "9a5b6da9a2693e967a4fa1bd0b8b6403d04ac03b9c34d2bb16dd70d68310e0ae",
+    "preflash_gate.json": "b66a097922d1487a0647976c185a1a63b0639bb0967b311f17939d8b4f92eaee",
+    "program_flash.txt": "fd3df183f2b6f4b630a89d0b6d6907ba9eac826103d6b5b19918757a13c0b3bc",
+    "uart_ddr_jtag_preflash.txt": "d4b1fb377bdda7335be69beeb83a4b043b2e17ddab486c75dbdc94140bf60392",
+    "xsct_preflight.txt": "25c1bc2fb98d58f06432fce5ae6e306d94882342aa8698b86064e65cccf16746"
+  },
+  "safety": {
+    "qspi_flash_written": true,
+    "jtag_volatile_preflight_used": true,
+    "qspi_cold_boot_validation_will_not_use_jtag_download": true,
+    "measurement_algorithm_changed": false,
+    "calibration_changed": false,
+    "existing_acceptance_evidence_changed": false
+  }
+}
