@@ -8,8 +8,9 @@
 #define G_SEARCH_FIRST_BIN 33U
 #define G_SEARCH_LAST_BIN  1639U /* ceil(500 kHz/G_BIN_HZ); bin 1640 is the right guard. */
 #define G_PEAKS_MAX        12U
+#define G_MAX_HARMONIC     50U   /* 500 kHz / 10 kHz contest-band limit. */
 #define G_CANDIDATE_ATTEMPTS_MAX 32U
-#define G_CANDIDATES_MAX   (G_PEAKS_MAX * 32U)
+#define G_CANDIDATES_MAX   (G_PEAKS_MAX * G_MAX_HARMONIC)
 #define G_REJECT_BAND_HZ   (2.0 * G_BIN_HZ)
 
 typedef struct { u32 bin; double power; } Peak;
@@ -65,7 +66,7 @@ static int coarse_candidate(const u64 fft[G_FFT_N], double *f0_out,
 {
     Peak peaks[G_PEAKS_MAX];
     double candidates[G_CANDIDATES_MAX], strongest = 0.0, best_score = -1.0;
-    double best_energy[33];
+    double best_energy[G_MAX_HARMONIC + 1U];
     u32 i, h, npeak = 0U, ncand = 0U, best_hmax = 1U, best_count = 0U;
     memset(peaks, 0, sizeof(peaks)); memset(best_energy, 0, sizeof(best_energy));
     for (i = G_SEARCH_FIRST_BIN; i <= G_SEARCH_LAST_BIN; ++i) {
@@ -85,7 +86,7 @@ static int coarse_candidate(const u64 fft[G_FFT_N], double *f0_out,
     }
     for (i = 0U; i < npeak; ++i) {
         if (peaks[i].power < strongest * 0.0001) continue;
-        for (h = 1U; h <= 32U && ncand < G_CANDIDATES_MAX; ++h) {
+        for (h = 1U; h <= G_MAX_HARMONIC && ncand < G_CANDIDATES_MAX; ++h) {
             double f0 = ((double)peaks[i].bin * G_BIN_HZ) / (double)h;
             if (f0 >= G_COMPONENT_MIN_HZ-G_BIN_HZ && f0 <= G_COMPONENT_MAX_HZ+G_BIN_HZ) {
                 if (f0 < G_COMPONENT_MIN_HZ) f0 = G_COMPONENT_MIN_HZ;
@@ -95,17 +96,24 @@ static int coarse_candidate(const u64 fft[G_FFT_N], double *f0_out,
         }
     }
     for (i = 0U; i < ncand; ++i) {
-        double f0 = candidates[i], score = 0.0, energies[33];
+        double f0 = candidates[i], score = 0.0, energies[G_MAX_HARMONIC + 1U];
         u32 k1 = (u32)(f0 / G_BIN_HZ + 0.5), hmax = (u32)(G_COMPONENT_MAX_HZ / f0);
         memset(energies, 0, sizeof(energies));
         if (k1 == 0U || k1 > G_FFT_N/2U || near_power(fft, k1) < strongest * 0.000064) continue;
-        if (hmax > 32U) hmax = 32U;
+        if (hmax > G_MAX_HARMONIC) hmax = G_MAX_HARMONIC;
         for (h = 1U; h <= hmax; ++h) {
             u32 k = (u32)(((double)h * f0) / G_BIN_HZ + 0.5);
             double p = near_power(fft, k);
             if (p >= strongest * 0.000064) { energies[h] = p; score += p; }
         }
-        if (score > best_score) {
+        /* Adjacent low-frequency candidates can explain the same FFT bins via
+         * near_power().  For equal explained energy, keep the lower candidate:
+         * it is the only one that preserves a real weak fundamental when a
+         * much stronger high-order harmonic sits at the upper band edge. */
+        if (score > best_score + (fabs(score) + fabs(best_score) + 1.0) * 1e-12 ||
+            (best_score >= 0.0 &&
+             fabs(score - best_score) <= (fabs(score) + fabs(best_score) + 1.0) * 1e-12 &&
+             f0 < *f0_out)) {
             best_score = score; *f0_out = f0; best_hmax = hmax;
             memcpy(best_energy, energies, sizeof(best_energy));
         }
