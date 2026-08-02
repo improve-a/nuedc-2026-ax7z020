@@ -1,0 +1,29 @@
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 27%    1MB   2.1MB/s  ??:?? ETA
+ 49%    1MB   1.8MB/s  ??:?? ETA
+ 74%    2MB   1.7MB/s  ??:?? ETA
+100%    3MB   1.8MB/s  00:02    
+
+Downloading Program -- D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/s/sdk/g_qspi_app/Debug/g_qspi_app.elf
+	section, .text: 0x00100000 - 0x0011a303
+	section, .init: 0x0011a304 - 0x0011a30f
+	section, .fini: 0x0011a310 - 0x0011a31b
+	section, .rodata: 0x0011a320 - 0x0011bdeb
+	section, .mmu_tbl: 0x0011c000 - 0x0011ffff
+	section, .data: 0x00120000 - 0x00120b8f
+	section, .init_array: 0x00120b90 - 0x00120b93
+	section, .fini_array: 0x00120b94 - 0x00120b97
+	section, .eh_frame: 0x00120b98 - 0x00120b9b
+	section, .ARM.exidx: 0x00120b9c - 0x00120ba3
+	section, .bss: 0x00120bc0 - 0x00123193
+	section, .heap: 0x00123194 - 0x0012519f
+	section, .stack: 0x001251a0 - 0x0012a99f
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.5MB/s  00:00    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/s/sdk/g_qspi_app/Debug/g_qspi_app.elf
+G_JTAG_VOLATILE_PROGRAM_PASS

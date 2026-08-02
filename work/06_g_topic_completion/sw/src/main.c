@@ -170,7 +170,7 @@ static int capture_and_measure(void)
     if(m4_read(M4_R_INPUT_STALL_CYCLES))printf("G_BACKPRESSURE_INFO stall_cycles=%lu no_loss=1\r\n",(unsigned long)m4_read(M4_R_INPUT_STALL_CYCLES));
     id.capture_id=++CaptureId;id.frame_id=after.packet_sequence;id.config_version=after.active_version;
     rc=GMeasureFrame((const s32*)FILTER_ADDR,(const u64*)FFT_ADDR,(const s32*)RAW_ADDR,&id,&GCalibrationTable,&Measurement);
-    if(rc==G_MEASURE_NO_SIGNAL){XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus="NO SIGNAL <5MV";printf("G_NO_SIGNAL capture_id=%lu frame_id=%lu threshold_mvpk=%.3f elapsed_ms=%.3f\r\n",(unsigned long)id.capture_id,(unsigned long)id.frame_id,G_COMPONENT_MIN_PEAK_MV,LastElapsedMs);return XST_SUCCESS;}
+    if(rc==G_MEASURE_NO_SIGNAL){XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus="NO SIGNAL <4.5MV";printf("G_NO_SIGNAL capture_id=%lu frame_id=%lu threshold_mvpk=%.3f elapsed_ms=%.3f candidate_attempts=%lu edge_attempted=%lu edge_peak_mv=%.3f last_candidate_hz=%.3f last_candidate_peak_mv=%.3f\r\n",(unsigned long)id.capture_id,(unsigned long)id.frame_id,G_COMPONENT_MIN_PEAK_MV,LastElapsedMs,(unsigned long)Measurement.candidate_attempts,(unsigned long)Measurement.edge_candidate_attempted,Measurement.edge_candidate_peak_mv,Measurement.last_candidate_hz,Measurement.last_candidate_peak_mv);return XST_SUCCESS;}
     if(rc)goto algorithm_fail;
     XTime_GetTime(&finish);LastElapsedMs=elapsed_ms(start,finish);UiStatus=Measurement.calibrated?"CALIBRATED":"UNCALIBRATED";
     printf("G_RESULT capture_id=%lu frame_id=%lu config_version=%lu calibrated=%lu f1_hz=%.3f upp=%.3f urms_sample=%.3f urms_model=%.3f components=%lu elapsed_ms=%.3f status=%s dc_code=%.6f cal_valid=%lu cal_version=%s cal_crc=%08lX upp_mv=%.3f urms_mv=%.3f\r\n",(unsigned long)id.capture_id,(unsigned long)id.frame_id,(unsigned long)id.config_version,(unsigned long)Measurement.calibrated,Measurement.f1_hz,Measurement.upp,Measurement.urms_sample,Measurement.urms_model,(unsigned long)Measurement.component_count,LastElapsedMs,UiStatus,Measurement.dc,(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationTable.version,(unsigned long)GCalibrationTable.crc32,Measurement.upp_mv,Measurement.urms_mv);
@@ -201,17 +201,25 @@ static int init_dma(XAxiDma *d,u16 id){XAxiDma_Config *c=XAxiDma_LookupConfig(id
 static int init_display(void){XAxiVdma_Config *c=XAxiVdma_LookupConfig(VDMA_ID);if(!c||XAxiVdma_CfgInitialize(&VideoDma,c,c->BaseAddress)!=XST_SUCCESS)return XST_FAILURE;memset((void*)FRAME0_ADDR,0,G_UI_FRAME_BYTES);memset((void*)FRAME1_ADDR,0,G_UI_FRAME_BYTES);Xil_DCacheFlushRange(FRAME0_ADDR,G_UI_FRAME_BYTES);Xil_DCacheFlushRange(FRAME1_ADDR,G_UI_FRAME_BYTES);if(DisplayInitialize(&Display,&VideoDma,VTC_ID,DYNCLK_BASE,Frames,G_UI_STRIDE)!=XST_SUCCESS)return XST_FAILURE;if(DisplaySetMode(&Display,&VMODE_1280x720)!=XST_SUCCESS)return XST_FAILURE;return DisplayStart(&Display);}
 static void redraw(void){GUiRender(Frames[DrawFrame],&Measurement,Page,Periods,UiStatus,GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",LastElapsedMs);if(DisplayChangeFrame(&Display,DrawFrame)==XST_SUCCESS)DrawFrame^=1U;}
 
+static KeyEvent key_release_event(u32 index,double held_ms)
+{
+    if(index==0U)return held_ms<900.0?KEY_PAGE:KEY_NONE;
+    if(index==1U)return held_ms<900.0?KEY_PERIOD:KEY_DIAGNOSTIC;
+    if(index==2U)return held_ms<900.0?KEY_MEASURE:KEY_NONE;
+    return KEY_NONE;
+}
+
 static KeyEvent key_poll(void)
 {
-    static u32 stable=0U,last_raw=0U,debounce[2]={0U,0U},down=0U;static XTime pressed[2];
-    XTime now;u32 i,raw=(~XGpio_DiscreteRead(&Keys,1))&3U;KeyEvent event=KEY_NONE;XTime_GetTime(&now);
-    for(i=0U;i<2U;++i){
+    static u32 stable=0U,last_raw=0U,debounce[3]={0U,0U,0U},down=0U;static XTime pressed[3];
+    XTime now;u32 i,raw=(~XGpio_DiscreteRead(&Keys,1))&7U;KeyEvent event=KEY_NONE;XTime_GetTime(&now);
+    for(i=0U;i<3U;++i){
         u32 mask=1U<<i,changed=(raw^last_raw)&mask;
         if(changed)debounce[i]=0U;else if(debounce[i]<5U)++debounce[i];
         if(debounce[i]==5U&&((raw^stable)&mask)){
             stable^=mask;
             if(stable&mask){down|=mask;pressed[i]=now;}
-            else if(down&mask){double ms=elapsed_ms(pressed[i],now);down&=~mask;if(event==KEY_NONE)event=(i==0U)?(ms>=900.0?KEY_MEASURE:KEY_PAGE):(ms>=900.0?KEY_DIAGNOSTIC:KEY_PERIOD);}
+            else if(down&mask){double ms=elapsed_ms(pressed[i],now);down&=~mask;if(event==KEY_NONE)event=key_release_event(i,ms);}
         }
     }
     last_raw=raw;return event;
@@ -260,8 +268,8 @@ int main(void)
     xil_printf("G_BOOT run_id=%s git=%s\r\n",G_BUILD_RUN_ID,G_BUILD_GIT_HEAD);
     printf("G_CALIBRATION cal_valid=%lu cal_version=%s cal_crc=%08lX\r\n",(unsigned long)GCalibrationIsValid(&GCalibrationTable),GCalibrationIsValid(&GCalibrationTable)?GCalibrationTable.version:"UNCALIBRATED",(unsigned long)GCalibrationTable.crc32);
     if(mr(R_VERSION)!=0x00030002U||m4_read(M4_R_VERSION)!=M4_VERSION_EXPECTED||init_dma(&DmaRaw,DMA_RAW_ID)||init_dma(&DmaFilter,DMA_FILTER_ID)||init_dma(&DmaFft,DMA_FFT_ID)){xil_printf("G_PLATFORM_INIT_FAIL m3=%08lx m4=%08lx\r\n",(unsigned long)mr(R_VERSION),(unsigned long)m4_read(M4_R_VERSION));return 1;}
-    if(XGpio_Initialize(&Keys,KEY_GPIO_ID)!=XST_SUCCESS){xil_printf("G_KEY_INIT_FAIL\r\n");return 1;}XGpio_SetDataDirection(&Keys,1,3U);
+    if(XGpio_Initialize(&Keys,KEY_GPIO_ID)!=XST_SUCCESS){xil_printf("G_KEY_INIT_FAIL\r\n");return 1;}XGpio_SetDataDirection(&Keys,1,7U);
     if(init_display()!=XST_SUCCESS){xil_printf("G_HDMI_INIT_FAIL\r\n");return 1;}xil_printf("G_HDMI_INIT_PASS mode=1280x720 buffers=2\r\n");
-    redraw();capture_and_measure();redraw();xil_printf("G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag\r\n");
+    redraw();capture_and_measure();redraw();xil_printf("G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page key2=short_period,long_diag key3=short_measure\r\n");
     for(;;){KeyEvent e=key_poll();if(e!=KEY_NONE)handle_key(e);if(uart_line(command,sizeof(command)))handle_command(command);usleep(5000U);}return 0;
 }

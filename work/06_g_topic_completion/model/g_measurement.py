@@ -15,6 +15,7 @@ FS = FS_IN / DECIMATION
 FFT_N = 8192
 WARMUP = 16
 INPUT_SAMPLES = (FFT_N + WARMUP) * DECIMATION
+MAX_HARMONIC = 50
 
 
 @dataclass(frozen=True)
@@ -99,7 +100,7 @@ def fundamental_candidate(x: np.ndarray) -> tuple[float, list[int]]:
         # Do not truncate the maximum candidate harmonic from a bin-centre
         # estimate.  A 30 kHz component can occupy the 29.9 kHz bin; integer
         # floor division would then omit h=3 and lose the 10 kHz fundamental.
-        for h in range(1, 33):
+        for h in range(1, MAX_HARMONIC + 1):
             f0 = fp / h
             if 10_000.0 - bin_hz <= f0 <= 500_000.0 + bin_hz:
                 candidates.append(float(np.clip(f0, 10_000.0, 500_000.0)))
@@ -115,7 +116,7 @@ def fundamental_candidate(x: np.ndarray) -> tuple[float, list[int]]:
             continue
         explained = 0.0
         harmonic_energy: list[tuple[float, int]] = []
-        hmax = int(500_000.0 // f0)
+        hmax = min(int(500_000.0 // f0), MAX_HARMONIC)
         for h in range(1, hmax + 1):
             k = int(round(h * f0 / bin_hz))
             if 1 <= k < amp.size:
@@ -129,7 +130,12 @@ def fundamental_candidate(x: np.ndarray) -> tuple[float, list[int]]:
         # absent integer multiple would incorrectly promote a stronger 3rd/4th
         # harmonic to the fundamental.
         score = explained
-        if score > best_score:
+        # Adjacent low-frequency candidates can explain the same bins because
+        # each prediction searches a three-bin neighbourhood.  Break an energy
+        # tie toward the lower candidate so a weak real fundamental is retained
+        # when a much stronger high-order harmonic is also present.
+        tied = np.isclose(score, best_score, rtol=1e-12, atol=1e-12)
+        if (score > best_score and not tied) or (tied and f0 < best_f):
             best_score = score
             best_f = f0
             ordered = sorted(harmonic_energy, reverse=True)

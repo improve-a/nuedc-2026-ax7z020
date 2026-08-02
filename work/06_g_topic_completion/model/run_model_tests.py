@@ -77,6 +77,9 @@ def main() -> None:
         if 4 * f1 <= 500_000:
             harmonics.append((4, 18.0, float(rng.uniform(-np.pi, np.pi))))
         cases.append((f1, harmonics, None))
+    # Lower/upper band-edge regression: a 250 mVpp 50th harmonic must not
+    # replace its weaker 50 mVpp, 10 kHz fundamental.
+    cases.append((10_000.0, [(1, 25.0, 0.2), (50, 125.0, -0.7)], None))
     for f1 in (10_000.0, 100_000.0, 250_000.0, 400_000.0, 500_000.0):
         cases.append((f1, [(1, 25.0 if f1 == 500_000 else 55.0, float(rng.uniform(-np.pi, np.pi)))], None))
     # Requirement 3 interference frequencies, including the hardest 50 mVpp wanted signal.

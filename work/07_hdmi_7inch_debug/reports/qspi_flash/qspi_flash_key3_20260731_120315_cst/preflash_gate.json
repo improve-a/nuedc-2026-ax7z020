@@ -1,0 +1,15 @@
+{
+  "gates": {
+    "xsct": true,
+    "identity": true,
+    "run_id": true,
+    "calibration": true,
+    "hdmi": true,
+    "ready": true,
+    "key_contract": true,
+    "no_init_fail": true
+  },
+  "uart_commands_sent": [],
+  "instrument_io_performed": false,
+  "qspi_or_flash_written": false
+}

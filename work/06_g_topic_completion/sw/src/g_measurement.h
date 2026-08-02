@@ -9,7 +9,7 @@
 #define G_INPUT_SAMPLES      164160U
 #define G_COMPONENTS_MAX     3U
 #define G_BIN_HZ             (G_FS_HZ / (double)G_FFT_N)
-#define G_COMPONENT_MIN_PEAK_MV 5.0
+#define G_COMPONENT_MIN_PEAK_MV 4.5
 #define G_MEASURE_NO_SIGNAL  (-4)
 
 typedef struct {
@@ -33,7 +33,12 @@ typedef struct {
     u32 calibrated;
     u32 component_count;
     u32 model_residual_warning;
+    u32 candidate_attempts;
+    u32 edge_candidate_attempted;
     double f1_hz;
+    double last_candidate_hz;
+    double last_candidate_peak_mv;
+    double edge_candidate_peak_mv;
     double dc;
     double upp;
     double urms_sample;

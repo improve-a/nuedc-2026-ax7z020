@@ -3,17 +3,22 @@
 #include <string.h>
 
 /*
- * Formal DG4162-setpoint calibration accepted on 2026-07-29.  crc32 is the
- * traceability CRC of the canonical external calibration payload; validation
- * below binds this exact table to that version/CRC and also checks every
- * numeric field before enabling calibrated units.
+ * JTAG-only high-frequency calibration debug candidate derived from the
+ * formal DGSET-700AE106 table.  Measurements with the same 90 mVpk component
+ * moved between 68.5, 205.5 and 342.5 kHz showed that the former 1.1--1.4 %
+ * high-frequency correction, rather than signal amplitude, dominated the
+ * displayed error.  Keep the accepted <=100 kHz entries and use unity from
+ * 200 through 500 kHz while this candidate is physically evaluated.
+ *
+ * Traceability payload: work/07_hdmi_7inch_debug/config/
+ * hf_calibration_debug_v1.json (CRC32 CB09EFA8).
  */
 const GCalibration GCalibrationTable = {
     1U, G_CALIBRATION_EXPECTED_CRC32, G_CALIBRATION_EXPECTED_VERSION,
-    "2026-07-29T11:54:32Z", 11.2525146482, 1.1912841691,
+    "2026-07-31T00:00:00Z", 11.2525146482, 1.1912841691,
     {10000.0, 20000.0, 50000.0, 100000.0, 200000.0, 300000.0, 400000.0, 500000.0},
     {1.0019459023, 1.0047281526, 1.0004174536, 1.0035750047,
-     1.0113130415, 1.0130705732, 1.0148342243, 1.0125329019}
+     1.0000000000, 1.0000000000, 1.0000000000, 1.0000000000}
 };
 
 int GCalibrationIsValid(const GCalibration *cal)
