@@ -24,6 +24,15 @@ set rtl [list \
     [file join $m57 rtl m5m7_config_bank.sv] \
     [file join $m57 rtl m4_to_m5_adapter.sv]]
 read_verilog -sv $rtl
+set memory_files [list \
+    [file join $m57 vectors nco_sin_q15_256.hex] \
+    [file join $m57 vectors decim4_lpf_q17.hex] \
+    [file join $m57 vectors hann_q15_1024.hex]]
+foreach memory_file $memory_files {
+    if {![file exists $memory_file]} {error "missing memory initialization file: $memory_file"}
+}
+add_files -norecurse $memory_files
+set_property file_type {Memory Initialization Files} [get_files *.hex]
 synth_design -top $top -part xc7z020clg400-2 -mode out_of_context -flatten_hierarchy rebuilt
 if {[llength [get_ports -quiet clk]] == 1} {create_clock -name m5m7_clk -period 20.000 [get_ports clk]}
 set reports [file join $out reports]
@@ -47,4 +56,3 @@ puts "M5M7_OOC_DRC_ERRORS=[llength $drc_errors]"
 puts "M5M7_OOC_BLACKBOXES=[llength $blackboxes]"
 puts "M5M7_OOC_TOP_PASS"
 exit 0
-

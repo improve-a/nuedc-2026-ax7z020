@@ -49,8 +49,8 @@ module tb_m5m7_io;
         a_clear=0;a_sv=0;a_mr=1;a_ov=0;a_drop=0;a_sd=0;a_idx=0;
         shadow=0;cfg_apply=0;cfg_idle=0;cfg_boundary=0;rec_clear=0;rec_capture=0;rec_ready=1;
         mux_sel=0;mux_safe=0;mux_mr=1;dac_enable=0;dac_safe=0;dac_valid=0;dac_sample=0;
-        repeat(4)@(posedge clk);rst_n=1;repeat(2)@(posedge clk);
-        $display("IO_STAGE=CONFIG");shadow=160'h12345;cfg_idle=1;cfg_apply=1;@(posedge clk);#1;check(cfg_accept&&active==160'h12345&&cfg_version==1,"config idle apply");
+        repeat(4)@(posedge clk);@(negedge clk);rst_n=1;repeat(2)@(posedge clk);
+        $display("IO_STAGE=CONFIG");@(negedge clk);shadow=160'h12345;cfg_idle=1;cfg_apply=1;@(posedge clk);#1;check(cfg_accept&&active==160'h12345&&cfg_version==1,"config idle apply");
         @(negedge clk);cfg_apply=0;cfg_idle=0;@(negedge clk);cfg_apply=1;@(posedge clk);#1;check(cfg_reject&&cfg_version==1,"config busy reject");
         @(negedge clk);cfg_apply=0;cfg_boundary=1;shadow=160'hABCDE;@(negedge clk);cfg_apply=1;@(posedge clk);#1;check(cfg_accept&&active==160'hABCDE&&cfg_version==2,"config boundary apply");
         @(negedge clk);cfg_apply=0;cfg_boundary=0;
@@ -59,7 +59,8 @@ module tb_m5m7_io;
         for(i=0;i<8;i=i+1)begin
             @(negedge clk);a_sv=1;a_sd=i;a_idx=100+i;a_ov=(i==5);a_drop=(i==6);
             while(!a_sr)@(negedge clk);@(posedge clk);
-            if(i==1)begin @(negedge clk);a_mr=0;held_data=a_md;repeat(3)begin @(posedge clk);#1;check(a_mv&&a_md==held_data,"adapter stall stability");end @(negedge clk);a_mr=1;end
+            @(negedge clk);a_sv=0;a_ov=0;a_drop=0;
+            if(i==1)begin a_mr=0;held_data=a_md;repeat(3)begin @(posedge clk);#1;check(a_mv&&a_md==held_data,"adapter stall stability");end @(negedge clk);a_mr=1;end
         end
         @(negedge clk);a_sv=0;a_ov=0;a_drop=0;wait(accepted==8);#1;check(a_drops==1,"adapter drop observable");
 
@@ -76,4 +77,3 @@ module tb_m5m7_io;
         if(errors==0)$display("M5M7_IO_RTL_PASS");else $display("M5M7_IO_RTL_FAIL errors=%0d",errors);$finish;
     end
 endmodule
-

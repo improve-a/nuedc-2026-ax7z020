@@ -7,7 +7,7 @@ module m5_decimator_wrapper #(
     parameter integer COEF_FRAC = 17,
     parameter integer TAPS = 31,
     parameter integer ACC_WIDTH = 44,
-    parameter COEF_FILE = "work/05_m5_m7_combined/vectors/decim4_lpf_q17.hex"
+    parameter COEF_FILE = "decim4_lpf_q17.hex"
 ) (
     input  wire clk,
     input  wire rst_n,
