@@ -1,0 +1,754 @@
+{
+  "artifacts": {
+    "bit": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
+      "sha256": "E21089147A5144C6D62BB1B396BD4CCA1C69F81481BBA9D77DBACEB089C20046"
+    },
+    "elf": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\sdk_m4_integration_20260728_111038_utc\\m3_app\\Debug\\m3_app.elf",
+      "sha256": "825EE3F18C9A4A25D6C0F7D477A7B424E3018E55232AD0C27C81B4FE6B4F9FBF"
+    },
+    "hdf": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\hardware\\m3_system.hdf",
+      "sha256": "6148B2C05A5709CBE656606CFDE559BC7233CD63A8993E04F81C364D9A5958E4"
+    }
+  },
+  "board_run_id": "m4_board_20260728_111722_utc",
+  "compatibility_checks": {
+    "M0_CONTROL_SMOKE_PASS": {
+      "address_decode_and_macros": true,
+      "m4_ctrl_rtl": true,
+      "shadow_commit_modes": true,
+      "soft_reset_reusable": true,
+      "start_busy_and_busy_commit_reject": true
+    },
+    "M1_SOURCE_INTERFACE_SMOKE_PASS": {
+      "counter": true,
+      "exact_samples_and_guard": true,
+      "fixed": true,
+      "no_drop_or_realtime_violation": true,
+      "prbs": true
+    },
+    "M2_DMA_CRITICAL_COMPAT_PASS": {
+      "address_hp0_gp0_hdf_match": true,
+      "cache_guard_and_32bit_layout": true,
+      "ddr_slots": true,
+      "dma_ioc_and_no_error": true,
+      "short_btt_reset_recovery": true
+    },
+    "M3_COMPATIBILITY_FULL_PASS": {
+      "all_formal_sim": true,
+      "all_ooc": true,
+      "dac_modes": true,
+      "digital_sources": true,
+      "implementation_software": true,
+      "real_adc_loopback": true,
+      "safe_final": true,
+      "stress_and_recovery": true,
+      "timing_drc_cdc_hdf": true
+    }
+  },
+  "compatibility_evidence": {
+    "M0_CONTROL_SMOKE_PASS": "work/04_m4_dc_fir/reports/evidence/M4_m4_final_20260728_105201_utc_c754477_744af6a8_M0_CONTROL_SMOKE_PASS.txt",
+    "M1_SOURCE_INTERFACE_SMOKE_PASS": "work/04_m4_dc_fir/reports/evidence/M4_m4_final_20260728_105201_utc_c754477_744af6a8_M1_SOURCE_INTERFACE_SMOKE_PASS.txt",
+    "M2_DMA_CRITICAL_COMPAT_PASS": "work/04_m4_dc_fir/reports/evidence/M4_m4_final_20260728_105201_utc_c754477_744af6a8_M2_DMA_CRITICAL_COMPAT_PASS.txt",
+    "M3_COMPATIBILITY_FULL_PASS": "work/04_m4_dc_fir/reports/evidence/M4_m4_final_20260728_105201_utc_c754477_744af6a8_M3_COMPATIBILITY_FULL_PASS.txt"
+  },
+  "compatibility_gates": {
+    "M0_CONTROL_SMOKE_PASS": true,
+    "M1_SOURCE_INTERFACE_SMOKE_PASS": true,
+    "M2_DMA_CRITICAL_COMPAT_PASS": true,
+    "M3_COMPATIBILITY_FULL_PASS": true
+  },
+  "copied_stage_evidence": {
+    "m3": [
+      "work/03_m3_an9238_acquisition/reports/evidence/M3_m4_final_20260728_105201_utc_c754477_744af6a8_m3_OOC_PASS.txt",
+      "work/03_m3_an9238_acquisition/reports/evidence/M3_m4_final_20260728_105201_utc_c754477_744af6a8_m3_SIM_PASS.txt"
+    ],
+    "m4": [
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_a0_20260728_105210_utc_A0_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_a0_20260728_105210_utc_M3_HANDOFF_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_contracts_20260728_105213_utc_CONTRACTS_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_contracts_20260728_105213_utc_CONTRACT_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_ctrl_20260728_110141_utc_CONTROL_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_dc_rtl_20260728_105544_utc_DC_RTL_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_dc_rtl_20260728_105544_utc_DC_RTL_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_fir_rtl_20260728_105842_utc_FIR_RTL_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_fir_rtl_20260728_105842_utc_FIR_RTL_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_model_20260728_105523_utc_MODEL_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_ooc_20260728_110221_utc_OOC_PASS.txt",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_packetizer_20260728_110201_utc_PACKETIZER_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_pipeline_20260728_110141_utc_PIPELINE_COMMANDS.json",
+      "work/04_m4_dc_fir/reports/evidence/M4_m4_pipeline_20260728_110141_utc_UNIT_READY.txt"
+    ]
+  },
+  "ended_utc": "2026-07-28T11:17:36.316860+00:00",
+  "failures": [],
+  "final_run_id": "m4_final_20260728_105201_utc_c754477_744af6a8",
+  "integration_run_id": "m4_integration_20260728_111038_utc",
+  "m4_gates": {
+    "FIR_BACKPRESSURE_UNIT_TEST_PASS": true,
+    "M4_BOARD_FUNCTION_PASS": true,
+    "M4_CONTRACTS_PASS": true,
+    "M4_CONTROL_REGS_PASS": true,
+    "M4_DC_RTL_PASS": true,
+    "M4_FIR_RTL_PASS": true,
+    "M4_INTEGRATION_PASS": true,
+    "M4_M3_HANDOFF_PASS": true,
+    "M4_MODEL_PASS": true,
+    "M4_OOC_SYNTH_PASS": true,
+    "M4_PACKETIZER_RTL_PASS": true,
+    "M4_UNIT_READY": true,
+    "PIPELINE_DRAIN_TEST_PASS": true,
+    "STALL_ALIGNMENT_TEST_PASS": true
+  },
+  "observed_board_counts": {
+    "capture_pass_rows": 128,
+    "guard_pass_rows": 128
+  },
+  "pending": [
+    "M3_LAB_PENDING",
+    "ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED",
+    "PHYSICAL_IO_MARGIN_UNVERIFIED"
+  ],
+  "process_audit": {
+    "final": [],
+    "pass": true,
+    "start": []
+  },
+  "product_commit": "c7544770051f6262123e689548f7a7dcf5d17dd3",
+  "product_tree_id": "5143247b3afad79e5ee110fce66419d4b12395dc",
+  "profiles": {
+    "build_profile": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_build_profile_v1.json",
+      "sha256": "1BEE49475A90F5467106DFD5760559099262FE532FA054CE91121346C6B9DB60"
+    },
+    "fir_coefficients": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\coeffs\\fir_coefficients_manifest.json",
+      "sha256": "2781F70B66C093B0D9DC78EE775482C7805EB3A2512DC30AA63D7E661B28F01F"
+    },
+    "integration_manifest": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\reports\\m4_integration_manifest_v1.json",
+      "sha256": "FD02E6E7508581EBA352EA88E7ADDCA1F142222BA56B19ABF6EBFF0EAC13E969"
+    },
+    "platform_profile": {
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\config\\m4_platform_profile_v1.json",
+      "sha256": "24576ACC8354B963F5CB3A435644E02EAE99167A21B9A303A3C110C01A544DAE"
+    }
+  },
+  "records": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+        "c7544770051f6262123e689548f7a7dcf5d17dd3",
+        "--",
+        "work/00_m0_base",
+        "work/01_m1_axis_source",
+        "work/02_m2_dma_ddr"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T10:52:04.708278+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/01_protected_m0_m2_unchanged.log",
+      "log_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "missing_markers": [],
+      "name": "protected_m0_m2_unchanged",
+      "required_markers": [],
+      "started_utc": "2026-07-28T10:52:04.655247+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--local",
+        "--no-hardlinks",
+        "D:\\FPGA\\AX7Z020",
+        "D:\\tmp\\m4f_744af6a8\\source"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T10:52:10.038335+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/02_clone_product_source.log",
+      "log_sha256": "20AD58DFF929C3017A58C7ED966B374A467F419DACA015634570B255F8817510",
+      "missing_markers": [],
+      "name": "clone_product_source",
+      "required_markers": [],
+      "started_utc": "2026-07-28T10:52:04.708278+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "c7544770051f6262123e689548f7a7dcf5d17dd3"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:52:10.212165+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/03_checkout_product_source.log",
+      "log_sha256": "6D39211C4EB236484B0E47B159AA39D253F36DFA6744D84BFA8150EBA114B9F7",
+      "missing_markers": [],
+      "name": "checkout_product_source",
+      "required_markers": [],
+      "started_utc": "2026-07-28T10:52:10.048122+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_a0.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:52:13.341683+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/04_m4_a0.log",
+      "log_sha256": "B033FD508EAAE0EF6E576CFAD96794114E6E9E532E0C201FA3B8D7CF678B3E29",
+      "missing_markers": [],
+      "name": "m4_a0",
+      "required_markers": [
+        "M4_M3_HANDOFF_PASS"
+      ],
+      "started_utc": "2026-07-28T10:52:10.242068+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_contracts.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:55:22.425628+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/05_m4_contracts.log",
+      "log_sha256": "1D46380A54AB1C7C9A1D60FFB70FA5C1604CC19CCF5CA3ADCF36815F0B2A4670",
+      "missing_markers": [],
+      "name": "m4_contracts",
+      "required_markers": [
+        "M4_CONTRACTS_PASS"
+      ],
+      "started_utc": "2026-07-28T10:52:13.356621+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/model/model_regression.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:55:23.624335+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/06_m4_model.log",
+      "log_sha256": "3142E3FA98CCB9B5DA04F176E078D25287BB3C63BBB4EA1F0C0BDD75C8C98EA9",
+      "missing_markers": [],
+      "name": "m4_model",
+      "required_markers": [
+        "M4_MODEL_PASS"
+      ],
+      "started_utc": "2026-07-28T10:55:22.432754+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_dc_rtl.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:55:44.701713+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/07_m4_dc_rtl.log",
+      "log_sha256": "5F77EB548F0992A28E538A2662D1FF1E3387B4067783903D2B384BB9C0730C1C",
+      "missing_markers": [],
+      "name": "m4_dc_rtl",
+      "required_markers": [
+        "M4_DC_RTL_PASS"
+      ],
+      "started_utc": "2026-07-28T10:55:23.637813+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_fir_rtl.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T10:58:42.643224+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/08_m4_fir_rtl.log",
+      "log_sha256": "DCD1829DB62DEA0793C52FD0B2DB67FB04972F3DB9E27901D47AC69B9A08C399",
+      "missing_markers": [],
+      "name": "m4_fir_rtl",
+      "required_markers": [
+        "M4_FIR_RTL_PASS",
+        "FIR_BACKPRESSURE_UNIT_TEST_PASS"
+      ],
+      "started_utc": "2026-07-28T10:55:44.712893+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_pipeline.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:01:41.907452+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/09_m4_pipeline.log",
+      "log_sha256": "D6F98860ED79B49F600822DEE2144C6A2B9724451FD6C099C2DB59950886D8AF",
+      "missing_markers": [],
+      "name": "m4_pipeline",
+      "required_markers": [
+        "STALL_ALIGNMENT_TEST_PASS",
+        "PIPELINE_DRAIN_TEST_PASS",
+        "M4_UNIT_READY"
+      ],
+      "started_utc": "2026-07-28T10:58:42.644228+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_m4_ctrl_regs.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:02:01.532996+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/10_m4_ctrl.log",
+      "log_sha256": "AF36CF4F5BCD9E21D07DF942E282F7053C1E2815E420BB24AB88019A60EB5CA7",
+      "missing_markers": [],
+      "name": "m4_ctrl",
+      "required_markers": [
+        "M4_CONTROL_REGS_PASS"
+      ],
+      "started_utc": "2026-07-28T11:01:41.909070+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_m4_packetizer.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:02:21.228093+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/11_m4_packetizer.log",
+      "log_sha256": "E9E0AEDF31C602A2BF3492231EA60CB667BBAAE8083A5D58EF072D3F6CD66323",
+      "missing_markers": [],
+      "name": "m4_packetizer",
+      "required_markers": [
+        "M4_PACKETIZER_RTL_PASS"
+      ],
+      "started_utc": "2026-07-28T11:02:01.534010+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_m4_ooc.py"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:03:18.150707+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/12_m4_ooc.log",
+      "log_sha256": "D413BAE246EA0441F50C1B3C6B433E7EF71F9D3D836737F1132B238A885556CA",
+      "missing_markers": [],
+      "name": "m4_ooc",
+      "required_markers": [
+        "M4_OOC_SYNTH_PASS"
+      ],
+      "started_utc": "2026-07-28T11:02:21.228093+00:00"
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "work/03_m3_an9238_acquisition/tools/run_sim.ps1",
+        "-RepoRoot",
+        "D:\\tmp\\m4f_744af6a8\\source",
+        "-RunId",
+        "m4_final_20260728_105201_utc_c754477_744af6a8_m3"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:07:10.307865+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/13_m3_sim.log",
+      "log_sha256": "FE1CB48AB28AB2C955CA8A7ABBE7733F4F90B993A2DB2E199678917B125C199E",
+      "missing_markers": [],
+      "name": "m3_sim",
+      "required_markers": [
+        "M3_UNIT_ALL_PASS"
+      ],
+      "started_utc": "2026-07-28T11:03:18.164612+00:00"
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "work/03_m3_an9238_acquisition/tools/run_ooc_synth.ps1",
+        "-RepoRoot",
+        "D:\\tmp\\m4f_744af6a8\\source",
+        "-RunId",
+        "m4_final_20260728_105201_utc_c754477_744af6a8_m3"
+      ],
+      "cwd": "D:\\tmp\\m4f_744af6a8\\source",
+      "ended_utc": "2026-07-28T11:09:49.483785+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/14_m3_ooc.log",
+      "log_sha256": "3E6CADC2F10299FE16C736657271DC1669390CD1414A12719DEFBFF00BFBB998",
+      "missing_markers": [],
+      "name": "m3_ooc",
+      "required_markers": [
+        "M3_OOC_SYNTH_PASS"
+      ],
+      "started_utc": "2026-07-28T11:07:10.320934+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_integration_prepare.py"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T11:10:38.255018+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/15_m4_integration_prepare.log",
+      "log_sha256": "24C60BC07A223EC8D18ED37F3BE565CE33C8DE881CA9893AE2E4D3F0D5BE4610",
+      "missing_markers": [],
+      "name": "m4_integration_prepare",
+      "required_markers": [
+        "M4_INTEGRATION_PREPARE_PASS"
+      ],
+      "started_utc": "2026-07-28T11:09:49.641949+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_integration_build.py"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T11:17:10.584335+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/16_m4_integration_build.log",
+      "log_sha256": "75F76EC9C25B686D05271401AB06D1BB55525C8E6BAEA767CBD97B482CDFD252",
+      "missing_markers": [],
+      "name": "m4_integration_build",
+      "required_markers": [
+        "M4_INTEGRATION_BUILD_PASS"
+      ],
+      "started_utc": "2026-07-28T11:10:38.272762+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/observe_integration.py"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T11:17:21.731252+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/17_m4_integration_observe.log",
+      "log_sha256": "C5B603D6E76B9D35BB020EAB3E89E1263B9773C89BA1F9E6D552629ABF3CF296",
+      "missing_markers": [],
+      "name": "m4_integration_observe",
+      "required_markers": [
+        "M4_INTEGRATION_PASS"
+      ],
+      "started_utc": "2026-07-28T11:17:10.593189+00:00"
+    },
+    {
+      "command": [
+        "D:\\python3.12.3\\python.exe",
+        "work/04_m4_dc_fir/tools/run_m4_board.py"
+      ],
+      "cwd": "D:\\FPGA\\AX7Z020",
+      "ended_utc": "2026-07-28T11:17:35.733094+00:00",
+      "exit_code": 0,
+      "log": "work/04_m4_dc_fir/reports/final_runs/m4_final_20260728_105201_utc_c754477_744af6a8/logs/18_m4_board.log",
+      "log_sha256": "08CB4135F785EFDDD3345965B544BC14B568A22D1826B30AC2BAAD3032C846F5",
+      "missing_markers": [],
+      "name": "m4_board",
+      "required_markers": [
+        "M4_BOARD_FUNCTION_PASS"
+      ],
+      "started_utc": "2026-07-28T11:17:22.252818+00:00"
+    }
+  ],
+  "safety": {
+    "final_dac_safe": true,
+    "qspi_flash_written": false,
+    "volatile_jtag_only": true
+  },
+  "source_freeze": {
+    "pass": true,
+    "post_final_illegal_paths": []
+  },
+  "started_utc": "2026-07-28T10:52:01.951569+00:00",
+  "status": "M4_FINAL_TECHNICAL_PASS",
+  "temp_root": "D:\\tmp\\m4f_744af6a8",
+  "tracked_hashes": {
+    "model": {
+      "aggregate_sha256": "253CDA111E47A63A718467A63463C65A9C72EEEBD453E11A91B3F0B78FBEC225",
+      "files": [
+        {
+          "path": "work/04_m4_dc_fir/model/dc_model.py",
+          "sha256": "D732DBF95099F8BCCC10896C16C68A987BC4AD7A54DF414251185B7F96ECE009"
+        },
+        {
+          "path": "work/04_m4_dc_fir/model/fir_model.py",
+          "sha256": "AFCA668C6EA683BF30BEBDE3A52EBA3CCA5604C6BD161946F1893C0AE5921182"
+        },
+        {
+          "path": "work/04_m4_dc_fir/model/fixed_point.py",
+          "sha256": "2F7FC8B1F3D3198F8B2381CF81DFF40611AE7A291131A6ED38148E07FFE76BD5"
+        },
+        {
+          "path": "work/04_m4_dc_fir/model/gen_vectors.py",
+          "sha256": "009BB415B867B99FAAA1B8B4F1616AFB5ED43B869FC24826ADADE8A8958E342C"
+        },
+        {
+          "path": "work/04_m4_dc_fir/model/model_regression.py",
+          "sha256": "9357F132BCB3E4B39404B5AD63B4771115C41DF9B5C6A362AD8D434FA5A2F20E"
+        },
+        {
+          "path": "work/04_m4_dc_fir/model/pipeline_model.py",
+          "sha256": "44D86E5DAAD009E2305B4F1891FDD0DCDF8A986342921D2923DBD156BDF67D5A"
+        }
+      ]
+    },
+    "rtl": {
+      "aggregate_sha256": "37FDA2110FBF17813AFEB3F18C640401CFD35D6622FFA3B588AEE603AABAAF76",
+      "files": [
+        {
+          "path": "work/04_m4_dc_fir/rtl/dc_blocker.sv",
+          "sha256": "75E297F4B43A715BB813CD8A0A8A278980CD39E77B8714CCD780DD4BD39FEF5F"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/debug_tap_replica.sv",
+          "sha256": "048891DE9F2C2FB00E41C70F317584212F1708635E9B94414DE05644902F1861"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/fir_bypass_delay.sv",
+          "sha256": "AC11FA27FDEF8D8867D2EF32BC8F51018642E75AD32A51BA3FEF61035880E62D"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/fir_wrapper.sv",
+          "sha256": "86764D1298E23D2EAD361C0D0FCCDB1121D91993446C06F7E79BEBA03C7BCFE3"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/format_adapter.sv",
+          "sha256": "12C617672213C059AF40D985484BD44EAB563F4DA68475835AF26F0896FFCA51"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/m4_ctrl_regs_axi.sv",
+          "sha256": "F3300DA30C77B523D27337D33EE112E2D0F7C0EB4F4A241B80C273FFBB6D69B9"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/m4_debug_packetizer.sv",
+          "sha256": "1C12FF243D7ACC8571E4D3262679E2AE5FF1B72FE4B543C10C64B281F877FF71"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/m4_dsp_pipeline.sv",
+          "sha256": "67A564C7543C5DA8F147C22F464606183E9C4E795127248B33AC7E4CCD2D786E"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/m4_stream_subsystem.sv",
+          "sha256": "B83A345FD4F70E2DA074D5F9F215D0EE72449C4809D92346C92B6E691A076D32"
+        },
+        {
+          "path": "work/04_m4_dc_fir/rtl/post_scale_quantizer.sv",
+          "sha256": "B18E70FF494D8A113B2AABE56D465BF8FA5570087A8D24539113B6159BBBEB2E"
+        }
+      ]
+    },
+    "tools_tcl": {
+      "aggregate_sha256": "0284C124CF700B014B229B98A815A36E310E9B93FCEF49A0B73400D6535BB5A7",
+      "files": [
+        {
+          "path": "work/04_m4_dc_fir/tcl/characterize_fir_ip.tcl",
+          "sha256": "772A76986AEB910F652358357B84C4BA87E2C826BC900FC9346B1849993D0D19"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/generate_fir_ip_probe.tcl",
+          "sha256": "2CCA4139FD12B05DBCFC4A63C0410C5CA5F4D4E4720E432C14D15EC103490C04"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/observe_m4_integration.tcl",
+          "sha256": "4EE85C97C4E00D9C64F9C7EA14CB8CFC54F932AA4FF107F821EE830467F6E422"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/probe_fir_properties.tcl",
+          "sha256": "FDB3369EB673859074AEA392191C8D4C1C2D091B8D3308872B364C4BFC93FF3E"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/program_m4_board.tcl",
+          "sha256": "9668D4C650757A9BC477CDD045C333566548298D77738826900870CEFC01B082"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/query_xsct_version.tcl",
+          "sha256": "3E9FC9CAC885225DA3246A177732F7D78CC5ACF1518EBC7AFA47B6FF538349B9"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_dc_rtl_sim.tcl",
+          "sha256": "8554300F064C76F5B5B1D902A9F5EB0DFD6FFDB47F13068E0F9C44627EDBB475"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_fir_rtl_sim.tcl",
+          "sha256": "A991A71EA79F8E1B018B0298F181E2913F5B1E48A3A0749C677F6AE9B6D3CEE0"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_m4_ctrl_regs_sim.tcl",
+          "sha256": "82F872633DD671E66AE8AD08CD6DE8C67313134285B0E78752BDCA52D82038BD"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_m4_ooc_synth.tcl",
+          "sha256": "5E90402AA5371CA8087C9EFF6533788268827F7C12856CE4738829A277524E66"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_m4_packetizer_sim.tcl",
+          "sha256": "5E9DE5264B40FFADC72D7F82C0E1FA25FAFFBFD4B83E7D14871C6BCFF1921AB3"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tcl/run_pipeline_sim.tcl",
+          "sha256": "BA64B506E4E78D0B48CC70858154C9D462490D1943263A0A60D9D1072ECEE0AA"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/calc_fixed_widths.py",
+          "sha256": "52475D1D9F429810E9593B70C7162561280B4C7CA7B005CEA80006008EBC2CBD"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/check_response.py",
+          "sha256": "2AEF25CB59CCEA939029BFE374CC98C431600ABA7075B499C8F866AE9FE39C03"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/deterministic_json.py",
+          "sha256": "FB7E83854A26A132EE4FEF8B9AD112246E5A7A648540DF009EF5F976074431AF"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/extract_m3_handoff.py",
+          "sha256": "4E99DE9A0D31FCDEDB25F12F1EFB218F91EBC7F81A431F4731435A7E2AD8A561"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/finalize_evidence.py",
+          "sha256": "8A880F865A6FE6E5648462D5FD1826C421E750CB7A9A33BC05281AD763449169"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_build_profile.py",
+          "sha256": "713B9C46043A23E554B91E1240D8B3F2CA44CCE38552879C66F42DC84744C7FD"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_coeffs.py",
+          "sha256": "E6E95FFDD93D0A0715784836806F8FA0515987CF64A47B298BF1301899428FD5"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_dc_rtl_vectors.py",
+          "sha256": "448726507CE9EAD9B3D4EECC6BCFEA4529F5320D7C9C012C1209B7F06E72BFB8"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_fir_ip_tcl.py",
+          "sha256": "75F9A0A63F35B8F0196FCA6BCC21BFBECDA3AF752835A303BEECA2AD5E3E9C27"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_fir_rtl_vectors.py",
+          "sha256": "47B778454944B7D9FFD04CBB84A8D4BC2557060195A16E99A228C606B4B6EA79"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/gen_pipeline_vectors.py",
+          "sha256": "C23ED86EF9A751A0B19E58B736D77221D5B9ABD1D33607F447295FFB69A729DF"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/observe_integration.py",
+          "sha256": "77F47E6D2D719FAD7236578CD75C5763D8EE0ADA99129FFF758B7511B85412FD"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/parse_fir_characterization.py",
+          "sha256": "AA29705E63C0552F8E3642B8B4BFD468EA6F2942396464BA882E304B199F0681"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/recover_audit.py",
+          "sha256": "C95A03FBF500B20E29C73D7457DA81CEC78EA9AD8BC6D1D75CFE0F46C3AE0054"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_a0.py",
+          "sha256": "72981BA8F3C9D255C67EEDADE1AA75BEE50DAE4B0684ACD58F5AA61902E53D50"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_contracts.py",
+          "sha256": "129B38822E36C42FBCCEB60FAD5B9E9CD44AA9A65C427441F2A834136CA4531C"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_dc_rtl.py",
+          "sha256": "330DF09786FE3D8A93DAA8BAD360A3CC5CC375ECE33085D85F6C114156895B69"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_final.py",
+          "sha256": "EC94D29988ECA1A0011E658BE8B4D6051BF1ADEDCE7466B2C8BD08367338B7BE"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_fir_rtl.py",
+          "sha256": "CE8DB0F2699FC1E0E8435872F469374E5C47817AAF8AA97814025F164B27A291"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_integration_build.py",
+          "sha256": "4734B8480AADEC02BD6D2A1DF594C2A4228FC6B5F312D042A51DE82F2C1E6F94"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_integration_prepare.py",
+          "sha256": "D9E9AD3B836AA7233CA4CD4DFF16480612E8288F453BC25B01C4A182685141B1"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_m4_board.py",
+          "sha256": "3B7DBE230B603D487D00577855CC31DE320EB6BD26DD1C20531548AECCBC9292"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_m4_ctrl_regs.py",
+          "sha256": "4DEF55C9D9456B25D1881B9CFAEC5DDC88FAFD7F2A576C1230391E2C240A4494"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_m4_ooc.py",
+          "sha256": "2625B38C0E9B965F7E153C5C905F7947913A6B451194D3FBA5E26119991C26F5"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_m4_packetizer.py",
+          "sha256": "13480AA010C056B4AEBA494C2D0D35D581F60982F4AFF4D9476CC167A985DF87"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/run_pipeline.py",
+          "sha256": "71495A48C686CBFCEFD92FCD10915265348D9C8B6F8A421A4FFB59546A6CB789"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/tracked_hash_manifest.py",
+          "sha256": "A2DB22459D430705180BEB4771F8D2181EDBB8C111F7555921FF5F0B4859B70D"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/validate_address_map.py",
+          "sha256": "8F0912687EBEAA1576149F7C66CE702F183A3424182BC7D5E31B17E16CAEC937"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/validate_file_scope.py",
+          "sha256": "9D6B14384D59A8BB04C048A095AAD1DC30F9AD6A0459B07539A30A50A53E0EC9"
+        },
+        {
+          "path": "work/04_m4_dc_fir/tools/validate_platform_profile.py",
+          "sha256": "66266A47E6A9ED5722925E2AD6D4DC6F3E8103F7BBF5DE8DA3CE0994D62842D7"
+        }
+      ]
+    }
+  },
+  "upstream_compatibility_scope": {
+    "m0": {
+      "scope": "CONTROL/RESET/ADDRESS SMOKE",
+      "status": "PASS"
+    },
+    "m1": {
+      "scope": "COUNTER/FIXED/PRBS SOURCE-INTERFACE SMOKE",
+      "status": "PASS"
+    },
+    "m2": {
+      "scope": "DMA/DDR/CACHE/GUARD/RECOVERY CRITICAL REGRESSION",
+      "status": "PASS"
+    },
+    "m3": {
+      "ooc_tops": 10,
+      "scope": "FULL COMPATIBILITY REGRESSION",
+      "simulation_cases": 26,
+      "status": "PASS"
+    }
+  }
+}

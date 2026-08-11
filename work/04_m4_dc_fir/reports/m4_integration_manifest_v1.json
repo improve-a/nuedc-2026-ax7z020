@@ -1,16 +1,16 @@
 {
   "artifacts": {
     "bit": {
-      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
-      "sha256": "50BE97C0645E4229E386D22ED6182E0377E63A30F82C523CB4AA825CFE89352C"
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
+      "sha256": "E21089147A5144C6D62BB1B396BD4CCA1C69F81481BBA9D77DBACEB089C20046"
     },
     "elf": {
-      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\sdk_m4_integration_20260728_092115_utc\\m3_app\\Debug\\m3_app.elf",
-      "sha256": "17017B2A44232D1C0BBDBC686B6B7A357ACFFBB89886256F701E984832E696DF"
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\sdk_m4_integration_20260728_111038_utc\\m3_app\\Debug\\m3_app.elf",
+      "sha256": "825EE3F18C9A4A25D6C0F7D477A7B424E3018E55232AD0C27C81B4FE6B4F9FBF"
     },
     "hdf": {
-      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc\\hardware\\m3_system.hdf",
-      "sha256": "B97451F5CA3FAF9EE5E3F9C024E3792F4D2B5DCF44420EDBD442E1AB1BDB2FCF"
+      "path": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc\\hardware\\m3_system.hdf",
+      "sha256": "6148B2C05A5709CBE656606CFDE559BC7233CD63A8993E04F81C364D9A5958E4"
     }
   },
   "bd_observation": {
@@ -41,7 +41,7 @@
     "SAMPLES_SENT_O_NET": "m4_stream_subsystem_0_samples_sent_o",
     "SOFT_RESET_I_NET": "m3_top_0_m4_soft_reset_o"
   },
-  "build_root_evidence": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_091957_utc",
+  "build_root_evidence": "D:\\FPGA\\AX7Z020\\work\\04_m4_dc_fir\\generated\\m4_integration_prepare_20260728_110949_utc",
   "clock_reset": {
     "clock_net": "processing_system7_0_FCLK_CLK0",
     "reset_net": "proc_sys_reset_0_peripheral_aresetn"
@@ -97,5 +97,5 @@
   },
   "planned_observed_match": true,
   "planned_profile_sha256": "1BEE49475A90F5467106DFD5760559099262FE532FA054CE91121346C6B9DB60",
-  "run_id": "m4_integration_20260728_092115_utc"
+  "run_id": "m4_integration_20260728_111038_utc"
 }
