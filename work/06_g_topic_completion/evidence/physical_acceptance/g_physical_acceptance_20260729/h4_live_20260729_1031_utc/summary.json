@@ -1,0 +1,10 @@
+{
+  "completed_utc": "2026-07-29T10:30:57.852275+00:00",
+  "failure": "RuntimeError: DS1102E non-positive VRMS: 0.0",
+  "final_output": "OFF",
+  "output_was_on": true,
+  "scope_reference": null,
+  "started_utc": "2026-07-29T10:30:56.624095+00:00",
+  "stop_reason": "EXCEPTION",
+  "verdict": "FAIL"
+}

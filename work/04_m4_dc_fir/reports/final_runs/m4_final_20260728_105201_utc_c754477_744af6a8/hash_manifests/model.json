@@ -1,0 +1,29 @@
+{
+  "aggregate_sha256": "253CDA111E47A63A718467A63463C65A9C72EEEBD453E11A91B3F0B78FBEC225",
+  "files": [
+    {
+      "path": "work/04_m4_dc_fir/model/dc_model.py",
+      "sha256": "D732DBF95099F8BCCC10896C16C68A987BC4AD7A54DF414251185B7F96ECE009"
+    },
+    {
+      "path": "work/04_m4_dc_fir/model/fir_model.py",
+      "sha256": "AFCA668C6EA683BF30BEBDE3A52EBA3CCA5604C6BD161946F1893C0AE5921182"
+    },
+    {
+      "path": "work/04_m4_dc_fir/model/fixed_point.py",
+      "sha256": "2F7FC8B1F3D3198F8B2381CF81DFF40611AE7A291131A6ED38148E07FFE76BD5"
+    },
+    {
+      "path": "work/04_m4_dc_fir/model/gen_vectors.py",
+      "sha256": "009BB415B867B99FAAA1B8B4F1616AFB5ED43B869FC24826ADADE8A8958E342C"
+    },
+    {
+      "path": "work/04_m4_dc_fir/model/model_regression.py",
+      "sha256": "9357F132BCB3E4B39404B5AD63B4771115C41DF9B5C6A362AD8D434FA5A2F20E"
+    },
+    {
+      "path": "work/04_m4_dc_fir/model/pipeline_model.py",
+      "sha256": "44D86E5DAAD009E2305B4F1891FDD0DCDF8A986342921D2923DBD156BDF67D5A"
+    }
+  ]
+}

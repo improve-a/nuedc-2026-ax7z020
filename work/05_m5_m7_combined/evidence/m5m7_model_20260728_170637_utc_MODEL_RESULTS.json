@@ -1,0 +1,721 @@
+{
+  "configuration": {
+    "fft_n": 1024,
+    "input_width": 18,
+    "nco_q": "Q1.15",
+    "rounding": "nearest_ties_away",
+    "sample_rate_hz": 50000000.0,
+    "saturation": "signed_clamp"
+  },
+  "counts": {
+    "fixed": {
+      "passed": 46,
+      "total": 46
+    },
+    "float": {
+      "passed": 28,
+      "total": 28
+    }
+  },
+  "error": null,
+  "git_commit": "5e701cd2ef2e4be7d9383324dd8257b4bcab48d0",
+  "numpy": "2.5.1",
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "results": [
+    {
+      "domain": "float",
+      "limit": 0.011641532182693481,
+      "name": "nco_dc",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 0.011641532182693481,
+      "name": "nco_low",
+      "observed": 9999.994654208422,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 0.011641532182693481,
+      "name": "nco_mid",
+      "observed": 6250000.0,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 0.011641532182693481,
+      "name": "nco_near_nyquist",
+      "observed": 23999999.999068677,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 0.011641532182693481,
+      "name": "nco_negative",
+      "observed": -3125000.0,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 1e-12,
+      "name": "nco_phase_offset",
+      "observed": [
+        6.123233995736766e-17,
+        1.0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "continuous quantized phase, new increment",
+      "name": "nco_dynamic_phase_inc_continuity",
+      "observed": -0.18738132194319412,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "target signed-difference component magnitude 0.5 +/-0.002",
+      "name": "ddc_equal",
+      "observed": 0.4999366910895798,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "target signed-difference component magnitude 0.5 +/-0.002",
+      "name": "ddc_above",
+      "observed": 0.50004857623427,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "target signed-difference component magnitude 0.5 +/-0.002",
+      "name": "ddc_below",
+      "observed": 0.49986814388981876,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "both components retained",
+      "name": "ddc_two_tone",
+      "observed": [
+        0.375030721830052,
+        0.37491675536943425
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 1e-12,
+      "name": "ddc_near_zero",
+      "observed": 1e-12,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": 31,
+      "name": "decimator_impulse_count",
+      "observed": 31,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "gain error <3%",
+      "name": "decimator_passband",
+      "observed": 0.9884218218051563,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "gain <0.01",
+      "name": "decimator_stopband",
+      "observed": 0.00031693242703470384,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "identity",
+      "name": "decimator_bypass",
+      "observed": "identity",
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": [
+        1.0,
+        1.0
+      ],
+      "name": "window_rect_gain",
+      "observed": [
+        1.0,
+        1.0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": [
+        0.49951171875,
+        0.6120733526812779
+      ],
+      "name": "window_hann_gain",
+      "observed": [
+        0.49951171875,
+        0.6120733526812779
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "three methods",
+      "name": "three_interpolators_executed",
+      "observed": {
+        "linear_amplitude": 0.000754794105887413,
+        "log_amplitude": 0.0026788515970110893,
+        "magnitude_squared": 0.0023159459233283997
+      },
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<3 kHz",
+      "name": "tone_refined_frequency",
+      "observed": -0.0026788515970110893,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<1%",
+      "name": "tone_amplitude",
+      "observed": 1200.0000134091053,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<0.02 rad",
+      "name": "tone_phase",
+      "observed": 0.3700001977718837,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<2 codes",
+      "name": "tone_dc",
+      "observed": 73.89212837728279,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<0.2% of peak",
+      "name": "tone_rms",
+      "observed": 848.2610190421697,
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "center maximum",
+      "name": "peak_neighbors",
+      "observed": [
+        4606219842.183565,
+        75812057071.6634,
+        59389915230.85722
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "invalid zero delta",
+      "name": "interpolation_flat_guard",
+      "observed": [
+        0.0,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "A2/A3 <1 code",
+      "name": "harmonic_amplitudes",
+      "observed": [
+        1200.0004831965523,
+        120.00136285090075,
+        60.00053283229443,
+        0.00028324045922470674,
+        0.0001284556784835161
+      ],
+      "pass": true
+    },
+    {
+      "domain": "float",
+      "limit": "<0.001 absolute",
+      "name": "thd",
+      "observed": 0.11180456823965072,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 2,
+      "name": "round_3_1",
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 1,
+      "name": "round_1_1",
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -2,
+      "name": "round_-3_1",
+      "observed": -2,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -1,
+      "name": "round_-1_1",
+      "observed": -1,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 2,
+      "name": "round_7_2",
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -2,
+      "name": "round_-7_2",
+      "observed": -2,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 127,
+      "name": "saturate_999_8",
+      "observed": [
+        127,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -128,
+      "name": "saturate_-999_8",
+      "observed": [
+        -128,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 127,
+      "name": "saturate_127_8",
+      "observed": [
+        127,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -128,
+      "name": "saturate_-128_8",
+      "observed": [
+        -128,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -32768,
+      "name": "signed_roundtrip_-32768",
+      "observed": -32768,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": -1,
+      "name": "signed_roundtrip_-1",
+      "observed": -1,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 0,
+      "name": "signed_roundtrip_0",
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 1,
+      "name": "signed_roundtrip_1",
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 32767,
+      "name": "signed_roundtrip_32767",
+      "observed": 32767,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        2,
+        -2
+      ],
+      "name": "resize_q",
+      "observed": [
+        [
+          2,
+          false
+        ],
+        [
+          -2,
+          false
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        32767,
+        true
+      ],
+      "name": "quantize_q15_one",
+      "observed": [
+        32767,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<0.001 LUT magnitude error",
+      "name": "nco_q_dc",
+      "observed": 3.0517578125e-05,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<0.001 LUT magnitude error",
+      "name": "nco_q_low",
+      "observed": 3.0517578125e-05,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<0.001 LUT magnitude error",
+      "name": "nco_q_mid",
+      "observed": 3.0517578125e-05,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<0.001 LUT magnitude error",
+      "name": "nco_q_near_nyquist",
+      "observed": 3.0517578125e-05,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<0.001 LUT magnitude error",
+      "name": "nco_q_negative",
+      "observed": 3.0517578125e-05,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "0x9CFC5C40",
+      "name": "nco_long_accumulator",
+      "observed": "0x9CFC5C40",
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        900.0,
+        0.0
+      ],
+      "name": "ddc_q_equal_dc",
+      "observed": [
+        900.0,
+        0.0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 0,
+      "name": "ddc_q_no_overflow_nominal",
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "18-bit input fits 20-bit output",
+      "name": "ddc_q_fullscale",
+      "observed": [
+        -131071,
+        131071
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 0,
+      "name": "ddc_q_zero",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 131072,
+      "name": "decimator_coeff_sum",
+      "observed": 131072,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<25 codes RMS",
+      "name": "decimator_q_passband",
+      "observed": 699.5868974497259,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": "<12 codes RMS",
+      "name": "decimator_q_stopband",
+      "observed": 0.0,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 0,
+      "name": "decimator_q_no_overflow",
+      "observed": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        [
+          1,
+          -2
+        ],
+        [
+          3,
+          -4
+        ]
+      ],
+      "name": "decimator_q_bypass",
+      "observed": [
+        [
+          1,
+          -2
+        ],
+        [
+          3,
+          -4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 32767,
+      "name": "window_rect_q15",
+      "observed": [
+        32767,
+        32767
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        0,
+        32767,
+        0
+      ],
+      "name": "window_hann_endpoints",
+      "observed": [
+        0,
+        32767,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        0,
+        1000
+      ],
+      "name": "window_no_overflow",
+      "observed": [
+        0,
+        1000.0
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 83,
+      "name": "fft_integer_bin",
+      "observed": 83,
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        0,
+        false
+      ],
+      "name": "dac_min",
+      "observed": [
+        0,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        8191,
+        false
+      ],
+      "name": "dac_negative_small",
+      "observed": [
+        8191,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        8192,
+        false
+      ],
+      "name": "dac_zero",
+      "observed": [
+        8192,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        8193,
+        false
+      ],
+      "name": "dac_positive_small",
+      "observed": [
+        8193,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        16383,
+        false
+      ],
+      "name": "dac_max",
+      "observed": [
+        16383,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        16383,
+        true
+      ],
+      "name": "dac_positive_overflow",
+      "observed": [
+        16383,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        0,
+        true
+      ],
+      "name": "dac_negative_overflow",
+      "observed": [
+        0,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 8192,
+      "name": "dac_reset_safe",
+      "observed": {
+        "code": 8192,
+        "overflow": false,
+        "safe_active": true,
+        "signed_code": 0
+      },
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": 8192,
+      "name": "dac_safe_mode",
+      "observed": {
+        "code": 8192,
+        "overflow": false,
+        "safe_active": true,
+        "signed_code": 0
+      },
+      "pass": true
+    },
+    {
+      "domain": "fixed",
+      "limit": [
+        2,
+        -2
+      ],
+      "name": "dac_gain_round",
+      "observed": [
+        2,
+        -2
+      ],
+      "pass": true
+    }
+  ],
+  "run_id": "m5m7_model_20260728_170637_utc",
+  "seed": 358999,
+  "status": "M5_M7_MODEL_PASS"
+}

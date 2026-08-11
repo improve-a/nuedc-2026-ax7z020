@@ -1,0 +1,77 @@
+{
+  "components": [
+    {
+      "capture_id": 1191182340,
+      "frequency_hz": 9999.673,
+      "harmonic": 1,
+      "peak": 17.025,
+      "phase_rad": 1.44252,
+      "unit": "codepk"
+    },
+    {
+      "capture_id": 1191182340,
+      "frequency_hz": 29999.018,
+      "harmonic": 3,
+      "peak": 8.332,
+      "phase_rad": -2.428153,
+      "unit": "codepk"
+    },
+    {
+      "capture_id": 1191182340,
+      "frequency_hz": 39998.69,
+      "harmonic": 4,
+      "peak": 5.579,
+      "phase_rad": -2.629443,
+      "unit": "codepk"
+    }
+  ],
+  "measurement": {
+    "calibrated": 0,
+    "capture_id": 1191182340,
+    "components": 3,
+    "config_version": 4,
+    "dc_code": -0.777766,
+    "elapsed_ms": 60.175,
+    "f1_hz": 9999.673,
+    "frame_id": 4,
+    "status": "UNCALIBRATED",
+    "upp": 41.67,
+    "urms_model": 13.993,
+    "urms_sample": 13.979
+  },
+  "page": "SPECTRUM",
+  "periods": null,
+  "scope_reference_used": false,
+  "signal": {
+    "case_id": "R2_001",
+    "components": [
+      {
+        "frequency_hz": 10000.0,
+        "harmonic": 1,
+        "peak_mv": 20.370753388751105,
+        "phase_deg": 182.3
+      },
+      {
+        "frequency_hz": 30000.0,
+        "harmonic": 3,
+        "peak_mv": 10.000188027205088,
+        "phase_deg": 159.2
+      },
+      {
+        "frequency_hz": 40000.0,
+        "harmonic": 4,
+        "peak_mv": 6.666792018136724,
+        "phase_deg": 247.27
+      }
+    ],
+    "f1_hz": 10000.0,
+    "function": "ARB",
+    "load_ohm": 50.0,
+    "offset_v": 0.0,
+    "upp_mv": 50.0
+  },
+  "state": "OUTPUT_ON_AWAITING_DISPLAY_OBSERVATION",
+  "stop_file": "stop.request",
+  "utc": "2026-07-29T11:19:40.869403+00:00",
+  "watchdog_seconds": 600.0
+}

@@ -1,0 +1,9 @@
+G_BOOT run_id=g_ps_cal_20260729 git=a2517f442151e53b37b0c4aefd79d0649d681fdc
+G_CALIBRATION cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_RESULT capture_id=1191182337 frame_id=1 config_version=1 calibrated=1 f1_hz=10763.293 upp=0.414 urms_sample=11.228 urms_model=11.213 components=3 elapsed_ms=61.244 status=CALIBRATED dc_code=11.212652 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=0.497 urms_mv=0.120
+G_COMPONENT capture_id=1191182337 h=1 frequency_hz=10763.293 peak=0.016 phase_rad=1.455334 unit=codepk peak_mv=0.020 correction=1.0021582696 cal_valid=1
+G_COMPONENT capture_id=1191182337 h=14 frequency_hz=150686.105 peak=0.121 phase_rad=-0.435025 unit=codepk peak_mv=0.145 correction=1.0074971142 cal_valid=1
+G_COMPONENT capture_id=1191182337 h=16 frequency_hz=172212.692 peak=0.073 phase_rad=-1.295355 unit=codepk peak_mv=0.087 correction=1.0091628493 cal_valid=1
+G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag

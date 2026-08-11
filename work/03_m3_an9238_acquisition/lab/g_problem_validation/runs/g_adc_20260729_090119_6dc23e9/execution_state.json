@@ -1,0 +1,9 @@
+{
+  "error": "boot gate missing M3_SW_BOOT RUN_ID=m3_final_20260728_1138_87df871",
+  "inherited_baseline_run": "m3_lab_20260728_230258_616c74f",
+  "result": "G_TARGETED_HARD_BLOCKED",
+  "run_id": "g_adc_20260729_090119_6dc23e9",
+  "stage": "BLOCKED",
+  "started": "2026-07-29T09:01:19.541+08:00",
+  "updated": "2026-07-29T09:01:42.352+08:00"
+}

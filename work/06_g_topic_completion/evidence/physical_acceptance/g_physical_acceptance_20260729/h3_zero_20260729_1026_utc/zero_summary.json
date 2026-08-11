@@ -1,0 +1,92 @@
+{
+  "completed_utc": "2026-07-29T10:27:41.794569+00:00",
+  "dg4162_output": "OFF",
+  "error_token_counts": {
+    "G_CAL_ZERO_FAIL": 0,
+    "G_CAPTURE_FAIL": 0,
+    "G_COMMAND_FAIL command=CAL_ZERO": 0
+  },
+  "failure": "",
+  "gates": {
+    "failure_empty": true,
+    "fft_sample_count_8192": true,
+    "finite_offsets": true,
+    "five_samples": true,
+    "outlier_count_zero": true,
+    "response_under_2s": true
+  },
+  "instrument_io_performed": false,
+  "mode": "H3_ZERO_ONLY",
+  "port": "COM4",
+  "rows": [
+    {
+      "capture_id": 1191182339,
+      "config_version": 3,
+      "elapsed_ms": 5.322,
+      "frame_id": 3,
+      "host_response_ms": 46.999999991385266,
+      "offset_code": 11.329101562,
+      "sample_index": 1,
+      "samples": 8192
+    },
+    {
+      "capture_id": 1191182340,
+      "config_version": 4,
+      "elapsed_ms": 5.322,
+      "frame_id": 4,
+      "host_response_ms": 46.999999991385266,
+      "offset_code": 11.235961914,
+      "sample_index": 2,
+      "samples": 8192
+    },
+    {
+      "capture_id": 1191182341,
+      "config_version": 5,
+      "elapsed_ms": 5.322,
+      "frame_id": 5,
+      "host_response_ms": 46.999999991385266,
+      "offset_code": 11.220458984,
+      "sample_index": 3,
+      "samples": 8192
+    },
+    {
+      "capture_id": 1191182342,
+      "config_version": 6,
+      "elapsed_ms": 5.324,
+      "frame_id": 6,
+      "host_response_ms": 46.999999991385266,
+      "offset_code": 11.264770508,
+      "sample_index": 4,
+      "samples": 8192
+    },
+    {
+      "capture_id": 1191182343,
+      "config_version": 7,
+      "elapsed_ms": 5.324,
+      "frame_id": 7,
+      "host_response_ms": 46.999999991385266,
+      "offset_code": 11.212280273,
+      "sample_index": 5,
+      "samples": 8192
+    }
+  ],
+  "started_utc": "2026-07-29T10:27:40.700556+00:00",
+  "statistics": {
+    "count": 5,
+    "mad_code": 0.023681641000001363,
+    "max_offset_code": 11.329101562,
+    "mean_offset_code": 11.2525146482,
+    "median_offset_code": 11.235961914,
+    "min_offset_code": 11.212280273,
+    "outlier_sample_indices": [],
+    "sample_stddev_code": 0.047265539850347815
+  },
+  "uart_commands_sent": [
+    "CAL ZERO",
+    "CAL ZERO",
+    "CAL ZERO",
+    "CAL ZERO",
+    "CAL ZERO"
+  ],
+  "verdict": "PASS"
+}

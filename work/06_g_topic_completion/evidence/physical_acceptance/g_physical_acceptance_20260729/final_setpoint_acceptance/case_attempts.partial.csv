@@ -1,0 +1,1 @@
+case_id,requirement,attempt,f1_measured_hz,upp_measured_mv,urms_measured_mv,response_time_ms,component_results_json,verdict,failure_reasons,capture_id,frame_id,config_version

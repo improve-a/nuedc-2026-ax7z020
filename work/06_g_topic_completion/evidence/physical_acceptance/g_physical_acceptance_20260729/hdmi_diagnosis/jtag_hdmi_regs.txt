@@ -1,0 +1,14 @@
+G_HDMI_REG VDMA_MM2S_CR address=0x43000000 count=1
+Memory read error at 0x43000000. Blocked address 0x43000000. PL AXI slave ports access is not allowed. This address has not beed added to the memory map
+    invoked from within
+"::tcf::eval -progress {apply {{msg} {puts $msg}}} {tcf_send_command tcfchan#0 Memory get siiii {Bea{o{msg o{} A}}} {JTAG-jsn-JTAG-SMT2-210251130202-4ba00477-0 1124073472 4 4 3}}"
+    (procedure "::tcf::send_command" line 4)
+    invoked from within
+"::tcf::send_command $chan Memory get "siiii" "Bea{o{msg o{} A}}" [list $ctx $start_addr $size $nbytes $mode]"
+    (procedure "mrd" line 87)
+    invoked from within
+"mrd $address $count"
+    (procedure "rd" line 3)
+    invoked from within
+"rd VDMA_MM2S_CR       0x43000000"
+    (file "D:\FPGA\AX7Z020_g_topic_completion\work\06_g_topic_completion\evidence\physical_acceptance\g_physical_acceptance_20260729\hdmi_diagnosis\read_hdmi_reg..." line 9)

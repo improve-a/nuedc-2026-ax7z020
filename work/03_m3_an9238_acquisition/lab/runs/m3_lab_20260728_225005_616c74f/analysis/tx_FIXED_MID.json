@@ -1,0 +1,104 @@
+{
+  "average_count": null,
+  "bandwidth_limit": false,
+  "captured_at": "2026-07-28T22:50:26.181+08:00",
+  "coupling": "DC",
+  "dac_code_difference": 0,
+  "dac_status": {
+    "active_code": 8192,
+    "dac_error": 0,
+    "dac_status": 3,
+    "fatal": 0
+  },
+  "frequency_expected_hz": null,
+  "frequency_measured_hz": 272.0,
+  "frequency_source": "DS1102E_MEASURE",
+  "frequency_tolerance_hz": null,
+  "instrument_resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+  "measurement_count": 3,
+  "measurement_records": [
+    {
+      "frequency_hz": 394.0,
+      "maximum_v": 0.00488,
+      "mean_v": 0.00207,
+      "minimum_v": -0.00272,
+      "period_s": 0.00988,
+      "timestamp": "2026-07-28T22:50:25.079+08:00",
+      "vpp_v": 0.00608
+    },
+    {
+      "frequency_hz": 101.0,
+      "maximum_v": 0.00576,
+      "mean_v": 0.0021,
+      "minimum_v": -0.00144,
+      "period_s": 0.0004,
+      "timestamp": "2026-07-28T22:50:25.269+08:00",
+      "vpp_v": 0.008
+    },
+    {
+      "frequency_hz": 272.0,
+      "maximum_v": 0.0048,
+      "mean_v": 0.00211,
+      "minimum_v": -0.00176,
+      "period_s": 0.0015,
+      "timestamp": "2026-07-28T22:50:25.459+08:00",
+      "vpp_v": 0.0072
+    }
+  ],
+  "measurements": {
+    "frequency_hz": 272.0,
+    "maximum_v": 0.00488,
+    "mean_v": 0.0021,
+    "minimum_v": -0.00176,
+    "period_s": 0.0015,
+    "vpp_v": 0.0072
+  },
+  "mode": "FIXED_MID",
+  "run_id": "m3_lab_20260728_225005_616c74f",
+  "selected_vertical_scale_v_per_div": 0.002,
+  "settings": {
+    "acquisition_type": "NORMAL",
+    "average_count": "16",
+    "ch1_bandwidth_limit": "OFF",
+    "ch1_coupling": "DC",
+    "ch1_display": "1",
+    "ch1_offset_v": "0.000e+00",
+    "ch1_probe": "1.000e+00",
+    "ch1_scale_v_per_div": "2.000e-03",
+    "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+    "memory_depth": "16384",
+    "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "sample_rate_hz": "250000.000000",
+    "scpi_errors": [
+      "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+    ],
+    "time_scale_s_per_div": "1.000e-03",
+    "timestamp": "2026-07-28T22:50:25.461+08:00",
+    "trigger_mode": "EDGE",
+    "trigger_source": "CH1",
+    "trigger_sweep": "AUTO",
+    "waveform_points_mode": "NORMAL"
+  },
+  "shape": {
+    "large_step_count": 0,
+    "median_abs_step": 10.0,
+    "negative_step_fraction": 0.4741235392320534,
+    "positive_step_fraction": 0.4958263772954925,
+    "raw_span": 86.0
+  },
+  "trigger_level_v": 0.00211,
+  "waveform": {
+    "csv_sha256": "B374A6E02B5B6B3A82631F1AA916B09C1C97CCA28CCE805183F68FB63144B863",
+    "frequency_from_screen_waveform_hz": 6063.1783248983,
+    "frequency_from_screen_waveform_method": "rising_zero_crossing",
+    "frequency_spectral_peak_to_median": NaN,
+    "plot_sha256": "2C7513CBD3B67146ACD0E9237387CCD4E20C9D01EAFF49AAEE94F1ACA4CA1F3D",
+    "points": 600,
+    "raw_code_maximum": 136,
+    "raw_code_minimum": 50,
+    "raw_response_sha256": "7F350C1BAEA6E108045802D42BA5D4683C8C14E14D7F85B3BA3D1710E8037528",
+    "time_scale_s_per_div": 0.001,
+    "vertical_scale_v_per_div": 0.002,
+    "voltage_axis_calibration": "scope_measurement_affine_projection"
+  }
+}

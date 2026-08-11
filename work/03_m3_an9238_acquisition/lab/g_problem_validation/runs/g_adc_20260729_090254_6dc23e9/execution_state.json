@@ -1,0 +1,12 @@
+{
+  "application_source": "INHERITED_RUNNING_APPLICATION",
+  "error": "DG4162 harmonic phase readback mismatch: 9.000001E+01",
+  "inherited_baseline_run": "m3_lab_20260728_230258_616c74f",
+  "inherited_single_tone_controls": "NOT_REQUALIFIED",
+  "output": "OFF",
+  "result": "G_TARGETED_HARD_BLOCKED",
+  "run_id": "g_adc_20260729_090254_6dc23e9",
+  "stage": "BLOCKED",
+  "started": "2026-07-29T09:02:54.316+08:00",
+  "updated": "2026-07-29T09:03:06.544+08:00"
+}

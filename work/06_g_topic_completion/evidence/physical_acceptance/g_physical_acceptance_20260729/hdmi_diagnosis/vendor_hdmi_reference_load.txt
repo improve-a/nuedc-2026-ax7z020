@@ -1,0 +1,33 @@
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 27%    1MB   2.1MB/s  ??:?? ETA
+ 49%    1MB   1.7MB/s  ??:?? ETA
+ 74%    2MB   1.7MB/s  ??:?? ETA
+ 99%    3MB   1.8MB/s  ??:?? ETA
+100%    3MB   1.8MB/s  00:02    
+
+Downloading Program -- D:/FPGA/AX7Z020/course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.sdk/vdma_hdmi/Debug/vdma_hdmi.elf
+	section, .text: 0x00100000 - 0x00108243
+	section, .init: 0x00108244 - 0x0010825b
+	section, .fini: 0x0010825c - 0x00108273
+	section, .rodata: 0x00108278 - 0x00268b87
+	section, .data: 0x00268b88 - 0x00269083
+	section, .eh_frame: 0x00269084 - 0x00269087
+	section, .mmu_tbl: 0x0026c000 - 0x0026ffff
+	section, .init_array: 0x00270000 - 0x00270003
+	section, .fini_array: 0x00270004 - 0x00270007
+	section, .bss: 0x00270040 - 0x0085f78f
+	section, .heap: 0x0085f790 - 0x0086178f
+	section, .stack: 0x00861790 - 0x00864f8f
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 15%    0MB   0.4MB/s  ??:?? ETA
+ 36%    0MB   0.5MB/s  ??:?? ETA
+ 58%    0MB   0.5MB/s  ??:?? ETA
+ 80%    1MB   0.5MB/s  ??:?? ETA
+100%    1MB   0.5MB/s  00:02    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded D:/FPGA/AX7Z020/course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.sdk/vdma_hdmi/Debug/vdma_hdmi.elf
+G_HDMI_VENDOR_REFERENCE_LOAD_PASS mode=JTAG_VOLATILE_ONLY expected_display=800x600_picture qspi_flash_written=0

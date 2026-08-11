@@ -1,0 +1,1 @@
+{"kind": "generator_configured", "load_ohm": 50, "signal": {"case_id": "H4_SAFE_PREP", "components": [{"frequency_hz": 50000.0, "harmonic": 1, "peak_mv": 25.0, "phase_deg": 0.0}], "f1_hz": 50000.0, "upp_mv": 50.0}, "storage": "BUILTIN_SINE", "utc": "2026-07-29T10:28:39.517754+00:00"}

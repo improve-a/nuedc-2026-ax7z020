@@ -1,0 +1,41 @@
+{
+  "actual_composite_peak_to_peak_v": 0.10098349439798802,
+  "base_frequency_hz": 100000.0,
+  "case": "M3",
+  "components": [
+    {
+      "frequency_hz": 100000.0,
+      "order": 1,
+      "phase_deg": 0.0,
+      "role": "fundamental",
+      "vpp_mv": 100.0
+    },
+    {
+      "frequency_hz": 300000.0,
+      "order": 3,
+      "phase_deg": 0.0,
+      "role": "harmonic",
+      "vpp_mv": 30.0
+    },
+    {
+      "frequency_hz": 400000.0,
+      "order": 4,
+      "phase_deg": 90.0,
+      "role": "harmonic",
+      "vpp_mv": 20.0
+    }
+  ],
+  "logical_sample_rate_hz": 200000000.0,
+  "mode": "DG4162_VOLATILE_ARB_EXACT_COMPOSITE",
+  "normalization_scale_vpeak": 0.05598349439798802,
+  "points": 2000,
+  "programmed_amplitude_vpp": 0.11196698879597604,
+  "responses": {
+    ":OUTP1?": "OFF",
+    ":SOUR1:APPL?": "\"USER,1.000000E+05,1.119669E-01,0.000000E+00,0.000000E+00\"",
+    ":SOUR1:FUNC?": "USER"
+  },
+  "upload_ascii_sha256": "E7E730FF6014E69222BF9F8D38C466A69AA5AFEE368BF99185456937847F7BAA",
+  "waveform_data_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_091527_6dc23e9\\generator_settings\\M3_arb_normalized.npy",
+  "waveform_data_sha256": "7AE32A02B8E9CED43E1B252FD075D5BDB38D70949B7A8313FE11D6208BB80A5A"
+}

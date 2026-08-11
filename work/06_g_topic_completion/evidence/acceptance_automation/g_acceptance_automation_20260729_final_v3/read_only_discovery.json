@@ -1,0 +1,10 @@
+{
+  "mode": "READ_ONLY_RESOURCE_ENUMERATION",
+  "scpi_commands_sent": 0,
+  "serial_error": "ModuleNotFoundError(\"No module named 'serial'\")",
+  "visa_resources": [
+    "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "ASRL4::INSTR"
+  ]
+}

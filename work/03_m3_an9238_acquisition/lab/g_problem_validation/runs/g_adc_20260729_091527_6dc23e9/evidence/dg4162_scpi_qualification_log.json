@@ -1,0 +1,192 @@
+[
+  {
+    "command": ":SOUR1:APPL:HARM 50000,0.1,0,0",
+    "command_sha256": "B6F49F3B459D285BECE837947D4C8C0B4561CFFE2DB7C20BD9EBC7881049B0BC",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:02:56.700+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:ORDER 10",
+    "command_sha256": "31905DCF327BC37CDEBB9D08D005BFA263538BA8AF574B59C38B66EF5E0FA98A",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:02:59.062+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:TYPE USER",
+    "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:02:59.887+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:USER X010000001000000",
+    "command_sha256": "0485F5AD61DDB041AB993A53405D4ABEFFC08F5697B3BCEB9916F230DB9ED73A",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:01.330+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:AMPL 3,0.03",
+    "command_sha256": "B40316659BEE65A09C6EDBAD60F6E2D00EDACF9AFC3BB015332C142EFB01EDA5",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:02.774+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:PHAS 3,90",
+    "command_sha256": "78050795AA050B5564DFB9C3F7FCD727F1019B7EA4752692A50B268305C18E3A",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:04.233+08:00"
+  },
+  {
+    "command": ":SOUR1:APPL?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:04.555+08:00"
+  },
+  {
+    "command": ":SOUR1:FUNC?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "HARMONIC",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:04.877+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:ORDER?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "1.000000E+01",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:05.199+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:TYPE?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "USER",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:05.522+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:USER?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "X010000001000000",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:05.846+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:AMPL? 3",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "3.000000E-02",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:06.168+08:00"
+  },
+  {
+    "command": ":SOUR1:HARM:PHAS? 3",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "9.000001E+01",
+    "stage": "HARMONIC_QUALIFICATION",
+    "timestamp": "2026-07-29T09:03:06.490+08:00"
+  },
+  {
+    "command": ":TRACe:DATA VOLATILE,<normalized 2000 points>",
+    "command_sha256": "195BADF23914398E2547F206F826389646B376922FCA1CAF08E5B491DFE686D3",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:27.951+08:00"
+  },
+  {
+    "command": ":TRACe:DATA:POINts? VOLATILE",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "2000",
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:28.278+08:00"
+  },
+  {
+    "command": ":SOUR1:APPL:USER 10000,0.249993831624,0,0",
+    "command_sha256": "55C186F99A6F41425313D28B24A8C65AA74B09B707D51BC7B93885CC5E16F2B6",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_write",
+    "kind": "WRITE",
+    "output_required_off": true,
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:28.756+08:00"
+  },
+  {
+    "command": ":SOUR1:APPL?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"",
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:29.087+08:00"
+  },
+  {
+    "command": ":SOUR1:FUNC?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "USER",
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:29.422+08:00"
+  },
+  {
+    "command": ":OUTP1?",
+    "error": "0,\"No error\"",
+    "event": "dg4162_qualified_query",
+    "kind": "QUERY",
+    "output_required_off": true,
+    "response": "OFF",
+    "stage": "ARB_I1_QUALIFICATION",
+    "timestamp": "2026-07-29T09:08:29.754+08:00"
+  }
+]

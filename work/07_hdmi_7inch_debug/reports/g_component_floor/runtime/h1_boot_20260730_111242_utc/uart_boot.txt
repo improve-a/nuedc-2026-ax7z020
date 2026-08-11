@@ -1,0 +1,6 @@
+G_BOOT run_id=g_floor5mv_20260730 git=d0c05fc39934c79744545273310dd2baa45873de
+G_CALIBRATION cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214
+G_HDMI_INIT_PASS mode=1280x720 buffers=2
+G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+G_NO_SIGNAL capture_id=1191182337 frame_id=1 threshold_mvpk=5.000 elapsed_ms=609.764
+G_READY commands=MEASURE|CAL_ZERO|STATUS|PAGE_TIME|PAGE_SPECTRUM|PERIOD_1|PERIOD_3 key1=short_page,long_measure key2=short_period,long_diag

@@ -1,0 +1,77 @@
+{
+  "schema": "g-requirement-3-awg-capability-v1",
+  "status": "RESOLVED",
+  "instrument_model": "DG4162",
+  "existing_physical_identity": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+  "existing_identity_evidence": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/summary.json",
+  "DG4162_ARB_MAX_SAMPLE_RATE_HZ": 500000000,
+  "DG4162_ARB_MAX_POINTS": 16384,
+  "DG4162_ARB_MIN_POINTS": 2,
+  "DG4162_ARB_DATA_FORMAT": "SCPI ASCII decimal DAC values via :TRACE:DATA:DAC VOLATILE,<value,...>",
+  "DG4162_ARB_DAC_BITS_OR_CODE_RANGE": {
+    "bits": 14,
+    "minimum_code": 0,
+    "maximum_code": 16383
+  },
+  "DG4162_ARB_AMPLITUDE_RANGE": {
+    "load_ohm": 50,
+    "frequency_limit_hz": 20000000,
+    "minimum_vpp": 0.001,
+    "maximum_vpp": 10.0
+  },
+  "DG4162_ARB_SAMPLE_RATE_CONFIGURATION": {
+    "mode": "normal ARB, not FUNCtion:ARB:STEP",
+    "point_count": 16384,
+    "interpolation": "LINEAR",
+    "repetition_frequency_command": ":SOUR1:FREQ <buffer_repetition_hz>",
+    "effective_table_sample_rate_formula": "Fs_effective = point_count * buffer_repetition_frequency",
+    "step_mode_rejection_basis": "FUNCtion:ARB:STEP fixes 16384 points at the 500 MSa/s DAC rate and therefore fixes repetition to 30.517578125 kHz; that period cannot close every required frequency set."
+  },
+  "DG4162_ARB_RATE_READBACK_METHOD": {
+    "frequency_query": ":SOUR1:FREQ?",
+    "point_count_query": ":TRACE:DATA:POINTS? VOLATILE",
+    "interpolation_query": ":TRACE:DATA:POINTS:INTERPOLATE?",
+    "amplitude_query": ":SOUR1:VOLT?",
+    "offset_query": ":SOUR1:VOLT:OFFS?",
+    "load_query": ":OUTP1:LOAD?",
+    "output_query": ":OUTP1?",
+    "calculation": "actual_sample_rate_hz = returned_point_count * returned_repetition_frequency_hz"
+  },
+  "waveform_upload_policy": {
+    "exact_points": 16384,
+    "duplicate_endpoint": false,
+    "binary_endianness_dependency": false,
+    "reason_for_ascii": "The official programming guide explicitly defines decimal DAC string upload; the same corrected TRACE commands also appear in the retained successful physical SCPI log."
+  },
+  "sources": [
+    {
+      "kind": "OFFICIAL_PRODUCT_PAGE",
+      "url": "https://www.rigolna.com/products/waveform-generators/dg4000/",
+      "supports": "DG4162 160 MHz model and 16 kpoint arbitrary waveform memory"
+    },
+    {
+      "kind": "OFFICIAL_USER_GUIDE",
+      "url": "https://www.rigol.com/dam/global/downloads/brochures/en/user-manual/waveform-generators/DG4000_UserGuide_EN.pdf",
+      "pdf_pages": [18, 19, 69, 71, 78, 222, 224, 225],
+      "supports": "500 MSa/s, 2 to 16384 points, point-by-point behavior, 14-bit resolution, interpolation and 50 ohm amplitude range"
+    },
+    {
+      "kind": "OFFICIAL_PROGRAMMING_GUIDE",
+      "download_url": "https://beyondmeasure.rigoltech.com/acton/attachment/1579/f-00b8/0/-/-/-/-/file.zip",
+      "chm_sha256": "3db49ba565414bb41477b41f335476894ee9390ddfb171249807d0993d2938f1",
+      "sections": [
+        "[:SOURce<n>]:FUNCtion:ARB:STEP",
+        "[:SOURce<n>]:FREQuency[:FIXed]",
+        "[:TRACe]:DATA:DAC",
+        "[:TRACe]:DATA:POINts?",
+        "[:TRACe]:DATA:POINts:INTerpolate"
+      ],
+      "supports": "Exact SCPI syntax, code range, point limits, frequency/query and interpolation/query behavior"
+    },
+    {
+      "kind": "RETAINED_PHYSICAL_SCPI_LOG",
+      "path": "work/06_g_topic_completion/evidence/physical_acceptance/g_physical_acceptance_20260729/final_setpoint_acceptance_retry2/scpi.jsonl",
+      "supports": "Corrected TRACE upload and interpolation commands were accepted during the formal requirements 1/2 run"
+    }
+  ]
+}

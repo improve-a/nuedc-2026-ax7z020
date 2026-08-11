@@ -1,0 +1,14 @@
+{
+  "schema": "ax7z020-hdmi-human-observation-v1",
+  "mode": "CEA-861 1280x720p60",
+  "video_path": "fixed MMCM -> PL color bars -> rgb2dvi -> TMDS",
+  "display": "7-inch HDMI display",
+  "observation": "彩条正常",
+  "source": "user textual confirmation",
+  "observed_local": "2026-07-30T14:34:26.742+08:00",
+  "observed_utc": "2026-07-30T06:34:26.7452559Z",
+  "verdict": "PASS",
+  "status": "HDMI_7INCH_COLORBAR_PASS",
+  "fallback_800x600_required": false,
+  "scope_note": "This verdict covers the minimal PL color-bar chain only; the integrated G-topic display path requires separate observation."
+}

@@ -1,0 +1,29 @@
+{
+  "utc": "2026-07-29T06:46:20.9681777Z",
+  "purpose": "HDMI isolation diagnosis only; not G-topic acceptance firmware",
+  "source": "AX7Z020 official course_s1/course_s1/10_vdma_hdmi_out",
+  "expected_display": "800x600 picture",
+  "load_mode": "JTAG_VOLATILE_ONLY",
+  "qspi_or_flash_written": false,
+  "uart_commands_sent": 0,
+  "instrument_io_performed": false,
+  "dg4162_output": "OFF",
+  "load_sentinel": "G_HDMI_VENDOR_REFERENCE_LOAD_PASS",
+  "artifacts": {
+    "bit": {
+      "path": "D:/FPGA/AX7Z020/course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.runs/impl_1/design_1_wrapper.bit",
+      "sha256": "009bf5dd82380f2715f42013e640b8fd4ed77d9eab8a5c3849c06130be6f69d5"
+    },
+    "elf": {
+      "path": "D:/FPGA/AX7Z020/course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.sdk/vdma_hdmi/Debug/vdma_hdmi.elf",
+      "sha256": "bf5b354e3a7b5601f487bf0967d72e4e043340e1b35b3cf019b79c0e3597f5d7"
+    },
+    "ps7_init": {
+      "path": "D:/FPGA/AX7Z020/course_s1/course_s1/10_vdma_hdmi_out/vdma_hdmi_out.sdk/design_1_wrapper_hw_platform_0/ps7_init.tcl",
+      "sha256": "9ce008eb9c2a05037f977034aa3f01f15e6303408931d3268fcd94ace8150f1b"
+    }
+  },
+  "human_observation": "CLEAR_AND_STABLE",
+  "human_verdict": "PASS",
+  "human_utc": "2026-07-29T06:48:46.3191437Z"
+}

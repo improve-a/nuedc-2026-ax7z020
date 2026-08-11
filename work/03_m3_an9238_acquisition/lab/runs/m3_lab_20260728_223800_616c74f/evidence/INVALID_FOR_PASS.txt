@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_223800_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=SINE_LUT: scope frequency gate failed measured=78145.35035165404 expected=1000.0 tolerance=10.0

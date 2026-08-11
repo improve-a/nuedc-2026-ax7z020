@@ -1,0 +1,161 @@
+{
+  "average_count": null,
+  "bandwidth_limit": true,
+  "captured_at": "2026-07-28T22:44:24.440+08:00",
+  "coupling": "AC",
+  "dac_code_difference": 32,
+  "dac_status": {
+    "active_code": 8176,
+    "dac_error": 0,
+    "dac_status": 13,
+    "fatal": 0,
+    "mode": 1
+  },
+  "frequency_expected_hz": 5000.0,
+  "frequency_measured_hz": 5000.0,
+  "frequency_source": "DS1102E_MEASURE_3_OF_9_IN_TOLERANCE",
+  "frequency_tolerance_hz": 50.00000000000001,
+  "instrument_resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+  "measurement_count": 9,
+  "measurement_records": [
+    {
+      "frequency_hz": 6330.0,
+      "maximum_v": 0.004,
+      "mean_v": 6.55e-05,
+      "minimum_v": -0.0024,
+      "period_s": 0.0006,
+      "timestamp": "2026-07-28T22:44:22.191+08:00",
+      "vpp_v": 0.00576
+    },
+    {
+      "frequency_hz": 1320.0,
+      "maximum_v": 0.00232,
+      "mean_v": 5.24e-05,
+      "minimum_v": -0.00208,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:22.378+08:00",
+      "vpp_v": 0.0064
+    },
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.00248,
+      "mean_v": 7.85e-05,
+      "minimum_v": -0.002,
+      "period_s": 0.0004,
+      "timestamp": "2026-07-28T22:44:22.564+08:00",
+      "vpp_v": 0.00512
+    },
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.002,
+      "mean_v": 9.76e-05,
+      "minimum_v": -0.00176,
+      "period_s": 0.000138,
+      "timestamp": "2026-07-28T22:44:22.757+08:00",
+      "vpp_v": 0.00504
+    },
+    {
+      "frequency_hz": 1250.0,
+      "maximum_v": 0.00376,
+      "mean_v": 7.27e-05,
+      "minimum_v": -0.00288,
+      "period_s": 0.0008,
+      "timestamp": "2026-07-28T22:44:22.951+08:00",
+      "vpp_v": 0.00488
+    },
+    {
+      "frequency_hz": 5000.0,
+      "maximum_v": 0.00208,
+      "mean_v": 7.56e-05,
+      "minimum_v": -0.00576,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:23.137+08:00",
+      "vpp_v": 0.00576
+    },
+    {
+      "frequency_hz": NaN,
+      "maximum_v": 0.00288,
+      "mean_v": 9.21e-05,
+      "minimum_v": -0.00264,
+      "period_s": 0.0004,
+      "timestamp": "2026-07-28T22:44:23.329+08:00",
+      "vpp_v": 0.00632
+    },
+    {
+      "frequency_hz": 1250.0,
+      "maximum_v": 0.00208,
+      "mean_v": 6.51e-05,
+      "minimum_v": -0.00272,
+      "period_s": 0.0002,
+      "timestamp": "2026-07-28T22:44:23.517+08:00",
+      "vpp_v": 0.00584
+    },
+    {
+      "frequency_hz": 2500.0,
+      "maximum_v": 0.00296,
+      "mean_v": 7.79e-05,
+      "minimum_v": -0.00368,
+      "period_s": 0.0006,
+      "timestamp": "2026-07-28T22:44:23.704+08:00",
+      "vpp_v": 0.00752
+    }
+  ],
+  "measurements": {
+    "frequency_hz": 3750.0,
+    "maximum_v": 0.00248,
+    "mean_v": 7.56e-05,
+    "minimum_v": -0.00264,
+    "period_s": 0.0004,
+    "vpp_v": 0.00576
+  },
+  "mode": "TWO_LEVEL_1",
+  "run_id": "m3_lab_20260728_224500_616c74f",
+  "selected_vertical_scale_v_per_div": 0.002,
+  "settings": {
+    "acquisition_type": "NORMAL",
+    "average_count": "16",
+    "ch1_bandwidth_limit": "ON",
+    "ch1_coupling": "AC",
+    "ch1_display": "1",
+    "ch1_offset_v": "0.000e+00",
+    "ch1_probe": "1.000e+00",
+    "ch1_scale_v_per_div": "2.000e-03",
+    "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+    "memory_depth": "16384",
+    "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "sample_rate_hz": "2500000.000000",
+    "scpi_errors": [
+      "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+    ],
+    "time_scale_s_per_div": "1.000e-04",
+    "timestamp": "2026-07-28T22:44:23.704+08:00",
+    "trigger_mode": "EDGE",
+    "trigger_source": "CH1",
+    "trigger_sweep": "AUTO",
+    "waveform_points_mode": "NORMAL"
+  },
+  "shape": {
+    "large_step_count": 3,
+    "median_abs_step": 5.0,
+    "negative_step_fraction": 0.4741235392320534,
+    "positive_step_fraction": 0.4657762938230384,
+    "raw_span": 72.0
+  },
+  "trigger_level_v": 0.0,
+  "uart_start": "DAC_TWO_LEVEL_1\r\nDAC_FORCE_MID_PASS DAC_FIXED_CODE=2000 DAC_ACTIVE_CODE=2000\r\nDAC_CONFIG_PASS DAC_MODE=1 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899\r\nDAC_START_PASS DAC_MODE=1 DAC_UPDATE_HZ=50000000 DAC_LOW_CODE=1FF0 DAC_HIGH_CODE=2010 DAC_FIXED_CODE=2000 DAC_HALF_PERIOD=5000 DAC_PHASE_STEP=85899 DAC_EXPECTED_WAVE_HZ=5000\r\nM3_COMMAND_PASS command=DAC_TWO_LEVEL_1\r\nM3> ",
+  "uart_status": "DAC_STATUS\r\nM3_STATUS gen=13 status=00000011 fatal=00000000 ver=0 src=0 fmt=0 count=2 dma=0 seq=0\r\nM3_COUNTS seen=0 enqueued=0 sent=0 dropped=0 level=0 hwm=0 wr=0 rd=0 ovf=0 otr=0 errors=0 last=0\r\nDAC_STATUS=0000000D DAC_MODE=1 DAC_ACTIVE_CODE=1FF0 DAC_CONFIG_VERSION=1 DAC_UPDATE_COUNTER=2000682 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000\r\nM3> ",
+  "waveform": {
+    "csv_sha256": "C95778F7397B9B5F4FDC0A28D5BCAB6A3532439D22CFB53CDB0811A62C472506",
+    "frequency_from_screen_waveform_hz": 4983.87954586518,
+    "frequency_from_screen_waveform_method": "hann_rfft_local_peak_parabolic",
+    "frequency_spectral_peak_to_median": 3.187106534930671,
+    "plot_sha256": "1982A0285C6438225BD091FF9FF0CDE5481F27965904B13DFD05B51B4B50A968",
+    "points": 600,
+    "raw_code_maximum": 149,
+    "raw_code_minimum": 77,
+    "raw_response_sha256": "987F8D76746E55BCD8BAB54566ADE8DB7EACDE2D94731F08B13DA1AF1AD265FD",
+    "time_scale_s_per_div": 0.0001,
+    "vertical_scale_v_per_div": 0.002,
+    "voltage_axis_calibration": "scope_measurement_affine_projection"
+  }
+}

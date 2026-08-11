@@ -1,0 +1,12 @@
+{
+  "command": "PERIOD 3",
+  "dg4162_output_changed": false,
+  "expected_token": "G_COMMAND_PASS command=PERIOD_3",
+  "failure": "",
+  "instrument_io_performed": false,
+  "measurement_triggered": false,
+  "pass": true,
+  "port": "COM4",
+  "response": "G_COMMAND_PASS command=PERIOD_3\r\n",
+  "utc": "2026-07-29T10:00:01.440620+00:00"
+}

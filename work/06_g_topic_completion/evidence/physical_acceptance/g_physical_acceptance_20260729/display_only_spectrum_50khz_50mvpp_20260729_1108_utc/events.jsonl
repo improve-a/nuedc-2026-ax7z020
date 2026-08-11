@@ -1,0 +1,1 @@
+{"kind": "generator_configured", "load_ohm": 50, "signal": {"case_id": "DISPLAY_ONLY_50K_50MVPP", "components": [{"frequency_hz": 50000.0, "harmonic": 1, "peak_mv": 25.0, "phase_deg": 0.0}], "f1_hz": 50000.0, "upp_mv": 50.0}, "storage": "BUILTIN_SINE", "utc": "2026-07-29T11:08:13.507171+00:00"}

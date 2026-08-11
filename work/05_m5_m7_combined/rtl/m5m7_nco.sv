@@ -4,7 +4,7 @@ module m5m7_nco #(
     parameter integer PHASE_WIDTH = 32,
     parameter integer SIN_COS_WIDTH = 16,
     parameter integer LUT_ADDR_WIDTH = 8,
-    parameter ROM_FILE = "work/05_m5_m7_combined/vectors/nco_sin_q15_256.hex"
+    parameter ROM_FILE = "nco_sin_q15_256.hex"
 ) (
     input  wire clk,
     input  wire rst_n,
@@ -60,4 +60,3 @@ module m5m7_nco #(
         end
     end
 endmodule
-

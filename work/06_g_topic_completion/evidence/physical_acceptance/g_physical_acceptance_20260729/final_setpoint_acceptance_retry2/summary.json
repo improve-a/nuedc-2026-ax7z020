@@ -1,0 +1,99 @@
+{
+  "all_pass": true,
+  "bitstream_regenerated": false,
+  "calibration": {
+    "calibration_point_count": 10,
+    "calibration_version": "DGSET-700AE106",
+    "complete": true,
+    "crc32": "AB6EB214",
+    "created_utc": "2026-07-29T11:54:32.012811+00:00",
+    "frequency_hz": [
+      10000,
+      20000,
+      50000,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000
+    ],
+    "gain_correction": [
+      1.001945902303718,
+      1.0047281526189196,
+      1.000417453580177,
+      1.0035750047224605,
+      1.011313041479995,
+      1.0130705731958183,
+      1.014834224273484,
+      1.0125329018503992
+    ],
+    "generator_id": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "linearity_max_abs_residual_mv": 0.13909067489868576,
+    "linearity_residual_mv": [
+      0.13909067489868576,
+      0.020863969270187965,
+      -0.035995105338486155
+    ],
+    "load_ohm": 50.0,
+    "mv_per_code": 1.1912841691073512,
+    "offset_code": 11.2525146482,
+    "offset_sample_stddev_code": 0.047265539850347815,
+    "offset_samples_code": [
+      11.329101562,
+      11.235961914,
+      11.220458984,
+      11.264770508,
+      11.212280273
+    ],
+    "oscilloscope_id": "NOT_USED_DG4162_SETPOINT_REFERENCE",
+    "raw_mv_per_code_by_frequency": {
+      "10000": 1.1936022917164,
+      "100000": 1.1955430156377025,
+      "20000": 1.1969167424713936,
+      "200000": 1.204761216326924,
+      "300000": 1.2068549360366885,
+      "400000": 1.2089559456453407,
+      "50000": 1.1917814749487534,
+      "500000": 1.2062144166747082
+    },
+    "reference_mode": "DG4162_SETPOINT",
+    "schema": "g-calibration-dg4162-setpoint-v1",
+    "scope_reference_used": false,
+    "zero_sample_count": 5
+  },
+  "completed_utc": "2026-07-29T11:54:51.318292+00:00",
+  "error_totals": {
+    "dma_error": 0,
+    "fatal": 0,
+    "timeout": 0
+  },
+  "failed_cases": [],
+  "reference_mode": "DG4162_SETPOINT",
+  "requirements": {
+    "R1": {
+      "max_component_peak_abs_error_mv": 0.6270565458352593,
+      "max_f1_abs_error_hz": 0.3499999999985448,
+      "max_response_time_ms": 155.99999998812564,
+      "max_upp_abs_error_mv": 2.0235446185144212,
+      "max_urms_abs_error_mv": 0.423721336081627,
+      "passed": 12,
+      "total": 12
+    },
+    "R2": {
+      "max_component_peak_abs_error_mv": 0.7882368675692533,
+      "max_f1_abs_error_hz": 1.1130000000121072,
+      "max_response_time_ms": 156.99999999196734,
+      "max_upp_abs_error_mv": 1.7161881344537733,
+      "max_urms_abs_error_mv": 0.5573676342394549,
+      "passed": 15,
+      "total": 15
+    }
+  },
+  "thresholds": {
+    "component_peak_abs_error_mv_max": 5.0,
+    "f1_abs_error_hz_max": 1000.0,
+    "response_time_ms_strict_max": 2000.0,
+    "upp_abs_error_mv_max": 5.0,
+    "urms_abs_error_mv_max": 5.0
+  }
+}

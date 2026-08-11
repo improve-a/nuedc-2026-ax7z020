@@ -1,0 +1,17 @@
+{
+  "schema": "g-requirement-3-unattended-command-record-v1",
+  "python": "D:/python3.12.3/python.exe",
+  "runner": "work/06_g_topic_completion/tools/run_g_requirement_3.py",
+  "working_directory": "D:/FPGA/AX7Z020_g_requirement_3",
+  "product_source_commit": "e3b0055e41592deb1c6290ca3efc359ad835a3a9",
+  "r3_001_policy": "REUSE_EXISTING_NO_OUTPUT_NO_REMEASUREMENT",
+  "case_command_template": "python run_g_requirement_3.py --real --config <frozen-real-config> --confirmation <recorded-R3-H0-phrase> --product-source-commit e3b0055e41592deb1c6290ca3efc359ad835a3a9 --cases <R3_NNN> --skip-adc-precheck --output <external-case-directory>",
+  "attempted_case_ids": [
+    "R3_002", "R3_003", "R3_004", "R3_005", "R3_006",
+    "R3_007", "R3_008", "R3_009", "R3_010"
+  ],
+  "not_attempted_after_hard_abort": ["R3_011", "R3_012"],
+  "case_watchdog_seconds": 180,
+  "run_watchdog_seconds": 14400,
+  "observed_batch_elapsed_seconds": 70.082
+}

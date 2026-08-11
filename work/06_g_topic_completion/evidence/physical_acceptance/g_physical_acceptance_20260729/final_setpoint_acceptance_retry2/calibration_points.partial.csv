@@ -1,0 +1,11 @@
+point_id,frequency_hz,upp_reference_mv,peak_reference_mv,peak_measured_code,raw_mv_per_code,capture_id,dut_elapsed_ms,host_response_ms,provenance
+CAL_050K_050MV_INHERITED,50000.0,50.0,25.0,20.869,1.1979491111217595,1191182338,24.588,24.588,inherited_valid_physical_capture
+CAL_500K_050MV_INHERITED,500000.0,50.0,25.0,20.726,1.2062144166747082,1191182342,24.622,24.622,inherited_valid_physical_capture
+CAL_010K_050MV_RESUMED,10000.0,50.0,25.0,20.945,1.1936022917164,1191182345,41.979,104.503,resumed_valid_physical_capture
+CAL_020K_050MV,20000.0,50.0,25.0,20.887,1.1969167424713936,1191182346,60.201,156.00000000267755,new_physical_capture;frequency_matched_from_raw_uart
+CAL_050K_100MV,50000.0,100.0,50.0,41.954,1.1917814749487534,1191182347,24.386,93.99999999732245,new_physical_capture;frequency_matched_from_raw_uart
+CAL_050K_250MV,50000.0,250.0,125.0,104.959,1.1909412246686801,1191182348,24.563,93.00000000803266,new_physical_capture;frequency_matched_from_raw_uart
+CAL_100K_050MV,100000.0,50.0,25.0,20.911,1.1955430156377025,1191182349,24.466,110.00000000058208,new_physical_capture;frequency_matched_from_raw_uart
+CAL_200K_050MV,200000.0,50.0,25.0,20.751,1.204761216326924,1191182350,24.59,93.00000000803266,new_physical_capture;frequency_matched_from_raw_uart
+CAL_300K_050MV,300000.0,50.0,25.0,20.715,1.2068549360366885,1191182351,24.604,93.99999999732245,new_physical_capture;frequency_matched_from_raw_uart
+CAL_400K_050MV,400000.0,50.0,25.0,20.679,1.2089559456453407,1191182352,24.551,93.99999999732245,new_physical_capture;frequency_matched_from_raw_uart

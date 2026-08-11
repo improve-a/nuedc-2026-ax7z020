@@ -1,0 +1,20 @@
+[
+  {
+    "label": "BIT",
+    "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\full\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit",
+    "sha256": "E7A8295A3B2C334630257C9A56DB40864A7E32DBE513226CB6D33C4077DA2A24",
+    "size": 4045677
+  },
+  {
+    "label": "HDF",
+    "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\full\\hardware\\m3_system.hdf",
+    "sha256": "0A6972FB7EBCACA9D51C67E5A74E7073CD05FDC5C2F8578A916387F8BFA34404",
+    "size": 665510
+  },
+  {
+    "label": "ELF",
+    "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\sdk\\m3_final_20260728_1138_87df871\\m3_app\\Debug\\m3_app.elf",
+    "sha256": "A3D0F14CEFD5B8C5F9C71B947C2F7824569B88A7E8724D1DD8553FA2158E23E0",
+    "size": 423708
+  }
+]

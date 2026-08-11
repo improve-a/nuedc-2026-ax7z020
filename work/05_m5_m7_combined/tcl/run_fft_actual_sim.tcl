@@ -10,11 +10,10 @@ generate_target all [get_ips xfft_m5m7]
 add_files -fileset sources_1 [file join $m57 rtl m6_fft_wrapper.sv]
 add_files -fileset sim_1 [file join $m57 tb tb_xfft_actual.sv]
 set_property top tb_xfft_actual [get_filesets sim_1]
+set_property xsim.simulate.runtime {1ms} [get_filesets sim_1]
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 launch_simulation
-run all
 close_sim
 puts "M5M7_FFT_ACTUAL_SIM_TCL_PASS"
 exit 0
-

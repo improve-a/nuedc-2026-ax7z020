@@ -1,0 +1,13 @@
+{
+  "status": "G_REQUIREMENT_3_AUTOMATION_READY",
+  "checks": {
+    "matrix_12_cases": true,
+    "contracts_all_pass": true,
+    "official_dryrun_all_pass": true,
+    "fault_injections_all_blocked": true,
+    "precheck_state_machine_10_50_100": true,
+    "output_off_after_virtual_run": true,
+    "first_trial_retest_separate": true,
+    "requirements_1_2_evidence_untouched": true
+  }
+}

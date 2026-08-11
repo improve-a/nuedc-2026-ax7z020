@@ -10,6 +10,9 @@ from g_measurement import FS_IN, INPUT_SAMPLES, FFT_N
 ROOT=Path(__file__).resolve().parents[1]
 CASES=[
     (10_000.0,[(1,120.0,0.2),(3,180.0,-0.7),(4,70.0,1.1)]),
+    (10_000.0,[(1,25.0,0.2),(50,125.0,-0.7)]),
+    (10_000.0,[(1,25.0,-2.4),(50,125.0,2.1)]),
+    (10_000.0,[(1,25.0,1.3),(50,125.0,-2.7)]),
     (50_000.0,[(1,150.0,-0.4),(3,80.0,0.9)]),
     (100_000.0,[(1,200.0,0.8),(3,60.0,-1.2)]),
     (250_000.0,[(1,180.0,-0.3),(2,50.0,1.3)]),
@@ -41,7 +44,7 @@ def main()->None:
             words=pack24(real_q)|(pack24(imag_q)<<24)
             rp,fp,xp=(tdp/f'r{idx}.bin',tdp/f'f{idx}.bin',tdp/f'x{idx}.bin');raw_i.tofile(rp);filt.tofile(fp);words.tofile(xp)
             out=subprocess.run([str(exe),str(rp),str(fp),str(xp)],check=True,text=True,capture_output=True).stdout.strip()
-            vals={k:float(v) for k,v in re.findall(r'(f1|upp|urms_sample|urms_model|h\d+)=([-+0-9.eE]+)',out)}
+            vals={k:float(v) for k,v in re.findall(r'(?:^|\s)(f1|upp|urms_sample|urms_model|h\d+)=([-+0-9.eE]+)',out)}
             ferr=abs(vals['f1']-f1);worst_f=max(worst_f,ferr)
             by_h={int(k[1:]):v for k,v in vals.items() if k.startswith('h')}
             amp=max(abs(by_h.get(h,float('inf'))-a) for h,a,_ in components);worst_amp=max(worst_amp,amp)

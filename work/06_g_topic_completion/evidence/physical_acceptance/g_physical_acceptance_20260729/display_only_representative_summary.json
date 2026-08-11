@@ -1,0 +1,27 @@
+{
+  "calibration_status": "PENDING_WITHOUT_SCOPE_REFERENCE",
+  "cases": {
+    "R2_001": {
+      "coverage": "50 mVpp, H1+H3+H4",
+      "spectrum_page": "PASS",
+      "time_page": "PASS"
+    },
+    "R2_003": {
+      "coverage": "250 mVpp, H1+H11+H17",
+      "spectrum_page": "PASS",
+      "time_page": "PASS"
+    },
+    "R2_013": {
+      "coverage": "50 mVpp, 500 kHz",
+      "spectrum_page": "PASS",
+      "time_page": "PASS"
+    }
+  },
+  "dg4162_final_output": "OFF",
+  "formal_numeric_verdict_allowed": false,
+  "max_observed_response_ms": 60.247,
+  "requirement_1_pass_declared": false,
+  "requirement_2_pass_declared": false,
+  "status": "G_DISPLAY_ONLY_REPRESENTATIVE_PASS",
+  "utc": "2026-07-29T11:33:03.2151271Z"
+}

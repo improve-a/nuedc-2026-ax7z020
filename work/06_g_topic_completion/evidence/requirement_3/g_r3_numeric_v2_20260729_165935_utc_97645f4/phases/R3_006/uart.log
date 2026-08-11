@@ -1,0 +1,12 @@
+2026-07-29T17:00:25.331833+00:00 TX MEASURE
+2026-07-29T17:00:25.343894+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T17:00:25.405638+00:00 RX G_RESULT capture_id=1191182370 frame_id=34 config_version=34 calibrated=1 f1_hz=250000.556 upp=42.043 urms_sample=16.138 urms_model=16.137 components=2 elapsed_ms=42.010 status=CALIBRATED dc_code=8.713235 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.700 urms_mv=16.379
+2026-07-29T17:00:25.438635+00:00 RX G_COMPONENT capture_id=1191182370 h=1 frequency_hz=250000.556 peak=17.815 phase_rad=-2.029591 unit=codepk peak_mv=21.481 correction=1.0121918171 cal_valid=1
+2026-07-29T17:00:25.471298+00:00 RX G_COMPONENT capture_id=1191182370 h=2 frequency_hz=500001.113 peak=7.183 phase_rad=1.471709 unit=codepk peak_mv=8.665 correction=1.0125329019 cal_valid=1
+2026-07-29T17:00:25.477561+00:00 RX G_COMMAND_PASS command=MEASURE
+2026-07-29T17:00:28.840480+00:00 TX MEASURE
+2026-07-29T17:00:28.855472+00:00 RX G_BACKPRESSURE_INFO stall_cycles=7052 no_loss=1
+2026-07-29T17:00:28.932751+00:00 RX G_RESULT capture_id=1191182371 frame_id=35 config_version=35 calibrated=1 f1_hz=250000.556 upp=42.043 urms_sample=16.098 urms_model=16.097 components=2 elapsed_ms=41.947 status=CALIBRATED dc_code=8.606136 cal_valid=1 cal_version=DGSET-700AE106 cal_crc=AB6EB214 upp_mv=50.700 urms_mv=16.403
+2026-07-29T17:00:28.981568+00:00 RX G_COMPONENT capture_id=1191182371 h=1 frequency_hz=250000.556 peak=17.878 phase_rad=-1.081106 unit=codepk peak_mv=21.557 correction=1.0121918171 cal_valid=1
+2026-07-29T17:00:29.022335+00:00 RX G_COMPONENT capture_id=1191182371 h=2 frequency_hz=500001.113 peak=7.104 phase_rad=-2.910454 unit=codepk peak_mv=8.569 correction=1.0125329019 cal_valid=1
+2026-07-29T17:00:29.030976+00:00 RX G_COMMAND_PASS command=MEASURE

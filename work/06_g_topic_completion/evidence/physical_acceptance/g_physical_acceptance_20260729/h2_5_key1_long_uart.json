@@ -1,0 +1,30 @@
+{
+  "completed_utc": "2026-07-29T10:07:27.339472+00:00",
+  "dg4162_output": "OFF",
+  "dma_error": 0,
+  "error_counts": {
+    "G_ALGORITHM_FAIL": 0,
+    "G_CAPTURE_FAIL": 0,
+    "G_PLATFORM_INIT_FAIL": 0
+  },
+  "failure": "",
+  "fatal": 0,
+  "gates": {
+    "algorithm_fail_zero": true,
+    "capture_fail_zero": true,
+    "component_count_complete": true,
+    "monitor_failure_empty": true,
+    "platform_fail_zero": true,
+    "response_under_2s": true,
+    "valid_g_result": true
+  },
+  "instrument_io_performed": false,
+  "mode": "READ_ONLY_UART_PHYSICAL_KEY_MONITOR",
+  "port": "COM4",
+  "result_components": 3,
+  "result_elapsed_ms": 60.495,
+  "started_utc": "2026-07-29T10:07:11.268174+00:00",
+  "timeout": 0,
+  "uart_commands_sent": [],
+  "uart_evidence": "h2_5_key1_long_uart.uart.txt"
+}

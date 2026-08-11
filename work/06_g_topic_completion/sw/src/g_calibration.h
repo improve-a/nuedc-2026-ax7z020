@@ -4,6 +4,8 @@
 #include "xil_types.h"
 
 #define G_CAL_POINTS 8U
+#define G_CALIBRATION_EXPECTED_CRC32 0xCB09EFA8U
+#define G_CALIBRATION_EXPECTED_VERSION "DGDBG-CB09EFA8"
 
 typedef struct {
     u32 valid;

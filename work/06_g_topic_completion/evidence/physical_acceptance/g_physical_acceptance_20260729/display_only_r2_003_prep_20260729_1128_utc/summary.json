@@ -1,0 +1,35 @@
+{
+  "final_output": "OFF",
+  "load_ohm": 50.0,
+  "offset_v": 0.0,
+  "output_readback": "OFF",
+  "scpi_error": "0,\"No error\"",
+  "signal": {
+    "case_id": "R2_003",
+    "components": [
+      {
+        "frequency_hz": 10000.0,
+        "harmonic": 1,
+        "peak_mv": 69.82416972039515,
+        "phase_deg": 144.7
+      },
+      {
+        "frequency_hz": 110000.0,
+        "harmonic": 11,
+        "peak_mv": 34.27731968092126,
+        "phase_deg": 287.24
+      },
+      {
+        "frequency_hz": 170000.0,
+        "harmonic": 17,
+        "peak_mv": 22.851546453947503,
+        "phase_deg": 268.68
+      }
+    ],
+    "f1_hz": 10000.0,
+    "upp_mv": 250.0
+  },
+  "storage": "VOLATILE_ARB",
+  "utc": "2026-07-29T11:27:42.176673+00:00",
+  "verdict": "PREPARED_OUTPUT_OFF"
+}

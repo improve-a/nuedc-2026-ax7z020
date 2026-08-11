@@ -1,0 +1,35 @@
+{
+  "apply_query": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"",
+  "case": "I1",
+  "components": [
+    {
+      "frequency_hz": 10000.0,
+      "phase_deg": 0.0,
+      "role": "desired",
+      "vpp_mv": 50.0
+    },
+    {
+      "frequency_hz": 1000000.0,
+      "phase_deg": 180.0,
+      "role": "interference",
+      "vpp_mv": 200.0
+    }
+  ],
+  "function_query": "USER",
+  "logical_sample_rate_hz": 20000000.0,
+  "mode": "DG4162_VOLATILE_ARB",
+  "normalization_scale_vpeak": 0.12499691581204152,
+  "official_commands": [
+    ":TRACe:DATA VOLATILE,<values>",
+    ":SOUR1:APPL:USER <freq>,<amp>,<offset>,<phase>"
+  ],
+  "output_query": "OFF",
+  "points": 2000,
+  "points_query": "2000",
+  "qualification": "DG4162_ARB_SCPI_QUALIFICATION_PASS",
+  "total_output_vpp": 0.24999383162408303,
+  "upload_ascii_sha256": "195BADF23914398E2547F206F826389646B376922FCA1CAF08E5B491DFE686D3",
+  "waveform_data_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\generator_settings\\I1_arb_normalized.npy",
+  "waveform_data_sha256": "21DDFB394C65B14C3DC3D15900F25201AD87295FFA4A1C6ECD69EE1E108EF702",
+  "waveform_repetition_hz": 10000.0
+}

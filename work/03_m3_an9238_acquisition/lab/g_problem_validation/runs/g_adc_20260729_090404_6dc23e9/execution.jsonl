@@ -1,0 +1,1325 @@
+{"event": "stage", "stage": "INITIALIZING", "timestamp": "2026-07-29T09:04:04.641+08:00"}
+{"event": "stage", "stage": "G_PREFLIGHT", "timestamp": "2026-07-29T09:04:04.642+08:00"}
+{"event": "visa_discovery_pass", "generator": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR", "scope": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR", "timestamp": "2026-07-29T09:04:05.590+08:00", "uart": "ASRL4::INSTR"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:05.719+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:05.750+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:05.802+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:05.855+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:04:05.917+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 345, "timestamp": "2026-07-29T09:04:05.958+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:04:05.975+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 345, "timestamp": "2026-07-29T09:04:06.016+08:00"}
+{"application_source": "INHERITED_RUNNING_APPLICATION", "event": "stage", "inherited_single_tone_controls": "NOT_REQUALIFIED", "output": "OFF", "stage": "G_HARMONIC_SCPI_QUALIFICATION", "timestamp": "2026-07-29T09:04:06.017+08:00"}
+{"all_error_queues_zero": true, "event": "dg4162_harmonic_qualification_reused", "mode": "REUSED_WITHOUT_RESENDING", "output_during_qualification": "OFF", "phase_readback_tolerance_deg": 0.001, "records": 13, "responses": {":SOUR1:APPL?": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", ":SOUR1:FUNC?": "HARMONIC", ":SOUR1:HARM:AMPL? 3": "3.000000E-02", ":SOUR1:HARM:ORDER?": "1.000000E+01", ":SOUR1:HARM:PHAS? 3": "9.000001E+01", ":SOUR1:HARM:TYPE?": "USER", ":SOUR1:HARM:USER?": "X010000001000000"}, "source_execution_log": "C:\\tmp\\AX7Z020_m3_lab_instrument_validation\\work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090254_6dc23e9\\execution.jsonl", "source_execution_log_sha256": "15BCBA8F1D4374F9BE4AC9EAC7D3CA13255DEB760885CB985E8726D49D6101EF", "status": "DG4162_HARMONIC_SCPI_QUALIFICATION_PASS", "timestamp": "2026-07-29T09:04:06.020+08:00"}
+{"event": "stage", "stage": "G_MULTITONE_AND_HARMONIC_INTERFERENCE_CAPTURE", "timestamp": "2026-07-29T09:04:06.023+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.055+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.086+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:06.137+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:06.189+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:06.241+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.273+08:00"}
+{"command": ":SOUR1:APPL:HARM 50000,0.1,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.304+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:06.476+08:00"}
+{"command": ":SOUR1:APPL:HARM 50000,0.1,0,0", "command_sha256": "B6F49F3B459D285BECE837947D4C8C0B4561CFFE2DB7C20BD9EBC7881049B0BC", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:06.477+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:06.528+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:06.580+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.611+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:06.642+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:07.523+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "command_sha256": "45ED123E30B43F406C2F44B8DEF1E6A3EF3AE36DC286CA2D61009C66EA3DA872", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:07.524+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:07.577+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:07.629+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:07.661+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:07.692+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:07.865+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:07.866+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:07.918+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:07.970+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:08.002+08:00"}
+{"command": ":SOUR1:HARM:USER X010000000000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:08.034+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:08.915+08:00"}
+{"command": ":SOUR1:HARM:USER X010000000000000", "command_sha256": "42D0A6FE3FD9A528DE618C2B72676EBE66446336A31CC36FD3624C39B68104EA", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:08.917+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:08.970+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:09.022+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:09.055+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:09.087+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:09.259+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "command_sha256": "B40316659BEE65A09C6EDBAD60F6E2D00EDACF9AFC3BB015332C142EFB01EDA5", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:09.260+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:09.312+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:09.364+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:09.397+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:09.429+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:10.299+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "command_sha256": "26E80A3FFEF70A5CF48DFCC5F80DB75B4DBEFF52E7CAD4B7D0EBE88E978484F5", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:10.301+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:10.353+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:10.405+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:10.437+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:04:10.489+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:10.541+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:10.542+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:10.596+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:10.628+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:10.681+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:10.734+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "HARMONIC", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:10.735+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:10.787+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:10.819+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "3.000000E+00", "timestamp": "2026-07-29T09:04:10.870+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:10.923+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E+00", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:10.924+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:10.975+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.009+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:04:11.060+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:11.113+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "USER", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:11.114+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.167+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.199+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X010000000000000", "timestamp": "2026-07-29T09:04:11.250+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:11.303+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "X010000000000000", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:11.304+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.356+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.389+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "event": "dg4162_query", "response": "3.000000E-02", "timestamp": "2026-07-29T09:04:11.441+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:11.493+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E-02", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:11.495+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.547+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.579+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:11.631+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:11.683+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "0.000000E+00", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:11.684+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.736+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.769+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.820+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:11.873+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "OFF", "stage": "CONFIGURE_M1", "timestamp": "2026-07-29T09:04:11.874+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.909+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:11.940+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:11.992+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:12.044+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:04:12.061+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 345, "timestamp": "2026-07-29T09:04:12.104+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:12.135+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:12.187+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:12.239+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:12.292+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:12.345+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:12.396+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:12.449+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:12.502+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:12.554+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:04:12.907+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:12.939+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:12.971+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:13.023+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:13.075+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:04:25.848+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 363, "timestamp": "2026-07-29T09:04:25.889+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:25.965+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:26.017+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:26.069+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:26.122+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:26.173+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:26.225+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:26.277+08:00"}
+{"case": "M1", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m1_r01", "maximum": 2077, "minimum": 2036, "repetition": 1, "sequence": 1, "timestamp": "2026-07-29T09:04:26.374+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:26.406+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:26.437+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:26.488+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:26.539+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:04:26.565+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 363, "timestamp": "2026-07-29T09:04:26.606+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:26.637+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:26.688+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:26.739+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:26.792+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:26.843+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:26.894+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:26.947+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:26.998+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:27.050+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:04:27.407+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:27.439+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:27.470+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:27.521+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:27.573+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:04:40.341+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:04:40.382+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:40.438+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:40.490+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:40.541+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:40.593+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:40.645+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:40.697+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:40.748+08:00"}
+{"case": "M1", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m1_r02", "maximum": 2078, "minimum": 2036, "repetition": 2, "sequence": 2, "timestamp": "2026-07-29T09:04:40.834+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:40.865+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:40.896+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:40.948+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:40.999+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:04:41.025+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:04:41.063+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:41.094+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:41.146+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:41.198+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:41.249+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:41.302+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:41.354+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:41.406+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:41.456+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:04:41.508+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:04:41.865+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:41.896+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:41.927+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:41.978+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:42.030+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:04:54.800+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:04:54.853+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:04:54.917+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+04", "timestamp": "2026-07-29T09:04:54.969+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:04:55.021+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:55.075+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:04:55.128+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:55.180+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:55.232+08:00"}
+{"case": "M1", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m1_r03", "maximum": 2078, "minimum": 2036, "repetition": 3, "sequence": 3, "timestamp": "2026-07-29T09:04:55.323+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:55.355+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:55.386+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:55.439+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:04:55.492+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:55.547+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:55.579+08:00"}
+{"command": ":SOUR1:APPL:HARM 80000,0.1,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:55.610+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:56.484+08:00"}
+{"command": ":SOUR1:APPL:HARM 80000,0.1,0,0", "command_sha256": "A36B4F1356B6B24EB67D38EF9F101295D5A9BD6908648B6AAC35633705A86811", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:04:56.486+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:56.537+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:56.590+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:56.622+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:56.654+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:56.826+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "command_sha256": "45ED123E30B43F406C2F44B8DEF1E6A3EF3AE36DC286CA2D61009C66EA3DA872", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:04:56.827+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:56.879+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:56.932+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:56.964+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:56.996+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:57.167+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:04:57.169+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:57.221+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:57.274+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:57.307+08:00"}
+{"command": ":SOUR1:HARM:USER X110000000000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:57.339+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:58.517+08:00"}
+{"command": ":SOUR1:HARM:USER X110000000000000", "command_sha256": "E69DD226615A4455E05B6C34E629B77EC9CBBDF7B5716BEE13DAF93E36A4A56E", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:04:58.519+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:58.571+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:04:58.624+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:58.656+08:00"}
+{"command": ":SOUR1:HARM:AMPL 2,0.03", "event": "dg4162_write", "timestamp": "2026-07-29T09:04:58.687+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:04:59.950+08:00"}
+{"command": ":SOUR1:HARM:AMPL 2,0.03", "command_sha256": "45054F7EDD454F1FB65A16F5E6C259E16E5A3F8FA91FAC097A09135BC2647BB1", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:04:59.952+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:00.004+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:00.056+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:00.088+08:00"}
+{"command": ":SOUR1:HARM:PHAS 2,90", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:00.120+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:01.395+08:00"}
+{"command": ":SOUR1:HARM:PHAS 2,90", "command_sha256": "379F3DD8963B58E3C51F6B6445A0FAAADAECDF94206927E77A7CA62A2602BE0D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:01.397+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:01.449+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:01.503+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:01.537+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.02", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:01.568+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:02.839+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.02", "command_sha256": "EA706FA51EC3507CEE20EC79046356D097AA4151380AD60E7855DC14ED80B265", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:02.840+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:02.892+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:02.945+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:02.978+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,180", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:03.009+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:04.294+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,180", "command_sha256": "7D68F9B36B4CD447D54EBB0AC504255ED9AD8DE31BDE75716C84EC8DB5DCC5A8", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:04.296+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:04.347+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:04.400+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:04.432+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,8.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:05:04.483+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:04.535+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "\"HARMONIC,8.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:04.537+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:04.588+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:04.621+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:04.674+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:04.727+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "HARMONIC", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:04.728+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:04.780+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:04.812+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "3.000000E+00", "timestamp": "2026-07-29T09:05:04.863+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:04.917+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E+00", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:04.917+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:04.971+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.003+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:05:05.054+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:05.107+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "USER", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:05.108+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:05.159+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.191+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X110000000000000", "timestamp": "2026-07-29T09:05:05.245+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:05.297+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "X110000000000000", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:05.298+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:05.350+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.382+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 2", "event": "dg4162_query", "response": "3.000000E-02", "timestamp": "2026-07-29T09:05:05.434+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:05.486+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 2", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E-02", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:05.487+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:05.540+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.571+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 2", "event": "dg4162_query", "response": "9.000001E+01", "timestamp": "2026-07-29T09:05:05.623+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:05.676+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 2", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "9.000001E+01", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:05.678+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:05.730+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.762+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "event": "dg4162_query", "response": "2.000000E-02", "timestamp": "2026-07-29T09:05:05.814+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:05.866+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "2.000000E-02", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:05.867+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:05.918+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:05.951+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "event": "dg4162_query", "response": "1.800000E+02", "timestamp": "2026-07-29T09:05:06.003+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:06.056+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "1.800000E+02", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:06.057+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:06.108+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:06.140+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:06.192+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:06.245+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "OFF", "stage": "CONFIGURE_M2", "timestamp": "2026-07-29T09:05:06.246+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:06.281+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:06.313+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:06.365+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:06.417+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:05:06.435+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:05:06.476+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:06.508+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:06.559+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:06.613+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:06.665+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:06.719+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:06.772+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:06.824+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:06.877+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:06.929+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:05:07.280+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:07.312+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:07.342+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:07.394+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:07.446+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:05:20.218+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:05:20.266+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:20.328+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:20.380+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:20.432+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:20.484+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:20.536+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:20.588+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:20.641+08:00"}
+{"case": "M2", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m2_r01", "maximum": 2077, "minimum": 2036, "repetition": 1, "sequence": 4, "timestamp": "2026-07-29T09:05:20.735+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:20.766+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:20.798+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:20.850+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:20.902+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:05:20.919+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 364, "timestamp": "2026-07-29T09:05:20.961+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:20.993+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:21.044+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:21.097+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:21.150+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:21.201+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:21.254+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:21.306+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:21.359+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:21.411+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:05:21.772+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:21.803+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:21.835+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:21.888+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:21.939+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:05:34.714+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:05:34.761+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:34.828+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:34.880+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:34.933+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:34.985+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:35.038+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:35.091+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:35.144+08:00"}
+{"case": "M2", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m2_r02", "maximum": 2077, "minimum": 2037, "repetition": 2, "sequence": 5, "timestamp": "2026-07-29T09:05:35.236+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:35.269+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:35.300+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:35.353+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:35.404+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:05:35.424+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:05:35.473+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:35.505+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:35.558+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:35.610+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:35.663+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:35.715+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:35.768+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:35.820+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:35.872+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:05:35.925+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:05:36.280+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:36.312+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:36.344+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:36.396+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:36.449+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:05:49.229+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:05:49.284+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:05:49.355+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "8.000000E+04", "timestamp": "2026-07-29T09:05:49.407+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:05:49.459+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:49.512+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:05:49.565+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:49.617+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:49.669+08:00"}
+{"case": "M2", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m2_r03", "maximum": 2077, "minimum": 2037, "repetition": 3, "sequence": 6, "timestamp": "2026-07-29T09:05:49.768+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:49.800+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:49.831+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:49.883+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:05:49.937+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:49.989+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:50.022+08:00"}
+{"command": ":SOUR1:APPL:HARM 100000,0.1,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:50.053+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:51.261+08:00"}
+{"command": ":SOUR1:APPL:HARM 100000,0.1,0,0", "command_sha256": "C9EC5478ACC28FCFA8E4782ABB86CCD93485C0181CF441A1C7F90FB7A1E4672A", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:51.262+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:51.314+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:51.367+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:51.398+08:00"}
+{"command": ":SOUR1:HARM:ORDER 4", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:51.429+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:52.718+08:00"}
+{"command": ":SOUR1:HARM:ORDER 4", "command_sha256": "D94A8880E5759A41D909059128194AA1BFE4A4468C939C2FC55C7D7273188A58", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:52.720+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:52.773+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:52.827+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:52.858+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:52.890+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:53.062+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:53.063+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:53.115+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:53.168+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:53.200+08:00"}
+{"command": ":SOUR1:HARM:USER X011000000000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:53.231+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:54.423+08:00"}
+{"command": ":SOUR1:HARM:USER X011000000000000", "command_sha256": "7C421FC0CFDD6CCA61532F073EC90C96BB5B6CAD273DDAA6548CEB9C56B404F8", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:54.424+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:54.476+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:54.529+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:54.561+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:54.592+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:55.871+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "command_sha256": "B40316659BEE65A09C6EDBAD60F6E2D00EDACF9AFC3BB015332C142EFB01EDA5", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:55.872+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:55.925+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:55.978+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:56.011+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:56.043+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:57.308+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "command_sha256": "26E80A3FFEF70A5CF48DFCC5F80DB75B4DBEFF52E7CAD4B7D0EBE88E978484F5", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:57.312+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:57.364+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:57.418+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:57.452+08:00"}
+{"command": ":SOUR1:HARM:AMPL 4,0.02", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:57.485+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:05:58.746+08:00"}
+{"command": ":SOUR1:HARM:AMPL 4,0.02", "command_sha256": "FFCE06F566D3F09693EEEBC34DC63ACF597315DC5E51EAC9A155733AB19AB854", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:05:58.747+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:58.798+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:05:58.853+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:58.886+08:00"}
+{"command": ":SOUR1:HARM:PHAS 4,90", "event": "dg4162_write", "timestamp": "2026-07-29T09:05:58.920+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:00.191+08:00"}
+{"command": ":SOUR1:HARM:PHAS 4,90", "command_sha256": "E0F90DB5DB866A1E5CDBFA847BBAD38CC254DB679BA7F6AA455E7BF5695268DD", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:00.192+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:00.244+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:00.296+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:00.328+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,1.000000E+05,1.000000E-01,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:06:00.380+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:00.432+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "\"HARMONIC,1.000000E+05,1.000000E-01,0.000000E+00,0.000000E+00\"", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:00.432+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:00.485+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:00.517+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:00.568+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:00.621+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "HARMONIC", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:00.623+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:00.675+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:00.707+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "4.000000E+00", "timestamp": "2026-07-29T09:06:00.760+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:00.812+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "4.000000E+00", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:00.813+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:00.865+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:00.897+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:06:00.947+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:00.999+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "USER", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.001+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:01.052+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:01.085+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X011000000000000", "timestamp": "2026-07-29T09:06:01.137+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:01.190+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "X011000000000000", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.191+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:01.243+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:01.275+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "event": "dg4162_query", "response": "3.000000E-02", "timestamp": "2026-07-29T09:06:01.327+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:01.380+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E-02", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.382+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:01.436+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:01.469+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:01.522+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:01.575+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "0.000000E+00", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.576+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:01.627+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:01.660+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 4", "event": "dg4162_query", "response": "2.000000E-02", "timestamp": "2026-07-29T09:06:01.711+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:01.766+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 4", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "2.000000E-02", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.767+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:01.819+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:01.852+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 4", "event": "dg4162_query", "response": "9.000001E+01", "timestamp": "2026-07-29T09:06:01.904+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:01.957+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 4", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "9.000001E+01", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:01.959+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:02.011+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:02.043+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:02.095+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:02.148+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "OFF", "stage": "CONFIGURE_M3", "timestamp": "2026-07-29T09:06:02.150+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:02.191+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:02.222+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:02.274+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:02.327+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:06:02.345+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:06:02.388+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:02.420+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:02.472+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:02.526+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:02.579+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:02.633+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:02.687+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:02.738+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:02.791+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:02.843+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:06:03.198+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:03.231+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:03.262+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:03.313+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:03.367+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:06:16.141+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:06:16.191+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:16.252+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:16.305+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:16.357+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:16.409+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:16.461+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:16.514+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:16.566+08:00"}
+{"case": "M3", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m3_r01", "maximum": 2077, "minimum": 2036, "repetition": 1, "sequence": 7, "timestamp": "2026-07-29T09:06:16.650+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:16.681+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:16.713+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:16.765+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:16.816+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:06:16.834+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:06:16.875+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:16.907+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:16.959+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:17.010+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:17.063+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:17.115+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:17.169+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:17.220+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:17.272+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:17.326+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:06:17.683+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:17.715+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:17.747+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:17.798+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:17.852+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:06:30.620+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:06:30.667+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:30.735+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:30.788+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:30.839+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:30.892+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:30.947+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:30.999+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:31.050+08:00"}
+{"case": "M3", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m3_r02", "maximum": 2077, "minimum": 2037, "repetition": 2, "sequence": 8, "timestamp": "2026-07-29T09:06:31.151+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:31.182+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:31.214+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:31.267+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:31.320+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:06:31.338+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 365, "timestamp": "2026-07-29T09:06:31.382+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:31.413+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:31.465+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:31.517+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:31.570+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:31.622+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:31.677+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:31.730+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:31.782+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:31.834+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 472, "timestamp": "2026-07-29T09:06:32.194+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:32.226+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:32.258+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:32.310+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:32.363+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:06:45.142+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 366, "timestamp": "2026-07-29T09:06:45.197+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:45.262+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:45.315+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "1.000000E-01", "timestamp": "2026-07-29T09:06:45.367+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:45.420+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:45.472+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:45.525+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:45.578+08:00"}
+{"case": "M3", "event": "g_composite_capture_pass", "group": "MULTITONE", "label": "m3_r03", "maximum": 2077, "minimum": 2035, "repetition": 3, "sequence": 9, "timestamp": "2026-07-29T09:06:45.676+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:45.708+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:45.739+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:45.791+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:45.844+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:45.897+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:45.930+08:00"}
+{"command": ":SOUR1:APPL:HARM 100000,0.05,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:45.961+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:47.161+08:00"}
+{"command": ":SOUR1:APPL:HARM 100000,0.05,0,0", "command_sha256": "6EF2E33FB7D05ACE94454D8A4AB29365761A7EC6CE44CB31A3BF3B798516FD63", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:47.161+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:47.212+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:47.267+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:47.301+08:00"}
+{"command": ":SOUR1:HARM:ORDER 10", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:47.335+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:48.612+08:00"}
+{"command": ":SOUR1:HARM:ORDER 10", "command_sha256": "31905DCF327BC37CDEBB9D08D005BFA263538BA8AF574B59C38B66EF5E0FA98A", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:48.615+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:48.670+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:48.722+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:48.755+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:48.788+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:48.964+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:48.967+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:49.021+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:49.074+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:49.108+08:00"}
+{"command": ":SOUR1:HARM:USER X000000001000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:49.139+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:50.021+08:00"}
+{"command": ":SOUR1:HARM:USER X000000001000000", "command_sha256": "FDBCF11A0944AF49F6B01BAA435CA2F7005685271E6D7DDF91954F28297A7EE7", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:50.022+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:50.075+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:50.130+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:50.163+08:00"}
+{"command": ":SOUR1:HARM:AMPL 10,0.2", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:50.196+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:51.158+08:00"}
+{"command": ":SOUR1:HARM:AMPL 10,0.2", "command_sha256": "3D41278F09D51BF0600C537B92E587944925DD026EA771F9DE3C0681AFAA5497", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:51.160+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.212+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.264+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:51.296+08:00"}
+{"command": ":SOUR1:HARM:PHAS 10,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:51.328+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:51.501+08:00"}
+{"command": ":SOUR1:HARM:PHAS 10,0", "command_sha256": "8953A2D269865A45DB950989185A57883E910A416C84E752D1F24DC2213D5133", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:51.504+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.557+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.611+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:51.643+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,1.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:06:51.694+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:51.748+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "\"HARMONIC,1.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:51.750+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.804+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:51.836+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:51.888+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:51.941+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "HARMONIC", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:51.943+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:51.996+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.028+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "1.000000E+01", "timestamp": "2026-07-29T09:06:52.080+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:52.133+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "1.000000E+01", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:52.134+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:52.186+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.219+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:06:52.273+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:52.327+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "USER", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:52.327+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:52.381+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.413+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X000000001000000", "timestamp": "2026-07-29T09:06:52.466+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:52.520+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "X000000001000000", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:52.523+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:52.577+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.610+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 10", "event": "dg4162_query", "response": "2.000000E-01", "timestamp": "2026-07-29T09:06:52.662+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:52.715+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 10", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "2.000000E-01", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:52.717+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:52.771+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.805+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 10", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:52.858+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:52.911+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 10", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "0.000000E+00", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:52.913+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:52.966+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:52.999+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:53.051+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:06:53.105+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "OFF", "stage": "CONFIGURE_I2", "timestamp": "2026-07-29T09:06:53.107+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:53.142+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:53.174+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:53.227+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:53.281+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:06:53.303+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 366, "timestamp": "2026-07-29T09:06:53.351+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:53.383+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:53.436+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:06:53.489+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:06:53.541+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:06:53.594+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:53.647+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:06:53.699+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:53.752+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:06:53.804+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:06:54.162+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:54.195+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:06:54.227+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:06:54.281+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:06:54.337+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:07:07.110+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:07.157+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:07.216+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:07:07.268+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:07.320+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:07.372+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:07.425+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:07.477+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:07.530+08:00"}
+{"case": "I2", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i2_r01", "maximum": 2110, "minimum": 2003, "repetition": 1, "sequence": 10, "timestamp": "2026-07-29T09:07:07.611+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:07.643+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:07.674+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:07.726+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:07.779+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:07:07.797+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:07.837+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:07.869+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:07.920+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:07.973+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:07:08.024+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:08.077+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:08.129+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:08.182+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:08.235+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:08.288+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:07:08.650+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:08.681+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:08.713+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:08.765+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:08.818+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:07:21.589+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:21.635+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:21.706+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:07:21.759+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:21.812+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:21.865+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:21.917+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:21.969+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:22.022+08:00"}
+{"case": "I2", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i2_r02", "maximum": 2111, "minimum": 2004, "repetition": 2, "sequence": 11, "timestamp": "2026-07-29T09:07:22.108+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:22.140+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:22.172+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:22.224+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:22.276+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:07:22.296+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:22.340+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:22.371+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:22.423+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:22.475+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:07:22.528+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:22.581+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:22.634+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:22.686+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:22.738+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:22.790+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:07:23.143+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:23.174+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:23.206+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:23.259+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:23.311+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:07:36.081+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:36.134+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:36.196+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+05", "timestamp": "2026-07-29T09:07:36.248+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:36.301+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:36.354+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:36.407+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:36.459+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:36.512+08:00"}
+{"case": "I2", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i2_r03", "maximum": 2110, "minimum": 2004, "repetition": 3, "sequence": 12, "timestamp": "2026-07-29T09:07:36.603+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:36.635+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:36.666+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:36.718+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:36.771+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:36.823+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:36.855+08:00"}
+{"command": ":SOUR1:APPL:HARM 500000,0.05,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:36.886+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:37.777+08:00"}
+{"command": ":SOUR1:APPL:HARM 500000,0.05,0,0", "command_sha256": "67512A583E94476C92942A6263D5A8991C105C9D78551BC5DAF2A63FB6850C2F", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:37.779+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:37.831+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:37.883+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:37.917+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:37.949+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:38.594+08:00"}
+{"command": ":SOUR1:HARM:ORDER 3", "command_sha256": "45ED123E30B43F406C2F44B8DEF1E6A3EF3AE36DC286CA2D61009C66EA3DA872", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:38.596+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:38.650+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:38.701+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:38.734+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:38.766+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:38.940+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:38.941+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:38.994+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:39.047+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:39.079+08:00"}
+{"command": ":SOUR1:HARM:USER X010000000000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:39.112+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:39.983+08:00"}
+{"command": ":SOUR1:HARM:USER X010000000000000", "command_sha256": "42D0A6FE3FD9A528DE618C2B72676EBE66446336A31CC36FD3624C39B68104EA", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:39.984+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:40.037+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:40.088+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:40.121+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.2", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:40.154+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:41.106+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.2", "command_sha256": "1E1CD80B9F579E274B816F2A802A914E31454CE317CBADA804305FCC627ACD06", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:41.107+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.158+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.211+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:41.243+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:41.274+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:41.446+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,0", "command_sha256": "26E80A3FFEF70A5CF48DFCC5F80DB75B4DBEFF52E7CAD4B7D0EBE88E978484F5", "error": "0,\"No error\"", "event": "dg4162_checked_write", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:41.447+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.499+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.552+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:41.584+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,5.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:07:41.636+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:41.688+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "\"HARMONIC,5.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:41.688+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.741+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:41.773+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:41.824+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:41.876+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "HARMONIC", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:41.877+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:41.929+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:41.961+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "3.000000E+00", "timestamp": "2026-07-29T09:07:42.012+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:42.065+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "3.000000E+00", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:42.066+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.118+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:42.150+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:07:42.203+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:42.255+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "USER", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:42.256+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.308+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:42.340+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X010000000000000", "timestamp": "2026-07-29T09:07:42.392+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:42.446+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "X010000000000000", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:42.448+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.502+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:42.535+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "event": "dg4162_query", "response": "2.000000E-01", "timestamp": "2026-07-29T09:07:42.587+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:42.642+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "2.000000E-01", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:42.642+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.693+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:42.726+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:42.777+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:42.830+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "0.000000E+00", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:42.833+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.885+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:42.918+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:42.970+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:07:43.023+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_checked_query", "response": "OFF", "stage": "CONFIGURE_I3", "timestamp": "2026-07-29T09:07:43.025+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:43.060+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:43.092+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:43.144+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:43.196+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:07:43.216+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-29T09:07:43.269+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:43.302+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:43.355+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:43.409+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:07:43.463+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:43.517+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:43.569+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:43.621+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:43.673+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:43.726+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 473, "timestamp": "2026-07-29T09:07:44.082+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:44.115+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:44.146+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:44.198+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:44.251+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:07:57.025+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:07:57.071+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:57.131+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:07:57.183+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:57.235+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:57.289+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:57.340+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:57.395+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:57.449+08:00"}
+{"case": "I3", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i3_r01", "maximum": 2106, "minimum": 2008, "repetition": 1, "sequence": 13, "timestamp": "2026-07-29T09:07:57.543+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:57.574+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:57.607+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:57.659+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:57.711+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:07:57.731+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:07:57.777+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:57.811+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:57.863+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:07:57.917+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:07:57.970+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:07:58.023+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:58.075+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:07:58.128+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:58.180+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:07:58.234+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 473, "timestamp": "2026-07-29T09:07:58.588+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:58.619+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:07:58.651+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:07:58.704+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:07:58.758+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:08:11.532+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:11.582+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:08:11.652+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:08:11.704+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:08:11.756+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:11.808+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:11.861+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:11.913+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:11.965+08:00"}
+{"case": "I3", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i3_r02", "maximum": 2106, "minimum": 2008, "repetition": 2, "sequence": 14, "timestamp": "2026-07-29T09:08:12.062+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:12.094+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:12.125+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:12.178+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:12.230+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:08:12.250+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:12.294+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:12.325+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:12.377+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:08:12.430+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:08:12.483+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:08:12.536+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:12.589+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:12.642+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:12.695+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:12.748+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 473, "timestamp": "2026-07-29T09:08:13.107+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:13.139+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:13.171+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:13.223+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:13.276+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:08:26.051+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:26.102+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:08:26.171+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "5.000000E+05", "timestamp": "2026-07-29T09:08:26.223+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E-02", "timestamp": "2026-07-29T09:08:26.276+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:26.328+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:26.380+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:26.434+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:26.487+08:00"}
+{"case": "I3", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i3_r03", "maximum": 2106, "minimum": 2008, "repetition": 3, "sequence": 15, "timestamp": "2026-07-29T09:08:26.580+08:00"}
+{"event": "stage", "output": "OFF_DURING_QUALIFICATION", "stage": "G_ARB_I1_QUALIFICATION_AND_CAPTURE", "timestamp": "2026-07-29T09:08:26.584+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:26.615+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:26.647+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:26.699+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:26.751+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:26.824+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:26.856+08:00"}
+{"command": ":TRACe:DATA VOLATILE,0.000000000,-0.246591362,-0.468983144,-0.645344591,-0.758350716,-0.796878198,-0.757094205,-0.642831581,-0.465213661,-0.241565442,0.006282307,0.254129994,0.477778027,0.655395637,0.769657827,0.809441262,0.770913098,0.657906166,0.481543790,0.259150954,0.012558414,-0.234034250,-0.456427458,-0.632790454,-0.745798253,-0.784327533,-0.744545461,-0.630284882,-0.452669131,-0.229023206,0.018822127,0.266667274,0.490312643,0.667927465,0.782186743,0.821967143,0.783435820,0.670425606,0.494059824,0.271663458,0.025067265,-0.221529175,-0.443926283,-0.620293302,-0.733305248,-0.771838798,-0.732061119,-0.617805057,-0.440193945,-0.216552782,0.031287665,0.279127803,0.502768040,0.680377607,0.794631508,0.834406408,0.795869462,0.682853502,0.506481851,0.284079494,0.037477188,-0.209125489,-0.431528956,-0.607902456,-0.720921005,-0.759461279,-0.719690449,-0.605441356,-0.427837336,-0.204203387,0.043629725,0.291462405,0.515095063,0.692696930,0.806943008,0.846709964,0.808164953,0.695140806,0.518760848,0.296350062,0.049739205,-0.196872143,-0.419284402,-0.595666815,-0.708694398,-0.747243827,-0.707482271,-0.593242574,-0.415648070,-0.192023757,0.055799598,0.303622402,0.527245063,0.704836813,0.819072656,0.858829255,0.820273768,0.707239027,0.530848354,0.308426734,0.061804924,-0.184817496,-0.407240946,-0.583634669,-0.696673680,-0.735234657,-0.695484767,-0.581256854,-0.403674253,-0.180061960,0.067749256,0.315559803,0.539170090,0.716749348,0.830972580,0.870716452,0.832148121,0.719100417,0.542696665,0.320261850,0.073626727,-0.173009122,-0.395446118,-0.571853503,-0.684906293,-0.723481164,-0.683745285,-0.569531499,-0.391963140,-0.168365205,0.079431538,0.327227497,0.550823080,0.728387519,0.842595818,0.882324642,0.843741147,0.730678167,0.554259023,0.331808702,0.085157959,-0.161493623,-0.383946466,-0.560369812,-0.673438676,-0.712029734,-0.672310155,-0.558112782,-0.380560948,-0.156979652,0.090800340,0.338579436,0.562158044,0.739705397,0.853896497,0.893608011,0.855007095,0.741926582,0.565489795,0.343021720,0.096353112,-0.150316446,-0.372787375,-0.549228917,-0.662316086,-0.700925561,-0.661224507,-0.547045768,-0.369512679,-0.145950235,0.101810795,0.349570821,0.573130250,0.750658315,0.864830020,0.904522031,0.865901504,0.752801272,0.576344659,0.353856651,0.107168003,-0.139521702,-0.362012884,-0.538474785,-0.651582421,-0.690212466,-0.650532090,-0.536374134,-0.358861933,-0.135320483,0.112419449,0.360158272,0.583696393,0.761203047,0.875353236,0.915023627,0.876381377,0.763259319,0.586780776,0.364270734,0.117559951,-0.129151992,-0.351665515,-0.528149859,-0.641280039,-0.679932731,-0.640275103,-0.526139996,-0.348650745,-0.125132345,0.122584435,0.370300006,0.593814776,0.771297978,0.885424616,0.925071356,0.886405356,0.773259449,0.596756958,0.374222871,0.127487944,-0.119248242,-0.341786104,-0.518294886,-0.631449601,-0.670126925,-0.630494024,-0.516383743,-0.338919413,-0.115426031,0.132265637,0.379955999,0.603445464,0.780903267,0.895004411,0.934625563,0.895933880,0.782762196,0.606233835,0.383673784,0.136912799,-0.109849537,-0.332413642,-0.508948759,-0.622129902,-0.660833746,-0.621227457,-0.507143878,-0.329706343,-0.106239846,0.141424846,0.389088142,0.612550451,0.789981008,0.904054816,0.943648543,0.904929346,0.791730059,0.615174006,0.392586175,0.145797323,-0.100992968,-0.323585117,-0.500148364,-0.613357723,-0.652089870,-0.612511971,-0.498456868,-0.321047894,-0.097610044,0.150025916,0.397660395,0.621093803,0.798495373,0.912540112,0.952104685,0.913356251,0.800127644,0.623542188,0.400924871,0.154106451,-0.092713490,-0.315335370,-0.491928431,-0.605167684,-0.643929807,-0.604381963,-0.490356996,-0.312978238,-0.089570683,0.158034902,0.405638927,0.629041802,0.806412762,0.920426811,0.959960617,0.921181339,0.807921810,0.631305355,0.408656963,0.161807391,-0.085043778,-0.307696961,-0.484321400,-0.597592108,-0.636385758,-0.596869518,-0.482876228,-0.305529221,-0.082153491,0.165420196,0.412992251,0.636363083,0.813701927,0.927683789,0.967185336,0.928373727,0.815081797,0.638432871,0.415751936,0.168869752,-0.078014099,-0.300700034,-0.477357294,-0.590660890,-0.629487499,-0.590004284,-0.476044088,-0.298730241,-0.075387739,0.172152653,0.419691346,0.643028751,0.820334102,0.934282405,0.973750329,0.934905031,0.821579348,0.644896605,0.422181789,0.175265660,-0.071652198,-0.294372203,-0.471063595,-0.584401387,-0.623262252,-0.583813355,-0.469887538,-0.292608132,-0.069300130,0.178205702,0.425709775,0.649012500,0.826283112,0.940196618,0.979629686,0.940749475,0.827388820,0.650671048,0.427921147,0.180969876,-0.065983181,-0.288738441,-0.465465144,-0.578838301,-0.617734586,-0.578321165,-0.464430877,-0.287187053,-0.063914688,0.183555454,0.431023785,0.654290715,0.831525480,0.945403087,0.984800205,0.945883993,0.832487286,0.655733412,0.432947358,0.185959885,-0.061029423,-0.283820982,-0.460584033,-0.573993587,-0.612926317,-0.573549387,-0.459695638,-0.282488400,-0.059252667,0.188180797,0.435612404,0.658842565,0.836040516,0.949881265,0.989241480,0.950288321,0.836854624,0.660063717,0.437240588,0.190215997,-0.056810472,-0.279639233,-0.456439527,-0.569886365,-0.608856420,-0.569516855,-0.455700510,-0.278530716,-0.055332466,0.192063476,0.439457523,0.662650086,0.839810402,0.953613478,0.992935983,0.953945078,0.840473599,0.663644874,0.440783891,0.193721412,-0.053342979,-0.276209698,-0.453047983,-0.566532845,-0.605540957,-0.566239482,-0.452461260,-0.275329621,-0.052169557,0.195188168,0.442543967,0.665698252,0.842820259,0.956584996,0.995869134,0.956839832,0.843329928,0.666462749,0.443563285,0.196462298,-0.050640629,-0.273545910,-0.450422784,-0.563946261,-0.602993013,-0.563730203,-0.449990671,-0.272897746,-0.049776421,0.197542542,0.444859556,0.667975032,0.845058209,0.958784093,0.998029356,0.958961159,0.845412338,0.668506222,0.445567801,0.198427836,-0.048714087,-0.271658384,-0.448574292,-0.562136821,-0.601222643,-0.561998921,-0.448298494,-0.271244691,-0.048162503,0.199117306,0.446395150,0.669471442,0.846515419,0.960202090,0.999408126,0.960300687,0.846712612,0.669767229,0.446789528,0.199610271,-0.047570956,-0.270554567,-0.447509801,-0.561111666,-0.600236835,-0.561052469,-0.447391407,-0.270376978,-0.047334174,0.199906244,0.447144690,0.670181575,0.847186139,0.960833391,1.000000000,0.960853129,0.847225617,0.670240791,0.447223643,0.200004935,-0.047215747,-0.270238817,-0.447233513,-0.560874843,-0.600039479,-0.560894582,-0.447272990,-0.270298033,-0.047294701,0.199906244,0.447105217,0.670102630,0.847067722,0.960675503,0.999802644,0.960616306,0.846949329,0.669925041,0.446868434,0.199610271,-0.047649863,-0.270712380,-0.447746518,-0.561427285,-0.600631353,-0.561525882,-0.447943711,-0.271008167,-0.048044241,0.199117306,0.446276887,0.669234918,0.846160636,0.959729051,0.998816835,0.959591152,0.845884838,0.668821225,0.445725303,0.198427836,-0.048871589,-0.271973386,-0.449046791,-0.562766813,-0.602010122,-0.562943879,-0.449400921,-0.272504577,-0.049579835,0.197542542,0.444662970,0.667581862,0.844468459,0.957997769,0.997046466,0.957781712,0.844036346,0.666933698,0.443798761,0.196462298,-0.050876105,-0.274016859,-0.451129202,-0.564888140,-0.604170345,-0.565142976,-0.451638871,-0.274781357,-0.051895424,0.195188168,0.442269834,0.665149988,0.841997870,0.955488490,0.994498522,0.955195128,0.841411147,0.664269911,0.441096411,0.193721412,-0.053655499,-0.276834735,-0.453985531,-0.567782894,-0.607103496,-0.568114495,-0.454648728,-0.277829523,-0.054981868,0.192063476,0.439106924,0.661948892,0.838758620,0.952211118,0.991183059,0.951841607,0.838019602,0.660840375,0.437628919,0.190215997,-0.057198803,-0.280415892,-0.457604505,-0.571439651,-0.610797999,-0.571846707,-0.458418613,-0.281637044,-0.058826987,0.188180797,0.435186723,0.657991208,0.834763492,0.948178585,0.987113162,0.947734385,0.833875097,0.656658626,0.433409968,0.185959885,-0.061492032,-0.284746197,-0.461971844,-0.575843980,-0.615239274,-0.576324885,-0.462933650,-0.286188894,-0.063415606,0.183555454,0.430524702,0.653292555,0.830028253,0.943406808,0.982304892,0.942889672,0.828993986,0.651741167,0.428456209,0.180969876,-0.066518244,-0.289808561,-0.467070310,-0.580978497,-0.620409793,-0.581531354,-0.468176017,-0.291467109,-0.068729616,0.178205702,0.425139260,0.647871477,0.824571592,0.937914617,0.976777227,0.937326585,0.823395535,0.646107406,0.422787193,0.175265660,-0.072257601,-0.295583004,-0.472879782,-0.586822941,-0.626289150,-0.587445567,-0.474125028,-0.297450858,-0.074748044,0.172152653,0.419051651,0.641749367,0.818415042,0.931723688,0.970551980,0.931067082,0.817101836,0.639779575,0.416425291,0.168869752,-0.078687455,-0.302046738,-0.479377333,-0.593354245,-0.632854142,-0.594044183,-0.480757203,-0.304116526,-0.081447140,0.165420196,0.412285900,0.634950388,0.811582902,0.924858454,0.963653720,0.924135865,0.810137730,0.632782648,0.409395613,0.161807391,-0.085782427,-0.309174253,-0.486537320,-0.600546634,-0.640078861,-0.601301161,-0.488046368,-0.311437806,-0.088800464,0.158034902,0.404868707,0.627501371,0.804102134,0.917346009,0.956109672,0.916560288,0.802530699,0.625144238,0.401725900,0.154106451,-0.093514519,-0.316937420,-0.494331486,-0.608371721,-0.647934794,-0.609187861,-0.495963757,-0.319385806,-0.096778996,0.150025916,0.396829346,0.619431714,0.796002262,0.909216001,0.947949608,0.908370249,0.794310766,0.616894492,0.393446422,0.145797323,-0.101853215,-0.325305602,-0.502729071,-0.616798627,-0.656390936,-0.617673157,-0.504478122,-0.327929158,-0.105351249,0.141424846,0.388199545,0.610773266,0.787315251,0.900500515,0.939205733,0.899598070,0.785510371,0.608065967,0.384589854,0.136912799,-0.110765607,-0.334245773,-0.511696933,-0.625794092,-0.665413915,-0.626723561,-0.513555863,-0.337034144,-0.114483392,0.132265637,0.379013360,0.601560196,0.778075387,0.891233948,0.929912554,0.890278372,0.776164244,0.598693504,0.375191149,0.127487944,-0.120216520,-0.343722650,-0.521199681,-0.635322616,-0.674968123,-0.636303357,-0.523161152,-0.346664833,-0.124139384,0.122584435,0.369307045,0.591828864,0.768319134,0.881452870,0.920106747,0.880447933,0.766309271,0.588814094,0.365287398,0.117559951,-0.130168656,-0.353698833,-0.531199811,-0.645346595,-0.685015851,-0.646374736,-0.533256083,-0.356783215,-0.134281119,0.112419449,0.359118908,0.581617676,0.758084996,0.871195883,0.909827012,0.870145552,0.755984345,0.578466725,0.354917689,0.107168003,-0.140582740,-0.364134949,-0.541657858,-0.655826469,-0.695517448,-0.656897952,-0.543800815,-0.367349359,-0.144868570,0.101810795,0.348489155,0.570966930,0.747413362,0.860503466,0.899113918,0.859411886,0.745230213,0.567692234,0.344122944,0.096353112,-0.151417671,-0.374989813,-0.552532548,-0.666720877,-0.706431467,-0.667831475,-0.554753733,-0.378321564,-0.155859954,0.090800340,0.337459739,0.559918660,0.736346348,0.849417817,0.888009744,0.848289297,0.734089318,0.556533143,0.332945767,0.085157959,-0.162630689,-0.386220586,-0.563780963,-0.677986825,-0.717714837,-0.679132155,-0.566071611,-0.389656529,-0.167211894,0.079431538,0.326074186,0.548516469,0.724927631,0.837982687,0.876558314,0.836821679,0.722605627,0.545033491,0.321430268,0.073626727,-0.174177541,-0.397782943,-0.575358712,-0.689579852,-0.729323026,-0.690755392,-0.577709782,-0.401309519,-0.178879588,0.067749256,0.314377430,0.536805356,0.713202276,0.826243205,0.864804821,0.825054292,0.710824461,0.533238663,0.309621894,0.061804924,-0.186012657,-0.409631255,-0.587220103,-0.701454204,-0.741210223,-0.702655317,-0.589622316,-0.413234545,-0.190816988,0.055799598,0.302415634,0.524831538,0.701216556,0.814245701,0.852795651,0.813033575,0.698792315,0.521195207,0.297567247,0.049739205,-0.198089329,-0.421718761,-0.599318324,-0.713563020,-0.753329515,-0.714784964,-0.601762200,-0.425384545,-0.202976985,0.043629725,0.290236004,0.512642272,0.689017774,0.802037524,0.840578199,0.800806968,0.686556674,0.508950653,0.285313901,0.037477188,-0.210359896,-0.433997757,-0.611605628,-0.725858511,-0.765633071,-0.727096464,-0.614081522,-0.437711569,-0.215311588,0.031287665,0.277886609,0.500285663,0.676654073,0.789666853,0.828200681,0.788422724,0.674165827,0.496553325,0.272910215,0.025067265,-0.222775932,-0.446419785,-0.624033524,-0.738292152,-0.778072336,-0.739541229,-0.626531665,-0.450166966,-0.227772117,0.018822127,0.265416185,0.487810477,0.664174247,0.777182511,0.815711946,0.775929719,0.661668676,0.484052150,0.260405140,0.012558414,-0.235288437,-0.458935818,-0.636552964,-0.750814875,-0.790598217,-0.752070146,-0.639063493,-0.462701582,-0.240309396,0.006282307,0.252873948,0.475265947,0.651627549,0.764633767,0.803161280,0.763377256,0.649114539,0.471496464,0.247848028,-0.000000000,-0.247848028,-0.471496464,-0.649114539,-0.763377256,-0.803161280,-0.764633767,-0.651627549,-0.475265947,-0.252873948,-0.006282307,0.240309396,0.462701582,0.639063493,0.752070146,0.790598217,0.750814875,0.636552964,0.458935818,0.235288437,-0.012558414,-0.260405140,-0.484052150,-0.661668676,-0.775929719,-0.815711946,-0.777182511,-0.664174247,-0.487810477,-0.265416185,-0.018822127,0.227772117,0.450166966,0.626531665,0.739541229,0.778072336,0.738292152,0.624033524,0.446419785,0.222775932,-0.025067265,-0.272910215,-0.496553325,-0.674165827,-0.788422724,-0.828200681,-0.789666853,-0.676654073,-0.500285663,-0.277886609,-0.031287665,0.215311588,0.437711569,0.614081522,0.727096464,0.765633071,0.725858511,0.611605628,0.433997757,0.210359896,-0.037477188,-0.285313901,-0.508950653,-0.686556674,-0.800806968,-0.840578199,-0.802037524,-0.689017774,-0.512642272,-0.290236004,-0.043629725,0.202976985,0.425384545,0.601762200,0.714784964,0.753329515,0.713563020,0.599318324,0.421718761,0.198089329,-0.049739205,-0.297567247,-0.521195207,-0.698792315,-0.813033575,-0.852795651,-0.814245701,-0.701216556,-0.524831538,-0.302415634,-0.055799598,0.190816988,0.413234545,0.589622316,0.702655317,0.741210223,0.701454204,0.587220103,0.409631255,0.186012657,-0.061804924,-0.309621894,-0.533238663,-0.710824461,-0.825054292,-0.864804821,-0.826243205,-0.713202276,-0.536805356,-0.314377430,-0.067749256,0.178879588,0.401309519,0.577709782,0.690755392,0.729323026,0.689579852,0.575358712,0.397782943,0.174177541,-0.073626727,-0.321430268,-0.545033491,-0.722605627,-0.836821679,-0.876558314,-0.837982687,-0.724927631,-0.548516469,-0.326074186,-0.079431538,0.167211894,0.389656529,0.566071611,0.679132155,0.717714837,0.677986825,0.563780963,0.386220586,0.162630689,-0.085157959,-0.332945767,-0.556533143,-0.734089318,-0.848289297,-0.888009744,-0.849417817,-0.736346348,-0.559918660,-0.337459739,-0.090800340,0.155859954,0.378321564,0.554753733,0.667831475,0.706431467,0.666720877,0.552532548,0.374989813,0.151417671,-0.096353112,-0.344122944,-0.567692234,-0.745230213,-0.859411886,-0.899113918,-0.860503466,-0.747413362,-0.570966930,-0.348489155,-0.101810795,0.144868570,0.367349359,0.543800815,0.656897952,0.695517448,0.655826469,0.541657858,0.364134949,0.140582740,-0.107168003,-0.354917689,-0.578466725,-0.755984345,-0.870145552,-0.909827012,-0.871195883,-0.758084996,-0.581617676,-0.359118908,-0.112419449,0.134281119,0.356783215,0.533256083,0.646374736,0.685015851,0.645346595,0.531199811,0.353698833,0.130168656,-0.117559951,-0.365287398,-0.588814094,-0.766309271,-0.880447933,-0.920106747,-0.881452870,-0.768319134,-0.591828864,-0.369307045,-0.122584435,0.124139384,0.346664833,0.523161152,0.636303357,0.674968123,0.635322616,0.521199681,0.343722650,0.120216520,-0.127487944,-0.375191149,-0.598693504,-0.776164244,-0.890278372,-0.929912554,-0.891233948,-0.778075387,-0.601560196,-0.379013360,-0.132265637,0.114483392,0.337034144,0.513555863,0.626723561,0.665413915,0.625794092,0.511696933,0.334245773,0.110765607,-0.136912799,-0.384589854,-0.608065967,-0.785510371,-0.899598070,-0.939205733,-0.900500515,-0.787315251,-0.610773266,-0.388199545,-0.141424846,0.105351249,0.327929158,0.504478122,0.617673157,0.656390936,0.616798627,0.502729071,0.325305602,0.101853215,-0.145797323,-0.393446422,-0.616894492,-0.794310766,-0.908370249,-0.947949608,-0.909216001,-0.796002262,-0.619431714,-0.396829346,-0.150025916,0.096778996,0.319385806,0.495963757,0.609187861,0.647934794,0.608371721,0.494331486,0.316937420,0.093514519,-0.154106451,-0.401725900,-0.625144238,-0.802530699,-0.916560288,-0.956109672,-0.917346009,-0.804102134,-0.627501371,-0.404868707,-0.158034902,0.088800464,0.311437806,0.488046368,0.601301161,0.640078861,0.600546634,0.486537320,0.309174253,0.085782427,-0.161807391,-0.409395613,-0.632782648,-0.810137730,-0.924135865,-0.963653720,-0.924858454,-0.811582902,-0.634950388,-0.412285900,-0.165420196,0.081447140,0.304116526,0.480757203,0.594044183,0.632854142,0.593354245,0.479377333,0.302046738,0.078687455,-0.168869752,-0.416425291,-0.639779575,-0.817101836,-0.931067082,-0.970551980,-0.931723688,-0.818415042,-0.641749367,-0.419051651,-0.172152653,0.074748044,0.297450858,0.474125028,0.587445567,0.626289150,0.586822941,0.472879782,0.295583004,0.072257601,-0.175265660,-0.422787193,-0.646107406,-0.823395535,-0.937326585,-0.976777227,-0.937914617,-0.824571592,-0.647871477,-0.425139260,-0.178205702,0.068729616,0.291467109,0.468176017,0.581531354,0.620409793,0.580978497,0.467070310,0.289808561,0.066518244,-0.180969876,-0.428456209,-0.651741167,-0.828993986,-0.942889672,-0.982304892,-0.943406808,-0.830028253,-0.653292555,-0.430524702,-0.183555454,0.063415606,0.286188894,0.462933650,0.576324885,0.615239274,0.575843980,0.461971844,0.284746197,0.061492032,-0.185959885,-0.433409968,-0.656658626,-0.833875097,-0.947734385,-0.987113162,-0.948178585,-0.834763492,-0.657991208,-0.435186723,-0.188180797,0.058826987,0.281637044,0.458418613,0.571846707,0.610797999,0.571439651,0.457604505,0.280415892,0.057198803,-0.190215997,-0.437628919,-0.660840375,-0.838019602,-0.951841607,-0.991183059,-0.952211118,-0.838758620,-0.661948892,-0.439106924,-0.192063476,0.054981868,0.277829523,0.454648728,0.568114495,0.607103496,0.567782894,0.453985531,0.276834735,0.053655499,-0.193721412,-0.441096411,-0.664269911,-0.841411147,-0.955195128,-0.994498522,-0.955488490,-0.841997870,-0.665149988,-0.442269834,-0.195188168,0.051895424,0.274781357,0.451638871,0.565142976,0.604170345,0.564888140,0.451129202,0.274016859,0.050876105,-0.196462298,-0.443798761,-0.666933698,-0.844036346,-0.957781712,-0.997046466,-0.957997769,-0.844468459,-0.667581862,-0.444662970,-0.197542542,0.049579835,0.272504577,0.449400921,0.562943879,0.602010122,0.562766813,0.449046791,0.271973386,0.048871589,-0.198427836,-0.445725303,-0.668821225,-0.845884838,-0.959591152,-0.998816835,-0.959729051,-0.846160636,-0.669234918,-0.446276887,-0.199117306,0.048044241,0.271008167,0.447943711,0.561525882,0.600631353,0.561427285,0.447746518,0.270712380,0.047649863,-0.199610271,-0.446868434,-0.669925041,-0.846949329,-0.960616306,-0.999802644,-0.960675503,-0.847067722,-0.670102630,-0.447105217,-0.199906244,0.047294701,0.270298033,0.447272990,0.560894582,0.600039479,0.560874843,0.447233513,0.270238817,0.047215747,-0.200004935,-0.447223643,-0.670240791,-0.847225617,-0.960853129,-1.000000000,-0.960833391,-0.847186139,-0.670181575,-0.447144690,-0.199906244,0.047334174,0.270376978,0.447391407,0.561052469,0.600236835,0.561111666,0.447509801,0.270554567,0.047570956,-0.199610271,-0.446789528,-0.669767229,-0.846712612,-0.960300687,-0.999408126,-0.960202090,-0.846515419,-0.669471442,-0.446395150,-0.199117306,0.048162503,0.271244691,0.448298494,0.561998921,0.601222643,0.562136821,0.448574292,0.271658384,0.048714087,-0.198427836,-0.445567801,-0.668506222,-0.845412338,-0.958961159,-0.998029356,-0.958784093,-0.845058209,-0.667975032,-0.444859556,-0.197542542,0.049776421,0.272897746,0.449990671,0.563730203,0.602993013,0.563946261,0.450422784,0.273545910,0.050640629,-0.196462298,-0.443563285,-0.666462749,-0.843329928,-0.956839832,-0.995869134,-0.956584996,-0.842820259,-0.665698252,-0.442543967,-0.195188168,0.052169557,0.275329621,0.452461260,0.566239482,0.605540957,0.566532845,0.453047983,0.276209698,0.053342979,-0.193721412,-0.440783891,-0.663644874,-0.840473599,-0.953945078,-0.992935983,-0.953613478,-0.839810402,-0.662650086,-0.439457523,-0.192063476,0.055332466,0.278530716,0.455700510,0.569516855,0.608856420,0.569886365,0.456439527,0.279639233,0.056810472,-0.190215997,-0.437240588,-0.660063717,-0.836854624,-0.950288321,-0.989241480,-0.949881265,-0.836040516,-0.658842565,-0.435612404,-0.188180797,0.059252667,0.282488400,0.459695638,0.573549387,0.612926317,0.573993587,0.460584033,0.283820982,0.061029423,-0.185959885,-0.432947358,-0.655733412,-0.832487286,-0.945883993,-0.984800205,-0.945403087,-0.831525480,-0.654290715,-0.431023785,-0.183555454,0.063914688,0.287187053,0.464430877,0.578321165,0.617734586,0.578838301,0.465465144,0.288738441,0.065983181,-0.180969876,-0.427921147,-0.650671048,-0.827388820,-0.940749475,-0.979629686,-0.940196618,-0.826283112,-0.649012500,-0.425709775,-0.178205702,0.069300130,0.292608132,0.469887538,0.583813355,0.623262252,0.584401387,0.471063595,0.294372203,0.071652198,-0.175265660,-0.422181789,-0.644896605,-0.821579348,-0.934905031,-0.973750329,-0.934282405,-0.820334102,-0.643028751,-0.419691346,-0.172152653,0.075387739,0.298730241,0.476044088,0.590004284,0.629487499,0.590660890,0.477357294,0.300700034,0.078014099,-0.168869752,-0.415751936,-0.638432871,-0.815081797,-0.928373727,-0.967185336,-0.927683789,-0.813701927,-0.636363083,-0.412992251,-0.165420196,0.082153491,0.305529221,0.482876228,0.596869518,0.636385758,0.597592108,0.484321400,0.307696961,0.085043778,-0.161807391,-0.408656963,-0.631305355,-0.807921810,-0.921181339,-0.959960617,-0.920426811,-0.806412762,-0.629041802,-0.405638927,-0.158034902,0.089570683,0.312978238,0.490356996,0.604381963,0.643929807,0.605167684,0.491928431,0.315335370,0.092713490,-0.154106451,-0.400924871,-0.623542188,-0.800127644,-0.913356251,-0.952104685,-0.912540112,-0.798495373,-0.621093803,-0.397660395,-0.150025916,0.097610044,0.321047894,0.498456868,0.612511971,0.652089870,0.613357723,0.500148364,0.323585117,0.100992968,-0.145797323,-0.392586175,-0.615174006,-0.791730059,-0.904929346,-0.943648543,-0.904054816,-0.789981008,-0.612550451,-0.389088142,-0.141424846,0.106239846,0.329706343,0.507143878,0.621227457,0.660833746,0.622129902,0.508948759,0.332413642,0.109849537,-0.136912799,-0.383673784,-0.606233835,-0.782762196,-0.895933880,-0.934625563,-0.895004411,-0.780903267,-0.603445464,-0.379955999,-0.132265637,0.115426031,0.338919413,0.516383743,0.630494024,0.670126925,0.631449601,0.518294886,0.341786104,0.119248242,-0.127487944,-0.374222871,-0.596756958,-0.773259449,-0.886405356,-0.925071356,-0.885424616,-0.771297978,-0.593814776,-0.370300006,-0.122584435,0.125132345,0.348650745,0.526139996,0.640275103,0.679932731,0.641280039,0.528149859,0.351665515,0.129151992,-0.117559951,-0.364270734,-0.586780776,-0.763259319,-0.876381377,-0.915023627,-0.875353236,-0.761203047,-0.583696393,-0.360158272,-0.112419449,0.135320483,0.358861933,0.536374134,0.650532090,0.690212466,0.651582421,0.538474785,0.362012884,0.139521702,-0.107168003,-0.353856651,-0.576344659,-0.752801272,-0.865901504,-0.904522031,-0.864830020,-0.750658315,-0.573130250,-0.349570821,-0.101810795,0.145950235,0.369512679,0.547045768,0.661224507,0.700925561,0.662316086,0.549228917,0.372787375,0.150316446,-0.096353112,-0.343021720,-0.565489795,-0.741926582,-0.855007095,-0.893608011,-0.853896497,-0.739705397,-0.562158044,-0.338579436,-0.090800340,0.156979652,0.380560948,0.558112782,0.672310155,0.712029734,0.673438676,0.560369812,0.383946466,0.161493623,-0.085157959,-0.331808702,-0.554259023,-0.730678167,-0.843741147,-0.882324642,-0.842595818,-0.728387519,-0.550823080,-0.327227497,-0.079431538,0.168365205,0.391963140,0.569531499,0.683745285,0.723481164,0.684906293,0.571853503,0.395446118,0.173009122,-0.073626727,-0.320261850,-0.542696665,-0.719100417,-0.832148121,-0.870716452,-0.830972580,-0.716749348,-0.539170090,-0.315559803,-0.067749256,0.180061960,0.403674253,0.581256854,0.695484767,0.735234657,0.696673680,0.583634669,0.407240946,0.184817496,-0.061804924,-0.308426734,-0.530848354,-0.707239027,-0.820273768,-0.858829255,-0.819072656,-0.704836813,-0.527245063,-0.303622402,-0.055799598,0.192023757,0.415648070,0.593242574,0.707482271,0.747243827,0.708694398,0.595666815,0.419284402,0.196872143,-0.049739205,-0.296350062,-0.518760848,-0.695140806,-0.808164953,-0.846709964,-0.806943008,-0.692696930,-0.515095063,-0.291462405,-0.043629725,0.204203387,0.427837336,0.605441356,0.719690449,0.759461279,0.720921005,0.607902456,0.431528956,0.209125489,-0.037477188,-0.284079494,-0.506481851,-0.682853502,-0.795869462,-0.834406408,-0.794631508,-0.680377607,-0.502768040,-0.279127803,-0.031287665,0.216552782,0.440193945,0.617805057,0.732061119,0.771838798,0.733305248,0.620293302,0.443926283,0.221529175,-0.025067265,-0.271663458,-0.494059824,-0.670425606,-0.783435820,-0.821967143,-0.782186743,-0.667927465,-0.490312643,-0.266667274,-0.018822127,0.229023206,0.452669131,0.630284882,0.744545461,0.784327533,0.745798253,0.632790454,0.456427458,0.234034250,-0.012558414,-0.259150954,-0.481543790,-0.657906166,-0.770913098,-0.809441262,-0.769657827,-0.655395637,-0.477778027,-0.254129994,-0.006282307,0.241565442,0.465213661,0.642831581,0.757094205,0.796878198,0.758350716,0.645344591,0.468983144,0.246591362", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:26.896+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:27.949+08:00"}
+{"command": ":TRACe:DATA VOLATILE,<normalized 2000 points>", "command_sha256": "195BADF23914398E2547F206F826389646B376922FCA1CAF08E5B491DFE686D3", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:27.951+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.004+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.058+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:28.090+08:00"}
+{"command": ":TRACe:DATA:POINts? VOLATILE", "event": "dg4162_query", "response": "2000", "timestamp": "2026-07-29T09:08:28.142+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:28.275+08:00"}
+{"command": ":TRACe:DATA:POINts? VOLATILE", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "2000", "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:28.278+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.331+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.384+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:28.416+08:00"}
+{"command": ":SOUR1:APPL:USER 10000,0.249993831624,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:28.450+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:28.755+08:00"}
+{"command": ":SOUR1:APPL:USER 10000,0.249993831624,0,0", "command_sha256": "55C186F99A6F41425313D28B24A8C65AA74B09B707D51BC7B93885CC5E16F2B6", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:28.756+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.809+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:28.862+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:28.897+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:08:28.951+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:29.084+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"", "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:29.087+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.140+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.195+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:29.229+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:29.283+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:29.420+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "USER", "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:29.422+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.476+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.531+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:29.564+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.618+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:08:29.753+08:00"}
+{"command": ":OUTP1?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "OFF", "stage": "ARB_I1_QUALIFICATION", "timestamp": "2026-07-29T09:08:29.754+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.807+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:29.841+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:29.874+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:29.925+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:29.978+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:08:29.999+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:30.045+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:30.077+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:30.129+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:30.184+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:08:30.237+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:08:30.291+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:30.343+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:30.395+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:30.449+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:30.502+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:08:30.861+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:30.894+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:30.927+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:30.981+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:31.034+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:08:43.809+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:43.855+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:43.916+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:08:43.969+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:08:44.022+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:44.073+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:44.126+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:44.178+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:44.230+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r01", "maximum": 2109, "minimum": 2005, "repetition": 1, "sequence": 16, "timestamp": "2026-07-29T09:08:44.320+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:44.352+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:44.383+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:44.434+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:44.486+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:08:44.504+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:44.547+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:44.580+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:44.633+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:44.685+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:08:44.738+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:08:44.791+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:44.844+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:44.896+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:44.948+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:45.001+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:08:45.358+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:45.390+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:45.422+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:45.475+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:45.528+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:08:58.306+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:58.358+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:58.420+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:08:58.472+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:08:58.524+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:58.577+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:58.630+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:58.681+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:58.734+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r02", "maximum": 2109, "minimum": 2005, "repetition": 2, "sequence": 17, "timestamp": "2026-07-29T09:08:58.821+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:58.852+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:58.884+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:58.936+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:58.988+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:08:59.007+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:08:59.053+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:59.084+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:59.135+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:08:59.189+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:08:59.243+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:08:59.298+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:59.351+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:08:59.403+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:08:59.456+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:08:59.508+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:08:59.867+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:59.898+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:08:59.930+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:08:59.981+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:00.035+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:09:12.803+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:12.852+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:12.922+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:12.974+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:13.026+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:13.079+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:13.131+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:13.185+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:13.237+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r03", "maximum": 2109, "minimum": 2005, "repetition": 3, "sequence": 18, "timestamp": "2026-07-29T09:09:13.326+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:13.358+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:13.390+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:13.442+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:13.495+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:09:13.514+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:13.556+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:13.587+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:13.639+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:13.692+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:13.746+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:13.798+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:13.852+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:13.905+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:13.956+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:14.008+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:09:14.367+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:14.400+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:14.432+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:14.483+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:14.536+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:09:27.305+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:27.353+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:27.414+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:27.466+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:27.518+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:27.571+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:27.625+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:27.677+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:27.729+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r04", "maximum": 2110, "minimum": 2005, "repetition": 4, "sequence": 19, "timestamp": "2026-07-29T09:09:27.817+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:27.849+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:27.880+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:27.931+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:27.983+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:09:28.001+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:28.044+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:28.077+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:28.130+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:28.181+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:28.233+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:28.286+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:28.338+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:28.390+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:28.443+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:28.499+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:09:28.852+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:28.884+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:28.915+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:28.968+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:29.021+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:09:41.794+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:41.839+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:41.898+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:41.951+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:42.003+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:42.056+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:42.108+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:42.160+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:42.213+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r05", "maximum": 2109, "minimum": 2005, "repetition": 5, "sequence": 20, "timestamp": "2026-07-29T09:09:42.303+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:42.335+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:42.367+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:42.418+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:42.471+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:09:42.488+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:42.530+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:42.561+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:42.613+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:42.666+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:42.718+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:42.771+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:42.824+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:42.875+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:42.930+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:42.985+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:09:43.342+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:43.374+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:43.406+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:43.459+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:43.511+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:09:56.291+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:56.343+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:56.403+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:56.454+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:56.507+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:56.558+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:56.611+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:56.663+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:56.717+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r06", "maximum": 2110, "minimum": 2004, "repetition": 6, "sequence": 21, "timestamp": "2026-07-29T09:09:56.807+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:56.839+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:56.871+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:56.922+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:56.974+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:09:56.992+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:09:57.035+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:57.067+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:57.119+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:09:57.172+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:09:57.225+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:09:57.276+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:57.329+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:09:57.382+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:57.435+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:09:57.488+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:09:57.842+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:57.874+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:09:57.906+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:09:57.957+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:09:58.011+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:10:10.787+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:10.837+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:10.896+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:10.948+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:11.002+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:11.055+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:11.107+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:11.160+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:11.213+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r07", "maximum": 2109, "minimum": 2005, "repetition": 7, "sequence": 22, "timestamp": "2026-07-29T09:10:11.312+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:11.343+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:11.374+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:11.426+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:11.478+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:10:11.498+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:11.549+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:11.582+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:11.633+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:11.687+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:11.740+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:11.792+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:11.845+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:11.897+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:11.951+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:12.003+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:10:12.361+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:12.394+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:12.425+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:12.478+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:12.531+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:10:25.302+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:25.356+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:25.423+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:25.475+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:25.528+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:25.581+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:25.635+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:25.688+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:25.741+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r08", "maximum": 2109, "minimum": 2005, "repetition": 8, "sequence": 23, "timestamp": "2026-07-29T09:10:25.829+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:25.860+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:25.893+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:25.945+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:25.999+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:10:26.018+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:26.064+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:26.097+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:26.148+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:26.201+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:26.254+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:26.306+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:26.358+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:26.412+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:26.464+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:26.517+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:10:26.874+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:26.905+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:26.937+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:26.990+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:27.041+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:10:39.811+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:39.860+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:39.930+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:39.983+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:40.034+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:40.088+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:40.140+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:40.193+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:40.245+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r09", "maximum": 2108, "minimum": 2004, "repetition": 9, "sequence": 24, "timestamp": "2026-07-29T09:10:40.319+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:40.351+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:40.382+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:40.434+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:40.486+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:10:40.505+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:40.545+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:40.577+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:40.629+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:40.681+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:40.734+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:40.787+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:40.840+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:40.892+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:40.944+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:40.998+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:10:41.362+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:41.393+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:41.424+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:41.476+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:41.529+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:10:54.303+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:54.359+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:54.422+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:54.476+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:54.528+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:54.580+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:54.632+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:54.684+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:54.738+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r10", "maximum": 2110, "minimum": 2004, "repetition": 10, "sequence": 25, "timestamp": "2026-07-29T09:10:54.835+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:54.867+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:54.898+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:54.950+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:55.003+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:10:55.021+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:10:55.061+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:55.093+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:55.145+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:10:55.197+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:10:55.250+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:10:55.304+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:55.355+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:10:55.408+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:55.461+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:10:55.514+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:10:55.867+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:55.899+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:10:55.930+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:10:55.984+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:10:56.036+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:11:08.810+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:11:08.858+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:11:08.917+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:11:08.970+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:11:09.022+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:09.074+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:11:09.127+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:09.179+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:09.233+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r11", "maximum": 2109, "minimum": 2005, "repetition": 11, "sequence": 26, "timestamp": "2026-07-29T09:11:09.316+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:09.347+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:09.379+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:09.431+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:09.484+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:11:09.502+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:11:09.543+08:00"}
+{"command": ":OUTP1 ON", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:09.575+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:11:09.629+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:11:09.681+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:11:09.734+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:11:09.786+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:09.839+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:11:09.891+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:09.946+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "ON", "timestamp": "2026-07-29T09:11:10.000+08:00"}
+{"command": "RAW_CAPTURE 8192", "event": "uart_command", "response_length": 474, "timestamp": "2026-07-29T09:11:10.362+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:10.394+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:10.425+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:10.478+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:10.531+08:00"}
+{"command": "DUMP 8192", "event": "uart_command", "response_length": 146420, "timestamp": "2026-07-29T09:11:23.305+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:11:23.354+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:11:23.422+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+04", "timestamp": "2026-07-29T09:11:23.474+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "2.499938E-01", "timestamp": "2026-07-29T09:11:23.527+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:23.579+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-29T09:11:23.632+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:23.683+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:23.735+08:00"}
+{"case": "I1", "event": "g_composite_capture_pass", "group": "INTERFERENCE", "label": "i1_r12", "maximum": 2109, "minimum": 2004, "repetition": 12, "sequence": 27, "timestamp": "2026-07-29T09:11:23.832+08:00"}
+{"event": "stage", "stage": "G_OFFLINE_ANALYSIS", "timestamp": "2026-07-29T09:11:23.840+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:23.933+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:23.965+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:24.017+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:24.069+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:11:24.086+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:11:24.133+08:00"}
+{"captures": 27, "completed": "2026-07-29T09:11:24.184+08:00", "event": "stage", "result": "G_PROBLEM_MULTITONE_AND_INTERFERENCE_VALIDATION_COMPLETE", "stage": "G_EVIDENCE_COMPLETE", "timestamp": "2026-07-29T09:11:24.189+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:24.222+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:11:24.255+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:24.307+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:24.360+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:11:24.412+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:11:24.466+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:11:24.542+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 368, "timestamp": "2026-07-29T09:11:24.585+08:00"}

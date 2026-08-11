@@ -1,0 +1,18 @@
+
+#     puts "M3_OOC_TOP_PASS top=$top cells=[llength [get_cells -hier]]"
+M3_OOC_TOP_PASS top=an9767_ctrl_cdc cells=657
+M3_OOC_TOP_PASS top=an9767_test_source cells=1084
+M3_OOC_TOP_PASS top=an9767_dac1_interface cells=73
+M3_OOC_TOP_PASS top=adc_input_capture cells=624
+M3_OOC_TOP_PASS top=adc_async_fifo cells=784
+M3_OOC_TOP_PASS top=sample_format cells=5
+M3_OOC_TOP_PASS top=adc_debug_packetizer cells=173
+M3_OOC_TOP_PASS top=m3_dma_source_mux cells=51
+M3_OOC_TOP_PASS top=m3_ctrl_regs cells=2183
+M3_OOC_TOP_PASS top=m3_top cells=8839
+# puts "M3_OOC_SYNTH_PASS"
+M3_OOC_SYNTH_PASS
+M3_OOC_SYNTH_PASS
+EVIDENCE=D:\tmp\m4f_744af6a8\source\work\03_m3_an9238_acquisition\reports\evidence\M3_m4_final_20260728_105201_utc_c754477_744af6a8_m3_OOC_PASS.txt
+
+

@@ -1,0 +1,73 @@
+{
+  "dg4162": {
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "output_off": true,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "settings": {
+      "amplitude_vpp": 5.0,
+      "frequency_hz": 1000.0,
+      "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+      "load": "INFINITY",
+      "offset_v": 0.0,
+      "output": "OFF",
+      "phase_deg": 0.0,
+      "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+      "scpi_errors": [
+        "",
+        "-410,\"Query INTERRUPTED\"",
+        "0,\"No error\""
+      ],
+      "timestamp": "2026-07-28T22:35:53.657+08:00",
+      "waveform": "SIN"
+    }
+  },
+  "ds1102e": {
+    "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+    "matplotlib_fallback": "PASS",
+    "numeric_measurements": {
+      "frequency_hz": NaN,
+      "maximum_v": 0.0064,
+      "mean_v": 0.00255,
+      "minimum_v": -0.0008,
+      "period_s": NaN,
+      "vpp_v": 0.0072
+    },
+    "raw_waveform": {
+      "csv_sha256": "0D8580E2AFC1571BB0F1772FC95F0916DF954079D42E3203AD521F08E84CA79C",
+      "frequency_from_screen_waveform_hz": 7142.857142857124,
+      "plot_sha256": "73459A6116FA5E2211396C5F48B9CEE7D827C7BCEF5F364A4C3E35D941A9C4E6",
+      "points": 600,
+      "raw_code_maximum": 126,
+      "raw_code_minimum": 118,
+      "raw_response_sha256": "23D4AFAE7FDC35C72B5C511FBB6B70C623A06A84775706F92437E376B6C9F22F",
+      "time_scale_s_per_div": 0.001,
+      "vertical_scale_v_per_div": 0.02,
+      "voltage_axis_calibration": "scope_measurement_affine_projection"
+    },
+    "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "settings": {
+      "acquisition_type": "NORMAL",
+      "average_count": "16",
+      "ch1_bandwidth_limit": "OFF",
+      "ch1_coupling": "DC",
+      "ch1_display": "1",
+      "ch1_offset_v": "0.000e+00",
+      "ch1_probe": "1.000e+00",
+      "ch1_scale_v_per_div": "2.000e-02",
+      "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+      "memory_depth": "16384",
+      "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+      "sample_rate_hz": "250000.000000",
+      "scpi_errors": [
+        "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+      ],
+      "time_scale_s_per_div": "1.000e-03",
+      "timestamp": "2026-07-28T22:35:53.657+08:00",
+      "trigger_mode": "EDGE",
+      "trigger_source": "CH1",
+      "trigger_sweep": "AUTO",
+      "waveform_points_mode": "NORMAL"
+    }
+  },
+  "run_id": "m3_lab_20260728_223800_616c74f"
+}

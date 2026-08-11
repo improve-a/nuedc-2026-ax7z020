@@ -1,0 +1,15 @@
+{
+  "all_error_queues_zero": true,
+  "mode": "REUSED_WITHOUT_RESENDING",
+  "output_during_qualification": "OFF",
+  "records": 6,
+  "responses": {
+    ":OUTP1?": "OFF",
+    ":SOUR1:APPL?": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"",
+    ":SOUR1:FUNC?": "USER",
+    ":TRACe:DATA:POINts? VOLATILE": "2000"
+  },
+  "source_execution_log": "C:\\tmp\\AX7Z020_m3_lab_instrument_validation\\work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\execution.jsonl",
+  "source_execution_log_sha256": "745EA9E313681748F8CF34A523AAE647CF45B128C5E2A1C1C9247DC74BC48A99",
+  "status": "DG4162_ARB_SCPI_QUALIFICATION_PASS"
+}

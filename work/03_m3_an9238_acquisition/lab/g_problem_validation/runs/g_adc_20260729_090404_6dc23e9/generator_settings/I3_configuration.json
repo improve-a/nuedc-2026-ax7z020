@@ -1,0 +1,39 @@
+{
+  "base_frequency_hz": 500000.0,
+  "case": "I3",
+  "commands": [
+    ":SOUR1:APPL:HARM 500000,0.05,0,0",
+    ":SOUR1:HARM:ORDER 3",
+    ":SOUR1:HARM:TYPE USER",
+    ":SOUR1:HARM:USER X010000000000000",
+    ":SOUR1:HARM:AMPL 3,0.2",
+    ":SOUR1:HARM:PHAS 3,0"
+  ],
+  "components": [
+    {
+      "frequency_hz": 500000.0,
+      "order": 1,
+      "phase_deg": 0.0,
+      "role": "desired",
+      "vpp_mv": 50.0
+    },
+    {
+      "frequency_hz": 1500000.0,
+      "order": 3,
+      "phase_deg": 0.0,
+      "role": "interference",
+      "vpp_mv": 200.0
+    }
+  ],
+  "mode": "DG4162_INTERNAL_HARMONIC",
+  "output_after_configuration": "OFF",
+  "queries": {
+    ":SOUR1:APPL?": "\"HARMONIC,5.000000E+05,5.000000E-02,0.000000E+00,0.000000E+00\"",
+    ":SOUR1:FUNC?": "HARMONIC",
+    ":SOUR1:HARM:AMPL? 3": "2.000000E-01",
+    ":SOUR1:HARM:ORDER?": "3.000000E+00",
+    ":SOUR1:HARM:PHAS? 3": "0.000000E+00",
+    ":SOUR1:HARM:TYPE?": "USER",
+    ":SOUR1:HARM:USER?": "X010000000000000"
+  }
+}

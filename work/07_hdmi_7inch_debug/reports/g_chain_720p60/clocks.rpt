@@ -1,0 +1,121 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
+| Date         : Thu Jul 30 15:32:53 2026
+| Host         : thinkpad running 64-bit major release  (build 9200)
+| Command      : report_clocks -file D:/FPGA/AX7Z020_hdmi_7inch_debug/hb/i/reports/clocks.rpt
+| Design       : g_system_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+----------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                           Period(ns)  Waveform(ns)    Attributes  Sources
+clk_fpga_0                      20.000      {0.000 10.000}  P           {g_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]}
+clk_fpga_1                      10.000      {0.000 5.000}   P           {g_system_i/processing_system7_0/inst/PS7_i/FCLKCLK[1]}
+adc_forward_port_clk            20.000      {0.000 10.000}  P,G         {adc_ad1_clk_o}
+dac1_forward_port_clk           20.000      {0.000 10.000}  P,G         {dac1_clk_o}
+dac2_forward_port_clk           20.000      {0.000 10.000}  P,G         {dac2_clk_o}
+clk_capture_raw                 20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT0}
+clk_forward_raw                 20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT1}
+clkfb_raw                       20.000      {0.000 10.000}  P,G,A       {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKFBOUT}
+feedback_raw                    50.000      {0.000 25.000}  P,G,A       {g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKFBOUT}
+hdmi_fixed_clock_0_pixel_clk_o  13.468      {0.000 5.387}   P,G,A       {g_system_i/hdmi_fixed_clock_0/inst/u_pixel_bufr/O}
+mmcm_fbclk_out                  20.000      {0.000 10.000}  P,G,A       {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKFBOUT}
+serial_raw                      2.694       {0.000 1.347}   P,G,A       {g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKOUT0}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : adc_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_forward_oddr/C
+Master Clock        : clk_forward_raw
+Divide By           : 1
+Generated Sources   : {adc_ad1_clk_o}
+
+Generated Clock     : dac1_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_dac_interface/u_dac1_clk_oddr/C
+Master Clock        : clk_capture_raw
+Divide By           : 1
+Generated Sources   : {dac1_clk_o}
+
+Generated Clock     : dac2_forward_port_clk
+Master Source       : g_system_i/m3_top_0/inst/u_dac_interface/u_dac2_clk_oddr/C
+Master Clock        : clk_capture_raw
+Divide By           : 1
+Generated Sources   : {dac2_clk_o}
+
+Generated Clock     : clk_capture_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT0}
+
+Generated Clock     : clk_forward_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKOUT1}
+
+Generated Clock     : clkfb_raw
+Master Source       : g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/m3_top_0/inst/u_clocking/u_mmcm/CLKFBOUT}
+
+Generated Clock     : feedback_raw
+Master Source       : g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKIN1
+Master Clock        : clk_fpga_1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 20.000 40.000}
+Generated Sources   : {g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKFBOUT}
+
+Generated Clock     : hdmi_fixed_clock_0_pixel_clk_o
+Master Source       : g_system_i/hdmi_fixed_clock_0/inst/u_pixel_bufr/I
+Master Clock        : serial_raw
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 4.040 10.774}
+Generated Sources   : {g_system_i/hdmi_fixed_clock_0/inst/u_pixel_bufr/O}
+
+Generated Clock     : mmcm_fbclk_out
+Master Source       : g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKIN1
+Master Clock        : clk_fpga_0
+Multiply By         : 1
+Generated Sources   : {g_system_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKFBOUT}
+
+Generated Clock     : serial_raw
+Master Source       : g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKIN1
+Master Clock        : clk_fpga_1
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -3.653 -7.306}
+Generated Sources   : {g_system_i/hdmi_fixed_clock_0/inst/g_720p60.u_mmcm/CLKOUT0}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+Clock       Jitter(ns)
+clk_fpga_0  0.600
+clk_fpga_1  0.300
+

@@ -1,5 +1,5 @@
 {
-  "bit_sha256": "50BE97C0645E4229E386D22ED6182E0377E63A30F82C523CB4AA825CFE89352C",
+  "bit_sha256": "E21089147A5144C6D62BB1B396BD4CCA1C69F81481BBA9D77DBACEB089C20046",
   "digital_capture_rows": [
     [
       "RAW",
@@ -50,7 +50,7 @@
       "00000000"
     ]
   ],
-  "elf_sha256": "17017B2A44232D1C0BBDBC686B6B7A357ACFFBB89886256F701E984832E696DF",
+  "elf_sha256": "825EE3F18C9A4A25D6C0F7D477A7B424E3018E55232AD0C27C81B4FE6B4F9FBF",
   "failure": "",
   "gates": {
     "analog_loopback": true,
@@ -72,16 +72,16 @@
     "stress": true,
     "xsct_volatile_program": true
   },
-  "run_id": "m4_board_20260728_095315_utc",
+  "run_id": "m4_board_20260728_111722_utc",
   "safety": {
     "qspi_flash_written": false,
     "volatile_jtag_only": true
   },
   "status": "M4_BOARD_FUNCTION_PASS",
-  "uart_sha256": "B1821A21F3B17150AE3C7EE3E975D7287F9557DF9DDB7F680CE5CFFF0A30679F",
+  "uart_sha256": "EC287F85FF135CE9BA941FE9FCB7EFF8034D278D2D2253C42634BB2523B1404D",
   "xsct": {
     "command": "VOLATILE_FPGA_PLUS_DOW_ELF",
     "exit_code": 0,
-    "output": "\ninitializing\n  0%    0MB   0.0MB/s  ??:?? ETA\n 28%    1MB   2.2MB/s  ??:?? ETA\n 49%    1MB   1.7MB/s  ??:?? ETA\n 74%    2MB   1.7MB/s  ??:?? ETA\n100%    3MB   1.8MB/s  00:02    \n\nDownloading Program -- D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/m4_integration_prepare_20260728_091957_utc/sdk_m4_integration_20260728_092115_utc/m3_app/Debug/m3_app.elf\n\tsection, .text: 0x00000000 - 0x0000b02f\n\tsection, .init: 0x0000b030 - 0x0000b03b\n\tsection, .fini: 0x0000b03c - 0x0000b047\n\tsection, .rodata: 0x0000b048 - 0x0000c4ef\n\tsection, .mmu_tbl: 0x00010000 - 0x00013fff\n\tsection, .data: 0x00014000 - 0x00014d67\n\tsection, .init_array: 0x00014d68 - 0x00014d6b\n\tsection, .fini_array: 0x00014d6c - 0x00014d6f\n\tsection, .eh_frame: 0x00014d70 - 0x00014d73\n\tsection, .ARM.exidx: 0x00014d74 - 0x00014d7b\n\tsection, .bss: 0x00014d7c - 0x0001583b\n\tsection, .heap: 0x0001583c - 0x0001683f\n\tsection, .stack: 0x00016840 - 0x0001a03f\n\n  0%    0MB   0.0MB/s  ??:?? ETA\n100%    0MB   0.5MB/s  00:00    \n\nSetting PC to Program Start Address 0x00000000\nSuccessfully downloaded D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/m4_integration_prepare_20260728_091957_utc/sdk_m4_integration_20260728_092115_utc/m3_app/Debug/m3_app.elf\nM4_JTAG_VOLATILE_PROGRAM_PASS\n"
+    "output": "\ninitializing\n  0%    0MB   0.0MB/s  ??:?? ETA\n 27%    1MB   2.1MB/s  ??:?? ETA\n 49%    1MB   1.8MB/s  ??:?? ETA\n 74%    2MB   1.8MB/s  ??:?? ETA\n 98%    3MB   1.8MB/s  ??:?? ETA\n100%    3MB   1.8MB/s  00:02    \n\nDownloading Program -- D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/m4_integration_prepare_20260728_110949_utc/sdk_m4_integration_20260728_111038_utc/m3_app/Debug/m3_app.elf\n\tsection, .text: 0x00000000 - 0x0000b02f\n\tsection, .init: 0x0000b030 - 0x0000b03b\n\tsection, .fini: 0x0000b03c - 0x0000b047\n\tsection, .rodata: 0x0000b048 - 0x0000c4ef\n\tsection, .mmu_tbl: 0x00010000 - 0x00013fff\n\tsection, .data: 0x00014000 - 0x00014d67\n\tsection, .init_array: 0x00014d68 - 0x00014d6b\n\tsection, .fini_array: 0x00014d6c - 0x00014d6f\n\tsection, .eh_frame: 0x00014d70 - 0x00014d73\n\tsection, .ARM.exidx: 0x00014d74 - 0x00014d7b\n\tsection, .bss: 0x00014d7c - 0x0001583b\n\tsection, .heap: 0x0001583c - 0x0001683f\n\tsection, .stack: 0x00016840 - 0x0001a03f\n\n  0%    0MB   0.0MB/s  ??:?? ETA\n100%    0MB   0.6MB/s  00:00    \n\nSetting PC to Program Start Address 0x00000000\nSuccessfully downloaded D:/FPGA/AX7Z020/work/04_m4_dc_fir/generated/m4_integration_prepare_20260728_110949_utc/sdk_m4_integration_20260728_111038_utc/m3_app/Debug/m3_app.elf\nM4_JTAG_VOLATILE_PROGRAM_PASS\n"
   }
 }

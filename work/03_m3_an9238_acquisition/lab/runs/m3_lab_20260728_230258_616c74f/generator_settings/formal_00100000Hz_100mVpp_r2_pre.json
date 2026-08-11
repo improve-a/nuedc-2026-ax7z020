@@ -1,0 +1,15 @@
+{
+  "amplitude_vpp": 0.1,
+  "frequency_hz": 100000.0,
+  "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+  "load": "INFINITY",
+  "offset_v": 0.0,
+  "output": "OFF",
+  "phase_deg": 0.0,
+  "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+  "scpi_errors": [
+    "0,\"No error\""
+  ],
+  "timestamp": "2026-07-28T23:05:49.460+08:00",
+  "waveform": "SIN"
+}

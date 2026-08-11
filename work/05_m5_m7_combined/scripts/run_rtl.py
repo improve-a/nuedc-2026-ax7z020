@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -36,7 +37,10 @@ def main() -> int:
             env.update({"M5M7_REPO_ROOT": str(repo), "M5M7_SIM_ROOT": temp, "M5M7_SUITE": suite})
             command = [args.vivado, "-mode", "batch", "-nojournal", "-nolog", "-notrace", "-source", str(m57 / "tcl/run_rtl_suite.tcl")]
             process = subprocess.run(command, cwd=repo, env=env, text=True, encoding="utf-8", errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
-        passed = process.returncode == 0 and SENTINELS[suite] in process.stdout and f"M5M7_RTL_SUITE_TCL_PASS suite={suite}" in process.stdout
+        pass_line = re.search(rf"(?m)^{re.escape(SENTINELS[suite])}\s*$", process.stdout) is not None
+        fail_line = re.search(rf"(?m)^M5M7_{suite.upper()}_RTL_FAIL(?:\s|$)", process.stdout) is not None
+        tcl_complete = f"M5M7_RTL_SUITE_TCL_COMPLETE suite={suite}" in process.stdout
+        passed = process.returncode == 0 and pass_line and not fail_line and tcl_complete
         results.append({"suite": suite, "sentinel": SENTINELS[suite], "pass": passed, "exit_code": process.returncode, "command": command, "console": process.stdout})
         print(f"{suite}: {'PASS' if passed else 'FAIL'}")
         if not passed:

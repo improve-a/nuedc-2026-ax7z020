@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_224000_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=TWO_LEVEL_1: raw waveform frequency peak is not sufficiently distinguishable
