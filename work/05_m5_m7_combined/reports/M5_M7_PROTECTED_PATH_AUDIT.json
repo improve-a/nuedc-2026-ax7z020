@@ -1,0 +1,25 @@
+{
+  "allowed_prefixes": [
+    "docs/M5_M7_",
+    "work/05_m5_m7_combined/"
+  ],
+  "baseline_commit": "c7544770051f6262123e689548f7a7dcf5d17dd3",
+  "changed_path_count": 59,
+  "outside_whitelist_count": 0,
+  "protected_path_diff_count": 0,
+  "protected_scopes": [
+    "work/00_m0_base/**",
+    "work/01_m1_axis_source/**",
+    "work/02_m2_dma_ddr/**",
+    "work/03_m3_an9238_acquisition/**",
+    "work/04_m4_dc_fir/**",
+    "**/*.xdc",
+    "**/*.bd",
+    "PS/AXI/DMA/DDR/cache ownership",
+    "AN9238/AN9767 physical interfaces"
+  ],
+  "result": "PROTECTED_PATH_DIFF_PASS",
+  "source_commit": "5e701cd2ef2e4be7d9383324dd8257b4bcab48d0",
+  "source_tree": "b1cb75ac6e4e2b1a80f1cd4eeef6983735b9180d"
+}
+

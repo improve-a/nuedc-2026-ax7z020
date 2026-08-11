@@ -5,6 +5,7 @@ set repo [file normalize $::env(M5M7_REPO_ROOT)]
 set out [file normalize $::env(M5M7_SIM_ROOT)]
 set suite $::env(M5M7_SUITE)
 set m57 [file join $repo work 05_m5_m7_combined]
+set vectors [file join $m57 vectors]
 file mkdir $out
 create_project -force m5m7_${suite}_sim [file join $out project] -part xc7z020clg400-2
 
@@ -66,11 +67,20 @@ foreach source $rtl {
 if {![file exists $tb]} {error "missing TB: $tb"}
 add_files -fileset sources_1 $rtl
 add_files -fileset sim_1 $tb
+set memory_files [list \
+    [file join $vectors nco_sin_q15_256.hex] \
+    [file join $vectors decim4_lpf_q17.hex] \
+    [file join $vectors hann_q15_1024.hex]]
+foreach memory_file $memory_files {
+    if {![file exists $memory_file]} {error "missing memory initialization file: $memory_file"}
+}
+add_files -fileset sim_1 -norecurse $memory_files
+set_property file_type {Memory Initialization Files} [get_files -of_objects [get_filesets sim_1] *.hex]
 set_property top [file rootname [file tail $tb]] [get_filesets sim_1]
+set_property xsim.simulate.runtime {500us} [get_filesets sim_1]
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 launch_simulation
-run all
 close_sim
-puts "M5M7_RTL_SUITE_TCL_PASS suite=$suite sentinel=$sentinel"
+puts "M5M7_RTL_SUITE_TCL_COMPLETE suite=$suite"
 exit 0

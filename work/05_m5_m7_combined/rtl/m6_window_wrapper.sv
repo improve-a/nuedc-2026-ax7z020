@@ -5,7 +5,7 @@ module m6_window_wrapper #(
     parameter integer INPUT_WIDTH = 22,
     parameter integer OUTPUT_WIDTH = 24,
     parameter integer COEF_WIDTH = 16,
-    parameter COEF_FILE = "work/05_m5_m7_combined/vectors/hann_q15_1024.hex"
+    parameter COEF_FILE = "hann_q15_1024.hex"
 ) (
     input  wire clk,
     input  wire rst_n,
@@ -75,4 +75,3 @@ module m6_window_wrapper #(
         end
     end
 endmodule
-

@@ -13,15 +13,15 @@ module tb_m5m7_ddc;
     initial begin
         tone[0]=1000;tone[1]=707;tone[2]=0;tone[3]=-707;tone[4]=-1000;tone[5]=-707;tone[6]=0;tone[7]=707;
         clear=0;profile=0;sv=0;mr=1;sl=0;sd=0;out_count=0;sum_i=0;sum_q=0;stable_count=0;stable_sum_i=0;stable_sum_q=0;last_count=0;
-        repeat(4)@(posedge clk);rst_n=1;repeat(2)@(posedge clk);
+        repeat(4)@(posedge clk);@(negedge clk);rst_n=1;repeat(2)@(posedge clk);
         $display("DDC_STAGE=BYPASS_PROFILE");
-        for(i=0;i<64;i=i+1)begin @(negedge clk);sv=1;sd=tone[i%8];sl=(i==63);while(!sr)@(negedge clk);@(posedge clk);if(i==20)begin @(negedge clk);mr=0;repeat(3)@(posedge clk);@(negedge clk);mr=1;end end
+        for(i=0;i<64;i=i+1)begin @(negedge clk);sv=1;sd=tone[i%8];sl=(i==63);while(!sr)@(negedge clk);@(posedge clk);@(negedge clk);sv=0;sl=0;if(i==20)begin mr=0;repeat(3)@(posedge clk);@(negedge clk);mr=1;end end
         @(negedge clk);sv=0;sl=0;wait(out_count==64);#1;
         check(sum_i>31000&&sum_i<33000&&sum_q>-100&&sum_q<100,"DDC bypass mean I/Q sign");check(last_count==1,"DDC bypass TLAST");
 
         $display("DDC_STAGE=DECIM4_PROFILE");@(negedge clk);clear=1;@(posedge clk);@(negedge clk);clear=0;profile=1;
         out_count=0;sum_i=0;sum_q=0;stable_count=0;stable_sum_i=0;stable_sum_q=0;last_count=0;
-        for(i=0;i<256;i=i+1)begin @(negedge clk);sv=1;sd=tone[i%8];sl=(i==255);while(!sr)@(negedge clk);@(posedge clk);end
+        for(i=0;i<256;i=i+1)begin @(negedge clk);sv=1;sd=tone[i%8];sl=(i==255);while(!sr)@(negedge clk);@(posedge clk);@(negedge clk);sv=0;sl=0;end
         @(negedge clk);sv=0;sl=0;wait(out_count==64);#1;
         check(stable_count>=56,"DDC decimator warmup completion");
         check(stable_sum_i/stable_count>490&&stable_sum_i/stable_count<510,"DDC decimated I DC level");
@@ -30,4 +30,3 @@ module tb_m5m7_ddc;
         if(errors==0)$display("M5M7_DDC_RTL_PASS");else $display("M5M7_DDC_RTL_FAIL errors=%0d",errors);$finish;
     end
 endmodule
-
