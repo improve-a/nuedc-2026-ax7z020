@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_220126_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=LabError:runtime found changes outside the allowed lab directory: ['M work/03_m3_an9238_acquisition/lab/scripts/m3_lab_common.py']

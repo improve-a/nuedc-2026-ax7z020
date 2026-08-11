@@ -1,0 +1,45 @@
+{
+  "calibration_source": "m3_lab_20260728_230258_616c74f",
+  "empirical_lsb_mv": 2.438478827694061,
+  "method": "ORIGIN_CONSTRAINED_LEAST_SQUARES_ON_SINE_FIT_VPP",
+  "nominal_lsb_mv": 2.44140625,
+  "records": [
+    {
+      "expected_vpp_mv": 100.0,
+      "fit_vpp_codes": 40.862453853859016,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_100mVpp_r1.npy",
+      "sha256": "050BAFF06A686234531D8E082FDFCCE071852FA92036E0319C702ACFE90A92DC"
+    },
+    {
+      "expected_vpp_mv": 100.0,
+      "fit_vpp_codes": 40.8334681196113,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_100mVpp_r2.npy",
+      "sha256": "975C9E8467F8E786E87A28BD74239858B40449422ABA0C81DA0F145E4FAB767E"
+    },
+    {
+      "expected_vpp_mv": 100.0,
+      "fit_vpp_codes": 40.69132413005069,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_100mVpp_r3.npy",
+      "sha256": "F971DC141FA80B02C83A747C7FB2A8D23FC06C017430976C990A9E80C7D52D49"
+    },
+    {
+      "expected_vpp_mv": 200.0,
+      "fit_vpp_codes": 82.3005459373654,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_200mVpp_r1.npy",
+      "sha256": "5A316B2F49283941179ECA68DB7AC0DCDFC8AD0202109D90AF653610AE686529"
+    },
+    {
+      "expected_vpp_mv": 200.0,
+      "fit_vpp_codes": 82.0688652570171,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_200mVpp_r2.npy",
+      "sha256": "29FCEA20F420F892A471635CF0CABE9E0B9E6421A022DF7A657FF90E25DFF42D"
+    },
+    {
+      "expected_vpp_mv": 200.0,
+      "fit_vpp_codes": 82.00288730883608,
+      "path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_00100000Hz_200mVpp_r3.npy",
+      "sha256": "34077FD3681AF9EE91ACD28BDA18BB75A119222172AFF2DD5FA6E460827344E9"
+    }
+  ],
+  "validation_source": "NEW_G_TARGETED_RUN_50_AND_250_MVPP"
+}

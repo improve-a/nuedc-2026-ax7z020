@@ -1,0 +1,20 @@
+{
+  "artifact_source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+  "completed": "2026-07-28T23:18:42.834+08:00",
+  "formal_m3_evidence_commit": "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+  "git_head": "1ef2e908a9d746fc79b7b7fb797585f6195281ec",
+  "lab_only_worktree_entries_at_run_start": [
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_EQUIPMENT_MANIFEST.json",
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_SCPI_CAPABILITIES.json",
+    " M work/03_m3_an9238_acquisition/lab/scripts/analyze_adc.py",
+    " M work/03_m3_an9238_acquisition/lab/scripts/m3_lab_common.py",
+    " M work/03_m3_an9238_acquisition/lab/scripts/run_m3_lab.py",
+    "?? work/03_m3_an9238_acquisition/lab/runs/",
+    "?? work/03_m3_an9238_acquisition/lab/scripts/diagnose_dg4162_errors.py"
+  ],
+  "result": "M3_LAB_FUNCTIONAL_PASS",
+  "run_id": "m3_lab_20260728_230258_616c74f",
+  "stage": "M3_LAB_D_EVIDENCE",
+  "started": "2026-07-28T23:02:59.496+08:00",
+  "updated": "2026-07-28T23:18:42.834+08:00"
+}

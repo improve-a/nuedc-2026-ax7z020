@@ -34,13 +34,36 @@ M3_M0_M2_REGRESSION_PASS
 M3_ENTER_M4_PASS
 ```
 
-The board evidence proves the bounded M3 AN9767-DAC1 to AN9238-AD1 loopback
-path and its recovery behavior. It does not prove calibrated amplitude,
-frequency response, SNR/ENOB/SFDR, phase margin over process/temperature, or
-the unused DAC2 analog output. Therefore these labels remain mandatory:
+The original board evidence proves the bounded M3 AN9767-DAC1 to AN9238-AD1
+loopback path and its recovery behavior. The independent automated instrument
+supplement RUN_ID `m3_lab_20260728_230258_616c74f` additionally passed:
 
 ```text
-M3_LAB_PENDING
-ABSOLUTE_ANALOG_PERFORMANCE_UNVERIFIED
+M3_LAB_EQUIPMENT_BASELINE_PASS
+M3_TX_SCOPE_FUNCTIONAL_PASS
+M3_RX_GENERATOR_CAPTURE_PASS
+M3_LAB_FUNCTIONAL_PASS
+M3_CONTEST_BAND_ANALOG_FUNCTIONAL_PASS
+M3_PHYSICAL_IO_FUNCTIONAL_PASS
+M3_LAB_PENDING_CLOSED
+```
+
+This supplement used the frozen M3 BIT/HDF/ELF artifacts, verified AN9767
+DAC1 independently with the DS1102E, and completed 54 independent AN9238
+captures driven by the DG4162 from 100 kHz through 18 MHz at 20, 100 and
+200 mVpp. Every formal capture contained 8192 samples and passed frequency,
+OTR, drop, overflow, DMA, guard, endpoint-code and packet-accounting gates.
+It did not rerun the AN9767-to-AN9238 loopback and does not replace or alter
+`M3_ENTER_M4_PASS`.
+
+The completed functional laboratory checks do not establish calibrated
+full-device performance, datasheet-grade SNR/ENOB/SFDR/THD, full PVT margin,
+or absolute physical-I/O timing margin. These limitations remain mandatory:
+
+```text
+FULL_DEVICE_ANALOG_PERFORMANCE_UNVERIFIED
 PHYSICAL_IO_MARGIN_UNVERIFIED
 ```
+
+Detailed accepted evidence is recorded in `M3_LAB_VALIDATION.md` and under
+`lab/runs/m3_lab_20260728_230258_616c74f/`.

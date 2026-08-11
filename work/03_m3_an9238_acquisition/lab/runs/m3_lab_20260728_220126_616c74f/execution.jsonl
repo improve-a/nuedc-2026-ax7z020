@@ -1,0 +1,3 @@
+{"event": "stage", "stage": "INITIALIZING", "timestamp": "2026-07-28T22:25:22.817+08:00"}
+{"event": "stage", "stage": "M3_LAB_A_PREFLIGHT", "timestamp": "2026-07-28T22:25:22.818+08:00"}
+{"error": "LabError:runtime found changes outside the allowed lab directory: ['M work/03_m3_an9238_acquisition/lab/scripts/m3_lab_common.py']", "event": "stage", "result": "M3_LAB_HARD_BLOCKED", "stage": "BLOCKED", "timestamp": "2026-07-28T22:25:22.929+08:00"}

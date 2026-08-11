@@ -1,0 +1,73 @@
+{
+  "dg4162": {
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "output_off": true,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "settings": {
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 100000.0,
+      "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+      "load": "INFINITY",
+      "offset_v": 0.0,
+      "output": "OFF",
+      "phase_deg": 0.0,
+      "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+      "scpi_errors": [
+        "0,\"No error\""
+      ],
+      "timestamp": "2026-07-28T23:03:15.714+08:00",
+      "waveform": "SIN"
+    }
+  },
+  "ds1102e": {
+    "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+    "matplotlib_fallback": "PASS",
+    "numeric_measurements": {
+      "frequency_hz": NaN,
+      "maximum_v": 0.0064,
+      "mean_v": 0.00213,
+      "minimum_v": -0.0008,
+      "period_s": NaN,
+      "vpp_v": 0.008
+    },
+    "raw_waveform": {
+      "csv_sha256": "CA86A9A8DF1AD74CF9D7E79559DE195A2D38A1B6801F5A41E8D879717B006B12",
+      "frequency_from_screen_waveform_hz": 6809.669731018065,
+      "frequency_from_screen_waveform_method": "rising_zero_crossing",
+      "frequency_spectral_peak_to_median": NaN,
+      "plot_sha256": "0A5A0DE33D08BB9F18E047EB6A3F646DFB0E09C3156A6E55D16DDAE420178D72",
+      "points": 600,
+      "raw_code_maximum": 126,
+      "raw_code_minimum": 117,
+      "raw_response_sha256": "B60FC959D8182ECF636224A47F54275E600FD81E71751527051F08D85280EBED",
+      "time_scale_s_per_div": 0.001,
+      "vertical_scale_v_per_div": 0.02,
+      "voltage_axis_calibration": "scope_measurement_affine_projection"
+    },
+    "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+    "settings": {
+      "acquisition_type": "NORMAL",
+      "average_count": "16",
+      "ch1_bandwidth_limit": "OFF",
+      "ch1_coupling": "DC",
+      "ch1_display": "1",
+      "ch1_offset_v": "0.000e+00",
+      "ch1_probe": "1.000e+00",
+      "ch1_scale_v_per_div": "2.000e-02",
+      "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+      "memory_depth": "16384",
+      "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+      "sample_rate_hz": "250000.000000",
+      "scpi_errors": [
+        "UNSUPPORTED_BY_DS1000E_COMMAND_SET"
+      ],
+      "time_scale_s_per_div": "1.000e-03",
+      "timestamp": "2026-07-28T23:03:15.714+08:00",
+      "trigger_mode": "EDGE",
+      "trigger_source": "CH1",
+      "trigger_sweep": "AUTO",
+      "waveform_points_mode": "NORMAL"
+    }
+  },
+  "run_id": "m3_lab_20260728_230258_616c74f"
+}

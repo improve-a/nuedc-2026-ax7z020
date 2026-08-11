@@ -1,0 +1,172 @@
+{"event": "stage", "stage": "INITIALIZING", "timestamp": "2026-07-28T22:28:06.792+08:00"}
+{"event": "stage", "stage": "M3_LAB_A_PREFLIGHT", "timestamp": "2026-07-28T22:28:06.793+08:00"}
+{"artifacts": [{"label": "BIT", "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\full\\vivado_project\\m3_an9238_acquisition.runs\\impl_1\\m3_system_wrapper.bit", "sha256": "E7A8295A3B2C334630257C9A56DB40864A7E32DBE513226CB6D33C4077DA2A24", "size": 4045677}, {"label": "HDF", "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\full\\hardware\\m3_system.hdf", "sha256": "0A6972FB7EBCACA9D51C67E5A74E7073CD05FDC5C2F8578A916387F8BFA34404", "size": 665510}, {"label": "ELF", "path": "D:\\FPGA\\AX7Z020\\work\\03_m3_an9238_acquisition\\generated\\sdk\\m3_final_20260728_1138_87df871\\m3_app\\Debug\\m3_app.elf", "sha256": "A3D0F14CEFD5B8C5F9C71B947C2F7824569B88A7E8724D1DD8553FA2158E23E0", "size": 423708}], "event": "artifact_identity_pass", "timestamp": "2026-07-28T22:28:07.032+08:00"}
+{"event": "visa_discovery_pass", "generator": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR", "scope": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR", "timestamp": "2026-07-28T22:28:07.582+08:00", "uart": "ASRL4::INSTR"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:07.712+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:07.743+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:07.794+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:07.947+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:07.978+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.010+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:08.061+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:08.213+08:00"}
+{"command": ":SOUR1:FUNC SIN", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.246+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.276+08:00"}
+{"command": ":SOUR1:PHAS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.307+08:00"}
+{"command": ":OUTP1:LOAD INF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.338+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.369+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:08.401+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:08.453+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:08.606+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "SIN", "timestamp": "2026-07-28T22:28:08.661+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+03", "timestamp": "2026-07-28T22:28:08.713+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E+00", "timestamp": "2026-07-28T22:28:08.766+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:08.818+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-28T22:28:08.871+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:08.922+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:08.974+08:00"}
+{"command": ":CHAN1:DISP?", "event": "ds1102e_query", "response": "1", "timestamp": "2026-07-28T22:28:09.316+08:00"}
+{"command": ":CHAN1:COUP?", "event": "ds1102e_query", "response": "DC", "timestamp": "2026-07-28T22:28:09.348+08:00"}
+{"command": ":CHAN1:PROB?", "event": "ds1102e_query", "response": "1.000e+00", "timestamp": "2026-07-28T22:28:09.379+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-02", "timestamp": "2026-07-28T22:28:09.411+08:00"}
+{"command": ":CHAN1:OFFS?", "event": "ds1102e_query", "response": "0.000e+00", "timestamp": "2026-07-28T22:28:09.442+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:09.475+08:00"}
+{"command": ":TRIG:EDGE:SOUR?", "event": "ds1102e_query", "response": "CH1", "timestamp": "2026-07-28T22:28:09.507+08:00"}
+{"command": ":TRIG:MODE?", "event": "ds1102e_query", "response": "EDGE", "timestamp": "2026-07-28T22:28:09.539+08:00"}
+{"command": ":TRIG:EDGE:SWE?", "event": "ds1102e_query", "response": "AUTO", "timestamp": "2026-07-28T22:28:09.571+08:00"}
+{"command": ":ACQ:SAMP? CHAN1", "event": "ds1102e_query", "response": "250000.000000", "timestamp": "2026-07-28T22:28:09.603+08:00"}
+{"command": ":CHAN1:MEMD?", "event": "ds1102e_query", "response": "16384", "timestamp": "2026-07-28T22:28:09.635+08:00"}
+{"command": ":WAV:POIN:MODE?", "event": "ds1102e_query", "response": "NORMAL", "timestamp": "2026-07-28T22:28:09.667+08:00"}
+{"event": "hw_server_started", "executable": "E:\\vivado\\Vivado\\2019.1\\bin\\unwrapped\\win64.o\\hw_server.exe", "launcher_pid": 35196, "listener_pid": 29512, "port": 3121, "timestamp": "2026-07-28T22:28:13.048+08:00"}
+{"event": "jtag_readonly_pass", "required": ["xc7z020", "APU", "ARM Cortex-A9 MPCore #0"], "timestamp": "2026-07-28T22:28:19.144+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-28T22:28:24.415+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-28T22:28:24.453+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:24.484+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:24.516+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:24.567+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:24.719+08:00"}
+{"command": ":CHAN1:DISP ON", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:24.771+08:00"}
+{"command": ":CHAN1:COUP DC", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:24.822+08:00"}
+{"command": ":CHAN1:PROB 1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:24.873+08:00"}
+{"command": ":CHAN1:SCAL 0.02", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:24.925+08:00"}
+{"command": ":CHAN1:OFFS 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:24.976+08:00"}
+{"command": ":TIM:MODE MAIN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.027+08:00"}
+{"command": ":TIM:SCAL 0.001", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.078+08:00"}
+{"command": ":TRIG:MODE EDGE", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.129+08:00"}
+{"command": ":TRIG:EDGE:SOUR CHAN1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.180+08:00"}
+{"command": ":TRIG:EDGE:SLOP POS", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.232+08:00"}
+{"command": ":TRIG:EDGE:LEV 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.283+08:00"}
+{"command": ":TRIG:EDGE:SWE AUTO", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.334+08:00"}
+{"command": ":ACQ:TYPE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.385+08:00"}
+{"command": ":ACQ:MODE RTIM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.436+08:00"}
+{"command": ":WAV:POIN:MODE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.487+08:00"}
+{"command": ":RUN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:25.538+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:25.569+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-02", "timestamp": "2026-07-28T22:28:25.601+08:00"}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0072, "mean_v": 0.00266, "minimum_v": -0.0048, "period_s": 0.0078, "timestamp": "2026-07-28T22:28:26.294+08:00", "vpp_v": 0.0072}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0072, "mean_v": 0.00271, "minimum_v": -0.0008, "period_s": NaN, "timestamp": "2026-07-28T22:28:26.482+08:00", "vpp_v": 0.0072}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0056, "mean_v": 0.00269, "minimum_v": -0.0008, "period_s": NaN, "timestamp": "2026-07-28T22:28:26.669+08:00", "vpp_v": 0.0072}
+{"command": ":WAV:POIN:MODE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:26.721+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:26.759+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-02", "timestamp": "2026-07-28T22:28:26.793+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "SIN", "timestamp": "2026-07-28T22:28:27.060+08:00"}
+{"command": ":SOUR1:FREQ?", "event": "dg4162_query", "response": "1.000000E+03", "timestamp": "2026-07-28T22:28:27.112+08:00"}
+{"command": ":SOUR1:VOLT?", "event": "dg4162_query", "response": "5.000000E+00", "timestamp": "2026-07-28T22:28:27.165+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:27.217+08:00"}
+{"command": ":OUTP1:LOAD?", "event": "dg4162_query", "response": "INFINITY", "timestamp": "2026-07-28T22:28:27.269+08:00"}
+{"command": ":SOUR1:PHAS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:27.321+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:27.374+08:00"}
+{"command": ":CHAN1:DISP?", "event": "ds1102e_query", "response": "1", "timestamp": "2026-07-28T22:28:27.560+08:00"}
+{"command": ":CHAN1:COUP?", "event": "ds1102e_query", "response": "DC", "timestamp": "2026-07-28T22:28:27.595+08:00"}
+{"command": ":CHAN1:PROB?", "event": "ds1102e_query", "response": "1.000e+00", "timestamp": "2026-07-28T22:28:27.626+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-02", "timestamp": "2026-07-28T22:28:27.658+08:00"}
+{"command": ":CHAN1:OFFS?", "event": "ds1102e_query", "response": "0.000e+00", "timestamp": "2026-07-28T22:28:27.689+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:27.721+08:00"}
+{"command": ":TRIG:EDGE:SOUR?", "event": "ds1102e_query", "response": "CH1", "timestamp": "2026-07-28T22:28:27.752+08:00"}
+{"command": ":TRIG:MODE?", "event": "ds1102e_query", "response": "EDGE", "timestamp": "2026-07-28T22:28:27.784+08:00"}
+{"command": ":TRIG:EDGE:SWE?", "event": "ds1102e_query", "response": "AUTO", "timestamp": "2026-07-28T22:28:27.815+08:00"}
+{"command": ":ACQ:SAMP? CHAN1", "event": "ds1102e_query", "response": "250000.000000", "timestamp": "2026-07-28T22:28:27.847+08:00"}
+{"command": ":CHAN1:MEMD?", "event": "ds1102e_query", "response": "16384", "timestamp": "2026-07-28T22:28:27.881+08:00"}
+{"command": ":WAV:POIN:MODE?", "event": "ds1102e_query", "response": "NORMAL", "timestamp": "2026-07-28T22:28:27.913+08:00"}
+{"event": "stage", "stage": "M3_LAB_B_TX_SCOPE", "timestamp": "2026-07-28T22:28:27.917+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:27.948+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:27.980+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:28.032+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:28.185+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-28T22:28:28.201+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-28T22:28:28.241+08:00"}
+{"command": ":CHAN1:DISP ON", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.293+08:00"}
+{"command": ":CHAN1:COUP DC", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.344+08:00"}
+{"command": ":CHAN1:PROB 1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.396+08:00"}
+{"command": ":CHAN1:SCAL 0.02", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.447+08:00"}
+{"command": ":CHAN1:OFFS 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.498+08:00"}
+{"command": ":TIM:MODE MAIN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.551+08:00"}
+{"command": ":TIM:SCAL 0.001", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.602+08:00"}
+{"command": ":TRIG:MODE EDGE", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.653+08:00"}
+{"command": ":TRIG:EDGE:SOUR CHAN1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.704+08:00"}
+{"command": ":TRIG:EDGE:SLOP POS", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.757+08:00"}
+{"command": ":TRIG:EDGE:LEV 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.808+08:00"}
+{"command": ":TRIG:EDGE:SWE AUTO", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.859+08:00"}
+{"command": ":ACQ:TYPE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.911+08:00"}
+{"command": ":ACQ:MODE RTIM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:28.962+08:00"}
+{"command": ":WAV:POIN:MODE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:29.013+08:00"}
+{"command": ":RUN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:29.065+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:29.096+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-02", "timestamp": "2026-07-28T22:28:29.132+08:00"}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0064, "mean_v": 0.00259, "minimum_v": -0.0008, "period_s": NaN, "timestamp": "2026-07-28T22:28:29.821+08:00", "vpp_v": 0.0064}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0056, "mean_v": 0.00265, "minimum_v": -0.0008, "period_s": NaN, "timestamp": "2026-07-28T22:28:30.006+08:00", "vpp_v": 0.0072}
+{"event": "ds1102e_measurements", "frequency_hz": NaN, "maximum_v": 0.0056, "mean_v": 0.0026, "minimum_v": -0.0008, "period_s": NaN, "timestamp": "2026-07-28T22:28:30.192+08:00", "vpp_v": 0.0064}
+{"command": ":CHAN1:SCAL 0.002", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:30.243+08:00"}
+{"event": "ds1102e_measurements", "frequency_hz": 181.0, "maximum_v": 0.0056, "mean_v": 0.00257, "minimum_v": -0.00184, "period_s": 0.00852, "timestamp": "2026-07-28T22:28:30.834+08:00", "vpp_v": 0.0116}
+{"event": "ds1102e_measurements", "frequency_hz": 117.0, "maximum_v": 0.00632, "mean_v": 0.00252, "minimum_v": -0.00048, "period_s": 0.0004, "timestamp": "2026-07-28T22:28:31.021+08:00", "vpp_v": 0.00648}
+{"event": "ds1102e_measurements", "frequency_hz": 129.0, "maximum_v": 0.00632, "mean_v": 0.0025, "minimum_v": -0.00592, "period_s": 0.0114, "timestamp": "2026-07-28T22:28:31.209+08:00", "vpp_v": 0.0076}
+{"command": ":CHAN1:DISP?", "event": "ds1102e_query", "response": "1", "timestamp": "2026-07-28T22:28:31.241+08:00"}
+{"command": ":CHAN1:COUP?", "event": "ds1102e_query", "response": "DC", "timestamp": "2026-07-28T22:28:31.273+08:00"}
+{"command": ":CHAN1:PROB?", "event": "ds1102e_query", "response": "1.000e+00", "timestamp": "2026-07-28T22:28:31.304+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-03", "timestamp": "2026-07-28T22:28:31.335+08:00"}
+{"command": ":CHAN1:OFFS?", "event": "ds1102e_query", "response": "0.000e+00", "timestamp": "2026-07-28T22:28:31.366+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:31.398+08:00"}
+{"command": ":TRIG:EDGE:SOUR?", "event": "ds1102e_query", "response": "CH1", "timestamp": "2026-07-28T22:28:31.429+08:00"}
+{"command": ":TRIG:MODE?", "event": "ds1102e_query", "response": "EDGE", "timestamp": "2026-07-28T22:28:31.460+08:00"}
+{"command": ":TRIG:EDGE:SWE?", "event": "ds1102e_query", "response": "AUTO", "timestamp": "2026-07-28T22:28:31.492+08:00"}
+{"command": ":ACQ:SAMP? CHAN1", "event": "ds1102e_query", "response": "250000.000000", "timestamp": "2026-07-28T22:28:31.523+08:00"}
+{"command": ":CHAN1:MEMD?", "event": "ds1102e_query", "response": "16384", "timestamp": "2026-07-28T22:28:31.555+08:00"}
+{"command": ":WAV:POIN:MODE?", "event": "ds1102e_query", "response": "NORMAL", "timestamp": "2026-07-28T22:28:31.586+08:00"}
+{"command": ":WAV:POIN:MODE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:31.638+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:31.674+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "2.000e-03", "timestamp": "2026-07-28T22:28:31.705+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-28T22:28:31.861+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-28T22:28:31.901+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:31.932+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:31.963+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:32.015+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:32.168+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-28T22:28:32.215+08:00"}
+{"command": "DAC_TWO_LEVEL_1", "event": "uart_command", "response_length": 425, "timestamp": "2026-07-28T22:28:32.268+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 351, "timestamp": "2026-07-28T22:28:32.308+08:00"}
+{"command": ":CHAN1:DISP ON", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.359+08:00"}
+{"command": ":CHAN1:COUP DC", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.411+08:00"}
+{"command": ":CHAN1:PROB 1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.463+08:00"}
+{"command": ":CHAN1:SCAL 0.005", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.514+08:00"}
+{"command": ":CHAN1:OFFS 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.566+08:00"}
+{"command": ":TIM:MODE MAIN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.617+08:00"}
+{"command": ":TIM:SCAL 5e-05", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.668+08:00"}
+{"command": ":TRIG:MODE EDGE", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.719+08:00"}
+{"command": ":TRIG:EDGE:SOUR CHAN1", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.770+08:00"}
+{"command": ":TRIG:EDGE:SLOP POS", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.822+08:00"}
+{"command": ":TRIG:EDGE:LEV 0", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.873+08:00"}
+{"command": ":TRIG:EDGE:SWE AUTO", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.924+08:00"}
+{"command": ":ACQ:TYPE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:32.975+08:00"}
+{"command": ":ACQ:MODE RTIM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:33.026+08:00"}
+{"command": ":WAV:POIN:MODE NORM", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:33.077+08:00"}
+{"command": ":RUN", "event": "ds1102e_write", "timestamp": "2026-07-28T22:28:33.128+08:00"}
+{"command": ":TIM:SCAL?", "event": "ds1102e_query", "response": "1.000e-03", "timestamp": "2026-07-28T22:28:33.160+08:00"}
+{"command": ":CHAN1:SCAL?", "event": "ds1102e_query", "response": "5.000e-03", "timestamp": "2026-07-28T22:28:33.192+08:00"}
+{"error": "DS1102E rejected time scale 5e-05: actual 0.001", "event": "stage", "result": "M3_LAB_HARD_BLOCKED", "stage": "BLOCKED", "timestamp": "2026-07-28T22:28:33.196+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:33.228+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:28:33.259+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:33.311+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:28:33.465+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:28:33.519+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-28T22:28:33.546+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 345, "timestamp": "2026-07-28T22:28:33.586+08:00"}

@@ -1,0 +1,11 @@
+{
+  "dac_status": {
+    "active_code": 8192,
+    "dac_error": 0,
+    "dac_status": 3,
+    "fatal": 0
+  },
+  "dac_status_text": "DAC_STATUS\r\nM3_STATUS gen=115 status=00000099 fatal=00000000 ver=11 src=0 fmt=0 count=8192 dma=0 seq=2\r\nM3_COUNTS seen=8192 enqueued=8192 sent=8192 dropped=0 level=0 hwm=2738 wr=0 rd=8450 ovf=0 otr=0 errors=4 last=8\r\nDAC_STATUS=00000003 DAC_MODE=0 DAC_ACTIVE_CODE=2000 DAC_CONFIG_VERSION=0 DAC_UPDATE_COUNTER=0 DAC_ERROR_STATUS=00000000 DAC_UPDATE_HZ=50000000\r\nM3> ",
+  "dg4162_output": "OFF",
+  "timestamp": "2026-07-28T22:51:08.184+08:00"
+}

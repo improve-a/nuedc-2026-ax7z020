@@ -1,0 +1,211 @@
+{
+  "analysis": {
+    "components": [
+      {
+        "expected_peak_mv": 25.0,
+        "frequency_hz": 10000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 0.49106826473321874,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 249.75710195762804,
+          "frequency_hz": 9750.242898042372,
+          "gate_5mv": "PASS",
+          "peak_codes": 10.453676273596665,
+          "peak_mv": 25.49106826473322,
+          "rms_codes": 7.39186538138912,
+          "rms_mv": 18.024907229682057,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 20.90735254719333,
+          "vpp_mv": 50.98213652946644,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 0.04421264655368873,
+          "frequency_hz": 10000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 10.23416199887438,
+          "peak_mv": 24.95578735344631,
+          "phase_deg": -104.4869499260433,
+          "rms_mv": 17.64640646747137,
+          "vpp_mv": 49.91157470689262
+        },
+        "phase_deg": 0.0,
+        "role": "desired",
+        "vpp_mv": 50.0
+      },
+      {
+        "expected_peak_mv": 100.0,
+        "frequency_hz": 1000000.0,
+        "hann_fft": {
+          "absolute_peak_amplitude_error_mv": 0.30605638729731766,
+          "bin_hz": 6103.515625,
+          "coherent_gain_correction": "SUM_WINDOW",
+          "frequency_error_hz": 395.1323861113051,
+          "frequency_hz": 999604.8676138887,
+          "gate_5mv": "PASS",
+          "peak_codes": 40.88366176505945,
+          "peak_mv": 99.69394361270268,
+          "rms_codes": 28.90911447381071,
+          "rms_mv": 70.49426357177136,
+          "scalloping_correction": "LOG_PARABOLIC_LOCAL_MAIN_LOBE",
+          "vpp_codes": 81.7673235301189,
+          "vpp_mv": 199.38788722540536,
+          "window": "HANN"
+        },
+        "joint_fit": {
+          "absolute_peak_amplitude_error_mv": 1.7690461494551357,
+          "frequency_hz": 1000000.0,
+          "gate_5mv": "PASS",
+          "peak_codes": 40.28370176313428,
+          "peak_mv": 98.23095385054486,
+          "phase_deg": -141.00680568682375,
+          "rms_mv": 69.45977359014307,
+          "vpp_mv": 196.46190770108973
+        },
+        "phase_deg": 180.0,
+        "role": "interference",
+        "vpp_mv": 200.0
+      }
+    ],
+    "direct_true_rms_codes": 29.62940190981317,
+    "endpoint_fullscale_count": 0,
+    "endpoint_zero_count": 0,
+    "joint_fit_r_squared": 0.9900517123983447,
+    "joint_fit_residual_rms_codes": 2.9552692238530622,
+    "maximum": 2110,
+    "mean": 2057.1260986328125,
+    "minimum": 2005,
+    "overall_reconstructed_true_rms_mv": 71.66628083282369,
+    "overall_reconstructed_vpp_mv": 246.36456165938444,
+    "raw_vpp_codes": 105,
+    "reconstruction_points": 65536,
+    "sample_count": 8192,
+    "sample_rate_hz": 50000000.0,
+    "separation": {
+      "desired_peak_after_codes": 10.453325478663263,
+      "desired_peak_after_mv": 25.490212858715257,
+      "desired_peak_before_codes": 10.453676273596665,
+      "desired_peak_before_mv": 25.49106826473322,
+      "desired_vpp_after_mv": 50.98042571743051,
+      "desired_vpp_before_mv": 50.98213652946644,
+      "interference_attenuation_db": 25.181284122011157,
+      "interference_peak_after_codes": 2.2515706589070943,
+      "interference_peak_before_codes": 40.88366176505945,
+      "method": "JOINT_MULTISINE_SUBTRACTION"
+    }
+  },
+  "case": "I1",
+  "components": [
+    {
+      "frequency_hz": 10000.0,
+      "phase_deg": 0.0,
+      "role": "desired",
+      "vpp_mv": 50.0
+    },
+    {
+      "frequency_hz": 1000000.0,
+      "phase_deg": 180.0,
+      "role": "interference",
+      "vpp_mv": 200.0
+    }
+  ],
+  "dac_safe": {
+    "active_code": 8192,
+    "dac_error": 0,
+    "dac_status": 3,
+    "fatal": 0
+  },
+  "dg_scpi_errors": [
+    "0,\"No error\""
+  ],
+  "generator_configuration": {
+    "apply_query": "\"USER,1.000000E+04,2.499938E-01,0.000000E+00,0.000000E+00\"",
+    "case": "I1",
+    "components": [
+      {
+        "frequency_hz": 10000.0,
+        "phase_deg": 0.0,
+        "role": "desired",
+        "vpp_mv": 50.0
+      },
+      {
+        "frequency_hz": 1000000.0,
+        "phase_deg": 180.0,
+        "role": "interference",
+        "vpp_mv": 200.0
+      }
+    ],
+    "function_query": "USER",
+    "logical_sample_rate_hz": 20000000.0,
+    "mode": "DG4162_VOLATILE_ARB",
+    "normalization_scale_vpeak": 0.12499691581204152,
+    "official_commands": [
+      ":TRACe:DATA VOLATILE,<values>",
+      ":SOUR1:APPL:USER <freq>,<amp>,<offset>,<phase>"
+    ],
+    "output_query": "OFF",
+    "points": 2000,
+    "points_query": "2000",
+    "qualification": "DG4162_ARB_SCPI_QUALIFICATION_PASS",
+    "total_output_vpp": 0.24999383162408303,
+    "upload_ascii_sha256": "195BADF23914398E2547F206F826389646B376922FCA1CAF08E5B491DFE686D3",
+    "waveform_data_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\generator_settings\\I1_arb_normalized.npy",
+    "waveform_data_sha256": "21DDFB394C65B14C3DC3D15900F25201AD87295FFA4A1C6ECD69EE1E108EF702",
+    "waveform_repetition_hz": 10000.0
+  },
+  "generator_output_during_capture": {
+    "amplitude_vpp": 0.2499938,
+    "frequency_hz": 10000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "ON",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:09:14.061+08:00",
+    "waveform": "USER"
+  },
+  "generator_output_final": {
+    "amplitude_vpp": 0.2499938,
+    "frequency_hz": 10000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "OFF",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-29T09:09:27.781+08:00",
+    "waveform": "USER"
+  },
+  "group": "INTERFERENCE",
+  "integrity": {
+    "dma_status": 2,
+    "enqueued": 8192,
+    "guard": "PASS",
+    "maximum": 2110,
+    "mean_x1000": 2057126,
+    "minimum": 2005,
+    "otr": 0,
+    "packet_sequence": 19,
+    "peak_to_peak": 105,
+    "rms_code": 2057,
+    "samples": 8192,
+    "samples_dropped": 0,
+    "seen": 8192,
+    "sent": 8192
+  },
+  "label": "i1_r04",
+  "raw_samples_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\adc_raw_captures\\i1_r04.npy",
+  "raw_samples_sha256": "89E2D9B0EEC79C9BDE24BC543FDBA51456F369305C59028BB8FBA5A8DC8A7EAA",
+  "repetition": 4,
+  "timestamp": "2026-07-29T09:09:27.814+08:00",
+  "uart_log_path": "work\\03_m3_an9238_acquisition\\lab\\g_problem_validation\\runs\\g_adc_20260729_090404_6dc23e9\\uart_logs\\i1_r04.log",
+  "uart_log_sha256": "ACCF12365673D5C8AD0FE67EFF6BA52BCEE8C500DB75B4C4B1B7CC51DE6F8D2F"
+}

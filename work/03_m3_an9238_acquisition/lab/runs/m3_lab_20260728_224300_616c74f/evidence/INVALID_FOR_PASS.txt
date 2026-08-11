@@ -1,0 +1,4 @@
+M3_LAB_RUN_ID=m3_lab_20260728_224300_616c74f
+INVALID_FOR_PASS
+M3_LAB_HARD_BLOCKED
+ERROR=RAMP: scope frequency gate failed measured=2305.0326546292945 expected=19.0 tolerance=0.19

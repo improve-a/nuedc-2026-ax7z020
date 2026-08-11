@@ -1,0 +1,42 @@
+{
+  "backend": "Visa Library at C:\\WINDOWS\\system32\\visa32.dll",
+  "dg4162_idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+  "ds1102e_idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+  "resources": [
+    {
+      "discovery_read_termination": "LF",
+      "discovery_timeout_ms": 5000,
+      "discovery_write_termination": "LF",
+      "idn": "Rigol Technologies,DS1102E,DS1ET180501223,00.04.02.01.00",
+      "interface": "USB0",
+      "read_termination": "LF",
+      "resource": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR",
+      "role": "DS1102E",
+      "timeout_ms": 10000,
+      "write_termination": "LF"
+    },
+    {
+      "discovery_read_termination": "LF",
+      "discovery_timeout_ms": 5000,
+      "discovery_write_termination": "LF",
+      "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+      "interface": "USB0",
+      "read_termination": "USBTMC_EOM",
+      "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+      "role": "DG4162",
+      "timeout_ms": 5000,
+      "write_termination": "LF"
+    },
+    {
+      "interface": "ASRL4",
+      "resource": "ASRL4::INSTR",
+      "role": "UART_CANDIDATE"
+    }
+  ],
+  "run_id": "g_adc_20260729_090254_6dc23e9",
+  "uart": {
+    "baud": 115200,
+    "port": "COM4",
+    "resource": "ASRL4::INSTR"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "amplitude_vpp": 0.1,
+  "analysis": {
+    "dc_offset_from_midscale": 8.6019287109375,
+    "endpoint_fullscale_count": 0,
+    "endpoint_zero_count": 0,
+    "expected_alias_hz": 10000000.0,
+    "fft_bin_hz": 6103.515625,
+    "fft_error_hz": 95.87393582053483,
+    "fft_frequency_hz": 10000095.87393582,
+    "fft_gate": "PASS",
+    "fft_limit_hz": 50000.0,
+    "fft_peak_bin": 1638,
+    "fft_peak_interpolated_bin": 1638.415707985645,
+    "fft_relative_error": 9.587393582053482e-06,
+    "maximum": 2083,
+    "mean": 2056.6019287109375,
+    "minimum": 2034,
+    "peak_to_peak": 49,
+    "rms_ac": 14.315087825233089,
+    "sample_count": 8192,
+    "sample_rate_hz": 50000000.0,
+    "second_harmonic_relative_db": -29.3312199134982,
+    "set_frequency_hz": 10000000.0,
+    "standard_deviation": 14.315087825233089,
+    "third_harmonic_relative_db": -29.3312199134982,
+    "time_error_hz": 24.348362090066075,
+    "time_frequency_hz": 10000024.34836209,
+    "time_frequency_method": "SINE_LEAST_SQUARES",
+    "time_gate": "PASS",
+    "time_relative_error": 2.4348362090066076e-06
+  },
+  "dg_scpi_errors": [
+    "0,\"No error\""
+  ],
+  "ended": "2026-07-28T23:12:45.929+08:00",
+  "formal": true,
+  "frequency_hz": 10000000.0,
+  "generator_output_during_capture": {
+    "amplitude_vpp": 0.1,
+    "frequency_hz": 10000000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "ON",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-28T23:12:32.613+08:00",
+    "waveform": "SIN"
+  },
+  "generator_output_final": {
+    "amplitude_vpp": 0.1,
+    "frequency_hz": 10000000.0,
+    "idn": "Rigol Technologies,DG4162,DG4E204903179,00.01.14",
+    "load": "INFINITY",
+    "offset_v": 0.0,
+    "output": "OFF",
+    "phase_deg": 0.0,
+    "resource": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR",
+    "scpi_errors": [
+      "0,\"No error\""
+    ],
+    "timestamp": "2026-07-28T23:12:46.344+08:00",
+    "waveform": "SIN"
+  },
+  "integrity": {
+    "dma_status": 2,
+    "enqueued": 8192,
+    "guard": "PASS",
+    "maximum": 2083,
+    "mean_x1000": 2056601,
+    "minimum": 2034,
+    "otr": 0,
+    "packet_sequence": 36,
+    "peak_to_peak": 49,
+    "rms_code": 2056,
+    "samples": 8192,
+    "samples_dropped": 0,
+    "seen": 8192,
+    "sent": 8192
+  },
+  "label": "formal_10000000Hz_100mVpp_r1",
+  "raw_samples_path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\adc_raw_captures\\formal_10000000Hz_100mVpp_r1.npy",
+  "raw_samples_sha256": "21502C3C593C6CD7344CB3BCB44B5B3504A97192206D970724632650ABE858DF",
+  "repetition": 1,
+  "safe_margin_256_3839": true,
+  "started": "2026-07-28T23:12:32.613+08:00",
+  "uart_log_path": "work\\03_m3_an9238_acquisition\\lab\\runs\\m3_lab_20260728_230258_616c74f\\uart_logs\\formal_10000000Hz_100mVpp_r1.log",
+  "uart_log_sha256": "3D8BB0879C1DBBBCE6B6B65A8672C2F7EF5BCB18795AA7B064364159E846C44A"
+}

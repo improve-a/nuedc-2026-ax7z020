@@ -1,0 +1,15 @@
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-28T22:58:19.652+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-28T22:58:19.684+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:58:19.735+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-28T22:58:19.888+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-28T22:58:19.940+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "-410,\"Query INTERRUPTED\"", "timestamp": "2026-07-28T22:58:20.093+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.147+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.201+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.253+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.306+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.358+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.410+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-28T22:58:20.461+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-28T22:58:20.522+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 367, "timestamp": "2026-07-28T22:58:20.561+08:00"}

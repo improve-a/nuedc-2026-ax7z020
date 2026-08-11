@@ -1,0 +1,13 @@
+{
+  "application_source": "INHERITED_RUNNING_APPLICATION",
+  "captures": 27,
+  "completed": "2026-07-29T09:11:24.184+08:00",
+  "inherited_baseline_run": "m3_lab_20260728_230258_616c74f",
+  "inherited_single_tone_controls": "NOT_REQUALIFIED",
+  "output": "OFF_DURING_QUALIFICATION",
+  "result": "G_PROBLEM_MULTITONE_AND_INTERFERENCE_VALIDATION_COMPLETE",
+  "run_id": "g_adc_20260729_090404_6dc23e9",
+  "stage": "G_EVIDENCE_COMPLETE",
+  "started": "2026-07-29T09:04:04.639+08:00",
+  "updated": "2026-07-29T09:11:24.184+08:00"
+}

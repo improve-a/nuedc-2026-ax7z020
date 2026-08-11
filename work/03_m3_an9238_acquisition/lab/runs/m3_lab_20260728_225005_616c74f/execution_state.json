@@ -1,0 +1,18 @@
+{
+  "artifact_source_commit": "87df871fc972f174f4e4065060ecc0bb4677c124",
+  "error": "RX search_100k_020mVpp: frequency mapping gate failed: {'sample_count': 8192, 'sample_rate_hz': 50000000.0, 'fft_bin_hz': 6103.515625, 'set_frequency_hz': 100000.0, 'expected_alias_hz': 100000.0, 'minimum': 2050, 'maximum': 2070, 'mean': 2055.979736328125, 'peak_to_peak': 20, 'rms_ac': 2.8997456665157966, 'standard_deviation': 2.8997456665157966, 'dc_offset_from_midscale': 7.979736328125, 'endpoint_zero_count': 0, 'endpoint_fullscale_count': 0, 'fft_peak_bin': 16, 'fft_peak_interpolated_bin': 16.41387136329521, 'fft_frequency_hz': 100182.32033261238, 'fft_error_hz': 182.32033261237666, 'fft_relative_error': 0.0018232033261237667, 'time_frequency_hz': 11142087.96365412, 'time_error_hz': 11042087.96365412, 'time_relative_error': 110.4208796365412, 'second_harmonic_relative_db': -39.44358839883625, 'third_harmonic_relative_db': -36.34433978740423, 'fft_limit_hz': 12207.03125, 'fft_gate': 'PASS', 'time_gate': 'FAIL'}",
+  "formal_m3_evidence_commit": "036f896e0ddc9231d8d84299cae80edc4e972e6a",
+  "git_head": "1ef2e908a9d746fc79b7b7fb797585f6195281ec",
+  "lab_only_worktree_entries_at_run_start": [
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_EQUIPMENT_MANIFEST.json",
+    " M work/03_m3_an9238_acquisition/lab/M3_LAB_SCPI_CAPABILITIES.json",
+    " M work/03_m3_an9238_acquisition/lab/scripts/m3_lab_common.py",
+    " M work/03_m3_an9238_acquisition/lab/scripts/run_m3_lab.py",
+    "?? work/03_m3_an9238_acquisition/lab/runs/"
+  ],
+  "result": "M3_LAB_HARD_BLOCKED",
+  "run_id": "m3_lab_20260728_225005_616c74f",
+  "stage": "BLOCKED",
+  "started": "2026-07-28T22:50:05.672+08:00",
+  "updated": "2026-07-28T22:51:08.182+08:00"
+}

@@ -1,0 +1,103 @@
+{"event": "stage", "stage": "INITIALIZING", "timestamp": "2026-07-29T09:02:54.318+08:00"}
+{"event": "stage", "stage": "G_PREFLIGHT", "timestamp": "2026-07-29T09:02:54.320+08:00"}
+{"event": "visa_discovery_pass", "generator": "USB0::0x1AB1::0x0641::DG4E204903179::INSTR", "scope": "USB0::0x1AB1::0x0588::DS1ET180501223::INSTR", "timestamp": "2026-07-29T09:02:55.115+08:00", "uart": "ASRL4::INSTR"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.243+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.274+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:55.325+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:02:55.379+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:02:55.456+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-29T09:02:55.495+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:02:55.512+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-29T09:02:55.550+08:00"}
+{"application_source": "INHERITED_RUNNING_APPLICATION", "event": "stage", "inherited_single_tone_controls": "NOT_REQUALIFIED", "output": "OFF", "stage": "G_HARMONIC_SCPI_QUALIFICATION", "timestamp": "2026-07-29T09:02:55.552+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.584+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.615+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:55.666+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:02:55.718+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:55.770+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.801+08:00"}
+{"command": ":SOUR1:APPL:HARM 50000,0.1,0,0", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:55.832+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:02:56.699+08:00"}
+{"command": ":SOUR1:APPL:HARM 50000,0.1,0,0", "command_sha256": "B6F49F3B459D285BECE837947D4C8C0B4561CFFE2DB7C20BD9EBC7881049B0BC", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:02:56.700+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:56.753+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:56.805+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:56.838+08:00"}
+{"command": ":SOUR1:HARM:ORDER 10", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:56.870+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:02:59.061+08:00"}
+{"command": ":SOUR1:HARM:ORDER 10", "command_sha256": "31905DCF327BC37CDEBB9D08D005BFA263538BA8AF574B59C38B66EF5E0FA98A", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:02:59.062+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:59.114+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:59.167+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:59.198+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "event": "dg4162_write", "timestamp": "2026-07-29T09:02:59.229+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:02:59.886+08:00"}
+{"command": ":SOUR1:HARM:TYPE USER", "command_sha256": "D5225191F7E5DC62271DD11A510F388F2892EF75764BBDBD2ED2C991715F6F3D", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:02:59.887+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:59.939+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:02:59.992+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:00.024+08:00"}
+{"command": ":SOUR1:HARM:USER X010000001000000", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:00.055+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:01.329+08:00"}
+{"command": ":SOUR1:HARM:USER X010000001000000", "command_sha256": "0485F5AD61DDB041AB993A53405D4ABEFFC08F5697B3BCEB9916F230DB9ED73A", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:01.330+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:01.381+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:01.433+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:01.467+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:01.498+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:02.774+08:00"}
+{"command": ":SOUR1:HARM:AMPL 3,0.03", "command_sha256": "B40316659BEE65A09C6EDBAD60F6E2D00EDACF9AFC3BB015332C142EFB01EDA5", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:02.774+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:02.827+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:02.879+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:02.911+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,90", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:02.943+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:04.232+08:00"}
+{"command": ":SOUR1:HARM:PHAS 3,90", "command_sha256": "78050795AA050B5564DFB9C3F7FCD727F1019B7EA4752692A50B268305C18E3A", "error": "0,\"No error\"", "event": "dg4162_qualified_write", "kind": "WRITE", "output_required_off": true, "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:04.233+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.285+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.338+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:04.370+08:00"}
+{"command": ":SOUR1:APPL?", "event": "dg4162_query", "response": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "timestamp": "2026-07-29T09:03:04.422+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:04.554+08:00"}
+{"command": ":SOUR1:APPL?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "\"HARMONIC,5.000000E+04,1.000000E-01,0.000000E+00,0.000000E+00\"", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:04.555+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.607+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.660+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:04.691+08:00"}
+{"command": ":SOUR1:FUNC?", "event": "dg4162_query", "response": "HARMONIC", "timestamp": "2026-07-29T09:03:04.743+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:04.876+08:00"}
+{"command": ":SOUR1:FUNC?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "HARMONIC", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:04.877+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.929+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:04.983+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:05.014+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "event": "dg4162_query", "response": "1.000000E+01", "timestamp": "2026-07-29T09:03:05.065+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:05.198+08:00"}
+{"command": ":SOUR1:HARM:ORDER?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "1.000000E+01", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:05.199+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.250+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.303+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:05.335+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "event": "dg4162_query", "response": "USER", "timestamp": "2026-07-29T09:03:05.386+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:05.521+08:00"}
+{"command": ":SOUR1:HARM:TYPE?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "USER", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:05.522+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.575+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.627+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:05.659+08:00"}
+{"command": ":SOUR1:HARM:USER?", "event": "dg4162_query", "response": "X010000001000000", "timestamp": "2026-07-29T09:03:05.712+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:05.845+08:00"}
+{"command": ":SOUR1:HARM:USER?", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "X010000001000000", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:05.846+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.898+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:05.950+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:05.982+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "event": "dg4162_query", "response": "3.000000E-02", "timestamp": "2026-07-29T09:03:06.034+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:06.167+08:00"}
+{"command": ":SOUR1:HARM:AMPL? 3", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "3.000000E-02", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:06.168+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:06.220+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:06.272+08:00"}
+{"command": "*CLS", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:06.304+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "event": "dg4162_query", "response": "9.000001E+01", "timestamp": "2026-07-29T09:03:06.356+08:00"}
+{"command": ":SYST:ERR?", "event": "dg4162_query", "response": "0,\"No error\"", "timestamp": "2026-07-29T09:03:06.489+08:00"}
+{"command": ":SOUR1:HARM:PHAS? 3", "error": "0,\"No error\"", "event": "dg4162_qualified_query", "kind": "QUERY", "output_required_off": true, "response": "9.000001E+01", "stage": "HARMONIC_QUALIFICATION", "timestamp": "2026-07-29T09:03:06.490+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:06.542+08:00"}
+{"error": "DG4162 harmonic phase readback mismatch: 9.000001E+01", "event": "stage", "result": "G_TARGETED_HARD_BLOCKED", "stage": "BLOCKED", "timestamp": "2026-07-29T09:03:06.545+08:00"}
+{"command": ":OUTP1 OFF", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:06.577+08:00"}
+{"command": ":SOUR1:VOLT:OFFS 0", "event": "dg4162_write", "timestamp": "2026-07-29T09:03:06.609+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:06.662+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:03:06.714+08:00"}
+{"command": ":OUTP1?", "event": "dg4162_query", "response": "OFF", "timestamp": "2026-07-29T09:03:06.767+08:00"}
+{"command": ":SOUR1:VOLT:OFFS?", "event": "dg4162_query", "response": "0.000000E+00", "timestamp": "2026-07-29T09:03:06.818+08:00"}
+{"command": "DAC_FORCE_MID", "event": "uart_command", "response_length": 119, "timestamp": "2026-07-29T09:03:06.887+08:00"}
+{"command": "DAC_STATUS", "event": "uart_command", "response_length": 344, "timestamp": "2026-07-29T09:03:06.929+08:00"}

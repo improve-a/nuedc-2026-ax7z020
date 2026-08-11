@@ -1,0 +1,351 @@
+{
+  "high_frequency_observations": [
+    {
+      "amplitude_vpp": 0.02,
+      "classification": "M3_ANALOG_CALIBRATION_OBSERVATION",
+      "rms_ratio_18MHz_to_100kHz": 0.9183666635452777
+    },
+    {
+      "amplitude_vpp": 0.1,
+      "classification": "M3_ANALOG_CALIBRATION_OBSERVATION",
+      "rms_ratio_18MHz_to_100kHz": 0.8850699284352029
+    },
+    {
+      "amplitude_vpp": 0.2,
+      "classification": "M3_ANALOG_CALIBRATION_OBSERVATION",
+      "rms_ratio_18MHz_to_100kHz": 0.8849800436813323
+    }
+  ],
+  "matrix": [
+    {
+      "accepted_records": [
+        "formal_00100000Hz_020mVpp_r1",
+        "formal_00100000Hz_020mVpp_r2",
+        "formal_00100000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_00100000Hz_020mVpp_r1",
+        "formal_00100000Hz_020mVpp_r2",
+        "formal_00100000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 100000.0,
+      "maximum_fft_error_hz": 197.28936660208274,
+      "maximum_time_relative_error": 0.0006669470904095214,
+      "median_peak_to_peak": 13.0,
+      "median_rms_ac": 2.917250609979477
+    },
+    {
+      "accepted_records": [
+        "formal_00100000Hz_100mVpp_r1",
+        "formal_00100000Hz_100mVpp_r2",
+        "formal_00100000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_00100000Hz_100mVpp_r1",
+        "formal_00100000Hz_100mVpp_r2",
+        "formal_00100000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 100000.0,
+      "maximum_fft_error_hz": 103.42880453800899,
+      "maximum_time_relative_error": 3.859556057694135e-05,
+      "median_peak_to_peak": 46.0,
+      "median_rms_ac": 14.433144973571249
+    },
+    {
+      "accepted_records": [
+        "formal_00100000Hz_200mVpp_r1",
+        "formal_00100000Hz_200mVpp_r2",
+        "formal_00100000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_00100000Hz_200mVpp_r1",
+        "formal_00100000Hz_200mVpp_r2",
+        "formal_00100000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 100000.0,
+      "maximum_fft_error_hz": 93.93641445264802,
+      "maximum_time_relative_error": 4.6453631046024386e-05,
+      "median_peak_to_peak": 86.0,
+      "median_rms_ac": 29.08517511384554
+    },
+    {
+      "accepted_records": [
+        "formal_01000000Hz_020mVpp_r1",
+        "formal_01000000Hz_020mVpp_r2",
+        "formal_01000000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_01000000Hz_020mVpp_r1",
+        "formal_01000000Hz_020mVpp_r2",
+        "formal_01000000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 1000000.0,
+      "maximum_fft_error_hz": 78.35728590539657,
+      "maximum_time_relative_error": 7.550555443041958e-06,
+      "median_peak_to_peak": 13.0,
+      "median_rms_ac": 2.9977829584021936
+    },
+    {
+      "accepted_records": [
+        "formal_01000000Hz_100mVpp_r1",
+        "formal_01000000Hz_100mVpp_r2",
+        "formal_01000000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_01000000Hz_100mVpp_r1",
+        "formal_01000000Hz_100mVpp_r2",
+        "formal_01000000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 1000000.0,
+      "maximum_fft_error_hz": 69.93601659673732,
+      "maximum_time_relative_error": 7.098621229408309e-06,
+      "median_peak_to_peak": 46.0,
+      "median_rms_ac": 14.65433852291379
+    },
+    {
+      "accepted_records": [
+        "formal_01000000Hz_200mVpp_r1",
+        "formal_01000000Hz_200mVpp_r2",
+        "formal_01000000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_01000000Hz_200mVpp_r1",
+        "formal_01000000Hz_200mVpp_r2",
+        "formal_01000000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 1000000.0,
+      "maximum_fft_error_hz": 70.76737491076346,
+      "maximum_time_relative_error": 1.5087821832858026e-06,
+      "median_peak_to_peak": 87.0,
+      "median_rms_ac": 29.387382808881217
+    },
+    {
+      "accepted_records": [
+        "formal_05000000Hz_020mVpp_r1",
+        "formal_05000000Hz_020mVpp_r2",
+        "formal_05000000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_05000000Hz_020mVpp_r1",
+        "formal_05000000Hz_020mVpp_r2",
+        "formal_05000000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 5000000.0,
+      "maximum_fft_error_hz": 119.93225348647684,
+      "maximum_time_relative_error": 1.1635313119739294e-06,
+      "median_peak_to_peak": 17.0,
+      "median_rms_ac": 2.9430200144467635
+    },
+    {
+      "accepted_records": [
+        "formal_05000000Hz_100mVpp_r1",
+        "formal_05000000Hz_100mVpp_r2",
+        "formal_05000000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_05000000Hz_100mVpp_r1",
+        "formal_05000000Hz_100mVpp_r2",
+        "formal_05000000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 5000000.0,
+      "maximum_fft_error_hz": 99.85014361701906,
+      "maximum_time_relative_error": 3.876774634048343e-06,
+      "median_peak_to_peak": 46.0,
+      "median_rms_ac": 14.604588716494684
+    },
+    {
+      "accepted_records": [
+        "formal_05000000Hz_200mVpp_r1",
+        "formal_05000000Hz_200mVpp_r2",
+        "formal_05000000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_05000000Hz_200mVpp_r1",
+        "formal_05000000Hz_200mVpp_r2",
+        "formal_05000000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 5000000.0,
+      "maximum_fft_error_hz": 95.80459904484451,
+      "maximum_time_relative_error": 3.067665719613433e-06,
+      "median_peak_to_peak": 86.0,
+      "median_rms_ac": 29.17907194537732
+    },
+    {
+      "accepted_records": [
+        "formal_10000000Hz_020mVpp_r1",
+        "formal_10000000Hz_020mVpp_r2",
+        "formal_10000000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_10000000Hz_020mVpp_r1",
+        "formal_10000000Hz_020mVpp_r2",
+        "formal_10000000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 10000000.0,
+      "maximum_fft_error_hz": 103.30236832424998,
+      "maximum_time_relative_error": 3.1776794593781233e-06,
+      "median_peak_to_peak": 15.0,
+      "median_rms_ac": 2.8408482151228247
+    },
+    {
+      "accepted_records": [
+        "formal_10000000Hz_100mVpp_r1",
+        "formal_10000000Hz_100mVpp_r2",
+        "formal_10000000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_10000000Hz_100mVpp_r1",
+        "formal_10000000Hz_100mVpp_r2",
+        "formal_10000000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 10000000.0,
+      "maximum_fft_error_hz": 95.87393582053483,
+      "maximum_time_relative_error": 2.4348362090066076e-06,
+      "median_peak_to_peak": 49.0,
+      "median_rms_ac": 14.315087825233089
+    },
+    {
+      "accepted_records": [
+        "formal_10000000Hz_200mVpp_r1",
+        "formal_10000000Hz_200mVpp_r2",
+        "formal_10000000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_10000000Hz_200mVpp_r1",
+        "formal_10000000Hz_200mVpp_r2",
+        "formal_10000000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 10000000.0,
+      "maximum_fft_error_hz": 95.2373421099037,
+      "maximum_time_relative_error": 2.3711768379434943e-06,
+      "median_peak_to_peak": 85.0,
+      "median_rms_ac": 28.203358439221734
+    },
+    {
+      "accepted_records": [
+        "formal_15000000Hz_020mVpp_r1",
+        "formal_15000000Hz_020mVpp_r2",
+        "formal_15000000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_15000000Hz_020mVpp_r1",
+        "formal_15000000Hz_020mVpp_r2",
+        "formal_15000000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 15000000.0,
+      "maximum_fft_error_hz": 50.92226234637201,
+      "maximum_time_relative_error": 2.2240372435500224e-06,
+      "median_peak_to_peak": 12.0,
+      "median_rms_ac": 2.727221379284385
+    },
+    {
+      "accepted_records": [
+        "formal_15000000Hz_100mVpp_r1",
+        "formal_15000000Hz_100mVpp_r2",
+        "formal_15000000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_15000000Hz_100mVpp_r1",
+        "formal_15000000Hz_100mVpp_r2",
+        "formal_15000000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 15000000.0,
+      "maximum_fft_error_hz": 46.788577707484365,
+      "maximum_time_relative_error": 2.660585502659281e-06,
+      "median_peak_to_peak": 45.0,
+      "median_rms_ac": 13.33752522908607
+    },
+    {
+      "accepted_records": [
+        "formal_15000000Hz_200mVpp_r1",
+        "formal_15000000Hz_200mVpp_r2",
+        "formal_15000000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_15000000Hz_200mVpp_r1",
+        "formal_15000000Hz_200mVpp_r2",
+        "formal_15000000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 15000000.0,
+      "maximum_fft_error_hz": 45.317605374380946,
+      "maximum_time_relative_error": 2.581638241435091e-06,
+      "median_peak_to_peak": 80.0,
+      "median_rms_ac": 26.674383230997986
+    },
+    {
+      "accepted_records": [
+        "formal_18000000Hz_020mVpp_r1",
+        "formal_18000000Hz_020mVpp_r2",
+        "formal_18000000Hz_020mVpp_r3"
+      ],
+      "all_records": [
+        "formal_18000000Hz_020mVpp_r1",
+        "formal_18000000Hz_020mVpp_r2",
+        "formal_18000000Hz_020mVpp_r3"
+      ],
+      "amplitude_vpp": 0.02,
+      "frequency_hz": 18000000.0,
+      "maximum_fft_error_hz": 91.37876271829009,
+      "maximum_time_relative_error": 2.4694777184890375e-06,
+      "median_peak_to_peak": 12.0,
+      "median_rms_ac": 2.6791057094122785
+    },
+    {
+      "accepted_records": [
+        "formal_18000000Hz_100mVpp_r1",
+        "formal_18000000Hz_100mVpp_r2",
+        "formal_18000000Hz_100mVpp_r3"
+      ],
+      "all_records": [
+        "formal_18000000Hz_100mVpp_r1",
+        "formal_18000000Hz_100mVpp_r2",
+        "formal_18000000Hz_100mVpp_r3"
+      ],
+      "amplitude_vpp": 0.1,
+      "frequency_hz": 18000000.0,
+      "maximum_fft_error_hz": 103.2642502039671,
+      "maximum_time_relative_error": 2.4116629434542524e-06,
+      "median_peak_to_peak": 40.0,
+      "median_rms_ac": 12.774342588853614
+    },
+    {
+      "accepted_records": [
+        "formal_18000000Hz_200mVpp_r1",
+        "formal_18000000Hz_200mVpp_r2",
+        "formal_18000000Hz_200mVpp_r3"
+      ],
+      "all_records": [
+        "formal_18000000Hz_200mVpp_r1",
+        "formal_18000000Hz_200mVpp_r2",
+        "formal_18000000Hz_200mVpp_r3"
+      ],
+      "amplitude_vpp": 0.2,
+      "frequency_hz": 18000000.0,
+      "maximum_fft_error_hz": 102.10881561040878,
+      "maximum_time_relative_error": 2.195774366458257e-06,
+      "median_peak_to_peak": 80.0,
+      "median_rms_ac": 25.739799542730225
+    }
+  ],
+  "run_id": "m3_lab_20260728_230258_616c74f",
+  "selected_amplitudes_vpp": [
+    0.02,
+    0.1,
+    0.2
+  ]
+}
